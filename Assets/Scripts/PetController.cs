@@ -7,8 +7,17 @@ public class PetController : MonoBehaviour
     public PetStats PetStats = new PetStats();
 
     // Start is called before the first frame update
-    void Start() { }
+    void Start()
+    {
+        PetStats.Load();
+    }
 
     // Update is called once per frame
-    void Update() { }
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            PetStats.Save();
+        }
+    }
 }

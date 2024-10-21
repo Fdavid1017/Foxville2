@@ -1,12 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
 [System.Serializable]
 public class PetStats : ISaveable
 {
-    private const string SAVE_NAME = "petStats.json";
+    public const string SAVE_NAME = "petStats.json";
 
     private string GetSavePath() => $"{Application.persistentDataPath}/{SAVE_NAME}";
 
@@ -44,8 +42,9 @@ public class PetStats : ISaveable
 
     public void Save()
     {
-        string json = JsonUtility.ToJson(this);
+        string json = JsonUtility.ToJson(this, true);
         File.WriteAllText(GetSavePath(), json);
+        Debug.Log("Stats saved to:\n" + GetSavePath());
     }
 
     public bool Load()
@@ -60,9 +59,11 @@ public class PetStats : ISaveable
             this.Fatigue = stats.Fatigue;
             this.Cleanliness = stats.Cleanliness;
 
+            Debug.Log("Stats loaded!");
             return true;
         }
 
+        Debug.LogWarning("Failed to load stats! No save file found.");
         return false;
     }
 }
