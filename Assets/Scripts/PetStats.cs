@@ -1,10 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 [System.Serializable]
-public class PetStats
+public class PetStats : ISaveable
 {
+    private const string SAVE_NAME = "petStats.json";
+
+    private string GetSavePath() => $"{Application.persistentDataPath}/{SAVE_NAME}";
+
     [SerializeField]
     private float _hunger = 100;
     public float Hunger
@@ -35,5 +40,29 @@ public class PetStats
     {
         get => this._cleanliness;
         set { this._cleanliness = value; }
+    }
+
+    public void Save()
+    {
+        string json = JsonUtility.ToJson(this);
+        File.WriteAllText(GetSavePath(), json);
+    }
+
+    public bool Load()
+    {
+        string path = GetSavePath();
+        if (File.Exists(path))
+        {
+            string json = File.ReadAllText(path);
+            PetStats stats = JsonUtility.FromJson<PetStats>(json);
+            this.Hunger = stats.Hunger;
+            this.Mood = stats.Mood;
+            this.Fatigue = stats.Fatigue;
+            this.Cleanliness = stats.Cleanliness;
+
+            return true;
+        }
+
+        return false;
     }
 }
