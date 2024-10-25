@@ -39,6 +39,13 @@ public class PetStats : ISaveable
         get => this._cleanliness;
         set { this._cleanliness = value; }
     }
+    [SerializeField]
+    private float _money = 100;
+    public float Money
+    {
+        get => this._money;
+        set { this._money = value; }
+    }
 
     public void Save()
     {
@@ -58,6 +65,7 @@ public class PetStats : ISaveable
             this.Mood = stats.Mood;
             this.Fatigue = stats.Fatigue;
             this.Cleanliness = stats.Cleanliness;
+            this.Money = stats.Money;
 
             Debug.Log("Stats loaded!");
             return true;
