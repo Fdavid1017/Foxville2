@@ -125,19 +125,39 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1219979796}
     m_Modifications:
     - target: {fileID: -8653719598885068355, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
       propertyPath: m_Name
       value: fox
       objectReference: {fileID: 0}
+    - target: {fileID: -8110390645254590756, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.798813
+      objectReference: {fileID: 0}
+    - target: {fileID: -8110390645254590756, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.7955216
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.65
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -1.5
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
       propertyPath: m_LocalPosition.z
@@ -149,15 +169,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -171,36 +191,28 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7221020487405985688, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.7243556
+      objectReference: {fileID: 0}
+    - target: {fileID: -7221020487405985688, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00000011920929
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 144849073}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 4843985084834002234, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
---- !u!1 &144849072 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -8653719598885068355, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
+--- !u!4 &144849074 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7552582706839291426, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
   m_PrefabInstance: {fileID: 144849071}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &144849073
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 144849072}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55f39617c98db4d29b14c7ef6dc15dae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  PetStats:
-    _hunger: 100
-    _mood: 100
-    _fatigue: 100
-    _cleanliness: 100
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -422,10 +434,65 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1219979795
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1219979796}
+  - component: {fileID: 1219979797}
+  m_Layer: 0
+  m_Name: Fox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1219979796
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1219979795}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -3, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 144849074}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1219979797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1219979795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f39617c98db4d29b14c7ef6dc15dae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PetStats:
+    onStatChanged:
+      m_PersistentCalls:
+        m_Calls: []
+    _hunger: 100
+    _mood: 100
+    _fatigue: 100
+    _cleanliness: 100
+    _money: 100
+    _isSick: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 519420032}
   - {fileID: 619394802}
-  - {fileID: 144849071}
+  - {fileID: 1219979796}

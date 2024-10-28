@@ -1,4 +1,3 @@
-
 using UnityEditor;
 using UnityEngine;
 
@@ -9,9 +8,16 @@ class PetControllerEditor : Editor
     {
         DrawDefaultInspector();
 
+        PetController petController = (PetController)target;
+
         if (GUILayout.Button("Show stats in explorer"))
         {
-            OpenInExpolorer.OpenInFileBrowser($"{Application.persistentDataPath}/{PetStats.SAVE_NAME}");
+            OpenInExpolorer.OpenInFileBrowser(petController.PetStats.GetSaveLocation());
+        }
+        
+        if (GUILayout.Button("Save stats"))
+        {
+           petController.PetStats.Save();
         }
     }
 }
