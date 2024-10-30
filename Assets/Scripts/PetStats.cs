@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using DefaultNamespace;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Events;
@@ -15,6 +14,12 @@ public class PetStats : ISaveable
 
     private SaveManager<PetStats> saveManager = new SaveManager<PetStats>();
 
+    public DateTime PreviousSaveTime { get; private set; } = DateTime.Now;
+
+#if DEBUG
+    public DateTime LoadedSaveTime = DateTime.Now;
+#endif
+
     [SerializeField]
     [Range(0, 100)]
     private float _hunger = 100;
@@ -24,7 +29,7 @@ public class PetStats : ISaveable
         get => this._hunger;
         set
         {
-            this._hunger = value;
+            this._hunger = Mathf.Clamp(value, 0, 100);
             onStatChanged?.Invoke();
         }
     }
@@ -38,7 +43,7 @@ public class PetStats : ISaveable
         get => this._mood;
         set
         {
-            this._mood = value;
+            this._mood = Mathf.Clamp(value, 0, 100);
             onStatChanged?.Invoke();
         }
     }
@@ -52,7 +57,7 @@ public class PetStats : ISaveable
         get => this._fatigue;
         set
         {
-            this._fatigue = value;
+            this._fatigue = Mathf.Clamp(value, 0, 100);
             onStatChanged?.Invoke();
         }
     }
@@ -66,13 +71,13 @@ public class PetStats : ISaveable
         get => this._cleanliness;
         set
         {
-            this._cleanliness = value;
+            this._cleanliness = Mathf.Clamp(value, 0, 100);
             onStatChanged?.Invoke();
         }
     }
 
     [SerializeField]
-    private int _money = 100;
+    private int _money = 1000;
 
     public int Money
     {
@@ -93,29 +98,68 @@ public class PetStats : ISaveable
         set { this._isSick = value; }
     }
 
-    public void Save() => saveManager.Save(this, GetSaveLocation());
+    [SerializeField]
+    private bool _isSleeping = false;
+
+    public bool IsSleeping
+    {
+        get => this._isSleeping;
+        set { this._isSleeping = value; }
+    }
+
+    public void Save()
+    {
+        saveManager.Save(this, GetSaveLocation());
+        PreviousSaveTime = DateTime.Now;
+    }
 
     public bool Load()
     {
         PetStats stats;
         DateTime saveTime;
+
         bool loadSuccess = saveManager.Load(GetSaveLocation(), out stats, out saveTime);
         if (loadSuccess)
         {
+            stats.PreviousSaveTime = saveTime;
+            UpdateStatsByTime(stats);
+
             this._hunger = stats.Hunger;
             this._mood = stats.Mood;
             this._fatigue = stats.Fatigue;
             this._cleanliness = stats.Cleanliness;
             this._money = stats.Money;
             this._isSick = stats.IsSick;
+            this._isSleeping = stats.IsSleeping;
+            this.PreviousSaveTime = stats.PreviousSaveTime;
+            LoadedSaveTime = saveTime;
 
-            Debug.Log(saveTime);
-
-            // TODO stat change based on save time
-            // this.Save();
-            // TODO trigger change event manually
+            // TODO: Random megbetegedes
+            
+            this.Save();
         }
 
         return loadSuccess;
+    }
+
+    private void UpdateStatsByTime(PetStats stats)
+    {
+        StatsConfig config = ConfigManager.LoadConfig<StatsConfig>();
+        float sicknessMultiplier = stats.IsSick ? config.sickMultiplier : 1;
+        float elapsedTime = (float)(DateTime.Now - stats.PreviousSaveTime).TotalHours;
+
+        if (stats.IsSleeping)
+        {
+            stats.Fatigue += elapsedTime * config.sleepingMultiplier;
+        }
+        else
+        {
+            stats.Fatigue -= elapsedTime * (config.fatigueMultiplier * sicknessMultiplier);
+        }
+
+        stats.Hunger -= elapsedTime * (config.hungerMultiplier * sicknessMultiplier);
+        stats.Mood -= elapsedTime * (config.moodMultiplier * sicknessMultiplier);
+        stats.Fatigue -= elapsedTime * (config.fatigueMultiplier * sicknessMultiplier);
+        stats.Cleanliness -= elapsedTime * (config.cleanlinessMultiplier * sicknessMultiplier);
     }
 }
