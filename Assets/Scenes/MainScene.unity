@@ -1191,6 +1191,11 @@ Transform:
   - {fileID: 473596115}
   m_Father: {fileID: 107438182}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &429579218 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1028051539478293031, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+  m_PrefabInstance: {fileID: 7900410297599620834}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &451790784
 GameObject:
   m_ObjectHideFlags: 0
@@ -4245,6 +4250,11 @@ MonoBehaviour:
   - {x: 1.7063446, y: 0.07956004, z: 0}
   - {x: 1.7063446, y: 0.18231535, z: 0}
   - {x: -1.5732613, y: -0.015164375, z: 0}
+--- !u!4 &1688297242 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9198236586412790062, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+  m_PrefabInstance: {fileID: 7900410297599620834}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1735172143
 GameObject:
   m_ObjectHideFlags: 0
@@ -6075,6 +6085,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3834159206719907872, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: reference
+      value: 
+      objectReference: {fileID: 1688297242}
+    - target: {fileID: 4551553739237322652, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: reference
+      value: 
+      objectReference: {fileID: 429579218}
     - target: {fileID: 8977191580521887763, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: m_Name
       value: Fox
