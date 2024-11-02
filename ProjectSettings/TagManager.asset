@@ -47,5 +47,8 @@ TagManager:
   - name: Fox
     uniqueID: 2724486877
     locked: 0
+  - name: Foreground
+    uniqueID: 2562040127
+    locked: 0
   m_RenderingLayers:
   - Default
