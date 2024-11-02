@@ -7,12 +7,17 @@ public class FoxEyeController : MonoBehaviour
     public float factor = 0.25f;
     public float limit = 0.025f;
 
-    private Vector3 center;
+    private Vector3 center
+    {
+        get => reference.position + distance;
+    }
+
+    private Vector3 distance;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        center = transform.position;
+        distance = transform.position - reference.position;
     }
 
     // Update is called once per frame
@@ -22,6 +27,6 @@ public class FoxEyeController : MonoBehaviour
         mousePosition.z = 0.0f;
         Vector3 dir = (mousePosition - reference.position) * factor;
         dir = Vector3.ClampMagnitude(dir, limit);
-        transform.position = reference.position + dir;
+        transform.position = center + dir;
     }
 }
