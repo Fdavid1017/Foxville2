@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PetController : MonoBehaviour
@@ -13,17 +14,8 @@ public class PetController : MonoBehaviour
         PetStats.onStatChanged.AddListener(PetStats.Save);
     }
 
-    // Start is called before the first frame update
-    void Start()
+    void OnDisable()
     {
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            PetStats.Save();
-        }
+        PetStats.Save();
     }
 }
