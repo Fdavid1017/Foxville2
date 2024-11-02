@@ -10,7 +10,6 @@ public class GameState : ISaveable
     private SaveManager<GameState> saveManager = new SaveManager<GameState>();
 
     [SerializeField]
-    [Min(0)]
     private byte _currentRoom = 0;
 
     public byte CurrentRoom

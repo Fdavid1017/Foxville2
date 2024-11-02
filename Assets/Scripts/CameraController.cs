@@ -17,15 +17,47 @@ public class CameraController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        var current = transform.position;
+        current.x = GetRoomXPosition(gameState.CurrentRoom);
+        transform.position = current;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.LeftArrow))
+        {
+            byte nextRoom = (byte)Mathf.Clamp(gameState.CurrentRoom - 1, 0, Rooms.Count - 1);
+            if (nextRoom != gameState.CurrentRoom)
+            {
+                gameState.CurrentRoom = nextRoom;
+                MoveToRoom(nextRoom);
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.RightArrow))
+        {
+            byte nextRoom = (byte)Mathf.Clamp(gameState.CurrentRoom + 1, 0, Rooms.Count - 1);
+            if (nextRoom != gameState.CurrentRoom)
+            {
+                gameState.CurrentRoom = nextRoom;
+                MoveToRoom(nextRoom);
+            }
+        }
+    }
+
+    void OnDestroy()
+    {
+        gameState.Save();
     }
 
     void MoveToRoom(byte roomIndex)
     {
-        
+        if (LeanTween.isTweening(gameObject))
+            LeanTween.cancel(gameObject);
+
+        LeanTween.moveX(gameObject, GetRoomXPosition(roomIndex), speed).setEase(LeanTweenType.easeOutCubic);
     }
+
+    float GetRoomXPosition(byte roomIndex) => Rooms[roomIndex].position.x;
 }
