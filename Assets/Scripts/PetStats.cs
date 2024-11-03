@@ -1,8 +1,10 @@
 using System;
 using System.IO;
 using Newtonsoft.Json;
+using Unity.Properties;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UIElements;
 
 [Serializable]
 public class PetStats : ISaveable
@@ -135,7 +137,7 @@ public class PetStats : ISaveable
             LoadedSaveTime = saveTime;
 
             // TODO: Random megbetegedes
-            
+
             this.Save();
         }
 
