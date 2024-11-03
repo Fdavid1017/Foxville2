@@ -473,8 +473,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d679b267a53d79468302a7c0ad9d75f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 5
-  maxDistance: 0.125
+  reference: {fileID: 0}
+  factor: 0.25
+  limit: 0.025
 --- !u!1 &3221262468633067360 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5659120304123358094, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
@@ -492,8 +493,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d679b267a53d79468302a7c0ad9d75f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 5
-  maxDistance: 0.125
+  reference: {fileID: 0}
+  factor: 0.25
+  limit: 0.025
 --- !u!1 &3651186350252414310 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5807000770513338760, guid: 188ed0b28d1a631428363b92e9921c90, type: 3}
