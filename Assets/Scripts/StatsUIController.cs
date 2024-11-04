@@ -11,5 +11,6 @@ public class StatsUIController : MonoBehaviour
         root.Q<ProgressBar>("MoodPB").dataSource = petController.PetStats;
         root.Q<ProgressBar>("HungerPB").dataSource = petController.PetStats;
         root.Q<ProgressBar>("FatiguePB").dataSource = petController.PetStats;
+        root.Q<Label>("Text").dataSource = petController.PetStats;
     }
 }

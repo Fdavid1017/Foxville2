@@ -6169,6 +6169,14 @@ PrefabInstance:
       propertyPath: reference
       value: 
       objectReference: {fileID: 429579218}
+    - target: {fileID: 7200489116356167741, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: PetStats._money
+      value: 9999999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7200489116356167741, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: PetStats._formatedMoney
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 8977191580521887763, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: m_Name
       value: Fox

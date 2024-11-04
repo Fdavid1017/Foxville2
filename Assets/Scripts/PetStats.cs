@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.IO;
 using Newtonsoft.Json;
 using Unity.Properties;
@@ -81,14 +82,24 @@ public class PetStats : ISaveable
     [SerializeField]
     private int _money = 1000;
 
+    [SerializeField]
+    [HideInInspector]
+    private string _formatedMoney = "1000";
+
     public int Money
     {
         get => this._money;
         set
         {
             this._money = value;
+            this.SetFormatedMoney();
             onStatChanged?.Invoke();
         }
+    }
+
+    protected void SetFormatedMoney()
+    {
+        _formatedMoney = this.Money.ToString("N0", new System.Globalization.CultureInfo("hu-HU"));
     }
 
     [SerializeField]
@@ -134,6 +145,7 @@ public class PetStats : ISaveable
             this._isSick = stats.IsSick;
             this._isSleeping = stats.IsSleeping;
             this.PreviousSaveTime = stats.PreviousSaveTime;
+            this.SetFormatedMoney();
             LoadedSaveTime = saveTime;
 
             // TODO: Random megbetegedes
