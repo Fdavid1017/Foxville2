@@ -6,7 +6,7 @@
                 <engine:VisualElement name="MoodPbContainer" class="stat-bar" style="flex-grow: 1;">
                     <engine:ProgressBar value="50" name="MoodPB">
                         <Bindings>
-                            <engine:DataBinding property="value" data-source-path="Mood" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
+                            <engine:DataBinding property="value" data-source-path="_mood" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
                         </Bindings>
                     </engine:ProgressBar>
                     <engine:VisualElement name="icon" style="flex-grow: 1; translate: -35px -10px; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/face.png?fileID=2800000&amp;guid=665ffc5ee905c9441a4c01fa91b6ced1&amp;type=3#face&quot;);" />
@@ -14,13 +14,21 @@
             </engine:VisualElement>
             <engine:VisualElement name="Col-2" class="stat-col" style="flex-grow: 1;">
                 <engine:VisualElement name="HungerPbContainer" class="stat-bar" style="flex-grow: 1;">
-                    <engine:ProgressBar value="50" name="MoodPB" />
+                    <engine:ProgressBar value="50" name="HungerPB">
+                        <Bindings>
+                            <engine:DataBinding property="value" data-source-path="_hunger" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
+                        </Bindings>
+                    </engine:ProgressBar>
                     <engine:VisualElement name="icon" style="flex-grow: 1; translate: -35px -10px; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/cookie.png?fileID=2800000&amp;guid=eb0a5c3ff03b2cc41a92e128606bfea6&amp;type=3#cookie&quot;);" />
                 </engine:VisualElement>
             </engine:VisualElement>
             <engine:VisualElement name="Col-3" class="stat-col" style="flex-grow: 1;">
                 <engine:VisualElement name="FatiguePbContainer" class="stat-bar" style="flex-grow: 1;">
-                    <engine:ProgressBar value="50" name="MoodPB" />
+                    <engine:ProgressBar value="50" name="FatiguePB">
+                        <Bindings>
+                            <engine:DataBinding property="value" data-source-path="_fatigue" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
+                        </Bindings>
+                    </engine:ProgressBar>
                     <engine:VisualElement name="icon" style="flex-grow: 1; translate: -35px -10px; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/moon.png?fileID=2800000&amp;guid=5aebc76d08a5671489b7414b5679a0b5&amp;type=3#moon&quot;);" />
                 </engine:VisualElement>
             </engine:VisualElement>
