@@ -43,7 +43,7 @@
     border-width: 0;
 }
 
-.stat-bar > #icon {
+.stat-bar > .icon {
     height: 70px;
     width: 70px;
     position: absolute;
@@ -59,7 +59,7 @@
     display: flex;
 }
 
-#MoneyLabel > #icon {
+#MoneyLabel > .icon {
     height: 50px;
     width: 79px;
     position: absolute;

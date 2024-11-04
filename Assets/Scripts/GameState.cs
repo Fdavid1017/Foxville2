@@ -10,12 +10,12 @@ public class GameState : ISaveable
     private SaveManager<GameState> saveManager = new SaveManager<GameState>();
 
     [SerializeField]
-    private byte _currentRoom = 0;
+    private Room _currentRoom = 0;
 
-    public byte CurrentRoom
+    public Room CurrentRoom
     {
         get => this._currentRoom;
-        set { this._currentRoom = (byte)Mathf.Max(0, value); }
+        set { this._currentRoom = value; }
     }
 
     public void Save()

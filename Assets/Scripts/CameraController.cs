@@ -2,10 +2,24 @@ using System;
 using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
+using AYellowpaper.SerializedCollections;
+
+public enum Room
+{
+    GamingRoom = 0,
+    Kitchen = 1,
+    Bathroom = 2,
+    Bedroom = 3
+}
+
 
 public class CameraController : MonoBehaviour
 {
-    public List<Transform> Rooms = new List<Transform>();
+    [SerializedDictionary("Room type", "Transform")]
+    public SerializedDictionary<Room, Transform> rooms =
+        new SerializedDictionary<Room, Transform>();
+
     public GameState gameState = new GameState();
     public float speed = 5f;
 
@@ -27,20 +41,19 @@ public class CameraController : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.LeftArrow))
         {
-            byte nextRoom = (byte)Mathf.Clamp(gameState.CurrentRoom - 1, 0, Rooms.Count - 1);
-            if (nextRoom != gameState.CurrentRoom)
+            Room previousRoom = GetPreviousRoom();
+            if (previousRoom != gameState.CurrentRoom)
             {
-                gameState.CurrentRoom = nextRoom;
-                MoveToRoom(nextRoom);
+                gameState.CurrentRoom = previousRoom;
+                MoveToRoom(previousRoom);
             }
         }
 
         if (Input.GetKeyDown(KeyCode.RightArrow))
         {
-            byte nextRoom = (byte)Mathf.Clamp(gameState.CurrentRoom + 1, 0, Rooms.Count - 1);
+            Room nextRoom = GetNextRoom();
             if (nextRoom != gameState.CurrentRoom)
             {
-                gameState.CurrentRoom = nextRoom;
                 MoveToRoom(nextRoom);
             }
         }
@@ -51,13 +64,42 @@ public class CameraController : MonoBehaviour
         gameState.Save();
     }
 
-    void MoveToRoom(byte roomIndex)
+    private void MoveToRoom(byte roomIndex)
     {
+        MoveToRoom((Room)Enum.ToObject(typeof(Room), roomIndex));
+    }
+
+    public void MoveToRoom(Room roomType)
+    {
+        gameState.CurrentRoom = roomType;
         if (LeanTween.isTweening(gameObject))
             LeanTween.cancel(gameObject);
 
-        LeanTween.moveX(gameObject, GetRoomXPosition(roomIndex), speed).setEase(LeanTweenType.easeOutCubic);
+        LeanTween.moveX(gameObject, GetRoomXPosition(roomType), speed).setEase(LeanTweenType.easeOutCubic);
     }
 
-    float GetRoomXPosition(byte roomIndex) => Rooms[roomIndex].position.x;
+    private float GetRoomXPosition(Room roomType)
+    {
+        return this.rooms[roomType].position.x;
+    }
+
+    private Room GetPreviousRoom()
+    {
+        var roomKeys = rooms.Keys.ToList();
+        int currentRoomIndex = roomKeys.IndexOf(gameState.CurrentRoom);
+
+        if (currentRoomIndex == -1) throw new IndexOutOfRangeException();
+
+        return currentRoomIndex == 0 ? roomKeys[currentRoomIndex] : roomKeys[currentRoomIndex - 1];
+    }
+
+    private Room GetNextRoom()
+    {
+        var roomKeys = rooms.Keys.ToList();
+        int currentRoomIndex = roomKeys.IndexOf(gameState.CurrentRoom);
+
+        if (currentRoomIndex == -1) throw new IndexOutOfRangeException();
+
+        return currentRoomIndex == roomKeys.Count - 1 ? roomKeys[currentRoomIndex] : roomKeys[currentRoomIndex + 1];
+    }
 }

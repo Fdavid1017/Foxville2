@@ -1518,11 +1518,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12aada018d024b14c80c93935611774d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Rooms:
-  - {fileID: 18095221}
-  - {fileID: 1889371703}
-  - {fileID: 381143989}
-  - {fileID: 1573909274}
+  rooms:
+    _serializedList:
+    - Key: 0
+      Value: {fileID: 18095221}
+    - Key: 1
+      Value: {fileID: 1889371703}
+    - Key: 2
+      Value: {fileID: 381143989}
+    - Key: 3
+      Value: {fileID: 1573909274}
   gameState:
     _currentRoom: 0
   speed: 1.25
@@ -3789,6 +3794,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   petController: {fileID: 1314165467}
+  cameraController: {fileID: 519420033}
 --- !u!1 &1457286940
 GameObject:
   m_ObjectHideFlags: 0
