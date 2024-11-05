@@ -3,16 +3,16 @@
     <engine:VisualElement name="Container" style="flex-grow: 1; flex-direction: row;">
         <engine:VisualElement name="TopContainer" style="flex-grow: 1; align-items: flex-start; padding-right: 150px; padding-bottom: 0; padding-left: 150px; padding-top: 50px; height: 50px;">
             <engine:VisualElement name="MoneyLabel" style="flex-grow: 1;">
-                <engine:VisualElement name="Border" style="flex-grow: 1;">
-                    <engine:VisualElement name="InnerLight" style="flex-grow: 1; width: initial; height: initial;">
-                        <engine:Label text="9 999 999" name="Text" double-click-selects-word="false" triple-click-selects-line="false" display-tooltip-when-elided="false" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/Nunito-VariableFont_wght.ttf?fileID=12800000&amp;guid=ddf379908ef614c4db976167c81cbb3a&amp;type=3#Nunito-VariableFont_wght&quot;); -unity-font-style: bold; font-size: 20px; -unity-text-align: middle-left;">
-                            <Bindings>
-                                <engine:DataBinding property="text" data-source-path="_formatedMoney" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
-                            </Bindings>
-                        </engine:Label>
-                    </engine:VisualElement>
+                <engine:VisualElement name="Background" style="flex-grow: 1; width: initial; height: initial;">
+                    <engine:Label text="9 999 999" name="Text" double-click-selects-word="false" triple-click-selects-line="false" display-tooltip-when-elided="false" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/Nunito-VariableFont_wght.ttf?fileID=12800000&amp;guid=ddf379908ef614c4db976167c81cbb3a&amp;type=3#Nunito-VariableFont_wght&quot;); -unity-font-style: bold; font-size: 20px; -unity-text-align: middle-left;">
+                        <Bindings>
+                            <engine:DataBinding property="text" data-source-path="_formatedMoney" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
+                        </Bindings>
+                    </engine:Label>
                 </engine:VisualElement>
-                <engine:VisualElement name="icon" class="icon" style="flex-grow: 1; translate: -25px -5px; background-image: url(&apos;project://database/Assets/Graphics/UI/Icons/Money.png?fileID=2800000&amp;guid=e933215146da26542b5195951dec9e73&amp;type=3#Money&apos;); rotate: -15deg;" />
+                <engine:VisualElement name="MoneyIcon" class="icon" style="flex-grow: 1; translate: -18px -10px;">
+                    <engine:VisualElement name="IconImage" class="icon-image" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Diamond.png?fileID=2800000&amp;guid=113c2b96ee286644a830834449e5e98a&amp;type=3#Icon_Diamond&quot;); background-size: 62% 56%; background-position-x: center 50%;" />
+                </engine:VisualElement>
             </engine:VisualElement>
         </engine:VisualElement>
         <engine:VisualElement name="StatsContainer" style="flex-grow: 1; position: absolute; bottom: 0; left: 0; right: 0; flex-direction: row; align-items: flex-end; justify-content: space-between; width: 100%; height: 250px; max-height: none; padding-right: 150px; padding-left: 150px; padding-bottom: 50px; padding-top: 0;">

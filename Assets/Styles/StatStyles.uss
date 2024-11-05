@@ -39,7 +39,7 @@
     background-color: transparent;
 }
 
-.stat-bar > .icon {
+.icon {
     height: 70px;
     width: 70px;
     position: absolute;
@@ -47,7 +47,7 @@
     background-image: url('project://database/Assets/Graphics/UI/woodenUIAssets.png#RoundedButtonEmpty');
 }
 
-.stat-bar > .icon > .icon-image {
+.icon > .icon-image {
     height: 100%;
     width: 100%;
     -unity-background-scale-mode: stretch-to-fill;
@@ -62,34 +62,17 @@
     display: flex;
 }
 
-#MoneyLabel > .icon {
-    height: 50px;
-    width: 79px;
-    position: absolute;
-    -unity-background-scale-mode: stretch-to-fill;
-}
-
-
-#MoneyLabel > #Border {
-    background-image: url('project://database/Assets/Graphics/UI/Stats/OrangeGradientDark.png');
-    width: 155px;
-    height: 40px;
-    border-radius: 20px;
+#MoneyLabel > #Background {
+    background-image: url('project://database/Assets/Graphics/UI/woodenUIAssets.png#Label_3');
+    width: 185px;
+    height: 55px;
     padding: 3px;
     margin-left: 30px;
     display: flex;
     position: absolute;
 }
 
-#MoneyLabel #InnerLight {
-    background-image: url('project://database/Assets/Graphics/UI/Stats/OrangeGradientLight.png');
-    width: 100%;
-    height: 100%;
-    padding: 5px;
-    border-radius: 20px;
-}
-
 #MoneyLabel #Text {
-    padding-left: 25px;
+    padding: 0 30px 5px 25px;
     color: #FCFCFC;
 }
