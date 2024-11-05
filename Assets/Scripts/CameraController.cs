@@ -41,27 +41,37 @@ public class CameraController : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.LeftArrow))
         {
-            Room previousRoom = GetPreviousRoom();
-            if (previousRoom != gameState.CurrentRoom)
-            {
-                gameState.CurrentRoom = previousRoom;
-                MoveToRoom(previousRoom);
-            }
+            MoveToPreviousRoom();
         }
 
         if (Input.GetKeyDown(KeyCode.RightArrow))
         {
-            Room nextRoom = GetNextRoom();
-            if (nextRoom != gameState.CurrentRoom)
-            {
-                MoveToRoom(nextRoom);
-            }
+            MoveToNextRoom();
         }
     }
 
     void OnDestroy()
     {
         gameState.Save();
+    }
+
+    public void MoveToPreviousRoom()
+    {
+        Room previousRoom = GetPreviousRoom();
+        if (previousRoom != gameState.CurrentRoom)
+        {
+            gameState.CurrentRoom = previousRoom;
+            MoveToRoom(previousRoom);
+        }
+    }
+
+    public void MoveToNextRoom()
+    {
+        Room nextRoom = GetNextRoom();
+        if (nextRoom != gameState.CurrentRoom)
+        {
+            MoveToRoom(nextRoom);
+        }
     }
 
     private void MoveToRoom(byte roomIndex)
