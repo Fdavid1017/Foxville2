@@ -6177,7 +6177,7 @@ PrefabInstance:
       objectReference: {fileID: 429579218}
     - target: {fileID: 7200489116356167741, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: PetStats._money
-      value: 9999999
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 7200489116356167741, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: PetStats._formatedMoney

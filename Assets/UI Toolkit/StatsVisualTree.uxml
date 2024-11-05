@@ -35,7 +35,7 @@
                             <engine:DataBinding property="value" data-source-path="_hunger" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
                         </Bindings>
                     </engine:ProgressBar>
-                    <engine:VisualElement name="MoodIcon" class="icon" style="flex-grow: 1; translate: -35px -10px;">
+                    <engine:VisualElement name="HungerIcon" class="icon" style="flex-grow: 1; translate: -35px -10px;">
                         <engine:VisualElement name="IconImage" class="icon-image" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Food.png?fileID=2800000&amp;guid=df94d7f0d52a41e4385fa53384fe6712&amp;type=3#Icon_Food&quot;); background-size: 62% 56%; background-position-x: center 50%;" />
                     </engine:VisualElement>
                 </engine:VisualElement>
