@@ -55,6 +55,7 @@ MonoBehaviour:
     _fatigue: 100
     _cleanliness: 100
     _money: 100
+    _formatedMoney: 1000
     _isSick: 0
     _isSleeping: 0
 --- !u!95 &7535950624435854150

@@ -6,10 +6,9 @@
 
 
 .stat-bar {
-    background-image: url('project://database/Assets/Graphics/UI/Stats/OrangeGradientDark.png');
+    /*background-image: url('project://database/Assets/Graphics/UI/Stats/OrangeGradientDark.png');*/
     width: 100%;
     height: 100%;
-    border-radius: 30px;
     padding: 3px;
     margin-left: 30px;
     display: flex;
@@ -20,33 +19,37 @@
 }
 
 .stat-bar .unity-progress-bar__container {
-    background-image: url('project://database/Assets/Graphics/UI/Stats/OrangeGradientLight.png');
+    background-image: url('project://database/Assets/Graphics/UI/woodenUIAssets.png#ProgressBar');
     min-height: 50px;
     height: 50px;
     padding: 5px;
-    border-radius: 25px;
 }
 
 .stat-bar .unity-progress-bar__progress {
-    background-image: url('project://database/Assets/Graphics/UI/Stats/GreenGradient.png');
+    background-image: url('project://database/Assets/Graphics/UI/woodenUIAssets.png#FillBarSingle');
+    -unity-background-scale-mode: scale-and-crop;
+    background-size: 100% 38px;
+    background-color: transparent;
     height: 100%;
     padding: 0;
     margin: 0;
-    -unity-background-scale-mode: scale-and-crop;
 }
 
 .stat-bar .unity-progress-bar__background {
-    background-image: url('project://database/Assets/Graphics/UI/Stats/PurpleGradient.png');
-    height: 100%;
-    border-radius: 25px;
-    overflow: hidden;
-    border-width: 0;
+    background-color: transparent;
 }
 
 .stat-bar > .icon {
     height: 70px;
     width: 70px;
     position: absolute;
+    -unity-background-scale-mode: stretch-to-fill;
+    background-image: url('project://database/Assets/Graphics/UI/woodenUIAssets.png#RoundedButtonEmpty');
+}
+
+.stat-bar > .icon > .icon-image {
+    height: 100%;
+    width: 100%;
     -unity-background-scale-mode: stretch-to-fill;
 }
 
@@ -86,7 +89,7 @@
     border-radius: 20px;
 }
 
-#MoneyLabel #Text{
+#MoneyLabel #Text {
     padding-left: 25px;
     color: #FCFCFC;
 }

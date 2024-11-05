@@ -12,18 +12,20 @@
                         </engine:Label>
                     </engine:VisualElement>
                 </engine:VisualElement>
-                <engine:VisualElement name="icon" class="icon" style="flex-grow: 1; translate: -25px -5px; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Money.png?fileID=2800000&amp;guid=e933215146da26542b5195951dec9e73&amp;type=3#Money&quot;); rotate: -15deg;" />
+                <engine:VisualElement name="icon" class="icon" style="flex-grow: 1; translate: -25px -5px; background-image: url(&apos;project://database/Assets/Graphics/UI/Icons/Money.png?fileID=2800000&amp;guid=e933215146da26542b5195951dec9e73&amp;type=3#Money&apos;); rotate: -15deg;" />
             </engine:VisualElement>
         </engine:VisualElement>
         <engine:VisualElement name="StatsContainer" style="flex-grow: 1; position: absolute; bottom: 0; left: 0; right: 0; flex-direction: row; align-items: flex-end; justify-content: space-between; width: 100%; height: 250px; max-height: none; padding-right: 150px; padding-left: 150px; padding-bottom: 50px; padding-top: 0;">
             <engine:VisualElement name="Col-1" class="stat-col" style="flex-grow: 1;">
                 <engine:VisualElement name="MoodPbContainer" class="stat-bar" style="flex-grow: 1;">
-                    <engine:ProgressBar value="50" name="MoodPB">
+                    <engine:ProgressBar value="100" name="MoodPB">
                         <Bindings>
                             <engine:DataBinding property="value" data-source-path="_mood" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
                         </Bindings>
                     </engine:ProgressBar>
-                    <engine:VisualElement name="MoodIcon" class="icon" style="flex-grow: 1; translate: -35px -10px; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/face.png?fileID=2800000&amp;guid=665ffc5ee905c9441a4c01fa91b6ced1&amp;type=3#face&quot;);" />
+                    <engine:VisualElement name="MoodIcon" class="icon" style="flex-grow: 1; translate: -35px -10px;">
+                        <engine:VisualElement name="IconImage" class="icon-image" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Heart.png?fileID=2800000&amp;guid=1eba69bc89638b448a17edd8f0b11821&amp;type=3#Icon_Heart&quot;); background-size: 62% 56%; background-position-x: center 50%;" />
+                    </engine:VisualElement>
                 </engine:VisualElement>
             </engine:VisualElement>
             <engine:VisualElement name="Col-2" class="stat-col" style="flex-grow: 1;">
@@ -33,7 +35,9 @@
                             <engine:DataBinding property="value" data-source-path="_hunger" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
                         </Bindings>
                     </engine:ProgressBar>
-                    <engine:VisualElement name="HungerIcon" class="icon" style="flex-grow: 1; translate: -35px -10px; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/cookie.png?fileID=2800000&amp;guid=eb0a5c3ff03b2cc41a92e128606bfea6&amp;type=3#cookie&quot;);" />
+                    <engine:VisualElement name="MoodIcon" class="icon" style="flex-grow: 1; translate: -35px -10px;">
+                        <engine:VisualElement name="IconImage" class="icon-image" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Food.png?fileID=2800000&amp;guid=df94d7f0d52a41e4385fa53384fe6712&amp;type=3#Icon_Food&quot;); background-size: 62% 56%; background-position-x: center 50%;" />
+                    </engine:VisualElement>
                 </engine:VisualElement>
             </engine:VisualElement>
             <engine:VisualElement name="Col-3" class="stat-col" style="flex-grow: 1;">
@@ -43,7 +47,9 @@
                             <engine:DataBinding property="value" data-source-path="_fatigue" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
                         </Bindings>
                     </engine:ProgressBar>
-                    <engine:VisualElement name="FatigueIcon" class="icon" style="flex-grow: 1; translate: -35px -10px; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/moon.png?fileID=2800000&amp;guid=5aebc76d08a5671489b7414b5679a0b5&amp;type=3#moon&quot;);" />
+                    <engine:VisualElement name="FatigueIcon" class="icon" style="flex-grow: 1; translate: -35px -10px;">
+                        <engine:VisualElement name="IconImage" class="icon-image" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Lightning.png?fileID=2800000&amp;guid=6000e099b857fc5458ab4b00c419e618&amp;type=3#Icon_Lightning&quot;); background-size: 36% 56%; background-position-x: center 50%;" />
+                    </engine:VisualElement>
                 </engine:VisualElement>
             </engine:VisualElement>
         </engine:VisualElement>

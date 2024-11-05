@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5aebc76d08a5671489b7414b5679a0b5
+guid: df94d7f0d52a41e4385fa53384fe6712
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 9083969447635318612
-    second: moon_0
+      213: -8726573824125903919
+    second: Icon_Food_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: moon_0
+      name: Icon_Food_0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 3
-        width: 69
-        height: 69
+        x: 0
+        y: 0
+        width: 222
+        height: 219
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 457fdcc651eb01e70800000000000000
-      internalID: 9083969447635318612
+      spriteID: 1dbd0c2a75bf4e680800000000000000
+      internalID: -8726573824125903919
       vertices: []
       indices: 
       edges: []
