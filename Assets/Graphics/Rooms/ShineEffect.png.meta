@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ShineEffect_0: -2520339396368799279
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

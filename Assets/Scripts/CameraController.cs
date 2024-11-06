@@ -5,14 +5,6 @@ using System.Collections.Generic;
 using System.Linq;
 using AYellowpaper.SerializedCollections;
 
-public enum Room
-{
-    GamingRoom = 0,
-    Kitchen = 1,
-    Bathroom = 2,
-    Bedroom = 3
-}
-
 
 public class CameraController : MonoBehaviour
 {

@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      OrangeGradientLight_0: 4965404763170069741
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

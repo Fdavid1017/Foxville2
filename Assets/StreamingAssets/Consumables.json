@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "_id": "salad",
+      "_iconPath": "",
+      "_displayName": "Salad",
+      "_price": 10,
+      "_category": "Vegetable",
+      "_moodModifier": 1,
+      "_hungerModifier": 5,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "chips",
+      "_iconPath": "",
+      "_displayName": "Chips",
+      "_price": 15,
+      "_category": "Snack",
+      "_hungerModifier": 10
+    }
+  ]
+}

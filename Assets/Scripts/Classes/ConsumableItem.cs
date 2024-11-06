@@ -1,0 +1,30 @@
+using System;
+
+[Serializable]
+public class ConsumableItem : IConsumableItem
+{
+    public string _id;
+    public string _iconPath;
+    public string _displayName;
+    public int _price;
+    public ConsumableCategory _category;
+    public int _moodModifier = 0;
+    public int _hungerModifier = 0;
+    public int _fatigueModifier = 0;
+
+    public string ID => _id;
+
+    public string IconPath => _iconPath;
+
+    public string DisplayName => _displayName;
+
+    public int Price => _price;
+
+    public ConsumableCategory Category => _category;
+
+    public int MoodModifier => _moodModifier;
+
+    public int HungerModifier => _hungerModifier;
+
+    public int FatigueModifier => _fatigueModifier;
+}

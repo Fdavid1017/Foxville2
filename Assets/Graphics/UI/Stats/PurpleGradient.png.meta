@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      PurpleGradient_0: 8281753047235228375
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -19,12 +19,13 @@ public class PetController : MonoBehaviour
         this.animator = this.GetComponent<Animator>();
 
         StartCoroutine(PlayRandomHiAnimation());
+
+        //TODO delete this
+        var itemLoader = new InventoryItemManager<ConsumableItem>();
+        var items = itemLoader.Load($"{Application.streamingAssetsPath}/Consumables.json");
+        Debug.Log(items.Count);
     }
 
-    private void Update()
-    {
-//        throw new NotImplementedException();
-    }
 
     private void OnDisable()
     {
