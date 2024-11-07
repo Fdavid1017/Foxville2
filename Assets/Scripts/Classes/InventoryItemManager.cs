@@ -17,6 +17,7 @@ public class InventoryItemManager<T> where T : IInventoryItem
 
         public void OnAfterDeserialize()
         {
+            inventory = new Dictionary<string, T>();
             foreach (T inventoryItem in items)
             {
                 inventory.Add(inventoryItem.ID, inventoryItem);
