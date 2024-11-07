@@ -5,7 +5,7 @@ using UnityEngine;
 public class SaveManager<T> where T : new()
 {
     [Serializable]
-    private class SaveData
+    private class SaveData : ISerializationCallbackReceiver
     {
         [SerializeField]
         public T data;
@@ -16,6 +16,15 @@ public class SaveManager<T> where T : new()
         public SaveData(T data)
         {
             this.data = data;
+        }
+
+        public void OnBeforeSerialize()
+        {
+            saveTime = DateTime.Now.ToFileTime();
+        }
+
+        public void OnAfterDeserialize()
+        {
         }
     }
 
