@@ -4,6 +4,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using AYellowpaper.SerializedCollections;
+using UnityEngine.Events;
 
 
 public class CameraController : MonoBehaviour
@@ -12,19 +13,13 @@ public class CameraController : MonoBehaviour
     public SerializedDictionary<Room, Transform> rooms =
         new SerializedDictionary<Room, Transform>();
 
-    public GameState gameState = new GameState();
     public float speed = 5f;
-
-    private void Awake()
-    {
-        gameState.Load();
-    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         var current = transform.position;
-        current.x = GetRoomXPosition(gameState.CurrentRoom);
+        current.x = GetRoomXPosition(GameState.Instance.CurrentRoom);
         transform.position = current;
     }
 
@@ -42,17 +37,12 @@ public class CameraController : MonoBehaviour
         }
     }
 
-    void OnDestroy()
-    {
-        gameState.Save();
-    }
-
     public void MoveToPreviousRoom()
     {
         Room previousRoom = GetPreviousRoom();
-        if (previousRoom != gameState.CurrentRoom)
+        if (previousRoom != GameState.Instance.CurrentRoom)
         {
-            gameState.CurrentRoom = previousRoom;
+            GameState.Instance.CurrentRoom = previousRoom;
             MoveToRoom(previousRoom);
         }
     }
@@ -60,7 +50,7 @@ public class CameraController : MonoBehaviour
     public void MoveToNextRoom()
     {
         Room nextRoom = GetNextRoom();
-        if (nextRoom != gameState.CurrentRoom)
+        if (nextRoom != GameState.Instance.CurrentRoom)
         {
             MoveToRoom(nextRoom);
         }
@@ -73,7 +63,7 @@ public class CameraController : MonoBehaviour
 
     public void MoveToRoom(Room roomType)
     {
-        gameState.CurrentRoom = roomType;
+        GameState.Instance.CurrentRoom = roomType;
         if (LeanTween.isTweening(gameObject))
             LeanTween.cancel(gameObject);
 
@@ -88,7 +78,7 @@ public class CameraController : MonoBehaviour
     private Room GetPreviousRoom()
     {
         var roomKeys = rooms.Keys.ToList();
-        int currentRoomIndex = roomKeys.IndexOf(gameState.CurrentRoom);
+        int currentRoomIndex = roomKeys.IndexOf(GameState.Instance.CurrentRoom);
 
         if (currentRoomIndex == -1) throw new IndexOutOfRangeException();
 
@@ -98,7 +88,7 @@ public class CameraController : MonoBehaviour
     private Room GetNextRoom()
     {
         var roomKeys = rooms.Keys.ToList();
-        int currentRoomIndex = roomKeys.IndexOf(gameState.CurrentRoom);
+        int currentRoomIndex = roomKeys.IndexOf(GameState.Instance.CurrentRoom);
 
         if (currentRoomIndex == -1) throw new IndexOutOfRangeException();
 

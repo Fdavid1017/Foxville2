@@ -104,19 +104,16 @@ public class PetStatsBase
         set { this._isSleeping = value; }
     }
 
-    public static explicit operator PetStatsSaveWrapper(PetStatsBase petStatsBase)
+    public static explicit operator PetStatsSaveWrapper(PetStatsBase petStatsBase) => new PetStatsSaveWrapper()
     {
-        var petStatsSaveWrapper = new PetStatsSaveWrapper();
-        petStatsSaveWrapper._mood = petStatsBase.Mood;
-        petStatsSaveWrapper._hunger = petStatsBase.Hunger;
-        petStatsSaveWrapper._fatigue = petStatsBase.Fatigue;
-        petStatsSaveWrapper._cleanliness = petStatsBase.Cleanliness;
-        petStatsSaveWrapper._money = petStatsBase.Money;
-        petStatsSaveWrapper._isSick = petStatsBase.IsSick;
-        petStatsSaveWrapper._isSleeping = petStatsBase.IsSleeping;
-
-        return petStatsSaveWrapper;
-    }
+        _mood = petStatsBase.Mood,
+        _hunger = petStatsBase.Hunger,
+        _fatigue = petStatsBase.Fatigue,
+        _cleanliness = petStatsBase.Cleanliness,
+        _money = petStatsBase.Money,
+        _isSick = petStatsBase.IsSick,
+        _isSleeping = petStatsBase.IsSleeping
+    };
 
 
     [Serializable]
@@ -129,20 +126,5 @@ public class PetStatsBase
         public int _money;
         public bool _isSick;
         public bool _isSleeping;
-
-        public static explicit operator PetStatsBase(PetStatsSaveWrapper petStatsSaveWrapper)
-        {
-            var petStatsBase = new PetStatsBase();
-
-            petStatsBase._mood = petStatsSaveWrapper._mood;
-            petStatsBase._hunger = petStatsSaveWrapper._hunger;
-            petStatsBase._fatigue = petStatsSaveWrapper._fatigue;
-            petStatsBase._cleanliness = petStatsSaveWrapper._cleanliness;
-            petStatsBase._money = petStatsSaveWrapper._money;
-            petStatsBase._isSick = petStatsSaveWrapper._isSick;
-            petStatsBase._isSleeping = petStatsSaveWrapper._isSleeping;
-
-            return petStatsBase;
-        }
     }
 }

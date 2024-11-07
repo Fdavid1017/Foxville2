@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -5,6 +6,18 @@ public class StatsUIController : MonoBehaviour
 {
     public PetController petController;
     public CameraController cameraController;
+
+    public Sprite selectedIconSprite;
+    public Sprite unSelectedIconSprite;
+
+    VisualElement gamingRoomIconBg;
+    VisualElement kitchenIconBg;
+    VisualElement bedroomIconBg;
+
+    void Awake()
+    {
+        GameState.Instance.onStateChanged.AddListener(OnCurrentRoomChanged);
+    }
 
     void Start()
     {
@@ -20,5 +33,37 @@ public class StatsUIController : MonoBehaviour
             .RegisterCallback<ClickEvent>((ClickEvent evt) => { cameraController.MoveToRoom(Room.Kitchen); });
         root.Q<VisualElement>("FatigueIcon")
             .RegisterCallback<ClickEvent>((ClickEvent evt) => { cameraController.MoveToRoom(Room.Bedroom); });
+
+
+        gamingRoomIconBg = root.Q<VisualElement>("MoodIcon");
+        kitchenIconBg = root.Q<VisualElement>("HungerIcon");
+        bedroomIconBg = root.Q<VisualElement>("FatigueIcon");
+
+        OnCurrentRoomChanged();
+    }
+
+    void OnCurrentRoomChanged()
+    {
+        var roomIcons = new[] { gamingRoomIconBg, kitchenIconBg, bedroomIconBg };
+
+        if (roomIcons.Any(x => x == null)) return;
+
+        foreach (VisualElement icon in roomIcons)
+        {
+            icon.style.backgroundImage = new StyleBackground(unSelectedIconSprite);
+        }
+
+        switch (GameState.Instance.CurrentRoom)
+        {
+            case Room.GamingRoom:
+                gamingRoomIconBg.style.backgroundImage = new StyleBackground(selectedIconSprite);
+                break;
+            case Room.Kitchen:
+                kitchenIconBg.style.backgroundImage = new StyleBackground(selectedIconSprite);
+                break;
+            case Room.Bedroom:
+                bedroomIconBg.style.backgroundImage = new StyleBackground(selectedIconSprite);
+                break;
+        }
     }
 }
