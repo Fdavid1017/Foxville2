@@ -6,5 +6,6 @@ public enum ConsumableCategory
     FastFood,
     Fruit,
     Dessert,
+    Drink,
     Other
 }

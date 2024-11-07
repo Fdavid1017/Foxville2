@@ -2,21 +2,377 @@
   "items": [
     {
       "_id": "salad",
-      "_iconPath": "",
+      "_iconPath": "Salad",
       "_displayName": "Salad",
-      "_price": 10,
+      "_price": 20,
       "_category": "Vegetable",
-      "_moodModifier": 1,
+      "_moodModifier": 0,
+      "_hungerModifier": 10,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "cucumber",
+      "_iconPath": "Cucumber",
+      "_displayName": "Cucumber",
+      "_price": 20,
+      "_category": "Vegetable",
+      "_moodModifier": 0,
+      "_hungerModifier": 10,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "carrot",
+      "_iconPath": "Carrot",
+      "_displayName": "Carrot",
+      "_price": 22,
+      "_category": "Vegetable",
+      "_moodModifier": 0,
+      "_hungerModifier": 15,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "chili",
+      "_iconPath": "Chili",
+      "_displayName": "Chili",
+      "_price": 5,
+      "_category": "Vegetable",
+      "_moodModifier": -5,
+      "_hungerModifier": 5,
+      "_fatigueModifier": 3
+    },
+    {
+      "_id": "broccoli",
+      "_iconPath": "Broccoli",
+      "_displayName": "Broccoli",
+      "_price": 20,
+      "_category": "Vegetable",
+      "_moodModifier": 0,
+      "_hungerModifier": 10,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "chocolate",
+      "_iconPath": "Chocolate",
+      "_displayName": "Chocolate",
+      "_price": 23,
+      "_category": "Candy",
+      "_moodModifier": 5,
+      "_hungerModifier": 10,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "lollipop",
+      "_iconPath": "Lollipop",
+      "_displayName": "Lollipop",
+      "_price": 25,
+      "_category": "Candy",
+      "_moodModifier": 5,
+      "_hungerModifier": 15,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "pretzel",
+      "_iconPath": "Pretzel",
+      "_displayName": "Pretzel",
+      "_price": 23,
+      "_category": "Snack",
+      "_moodModifier": 5,
+      "_hungerModifier": 10,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "popcorn",
+      "_iconPath": "Popcorn",
+      "_displayName": "Popcorn",
+      "_price": 20,
+      "_category": "Snack",
+      "_moodModifier": 6,
+      "_hungerModifier": 4,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "pancake",
+      "_iconPath": "Pancake",
+      "_displayName": "Pancake",
+      "_price": 23,
+      "_category": "Snack",
+      "_moodModifier": 5,
+      "_hungerModifier": 10,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "french_fries",
+      "_iconPath": "",
+      "_displayName": "French Fries",
+      "_price": 20,
+      "_category": "FastFood",
+      "_moodModifier": 0,
+      "_hungerModifier": 10,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "hotdog",
+      "_iconPath": "",
+      "_displayName": "Hotdog",
+      "_price": 25,
+      "_category": "FastFood",
+      "_moodModifier": 0,
+      "_hungerModifier": 18,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "hambuger",
+      "_iconPath": "",
+      "_displayName": "Hamburger",
+      "_price": 27,
+      "_category": "FastFood",
+      "_moodModifier": 0,
+      "_hungerModifier": 20,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "pizza",
+      "_iconPath": "",
+      "_displayName": "Pizza",
+      "_price": 25,
+      "_category": "FastFood",
+      "_moodModifier": 0,
+      "_hungerModifier": 16,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "chicken",
+      "_iconPath": "",
+      "_displayName": "Chicken",
+      "_price": 25,
+      "_category": "FastFood",
+      "_moodModifier": 0,
+      "_hungerModifier": 15,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "strawberry",
+      "_iconPath": "",
+      "_displayName": "Strawberry",
+      "_price": 16,
+      "_category": "Fruit",
+      "_moodModifier": 0,
       "_hungerModifier": 5,
       "_fatigueModifier": 0
     },
     {
-      "_id": "chips",
+      "_id": "cherry",
       "_iconPath": "",
-      "_displayName": "Chips",
+      "_displayName": "Cherry",
+      "_price": 16,
+      "_category": "Fruit",
+      "_moodModifier": 0,
+      "_hungerModifier": 5,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "kiwi",
+      "_iconPath": "",
+      "_displayName": "Kiwi",
+      "_price": 16,
+      "_category": "Fruit",
+      "_moodModifier": 0,
+      "_hungerModifier": 5,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "orange",
+      "_iconPath": "",
+      "_displayName": "Orange",
+      "_price": 16,
+      "_category": "Fruit",
+      "_moodModifier": 0,
+      "_hungerModifier": 5,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "banana",
+      "_iconPath": "",
+      "_displayName": "Banana",
+      "_price": 16,
+      "_category": "Fruit",
+      "_moodModifier": 0,
+      "_hungerModifier": 5,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "watermelon",
+      "_iconPath": "",
+      "_displayName": "Watermelon",
+      "_price": 19,
+      "_category": "Fruit",
+      "_moodModifier": 0,
+      "_hungerModifier": 20,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "apple",
+      "_iconPath": "",
+      "_displayName": "Apple",
+      "_price": 16,
+      "_category": "Fruit",
+      "_moodModifier": 0,
+      "_hungerModifier": 5,
+      "_fatigueModifier": 0
+    },    {
+      "_id": "avocado",
+      "_iconPath": "",
+      "_displayName": "Avocado",
+      "_price": 18,
+      "_category": "Fruit",
+      "_moodModifier": 0,
+      "_hungerModifier": 6,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "ice_cream",
+      "_iconPath": "",
+      "_displayName": "Ice Cream",
+      "_price": 25,
+      "_category": "Dessert",
+      "_moodModifier": 15,
+      "_hungerModifier": 5,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "doughnut",
+      "_iconPath": "",
+      "_displayName": "Doughnut",
+      "_price": 25,
+      "_category": "Dessert",
+      "_moodModifier": 7,
+      "_hungerModifier": 7,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "cake",
+      "_iconPath": "",
+      "_displayName": "Cake",
+      "_price": 30,
+      "_category": "Dessert",
+      "_moodModifier": 7,
+      "_hungerModifier": 10,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "steak",
+      "_iconPath": "",
+      "_displayName": "Steak",
+      "_price": 45,
+      "_category": "Other",
+      "_moodModifier": 0,
+      "_hungerModifier": 30,
+      "_fatigueModifier": 0
+    }, {
+      "_id": "bacon",
+      "_iconPath": "",
+      "_displayName": "Bacon",
+      "_price": 28,
+      "_category": "Other",
+      "_moodModifier": 0,
+      "_hungerModifier": 20,
+      "_fatigueModifier": 0
+    }, {
+      "_id": "fried_egg",
+      "_iconPath": "",
+      "_displayName": "Fried Egg",
+      "_price": 25,
+      "_category": "Other",
+      "_moodModifier": 0,
+      "_hungerModifier": 15,
+      "_fatigueModifier": 0
+    }, {
+      "_id": "sushi",
+      "_iconPath": "",
+      "_displayName": "Sushi",
+      "_price": 31,
+      "_category": "Other",
+      "_moodModifier": 0,
+      "_hungerModifier": 25,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "fish",
+      "_iconPath": "",
+      "_displayName": "Fish",
+      "_price": 26,
+      "_category": "Other",
+      "_moodModifier": 0,
+      "_hungerModifier": 19,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "coke",
+      "_iconPath": "",
+      "_displayName": "Coke",
       "_price": 15,
-      "_category": "Snack",
-      "_hungerModifier": 10
+      "_category": "Drink",
+      "_moodModifier": 0,
+      "_hungerModifier": 5,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "energy_drink",
+      "_iconPath": "",
+      "_displayName": "Energy Drink",
+      "_price": 15,
+      "_category": "Drink",
+      "_moodModifier": 0,
+      "_hungerModifier": 2,
+      "_fatigueModifier": 22
+    },
+    {
+      "_id": "whiskey",
+      "_iconPath": "",
+      "_displayName": "Whiskey",
+      "_price": 45,
+      "_category": "Drink",
+      "_moodModifier": 25,
+      "_hungerModifier": 2,
+      "_fatigueModifier": -10
+    },
+    {
+      "_id": "water",
+      "_iconPath": "",
+      "_displayName": "Water",
+      "_price": 5,
+      "_category": "Drink",
+      "_moodModifier": 0,
+      "_hungerModifier": 3,
+      "_fatigueModifier": 0
+    },
+    {
+      "_id": "champagne",
+      "_iconPath": "",
+      "_displayName": "Champagne",
+      "_price": 20,
+      "_category": "Drink",
+      "_moodModifier": 15,
+      "_hungerModifier": 2,
+      "_fatigueModifier": -5
+    } ,   {
+      "_id": "cocktail",
+      "_iconPath": "",
+      "_displayName": "Cocktail",
+      "_price": 26,
+      "_category": "Drink",
+      "_moodModifier": 15,
+      "_hungerModifier": 4,
+      "_fatigueModifier": -5
+    }, {
+      "_id": "coffee",
+      "_iconPath": "",
+      "_displayName": "Coffee",
+      "_price": 60,
+      "_category": "Drink",
+      "_moodModifier": 25,
+      "_hungerModifier": 5,
+      "_fatigueModifier": 25
     }
   ]
 }
