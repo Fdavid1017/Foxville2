@@ -102,7 +102,7 @@
     },
     {
       "_id": "french_fries",
-      "_iconPath": "",
+      "_iconPath": "FrenchFries",
       "_displayName": "French Fries",
       "_price": 20,
       "_category": "FastFood",
@@ -112,7 +112,7 @@
     },
     {
       "_id": "hotdog",
-      "_iconPath": "",
+      "_iconPath": "HotDog",
       "_displayName": "Hotdog",
       "_price": 25,
       "_category": "FastFood",
@@ -122,7 +122,7 @@
     },
     {
       "_id": "hambuger",
-      "_iconPath": "",
+      "_iconPath": "Hamburger",
       "_displayName": "Hamburger",
       "_price": 27,
       "_category": "FastFood",
@@ -132,7 +132,7 @@
     },
     {
       "_id": "pizza",
-      "_iconPath": "",
+      "_iconPath": "Pizza",
       "_displayName": "Pizza",
       "_price": 25,
       "_category": "FastFood",
@@ -142,7 +142,7 @@
     },
     {
       "_id": "chicken",
-      "_iconPath": "",
+      "_iconPath": "PoultryLeg",
       "_displayName": "Chicken",
       "_price": 25,
       "_category": "FastFood",
@@ -152,7 +152,7 @@
     },
     {
       "_id": "strawberry",
-      "_iconPath": "",
+      "_iconPath": "Strawberry",
       "_displayName": "Strawberry",
       "_price": 16,
       "_category": "Fruit",
@@ -162,7 +162,7 @@
     },
     {
       "_id": "cherry",
-      "_iconPath": "",
+      "_iconPath": "Cherries",
       "_displayName": "Cherry",
       "_price": 16,
       "_category": "Fruit",
@@ -172,7 +172,7 @@
     },
     {
       "_id": "kiwi",
-      "_iconPath": "",
+      "_iconPath": "Kiwi",
       "_displayName": "Kiwi",
       "_price": 16,
       "_category": "Fruit",
@@ -182,7 +182,7 @@
     },
     {
       "_id": "orange",
-      "_iconPath": "",
+      "_iconPath": "Orange",
       "_displayName": "Orange",
       "_price": 16,
       "_category": "Fruit",
@@ -192,7 +192,7 @@
     },
     {
       "_id": "banana",
-      "_iconPath": "",
+      "_iconPath": "Banana",
       "_displayName": "Banana",
       "_price": 16,
       "_category": "Fruit",
@@ -202,7 +202,7 @@
     },
     {
       "_id": "watermelon",
-      "_iconPath": "",
+      "_iconPath": "Watermelon",
       "_displayName": "Watermelon",
       "_price": 19,
       "_category": "Fruit",
@@ -212,16 +212,17 @@
     },
     {
       "_id": "apple",
-      "_iconPath": "",
+      "_iconPath": "Apple",
       "_displayName": "Apple",
       "_price": 16,
       "_category": "Fruit",
       "_moodModifier": 0,
       "_hungerModifier": 5,
       "_fatigueModifier": 0
-    },    {
+    },
+    {
       "_id": "avocado",
-      "_iconPath": "",
+      "_iconPath": "Avocado",
       "_displayName": "Avocado",
       "_price": 18,
       "_category": "Fruit",
@@ -231,7 +232,7 @@
     },
     {
       "_id": "ice_cream",
-      "_iconPath": "",
+      "_iconPath": "IceCream",
       "_displayName": "Ice Cream",
       "_price": 25,
       "_category": "Dessert",
@@ -241,7 +242,7 @@
     },
     {
       "_id": "doughnut",
-      "_iconPath": "",
+      "_iconPath": "Doughnut",
       "_displayName": "Doughnut",
       "_price": 25,
       "_category": "Dessert",
@@ -251,7 +252,7 @@
     },
     {
       "_id": "cake",
-      "_iconPath": "",
+      "_iconPath": "Cake",
       "_displayName": "Cake",
       "_price": 30,
       "_category": "Dessert",
@@ -261,34 +262,27 @@
     },
     {
       "_id": "steak",
-      "_iconPath": "",
+      "_iconPath": "Steak",
       "_displayName": "Steak",
       "_price": 45,
       "_category": "Other",
       "_moodModifier": 0,
       "_hungerModifier": 30,
       "_fatigueModifier": 0
-    }, {
+    },
+    {
       "_id": "bacon",
-      "_iconPath": "",
+      "_iconPath": "Bacon",
       "_displayName": "Bacon",
       "_price": 28,
       "_category": "Other",
       "_moodModifier": 0,
       "_hungerModifier": 20,
       "_fatigueModifier": 0
-    }, {
-      "_id": "fried_egg",
-      "_iconPath": "",
-      "_displayName": "Fried Egg",
-      "_price": 25,
-      "_category": "Other",
-      "_moodModifier": 0,
-      "_hungerModifier": 15,
-      "_fatigueModifier": 0
-    }, {
+    },
+    {
       "_id": "sushi",
-      "_iconPath": "",
+      "_iconPath": "Sushi",
       "_displayName": "Sushi",
       "_price": 31,
       "_category": "Other",
@@ -298,7 +292,7 @@
     },
     {
       "_id": "fish",
-      "_iconPath": "",
+      "_iconPath": "Fish",
       "_displayName": "Fish",
       "_price": 26,
       "_category": "Other",
@@ -307,18 +301,8 @@
       "_fatigueModifier": 0
     },
     {
-      "_id": "coke",
-      "_iconPath": "",
-      "_displayName": "Coke",
-      "_price": 15,
-      "_category": "Drink",
-      "_moodModifier": 0,
-      "_hungerModifier": 5,
-      "_fatigueModifier": 0
-    },
-    {
       "_id": "energy_drink",
-      "_iconPath": "",
+      "_iconPath": "EnergyDrink",
       "_displayName": "Energy Drink",
       "_price": 15,
       "_category": "Drink",
@@ -328,7 +312,7 @@
     },
     {
       "_id": "whiskey",
-      "_iconPath": "",
+      "_iconPath": "Whiskey",
       "_displayName": "Whiskey",
       "_price": 45,
       "_category": "Drink",
@@ -338,7 +322,7 @@
     },
     {
       "_id": "water",
-      "_iconPath": "",
+      "_iconPath": "Water",
       "_displayName": "Water",
       "_price": 5,
       "_category": "Drink",
@@ -348,23 +332,35 @@
     },
     {
       "_id": "champagne",
-      "_iconPath": "",
+      "_iconPath": "Champagne",
       "_displayName": "Champagne",
       "_price": 20,
       "_category": "Drink",
       "_moodModifier": 15,
       "_hungerModifier": 2,
       "_fatigueModifier": -5
-    } ,   {
+    },
+    {
+      "_id": "wine",
+      "_iconPath": "Wine",
+      "_displayName": "Wine",
+      "_price": 20,
+      "_category": "Drink",
+      "_moodModifier": 15,
+      "_hungerModifier": 2,
+      "_fatigueModifier": -5
+    },
+    {
       "_id": "cocktail",
-      "_iconPath": "",
+      "_iconPath": "Cocktail",
       "_displayName": "Cocktail",
       "_price": 26,
       "_category": "Drink",
       "_moodModifier": 15,
       "_hungerModifier": 4,
       "_fatigueModifier": -5
-    }, {
+    },
+    {
       "_id": "coffee",
       "_iconPath": "",
       "_displayName": "Coffee",
