@@ -2,7 +2,7 @@
   "items": [
     {
       "_id": "salad",
-      "_iconPath": "Salad",
+      "_iconPath": "ConsumableIcons/Salad",
       "_displayName": "Salad",
       "_price": 20,
       "_category": "Vegetable",
@@ -12,7 +12,7 @@
     },
     {
       "_id": "cucumber",
-      "_iconPath": "Cucumber",
+      "_iconPath": "ConsumableIcons/Cucumber",
       "_displayName": "Cucumber",
       "_price": 20,
       "_category": "Vegetable",
@@ -22,7 +22,7 @@
     },
     {
       "_id": "carrot",
-      "_iconPath": "Carrot",
+      "_iconPath": "ConsumableIcons/Carrot",
       "_displayName": "Carrot",
       "_price": 22,
       "_category": "Vegetable",
@@ -32,7 +32,7 @@
     },
     {
       "_id": "chili",
-      "_iconPath": "Chili",
+      "_iconPath": "ConsumableIcons/Chili",
       "_displayName": "Chili",
       "_price": 5,
       "_category": "Vegetable",
@@ -42,7 +42,7 @@
     },
     {
       "_id": "broccoli",
-      "_iconPath": "Broccoli",
+      "_iconPath": "ConsumableIcons/Broccoli",
       "_displayName": "Broccoli",
       "_price": 20,
       "_category": "Vegetable",
@@ -52,7 +52,7 @@
     },
     {
       "_id": "chocolate",
-      "_iconPath": "Chocolate",
+      "_iconPath": "ConsumableIcons/Chocolate",
       "_displayName": "Chocolate",
       "_price": 23,
       "_category": "Candy",
@@ -62,7 +62,7 @@
     },
     {
       "_id": "lollipop",
-      "_iconPath": "Lollipop",
+      "_iconPath": "ConsumableIcons/Lollipop",
       "_displayName": "Lollipop",
       "_price": 25,
       "_category": "Candy",
@@ -72,7 +72,7 @@
     },
     {
       "_id": "pretzel",
-      "_iconPath": "Pretzel",
+      "_iconPath": "ConsumableIcons/Pretzel",
       "_displayName": "Pretzel",
       "_price": 23,
       "_category": "Snack",
@@ -82,7 +82,7 @@
     },
     {
       "_id": "popcorn",
-      "_iconPath": "Popcorn",
+      "_iconPath": "ConsumableIcons/Popcorn",
       "_displayName": "Popcorn",
       "_price": 20,
       "_category": "Snack",
@@ -92,7 +92,7 @@
     },
     {
       "_id": "pancake",
-      "_iconPath": "Pancake",
+      "_iconPath": "ConsumableIcons/Pancake",
       "_displayName": "Pancake",
       "_price": 23,
       "_category": "Snack",
@@ -102,7 +102,7 @@
     },
     {
       "_id": "french_fries",
-      "_iconPath": "FrenchFries",
+      "_iconPath": "ConsumableIcons/FrenchFries",
       "_displayName": "French Fries",
       "_price": 20,
       "_category": "FastFood",
@@ -112,7 +112,7 @@
     },
     {
       "_id": "hotdog",
-      "_iconPath": "HotDog",
+      "_iconPath": "ConsumableIcons/HotDog",
       "_displayName": "Hotdog",
       "_price": 25,
       "_category": "FastFood",
@@ -122,7 +122,7 @@
     },
     {
       "_id": "hambuger",
-      "_iconPath": "Hamburger",
+      "_iconPath": "ConsumableIcons/Hamburger",
       "_displayName": "Hamburger",
       "_price": 27,
       "_category": "FastFood",
@@ -132,7 +132,7 @@
     },
     {
       "_id": "pizza",
-      "_iconPath": "Pizza",
+      "_iconPath": "ConsumableIcons/Pizza",
       "_displayName": "Pizza",
       "_price": 25,
       "_category": "FastFood",
@@ -142,7 +142,7 @@
     },
     {
       "_id": "chicken",
-      "_iconPath": "PoultryLeg",
+      "_iconPath": "ConsumableIcons/PoultryLeg",
       "_displayName": "Chicken",
       "_price": 25,
       "_category": "FastFood",
@@ -152,7 +152,7 @@
     },
     {
       "_id": "strawberry",
-      "_iconPath": "Strawberry",
+      "_iconPath": "ConsumableIcons/Strawberry",
       "_displayName": "Strawberry",
       "_price": 16,
       "_category": "Fruit",
@@ -162,7 +162,7 @@
     },
     {
       "_id": "cherry",
-      "_iconPath": "Cherries",
+      "_iconPath": "ConsumableIcons/Cherries",
       "_displayName": "Cherry",
       "_price": 16,
       "_category": "Fruit",
@@ -172,7 +172,7 @@
     },
     {
       "_id": "kiwi",
-      "_iconPath": "Kiwi",
+      "_iconPath": "ConsumableIcons/Kiwi",
       "_displayName": "Kiwi",
       "_price": 16,
       "_category": "Fruit",
@@ -182,7 +182,7 @@
     },
     {
       "_id": "orange",
-      "_iconPath": "Orange",
+      "_iconPath": "ConsumableIcons/Orange",
       "_displayName": "Orange",
       "_price": 16,
       "_category": "Fruit",
@@ -192,7 +192,7 @@
     },
     {
       "_id": "banana",
-      "_iconPath": "Banana",
+      "_iconPath": "ConsumableIcons/Banana",
       "_displayName": "Banana",
       "_price": 16,
       "_category": "Fruit",
@@ -202,7 +202,7 @@
     },
     {
       "_id": "watermelon",
-      "_iconPath": "Watermelon",
+      "_iconPath": "ConsumableIcons/Watermelon",
       "_displayName": "Watermelon",
       "_price": 19,
       "_category": "Fruit",
@@ -212,7 +212,7 @@
     },
     {
       "_id": "apple",
-      "_iconPath": "Apple",
+      "_iconPath": "ConsumableIcons/Apple",
       "_displayName": "Apple",
       "_price": 16,
       "_category": "Fruit",
@@ -222,7 +222,7 @@
     },
     {
       "_id": "avocado",
-      "_iconPath": "Avocado",
+      "_iconPath": "ConsumableIcons/Avocado",
       "_displayName": "Avocado",
       "_price": 18,
       "_category": "Fruit",
@@ -232,7 +232,7 @@
     },
     {
       "_id": "ice_cream",
-      "_iconPath": "IceCream",
+      "_iconPath": "ConsumableIcons/IceCream",
       "_displayName": "Ice Cream",
       "_price": 25,
       "_category": "Dessert",
@@ -242,7 +242,7 @@
     },
     {
       "_id": "doughnut",
-      "_iconPath": "Doughnut",
+      "_iconPath": "ConsumableIcons/Doughnut",
       "_displayName": "Doughnut",
       "_price": 25,
       "_category": "Dessert",
@@ -252,7 +252,7 @@
     },
     {
       "_id": "cake",
-      "_iconPath": "Cake",
+      "_iconPath": "ConsumableIcons/Cake",
       "_displayName": "Cake",
       "_price": 30,
       "_category": "Dessert",
@@ -262,7 +262,7 @@
     },
     {
       "_id": "steak",
-      "_iconPath": "Steak",
+      "_iconPath": "ConsumableIcons/Steak",
       "_displayName": "Steak",
       "_price": 45,
       "_category": "Other",
@@ -272,7 +272,7 @@
     },
     {
       "_id": "bacon",
-      "_iconPath": "Bacon",
+      "_iconPath": "ConsumableIcons/Bacon",
       "_displayName": "Bacon",
       "_price": 28,
       "_category": "Other",
@@ -282,7 +282,7 @@
     },
     {
       "_id": "sushi",
-      "_iconPath": "Sushi",
+      "_iconPath": "ConsumableIcons/Sushi",
       "_displayName": "Sushi",
       "_price": 31,
       "_category": "Other",
@@ -292,7 +292,7 @@
     },
     {
       "_id": "fish",
-      "_iconPath": "Fish",
+      "_iconPath": "ConsumableIcons/Fish",
       "_displayName": "Fish",
       "_price": 26,
       "_category": "Other",
@@ -302,7 +302,7 @@
     },
     {
       "_id": "energy_drink",
-      "_iconPath": "EnergyDrink",
+      "_iconPath": "ConsumableIcons/EnergyDrink",
       "_displayName": "Energy Drink",
       "_price": 15,
       "_category": "Drink",
@@ -312,7 +312,7 @@
     },
     {
       "_id": "whiskey",
-      "_iconPath": "Whiskey",
+      "_iconPath": "ConsumableIcons/Whiskey",
       "_displayName": "Whiskey",
       "_price": 45,
       "_category": "Drink",
@@ -322,7 +322,7 @@
     },
     {
       "_id": "water",
-      "_iconPath": "Water",
+      "_iconPath": "ConsumableIcons/Water",
       "_displayName": "Water",
       "_price": 5,
       "_category": "Drink",
@@ -332,7 +332,7 @@
     },
     {
       "_id": "champagne",
-      "_iconPath": "Champagne",
+      "_iconPath": "ConsumableIcons/Champagne",
       "_displayName": "Champagne",
       "_price": 20,
       "_category": "Drink",
@@ -342,7 +342,7 @@
     },
     {
       "_id": "wine",
-      "_iconPath": "Wine",
+      "_iconPath": "ConsumableIcons/Wine",
       "_displayName": "Wine",
       "_price": 20,
       "_category": "Drink",
@@ -352,7 +352,7 @@
     },
     {
       "_id": "cocktail",
-      "_iconPath": "Cocktail",
+      "_iconPath": "ConsumableIcons/Cocktail",
       "_displayName": "Cocktail",
       "_price": 26,
       "_category": "Drink",
@@ -362,7 +362,7 @@
     },
     {
       "_id": "coffee",
-      "_iconPath": "",
+      "_iconPath": "ConsumableIcons/",
       "_displayName": "Coffee",
       "_price": 60,
       "_category": "Drink",

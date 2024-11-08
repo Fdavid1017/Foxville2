@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 [Serializable]
 public class ConsumableItem : IConsumableItem
@@ -27,4 +28,14 @@ public class ConsumableItem : IConsumableItem
     public int HungerModifier => _hungerModifier;
 
     public int FatigueModifier => _fatigueModifier;
+
+    public Sprite Icon
+    {
+        get
+        {
+            var icon = Resources.Load<Sprite>(IconPath);
+            if (!icon) throw new ArgumentNullException("Icon could not be loaded");
+            return icon;
+        }
+    }
 }
