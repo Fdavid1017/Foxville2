@@ -1,0 +1,3 @@
+<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Styles/ConsumablesShopStyle.uss?fileID=7433441132597879392&amp;guid=99f15019a8ae8684d80e6e064e512005&amp;type=3#ConsumablesShopStyle" />
+</engine:UXML>
