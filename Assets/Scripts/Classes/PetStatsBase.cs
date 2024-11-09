@@ -4,7 +4,7 @@ using UnityEngine.Events;
 
 public class PetStatsBase
 {
-    public UnityEvent onStatChanged;
+    public UnityEvent<PetStatsBase> onStatChanged;
 
 
     [SerializeField]
@@ -17,7 +17,7 @@ public class PetStatsBase
         set
         {
             this._hunger = Mathf.Clamp(value, 0, 100);
-            onStatChanged?.Invoke();
+            onStatChanged?.Invoke(this);
         }
     }
 
@@ -31,7 +31,7 @@ public class PetStatsBase
         set
         {
             this._mood = Mathf.Clamp(value, 0, 100);
-            onStatChanged?.Invoke();
+            onStatChanged?.Invoke(this);
         }
     }
 
@@ -45,7 +45,7 @@ public class PetStatsBase
         set
         {
             this._fatigue = Mathf.Clamp(value, 0, 100);
-            onStatChanged?.Invoke();
+            onStatChanged?.Invoke(this);
         }
     }
 
@@ -59,7 +59,7 @@ public class PetStatsBase
         set
         {
             this._cleanliness = Mathf.Clamp(value, 0, 100);
-            onStatChanged?.Invoke();
+            onStatChanged?.Invoke(this);
         }
     }
 
@@ -77,7 +77,7 @@ public class PetStatsBase
         {
             this._money = value;
             this.SetFormatedMoney();
-            onStatChanged?.Invoke();
+            onStatChanged?.Invoke(this);
         }
     }
 

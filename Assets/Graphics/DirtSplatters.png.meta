@@ -1,0 +1,467 @@
+fileFormatVersion: 2
+guid: 5b714bbeeb0a4453799280cd1e7eb93e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 724358758198106688
+    second: DirtSplatters_0
+  - first:
+      213: 8877852481901972365
+    second: DirtSplatters_1
+  - first:
+      213: -7594526003444952976
+    second: DirtSplatters_2
+  - first:
+      213: -55666393426665384
+    second: DirtSplatters_3
+  - first:
+      213: 6480688837471689574
+    second: DirtSplatters_4
+  - first:
+      213: -4539208272436509323
+    second: DirtSplatters_5
+  - first:
+      213: 2435317146487905738
+    second: DirtSplatters_6
+  - first:
+      213: 1171222936447217901
+    second: DirtSplatters_7
+  - first:
+      213: -8435962899192335924
+    second: DirtSplatters_8
+  - first:
+      213: 7281929166101044722
+    second: DirtSplatters_9
+  - first:
+      213: -2416688516251799594
+    second: DirtSplatters_10
+  - first:
+      213: 6724270728978538569
+    second: DirtSplatters_11
+  - first:
+      213: -5955610208121925187
+    second: DirtSplatters_12
+  - first:
+      213: 8829615215234167386
+    second: DirtSplatters_13
+  - first:
+      213: -6618324482738382623
+    second: DirtSplatters_14
+  - first:
+      213: 4384093067649325010
+    second: DirtSplatters_15
+  - first:
+      213: -4471756377287558323
+    second: DirtSplatters_16
+  - first:
+      213: 8630283567241113425
+    second: DirtSplatters_17
+  - first:
+      213: 753072181467041683
+    second: DirtSplatters_18
+  - first:
+      213: -3349134974833187695
+    second: DirtSplatters_19
+  - first:
+      213: -6119762761905703955
+    second: DirtSplatters_20
+  - first:
+      213: -4756843871895128993
+    second: DirtSplatters_21
+  - first:
+      213: 956926539365612370
+    second: DirtSplatters_22
+  - first:
+      213: 100707340764606659
+    second: DirtSplatters_23
+  - first:
+      213: -1825350986123349019
+    second: DirtSplatters_24
+  - first:
+      213: -7669449848784360495
+    second: DirtSplatters_25
+  - first:
+      213: 2852121991024570831
+    second: DirtSplatters_26
+  - first:
+      213: 4060518993489691623
+    second: DirtSplatters_27
+  - first:
+      213: 3747163096072069377
+    second: DirtSplatters_28
+  - first:
+      213: -3048086492200254810
+    second: DirtSplatters_29
+  - first:
+      213: -8569386452931827227
+    second: DirtSplatters_30
+  - first:
+      213: -5283682910929248236
+    second: DirtSplatters_31
+  - first:
+      213: 8685817511520420670
+    second: DirtSplatters_32
+  - first:
+      213: -8305077628259609818
+    second: DirtSplatters_33
+  - first:
+      213: 3791697146967202229
+    second: DirtSplatters_34
+  - first:
+      213: 4581879684126239939
+    second: DirtSplatters_35
+  - first:
+      213: -2798218187619536841
+    second: DirtSplatters_36
+  - first:
+      213: 3461843312479157786
+    second: DirtSplatters_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DirtSplatters_4
+      rect:
+        serializedVersion: 2
+        x: 1630
+        y: 1878
+        width: 391
+        height: 448
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66bd659592800f950800000000000000
+      internalID: 6480688837471689574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSplatters_14
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 1352
+        width: 845
+        height: 447
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e89b16c2fcf624a0800000000000000
+      internalID: -6618324482738382623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSplatters_16
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 1413
+        width: 497
+        height: 328
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4bffa9644121f1c0800000000000000
+      internalID: -4471756377287558323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSplatters_19
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 1449
+        width: 225
+        height: 356
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1942b302c7b7581d0800000000000000
+      internalID: -3349134974833187695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSplatters_30
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 767
+        width: 1369
+        height: 518
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -207.5, y: -259}
+        - {x: 298.5, y: -173}
+        - {x: 658.5, y: -138}
+        - {x: 684.5, y: -28}
+        - {x: 684.5, y: 259}
+        - {x: -684.5, y: 259}
+        - {x: -684.5, y: -259}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e924f17c6c631980800000000000000
+      internalID: -8569386452931827227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSplatters_31
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 61
+        width: 888
+        height: 968
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -444, y: -484}
+        - {x: 444, y: -484}
+        - {x: 444, y: 484}
+        - {x: -40, y: 484}
+        - {x: -148, y: 316}
+        - {x: -444, y: 283}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 410a24cf2669ca6b0800000000000000
+      internalID: -5283682910929248236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSplatters_36
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 135
+        width: 1006
+        height: 572
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73076ea426bba29d0800000000000000
+      internalID: -2798218187619536841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSplatters_0
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1849
+        width: 471
+        height: 516
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 471f2f64dcb6c491c9aa946d64382537
+      internalID: 2030613171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSplatters_1
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 1867
+        width: 399
+        height: 480
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50ccca029a4144e76acc905238a74abe
+      internalID: 1822206869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSplatters_2
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 1872
+        width: 553
+        height: 477
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3683b87931415472c96697862e897473
+      internalID: -619504166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0854041ba23034078af9d35b386f7970
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DirtSplatters_0: 2030613171
+      DirtSplatters_1: 1822206869
+      DirtSplatters_2: -619504166
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

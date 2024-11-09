@@ -11,7 +11,7 @@ public class PetController : MonoBehaviour
     private void Awake()
     {
         PetStats.Load();
-        PetStats.onStatChanged.AddListener(PetStats.Save);
+        PetStats.onStatChanged.AddListener(_ => PetStats.Save());
     }
 
     private void Start()
@@ -19,8 +19,13 @@ public class PetController : MonoBehaviour
         this.animator = this.GetComponent<Animator>();
 
         StartCoroutine(PlayRandomHiAnimation());
-    }
 
+        //TODO delete this
+        var itemLoader = new InventoryItemManager<ConsumableItem>();
+        var items = itemLoader.Load($"{Application.streamingAssetsPath}/Consumables.json");
+        Debug.Log(items.Count);
+        Debug.Log(items["whiskey"].Icon);
+    }
 
     private void OnDisable()
     {
