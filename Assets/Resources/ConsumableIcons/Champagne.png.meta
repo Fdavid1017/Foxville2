@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Champagne_0: -3488179985847060722
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

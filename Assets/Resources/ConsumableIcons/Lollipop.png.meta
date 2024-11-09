@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Lollipop_0: -2826489388888799575
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

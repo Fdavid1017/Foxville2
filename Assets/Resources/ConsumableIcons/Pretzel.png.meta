@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Pretzel_0: -3924199944744800282
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

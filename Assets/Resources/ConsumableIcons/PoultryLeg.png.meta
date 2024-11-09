@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      PoultryLeg_0: 343485823149068314
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

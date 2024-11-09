@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Whiskey_0: 2424721101523345921
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
