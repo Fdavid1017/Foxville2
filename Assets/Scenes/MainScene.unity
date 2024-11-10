@@ -1641,8 +1641,8 @@ SpriteMask:
   m_BackSortingLayerID: -1570480419
   m_FrontSortingLayer: 1
   m_BackSortingLayer: 1
-  m_FrontSortingOrder: 11
-  m_BackSortingOrder: 1
+  m_FrontSortingOrder: 6
+  m_BackSortingOrder: 5
   m_IsCustomRangeActive: 1
   m_SpriteSortPoint: 0
   m_MaskSource: 1
@@ -7422,18 +7422,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 519420032}
     m_Modifications:
-    - target: {fileID: 376600797186926982, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
-      propertyPath: m_Name
-      value: RightLeg
-      objectReference: {fileID: 0}
-    - target: {fileID: 909566692308511368, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
-      propertyPath: m_Name
-      value: LeftLeg
-      objectReference: {fileID: 0}
-    - target: {fileID: 1380774183547705080, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
-      propertyPath: m_Name
-      value: RightArm
-      objectReference: {fileID: 0}
     - target: {fileID: 1718537209819097091, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -7474,9 +7462,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3744895822725541339, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
-      propertyPath: m_Name
-      value: Tail
+    - target: {fileID: 2248636587803098313, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: m_SortingOrder
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3834159206719907872, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: reference
@@ -7486,14 +7474,6 @@ PrefabInstance:
       propertyPath: reference
       value: 
       objectReference: {fileID: 429579218}
-    - target: {fileID: 6597288327263121051, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
-      propertyPath: m_Name
-      value: HeadBone
-      objectReference: {fileID: 0}
-    - target: {fileID: 6944609683318657196, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
-      propertyPath: m_Name
-      value: LeftArm
-      objectReference: {fileID: 0}
     - target: {fileID: 7200489116356167741, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: PetStats._money
       value: 1000
@@ -7623,7 +7603,7 @@ MonoBehaviour:
     - Key: {fileID: 570881554}
       Value: 6
     - Key: {fileID: 1658117438}
-      Value: 11
+      Value: 7
     - Key: {fileID: 650376276}
       Value: 10
     - Key: {fileID: 450027245}
@@ -7762,8 +7742,8 @@ SpriteMask:
   m_BackSortingLayerID: -1570480419
   m_FrontSortingLayer: 1
   m_BackSortingLayer: 1
-  m_FrontSortingOrder: 11
-  m_BackSortingOrder: 10
+  m_FrontSortingOrder: 6
+  m_BackSortingOrder: 5
   m_IsCustomRangeActive: 1
   m_SpriteSortPoint: 0
   m_MaskSource: 1

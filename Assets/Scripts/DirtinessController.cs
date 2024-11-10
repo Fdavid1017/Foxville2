@@ -17,24 +17,22 @@ public class DirtinessController : MonoBehaviour
     public void ManageSplatters(PetStatsBase stats)
     {
         int splashesNo;
-        if (stats.Cleanliness >= 75f)
+        switch (stats.Cleanliness)
         {
-            splashesNo = 0;
-        }
-        else if (stats.Cleanliness >= 50f)
-        {
-            splashesNo = 5;
-        }
-        else if (stats.Cleanliness >= 25f)
-        {
-            splashesNo = 7;
-        }
-        else
-        {
-            splashesNo = 10;
+            case >= 75f:
+                splashesNo = 0;
+                break;
+            case >= 50f:
+                splashesNo = 8;
+                break;
+            case >= 25f:
+                splashesNo = 11;
+                break;
+            default:
+                splashesNo = 15;
+                break;
         }
 
-        Debug.Log("Splatters: " + splashesNo);
         // Manage smell cloud
         // if (stats.Dirtiness >= 0.5f && spawnedSmellyCloud == null)
         // {
