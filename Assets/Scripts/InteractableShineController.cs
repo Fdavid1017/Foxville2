@@ -11,11 +11,18 @@ public class InteractableShineController : MonoBehaviour
     public Vector2 randomDelayRange = new Vector2(1f, 3f);
     public LeanTweenType ease = LeanTweenType.easeOutCubic;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private Coroutine shineCoroutine;
+
+    void OnEnable()
     {
         transform.position = startingPoint.position;
-        StartCoroutine(Shine());
+
+        if (shineCoroutine != null)
+        {
+            StopCoroutine(shineCoroutine);
+        }
+
+        shineCoroutine = StartCoroutine(Shine());
     }
 
 

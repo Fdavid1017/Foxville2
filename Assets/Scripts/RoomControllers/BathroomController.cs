@@ -1,0 +1,56 @@
+using System;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class BathroomController : MonoBehaviour
+{
+    public GameObject bathtubFront;
+    public GameObject bathtubShine;
+    public Vector3 bathtubCameraPosition = new Vector3(48.5f, 0.5f, -10f);
+    public float bathtubCameraZoomedSize = 3.7f;
+
+    Camera mainCamera;
+    Vector3 ogCameraPosition;
+    float ogCameraSize;
+    bool inBathtub = false;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        mainCamera = Camera.main;
+        ogCameraPosition = mainCamera.transform.position;
+        ogCameraSize = mainCamera.orthographicSize;
+        GameState.Instance.onStateChanged.AddListener(() =>
+        {
+            if (inBathtub)
+                OnBathtubClick(false);
+        });
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            OnBathtubClick(false);
+        }
+    }
+
+    public void OnBathtubClick(bool isInTube)
+    {
+        inBathtub = isInTube;
+        if (isInTube)
+        {
+            ogCameraPosition = mainCamera.transform.position;
+            mainCamera.transform.position = bathtubCameraPosition;
+            mainCamera.orthographicSize = bathtubCameraZoomedSize;
+        }
+        else
+        {
+            mainCamera.transform.position = ogCameraPosition;
+            mainCamera.orthographicSize = ogCameraSize;
+        }
+
+        bathtubFront.SetActive(isInTube);
+        bathtubShine.SetActive(!isInTube);
+    }
+}
