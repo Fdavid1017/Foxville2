@@ -12,6 +12,7 @@ public class DirtinessController : MonoBehaviour
 
     public float spawnRange = 1.5f;
     public ParticleSystem smellCloud;
+    public ParticleSystem flyParticles;
 
     private List<GameObject> spawnedDirts = new List<GameObject>();
 
@@ -47,23 +48,23 @@ public class DirtinessController : MonoBehaviour
                     particlesMain.maxParticles = 15;
                     break;
             }
-            smellCloud.gameObject.SetActive(true);
+
+            smellCloud.Play(true);
         }
         else
         {
-            smellCloud.gameObject.SetActive(false);
+            smellCloud.Stop(true);
         }
 
         // Manage fly
-        // if (stats.Dirtiness >= 0.5f && spawnedflyGameobject == null)
-        // {
-        //     spawnedflyGameobject = Instantiate(flyGameobject, transform);
-        // }
-        // else if (stats.Dirtiness < 0.5f && spawnedflyGameobject != null)
-        // {
-        //     Destroy(spawnedflyGameobject);
-        // }
-
+        if (stats.Cleanliness <= 35f)
+        {
+            flyParticles.Play();
+        }
+        else
+        {
+            flyParticles.Stop();
+        }
 
         // Clear spawned effects if more than needed
         while (spawnedDirts.Count > splashesNo)
