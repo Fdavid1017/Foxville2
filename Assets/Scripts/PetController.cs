@@ -21,10 +21,10 @@ public class PetController : MonoBehaviour
         StartCoroutine(PlayRandomHiAnimation());
 
         //TODO delete this
-        var itemLoader = new InventoryItemManager<ConsumableItem>();
-        var items = itemLoader.Load($"{Application.streamingAssetsPath}/Consumables.json");
-        Debug.Log(items.Count);
-        Debug.Log(items["whiskey"].Icon);
+        // var itemLoader = new InventoryItemManager<ConsumableItem>();
+        // var items = itemLoader.Load($"{Application.streamingAssetsPath}/Consumables.json");
+        // Debug.Log(items.Count);
+        // Debug.Log(items["whiskey"].Icon);
     }
 
     private void OnDisable()

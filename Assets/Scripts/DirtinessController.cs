@@ -1,10 +1,15 @@
 using System.Collections.Generic;
+using System.Linq;
+using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
 public class DirtinessController : MonoBehaviour
 {
     public Sprite[] dirtSplatters;
-    public Transform[] dirtParents;
+
+    [SerializedDictionary("Transform parent", "Sorting Layer")]
+    public SerializedDictionary<Transform, int> parents = new SerializedDictionary<Transform, int>();
+
     public float spawnRange = 1.5f;
 
     private List<GameObject> spawnedDirts = new List<GameObject>();
@@ -62,14 +67,17 @@ public class DirtinessController : MonoBehaviour
         // Spawn more object if needed
         for (int i = spawnedDirts.Count; i < splashesNo; i++)
         {
+            var parentKeys = parents.Keys.ToArray();
+            var parent = parentKeys[UnityEngine.Random.Range(0, parentKeys.Length)];
+
             GameObject newSplash = new GameObject("Splash");
             SpriteRenderer splashSprite = newSplash.AddComponent<SpriteRenderer>();
             splashSprite.sprite = dirtSplatters[UnityEngine.Random.Range(0, dirtSplatters.Length)];
             splashSprite.sortingLayerName = "Fox";
-            splashSprite.sortingOrder = 19;
+            splashSprite.sortingOrder = parents[parent];
             splashSprite.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
-            newSplash.transform.localScale = new Vector3(0.075f, 0.075f, 0.075f);
-            newSplash.transform.parent = dirtParents[UnityEngine.Random.Range(0, dirtParents.Length)];
+            newSplash.transform.localScale = new Vector3(0.15f, 0.15f, 0.15f);
+            newSplash.transform.parent = parent;
             newSplash.transform.localPosition = UnityEngine.Random.insideUnitCircle * spawnRange;
             spawnedDirts.Add(newSplash);
         }
