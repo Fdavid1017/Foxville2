@@ -11,7 +11,7 @@ public class DirtinessController : MonoBehaviour
     public SerializedDictionary<Transform, int> parents = new SerializedDictionary<Transform, int>();
 
     public float spawnRange = 1.5f;
-    public GameObject smellCloud;
+    public ParticleSystem smellCloud;
 
     private List<GameObject> spawnedDirts = new List<GameObject>();
 
@@ -37,11 +37,21 @@ public class DirtinessController : MonoBehaviour
         // Manage smell cloud
         if (stats.Cleanliness <= 50f)
         {
-            smellCloud.SetActive(true);
+            var particlesMain = smellCloud.main;
+            switch (stats.Cleanliness)
+            {
+                case >= 25f:
+                    particlesMain.maxParticles = 5;
+                    break;
+                default:
+                    particlesMain.maxParticles = 15;
+                    break;
+            }
+            smellCloud.gameObject.SetActive(true);
         }
         else
         {
-            smellCloud.SetActive(false);
+            smellCloud.gameObject.SetActive(false);
         }
 
         // Manage fly

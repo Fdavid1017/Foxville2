@@ -5733,6 +5733,10 @@ PrefabInstance:
       propertyPath: looping
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4425129568604114668, guid: bbeeb0ddc21369746aaaae5c5c1c09cf, type: 3}
+      propertyPath: InitialModule.maxNumParticles
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6536,9 +6540,9 @@ MonoBehaviour:
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
   m_WorldSpaceHeight: 1080
---- !u!1 &1929656581 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4425129568585013132, guid: bbeeb0ddc21369746aaaae5c5c1c09cf, type: 3}
+--- !u!198 &1929656584 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 4425129568604114668, guid: bbeeb0ddc21369746aaaae5c5c1c09cf, type: 3}
   m_PrefabInstance: {fileID: 1684290841}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1931996398
@@ -8061,7 +8065,7 @@ MonoBehaviour:
     - Key: {fileID: 7900410297599620836}
       Value: 4
   spawnRange: 1.5
-  smellCloud: {fileID: 1929656581}
+  smellCloud: {fileID: 1929656584}
 --- !u!331 &7900410297599620848
 SpriteMask:
   m_ObjectHideFlags: 0
