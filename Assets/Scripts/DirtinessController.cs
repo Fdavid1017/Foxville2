@@ -5,6 +5,7 @@ public class DirtinessController : MonoBehaviour
 {
     public Sprite[] dirtSplatters;
     public Transform[] dirtParents;
+    public float spawnRange = 1.5f;
 
     private List<GameObject> spawnedDirts = new List<GameObject>();
 
@@ -17,15 +18,15 @@ public class DirtinessController : MonoBehaviour
         }
         else if (stats.Cleanliness >= 50f)
         {
-            splashesNo = 3;
+            splashesNo = 5;
         }
         else if (stats.Cleanliness >= 25f)
         {
-            splashesNo = 5;
+            splashesNo = 7;
         }
         else
         {
-            splashesNo = 8;
+            splashesNo = 10;
         }
 
         Debug.Log("Splatters: " + splashesNo);
@@ -64,11 +65,12 @@ public class DirtinessController : MonoBehaviour
             GameObject newSplash = new GameObject("Splash");
             SpriteRenderer splashSprite = newSplash.AddComponent<SpriteRenderer>();
             splashSprite.sprite = dirtSplatters[UnityEngine.Random.Range(0, dirtSplatters.Length)];
-            splashSprite.sortingOrder = 14;
+            splashSprite.sortingLayerName = "Fox";
+            splashSprite.sortingOrder = 19;
             splashSprite.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
             newSplash.transform.localScale = new Vector3(0.075f, 0.075f, 0.075f);
             newSplash.transform.parent = dirtParents[UnityEngine.Random.Range(0, dirtParents.Length)];
-            newSplash.transform.localPosition = UnityEngine.Random.insideUnitCircle * 3f;
+            newSplash.transform.localPosition = UnityEngine.Random.insideUnitCircle * spawnRange;
             spawnedDirts.Add(newSplash);
         }
     }
