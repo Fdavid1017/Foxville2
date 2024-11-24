@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      BathtubFront_0: 2479802117643903572
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
