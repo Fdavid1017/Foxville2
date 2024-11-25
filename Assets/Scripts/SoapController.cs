@@ -1,0 +1,76 @@
+using System;
+using UnityEngine;
+
+public class SoapController : MonoBehaviour
+{
+    [Range(0f, 100f)]
+    public float dragSpeed = 5f;
+
+    public GameObject shineEffect;
+    public PetController petController;
+
+    private Camera mainCamera;
+    private Vector3 originalPosition;
+    private DateTime? dragStartTime = null;
+    private SpriteRenderer spriteRenderer;
+    private float previousSecond = 0;
+
+
+    private void Awake()
+    {
+        mainCamera = Camera.main;
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    private void Start()
+    {
+        originalPosition = transform.position;
+    }
+
+    public void OnMouseUp()
+    {
+        transform.position = originalPosition;
+        dragStartTime = null;
+
+        if (spriteRenderer != null)
+            spriteRenderer.sortingLayerName = "Background";
+
+        shineEffect.SetActive(true);
+    }
+
+    public void OnMouseDown()
+    {
+        dragStartTime = DateTime.UtcNow;
+        previousSecond = 0;
+
+        if (spriteRenderer != null)
+            spriteRenderer.sortingLayerName = "Foreground";
+
+        shineEffect.SetActive(false);
+    }
+
+    public void OnMouseDrag()
+    {
+        transform.position =
+            Vector3.MoveTowards(transform.position, GetMousePosition(), dragSpeed * Time.deltaTime);
+
+        if (dragStartTime != null)
+        {
+            TimeSpan ts = (TimeSpan)(DateTime.UtcNow - dragStartTime);
+            int elapsedSeconds = ts.Seconds;
+            if (elapsedSeconds != previousSecond)
+            {
+                previousSecond = elapsedSeconds;
+                petController.PetStats.Cleanliness =
+                    Mathf.Clamp(petController.PetStats.Cleanliness + (elapsedSeconds * 1.5f), 0f, 100f);
+            }
+        }
+    }
+
+    private Vector3 GetMousePosition()
+    {
+        var mousePosition = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+        mousePosition.z = -6;
+        return mousePosition;
+    }
+}

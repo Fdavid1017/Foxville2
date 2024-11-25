@@ -8,6 +8,7 @@ public class BathroomController : MonoBehaviour
     public GameObject bathtubShine;
     public Vector3 bathtubCameraPosition = new Vector3(48.5f, 0.5f, -10f);
     public float bathtubCameraZoomedSize = 3.7f;
+    public SoapController soapController;
 
     Camera mainCamera;
     Vector3 ogCameraPosition;
@@ -40,17 +41,28 @@ public class BathroomController : MonoBehaviour
         inBathtub = isInTube;
         if (isInTube)
         {
-            ogCameraPosition = mainCamera.transform.position;
-            mainCamera.transform.position = bathtubCameraPosition;
-            mainCamera.orthographicSize = bathtubCameraZoomedSize;
+            EnterBathtub();
         }
         else
         {
-            mainCamera.transform.position = ogCameraPosition;
-            mainCamera.orthographicSize = ogCameraSize;
+            LeaveBathtub();
         }
 
         bathtubFront.SetActive(isInTube);
         bathtubShine.SetActive(!isInTube);
+        soapController.enabled = isInTube;
+    }
+
+    private void EnterBathtub()
+    {
+        ogCameraPosition = mainCamera.transform.position;
+        mainCamera.transform.position = bathtubCameraPosition;
+        mainCamera.orthographicSize = bathtubCameraZoomedSize;
+    }
+
+    private void LeaveBathtub()
+    {
+        mainCamera.transform.position = ogCameraPosition;
+        mainCamera.orthographicSize = ogCameraSize;
     }
 }
