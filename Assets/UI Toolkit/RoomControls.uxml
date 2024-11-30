@@ -1,7 +1,7 @@
 <engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/Styles/RoomControlStyles.uss?fileID=7433441132597879392&amp;guid=bf4d2158afc271b4c8946d8ec3383a08&amp;type=3#RoomControlStyles" />
     <engine:VisualElement name="MainContainer" picking-mode="Ignore" style="flex-grow: 1; flex-direction: row; align-items: center; justify-content: space-between; padding-top: 50px; padding-right: 50px; padding-bottom: 50px; padding-left: 50px;">
-        <engine:VisualElement name="PreviousRoomContolIcon" class="room-control" style="background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Left.png?fileID=2800000&amp;guid=0ef3b4f69ef991644a138c1310474798&amp;type=3#Icon_Left&quot;);" />
-        <engine:VisualElement name="NextRoomContolIcon" class="room-control" style="background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Right.png?fileID=2800000&amp;guid=2bb92991d9cdd194ba27eda3cda548f3&amp;type=3#Icon_Right&quot;);" />
+        <engine:VisualElement name="PreviousRoomContolIcon" class="room-control room-control-left" style="background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Left.png?fileID=2800000&amp;guid=0ef3b4f69ef991644a138c1310474798&amp;type=3#Icon_Left&quot;);" />
+        <engine:VisualElement name="NextRoomContolIcon" class="room-control room-control-right" style="background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Right.png?fileID=2800000&amp;guid=2bb92991d9cdd194ba27eda3cda548f3&amp;type=3#Icon_Right&quot;);" />
     </engine:VisualElement>
 </engine:UXML>

@@ -30,17 +30,18 @@ public class ScrollViewController : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.LeftArrow))
-            MoveToPreviousTab();
+        if (!isScrolling)
+        {
+            if (Input.GetKeyDown(KeyCode.LeftArrow))
+                MoveToPreviousTab();
 
-        if (Input.GetKeyDown(KeyCode.RightArrow))
-            MoveToNextTab();
+            if (Input.GetKeyDown(KeyCode.RightArrow))
+                MoveToNextTab();
+        }
     }
 
     void MoveToPreviousTab()
     {
-        if (isScrolling) return;
-
         float scrollPosition = scrollView.horizontalScroller.value;
         int nearestIndex = Mathf.RoundToInt(scrollPosition / itemWidth);
         float targetPosition = ConvertValueToValidPosition(nearestIndex * itemWidth - itemWidth);
@@ -50,8 +51,6 @@ public class ScrollViewController : MonoBehaviour
 
     void MoveToNextTab()
     {
-        if (isScrolling) return;
-
         float scrollPosition = scrollView.horizontalScroller.value;
         int nearestIndex = Mathf.RoundToInt(scrollPosition / itemWidth);
         float targetPosition = ConvertValueToValidPosition(nearestIndex * itemWidth + itemWidth);
