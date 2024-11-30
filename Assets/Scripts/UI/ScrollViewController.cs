@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -5,35 +7,36 @@ public class ScrollViewController : MonoBehaviour
 {
     public string scrollViewName = "ScrollView";
     public bool snap = true;
-    public  float itemWidth = 100f;
-    public  float spacing = 0f; // Távolság az elemek között
-    
-    
-    private ScrollView _scrollView;
+    public float itemWidth = 100f;
+
+    private ScrollView scrollView;
+    private VisualElement scrollContentContainer;
+
 
     void Start()
     {
         VisualElement root = gameObject.GetComponent<UIDocument>().rootVisualElement;
 
-        _scrollView = root.Query<ScrollView>(scrollViewName);
-        _scrollView.RegisterCallback<MouseUpEvent>(OnMouseUp, TrickleDown.TrickleDown);
+        scrollView = root.Query<ScrollView>(scrollViewName);
+        scrollContentContainer = scrollView.Q("unity-content-container");
+
+        scrollView.RegisterCallback<MouseUpEvent>(OnMouseUp, TrickleDown.TrickleDown);
     }
 
-    public void OnMouseUp(MouseUpEvent evt)
+    void OnMouseUp(MouseUpEvent evt)
     {
         if (snap)
         {
             Debug.Log("Snap");
-            
-            float scrollPosition = _scrollView.horizontalScroller.value;
-            float itemFullWidth = itemWidth + spacing;
-            int nearestIndex = Mathf.RoundToInt(scrollPosition / itemFullWidth);
-            float targetPosition = nearestIndex * itemFullWidth;
 
-            SnapToItem(_scrollView, targetPosition);
+            float scrollPosition = scrollView.horizontalScroller.value;
+            int nearestIndex = Mathf.RoundToInt(scrollPosition / itemWidth);
+            float targetPosition = nearestIndex * itemWidth;
+
+            SnapToItem(scrollView, targetPosition);
         }
     }
-    
+
     void SnapToItem(ScrollView scrollView, float targetPosition)
     {
         scrollView.schedule.Execute(() =>
