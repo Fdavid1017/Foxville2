@@ -20,30 +20,43 @@ public class ScrollViewController : MonoBehaviour
         maxValue = (itemCount - 1) * itemWidth;
 
         scrollView = root.Query<ScrollView>(scrollViewName);
+
+
+        root.Q<VisualElement>("PreviousCategoryIcon")
+            .RegisterCallback<ClickEvent>((ClickEvent evt) => { MoveToPreviousTab(); });
+        root.Q<VisualElement>("NextCategoryIcon")
+            .RegisterCallback<ClickEvent>((ClickEvent evt) => { MoveToNextTab(); });
     }
 
     void Update()
     {
-        if (!isScrolling)
-        {
-            if (Input.GetKeyDown(KeyCode.RightArrow))
-            {
-                float scrollPosition = scrollView.horizontalScroller.value;
-                int nearestIndex = Mathf.RoundToInt(scrollPosition / itemWidth);
-                float targetPosition = ConvertValueToValidPosition(nearestIndex * itemWidth + itemWidth);
-                
-                SnapToItem(scrollView, targetPosition);
-            }
+        if (Input.GetKeyDown(KeyCode.LeftArrow))
+            MoveToPreviousTab();
 
-            if (Input.GetKeyDown(KeyCode.LeftArrow))
-            {
-                float scrollPosition = scrollView.horizontalScroller.value;
-                int nearestIndex = Mathf.RoundToInt(scrollPosition / itemWidth);
-                float targetPosition = ConvertValueToValidPosition(nearestIndex * itemWidth - itemWidth);
-                
-                SnapToItem(scrollView, targetPosition);
-            }
-        }
+        if (Input.GetKeyDown(KeyCode.RightArrow))
+            MoveToNextTab();
+    }
+
+    void MoveToPreviousTab()
+    {
+        if (isScrolling) return;
+
+        float scrollPosition = scrollView.horizontalScroller.value;
+        int nearestIndex = Mathf.RoundToInt(scrollPosition / itemWidth);
+        float targetPosition = ConvertValueToValidPosition(nearestIndex * itemWidth - itemWidth);
+
+        SnapToItem(scrollView, targetPosition);
+    }
+
+    void MoveToNextTab()
+    {
+        if (isScrolling) return;
+
+        float scrollPosition = scrollView.horizontalScroller.value;
+        int nearestIndex = Mathf.RoundToInt(scrollPosition / itemWidth);
+        float targetPosition = ConvertValueToValidPosition(nearestIndex * itemWidth + itemWidth);
+
+        SnapToItem(scrollView, targetPosition);
     }
 
     float ConvertValueToValidPosition(float value)
@@ -65,6 +78,8 @@ public class ScrollViewController : MonoBehaviour
 
     void SnapToItem(ScrollView scrollView, float targetPosition)
     {
+        if (isScrolling) return;
+
         scrollView.schedule.Execute(() =>
         {
             scrollView.horizontalScroller.value = Mathf.Lerp(
