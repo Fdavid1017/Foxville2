@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.Serialization;
 using UnityEngine;
+using Newtonsoft.Json;
 
 public class InventoryItemManager<T> where T : IInventoryItem
 {
     [Serializable]
-    private class InventoryData : ISerializationCallbackReceiver
+    private class InventoryData
     {
         public T[] items;
         public Dictionary<string, T> inventory;
@@ -15,7 +17,8 @@ public class InventoryItemManager<T> where T : IInventoryItem
         {
         }
 
-        public void OnAfterDeserialize()
+        [OnDeserialized]
+        void OnAfterDeserialize(StreamingContext context)
         {
             inventory = new Dictionary<string, T>();
             foreach (T inventoryItem in items)
@@ -31,7 +34,7 @@ public class InventoryItemManager<T> where T : IInventoryItem
         if (File.Exists(path))
         {
             string json = File.ReadAllText(path);
-            var items = JsonUtility.FromJson<InventoryData>(json);
+            var items = JsonConvert.DeserializeObject<InventoryData>(json);
             return items.inventory;
         }
 
