@@ -5442,6 +5442,7 @@ GameObject:
   - component: {fileID: 1353839892}
   - component: {fileID: 1353839893}
   - component: {fileID: 1353839894}
+  - component: {fileID: 1353839895}
   m_Layer: 0
   m_Name: ConsumableShopUi
   m_TagString: Untagged
@@ -5496,9 +5497,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scrollViewName: ShopScrollView
-  snap: 1
   itemWidth: 1920
-  spacing: 0
+--- !u!114 &1353839895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353839891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 790f9099f1df87a458ff7fcf54161e57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!331 &1383012982
 SpriteMask:
   m_ObjectHideFlags: 0
