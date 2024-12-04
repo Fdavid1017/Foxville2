@@ -24,7 +24,6 @@ public class ConsumablesShopUIController : MonoBehaviour
     {
         var itemLoader = new InventoryItemManager<ConsumableItem>();
         var consumableItems = itemLoader.Load($"{Application.streamingAssetsPath}/Consumables.json");
-        Debug.Log(consumableItems.Count);
 
         consumableItemsByCategory = consumableItems
             .Values
