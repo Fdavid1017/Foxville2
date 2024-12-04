@@ -12,20 +12,19 @@ public class ScrollViewController : MonoBehaviour
     ScrollView scrollView;
     float maxValue;
     bool isScrolling = false;
+    VisualElement root;
 
     void Start()
     {
-        VisualElement root = gameObject.GetComponent<UIDocument>().rootVisualElement;
-        int itemCount = root.Q("unity-content-container").childCount;
-        maxValue = (itemCount - 1) * itemWidth;
-
+        root = gameObject.GetComponent<UIDocument>().rootVisualElement;
         scrollView = root.Query<ScrollView>(scrollViewName);
-
 
         root.Q<VisualElement>("PreviousCategoryIcon")
             .RegisterCallback<ClickEvent>((ClickEvent evt) => { MoveToPreviousTab(); });
         root.Q<VisualElement>("NextCategoryIcon")
             .RegisterCallback<ClickEvent>((ClickEvent evt) => { MoveToNextTab(); });
+
+        SetupScrollView();
     }
 
     void Update()
@@ -40,8 +39,16 @@ public class ScrollViewController : MonoBehaviour
         }
     }
 
+    public void SetupScrollView()
+    {
+        int itemCount = root.Q("unity-content-container").childCount;
+        maxValue = (itemCount - 1) * itemWidth;
+    }
+
     void MoveToPreviousTab()
     {
+        if (scrollView == null) return;
+
         float scrollPosition = scrollView.horizontalScroller.value;
         int nearestIndex = Mathf.RoundToInt(scrollPosition / itemWidth);
         float targetPosition = ConvertValueToValidPosition(nearestIndex * itemWidth - itemWidth);
@@ -51,6 +58,9 @@ public class ScrollViewController : MonoBehaviour
 
     void MoveToNextTab()
     {
+        if (scrollView == null) return;
+
+
         float scrollPosition = scrollView.horizontalScroller.value;
         int nearestIndex = Mathf.RoundToInt(scrollPosition / itemWidth);
         float targetPosition = ConvertValueToValidPosition(nearestIndex * itemWidth + itemWidth);

@@ -5510,6 +5510,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 790f9099f1df87a458ff7fcf54161e57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  categoryScrollController: {fileID: 1353839894}
+  categoryTabAsset: {fileID: 9197481963319205126, guid: b5b37cd5df6aa4a0babf62c3b63ed47c, type: 3}
+  categorySprites:
+    _serializedList:
+    - Key: 0
+      Value: {fileID: -327953793095166580, guid: 56ba6fa0e3a6aae469e60eb003996682, type: 3}
+    - Key: 1
+      Value: {fileID: -7707170417389061960, guid: 28f79adaaa7380d449e2c1996cb82470, type: 3}
+    - Key: 2
+      Value: {fileID: -6088381572690755444, guid: d16bb2e9cd50ffa46bc196164d5d2aa7, type: 3}
+    - Key: 3
+      Value: {fileID: 1563590695698225402, guid: c3073500169bfd347bf7f7792607e265, type: 3}
+    - Key: 4
+      Value: {fileID: 4479056642160993186, guid: 6b232c45863447544ae3c90a20ccd477, type: 3}
+    - Key: 5
+      Value: {fileID: -327953793095166580, guid: 56ba6fa0e3a6aae469e60eb003996682, type: 3}
+    - Key: 6
+      Value: {fileID: -8149690574491023600, guid: 9e938a20ed9af69408f2d8546e123ff9, type: 3}
+    - Key: 7
+      Value: {fileID: 4119959892187872557, guid: cc131c19b943c8e44a3f085f2b325035, type: 3}
 --- !u!331 &1383012982
 SpriteMask:
   m_ObjectHideFlags: 0
