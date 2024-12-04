@@ -57,11 +57,16 @@ public class ConsumablesShopUIController : MonoBehaviour
     {
         VisualElement newCategoryTab = categoryTabAsset.Instantiate();
         newCategoryTab.name = $"{itemCategory}_tab";
-        newCategoryTab.style.width = new StyleLength(new Length(100, LengthUnit.Percent));
-        newCategoryTab.style.height = new StyleLength(new Length(100, LengthUnit.Percent));
+
+        var fullSize = new StyleLength(new Length(100, LengthUnit.Percent));
+        newCategoryTab.style.width = fullSize;
+        newCategoryTab.style.height = fullSize;
 
         var tabBackground = newCategoryTab.Query<VisualElement>("TabBackground").First();
         tabBackground.style.backgroundImage = new StyleBackground(categorySprites[itemCategory]);
+
+        var tabCategoryLabel = newCategoryTab.Query<Label>("CategoryLabel").First();
+        tabCategoryLabel.text = itemCategory.ToString();
 
         return newCategoryTab;
     }
