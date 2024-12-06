@@ -69,29 +69,34 @@ public class ConsumablesShopUIController : MonoBehaviour
         var tabCategoryLabel = newCategoryTab.Query<Label>("CategoryLabel").First();
         tabCategoryLabel.text = itemCategory.ToString();
 
-        var middleIndex = (int)Mathf.Ceil(consumableItems.Count / 2);
-
-        // TODO: Egyszerusiteni
-
-        // Row 1
-        var row1Items = consumableItems.GetRange(0, middleIndex);
-        var row1Container = newCategoryTab.Query("ItemsContainer_Row1").First();
-        foreach (var item in row1Items)
+        if (consumableItems.Count > itemsPerPage / 2)
         {
-            var newItem = GetConsumableItem(item);
-            row1Container.Add(newItem);
+            int middleIndex = (int)Mathf.Ceil(consumableItems.Count / 2f);
+
+            // Row 1
+            AddItemsToContainer(consumableItems.Take(middleIndex), "ItemsContainer_Row1", newCategoryTab);
+
+            // Row 2
+            AddItemsToContainer(consumableItems.Skip(middleIndex), "ItemsContainer_Row2", newCategoryTab);
         }
-
-        // Row 2
-        var row2Items = consumableItems.GetRange(middleIndex, consumableItems.Count - middleIndex);
-        var row2Container = newCategoryTab.Query("ItemsContainer_Row2").First();
-        foreach (var item in row2Items)
+        else
         {
-            var newItem = GetConsumableItem(item);
-            row2Container.Add(newItem);
+            // Minden elem egy sorban jelenik meg
+            AddItemsToContainer(consumableItems, "ItemsContainer_Row1", newCategoryTab);
         }
 
         return newCategoryTab;
+
+
+        /* ===== LOCAL METHODS ===== */
+        void AddItemsToContainer(IEnumerable<ConsumableItem> items, string containerName, VisualElement parent)
+        {
+            var container = parent.Query(containerName).First();
+            foreach (var item in items)
+            {
+                container.Add(GetConsumableItem(item));
+            }
+        }
     }
 
     private VisualElement GetConsumableItem(ConsumableItem item)
@@ -101,8 +106,8 @@ public class ConsumablesShopUIController : MonoBehaviour
 
         var icon = newConsumableItem.Query("ItemIcon").First();
         icon.style.backgroundImage = new StyleBackground(item.Icon);
-        icon.style.height= new Length(225, LengthUnit.Pixel);
-        icon.style.width= new Length(225, LengthUnit.Pixel);
+        icon.style.height = new Length(225, LengthUnit.Pixel);
+        icon.style.width = new Length(225, LengthUnit.Pixel);
 
         var labelText = newConsumableItem.Query<Label>("PriceLabel").First();
         labelText.text = item.Price.ToPrintFormat();
