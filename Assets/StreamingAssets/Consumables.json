@@ -362,7 +362,7 @@
     },
     {
       "_id": "coffee",
-      "_iconPath": "ConsumableIcons/",
+      "_iconPath": "ConsumableIcons/Coffee",
       "_displayName": "Coffee",
       "_price": 60,
       "_category": "Drink",
