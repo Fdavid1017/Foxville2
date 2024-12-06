@@ -41,7 +41,7 @@ public class ConsumableItem : IConsumableItem
             if (_icon == null)
             {
                 _icon = Resources.Load<Sprite>(IconPath);
-                if (_icon) throw new ArgumentNullException("Icon could not be loaded");
+                if (!_icon) throw new ArgumentNullException($"Icon could not be loaded from {IconPath}");
             }
             
             return _icon;

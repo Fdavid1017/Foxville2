@@ -9,6 +9,7 @@ public class ConsumablesShopUIController : MonoBehaviour
 {
     public ScrollViewController categoryScrollController;
     public VisualTreeAsset categoryTabAsset;
+    public VisualTreeAsset consumableItemAsset;
 
     [Min(0)]
     public int itemsPerPage = 6;
@@ -46,14 +47,14 @@ public class ConsumablesShopUIController : MonoBehaviour
 
             foreach (var page in pages)
             {
-                var tab = CreateConsumableTab(category.Key, page);
+                var tab = CreateConsumableTab(category.Key, page.ToList());
                 tabContainer.Add(tab);
             }
         }
     }
 
     private VisualElement CreateConsumableTab(ConsumableCategory itemCategory,
-        IEnumerable<ConsumableItem> consumableItems)
+        List<ConsumableItem> consumableItems)
     {
         VisualElement newCategoryTab = categoryTabAsset.Instantiate();
         newCategoryTab.name = $"{itemCategory}_tab";
@@ -68,7 +69,45 @@ public class ConsumablesShopUIController : MonoBehaviour
         var tabCategoryLabel = newCategoryTab.Query<Label>("CategoryLabel").First();
         tabCategoryLabel.text = itemCategory.ToString();
 
+        var middleIndex = (int)Mathf.Ceil(consumableItems.Count / 2);
+
+        // TODO: Egyszerusiteni
+
+        // Row 1
+        var row1Items = consumableItems.GetRange(0, middleIndex);
+        var row1Container = newCategoryTab.Query("ItemsContainer_Row1").First();
+        foreach (var item in row1Items)
+        {
+            var newItem = GetConsumableItem(item);
+            row1Container.Add(newItem);
+        }
+
+        // Row 2
+        var row2Items = consumableItems.GetRange(middleIndex, consumableItems.Count - middleIndex);
+        var row2Container = newCategoryTab.Query("ItemsContainer_Row2").First();
+        foreach (var item in row2Items)
+        {
+            var newItem = GetConsumableItem(item);
+            row2Container.Add(newItem);
+        }
+
         return newCategoryTab;
+    }
+
+    private VisualElement GetConsumableItem(ConsumableItem item)
+    {
+        VisualElement newConsumableItem = consumableItemAsset.Instantiate();
+        newConsumableItem.name = item._id;
+
+        var icon = newConsumableItem.Query("ItemIcon").First();
+        icon.style.backgroundImage = new StyleBackground(item.Icon);
+        icon.style.height= new Length(225, LengthUnit.Pixel);
+        icon.style.width= new Length(225, LengthUnit.Pixel);
+
+        var labelText = newConsumableItem.Query<Label>("PriceLabel").First();
+        labelText.text = item.Price.ToPrintFormat();
+
+        return newConsumableItem;
     }
 
     private ConsumableItem[][] SplitConsumablesToPages(List<ConsumableItem> originalList)

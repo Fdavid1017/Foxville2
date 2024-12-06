@@ -4,8 +4,8 @@
 }
 
 .tab-control {
-    transition: .15s ease-in;
-    opacity: .5;
+    transition: 0.15s ease-in;
+    opacity: 0.5;
     translate: -15px 0;
 }
 
@@ -20,4 +20,8 @@
 .tab-control:hover {
     opacity: 1;
     translate: 0;
+}
+
+.consumable-shop-item-container {
+    margin: 0 85px 0 85px;
 }

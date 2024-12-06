@@ -5512,6 +5512,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   categoryScrollController: {fileID: 1353839894}
   categoryTabAsset: {fileID: 9197481963319205126, guid: b5b37cd5df6aa4a0babf62c3b63ed47c, type: 3}
+  consumableItemAsset: {fileID: 9197481963319205126, guid: 85aa9c472c63145bc8711f25754c374f, type: 3}
+  itemsPerPage: 6
   categorySprites:
     _serializedList:
     - Key: 0
