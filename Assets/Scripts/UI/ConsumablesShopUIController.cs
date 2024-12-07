@@ -10,6 +10,14 @@ public class ConsumablesShopUIController : MonoBehaviour
     public ScrollViewController categoryScrollController;
     public VisualTreeAsset categoryTabAsset;
     public VisualTreeAsset consumableItemAsset;
+    public VisualTreeAsset itemStatAsset;
+
+    public Sprite hungerIconSprite;
+    public Sprite moodIconSprite;
+    public Sprite fatigueIconSprite;
+
+    public Color positiveColor;
+    public Color negativeColor;
 
     [Min(0)]
     public int itemsPerPage = 6;
@@ -109,10 +117,39 @@ public class ConsumablesShopUIController : MonoBehaviour
         icon.style.height = new Length(225, LengthUnit.Pixel);
         icon.style.width = new Length(225, LengthUnit.Pixel);
 
-        var labelText = newConsumableItem.Query<Label>("PriceLabel").First();
-        labelText.text = item.Price.ToPrintFormat();
+        var priceLabelText = newConsumableItem.Query<Label>("PriceLabel").First();
+        priceLabelText.text = item.Price.ToPrintFormat();
+
+        #region Stats
+
+        var statsContainer = newConsumableItem.Query("ItemStats").First();
+
+        if (item.HungerModifier != 0)
+            statsContainer.Add(GetStatAsset(hungerIconSprite, item.HungerModifier));
+
+        if (item.MoodModifier != 0)
+            statsContainer.Add(GetStatAsset(moodIconSprite, item.MoodModifier));
+
+        if (item.FatigueModifier != 0)
+            statsContainer.Add(GetStatAsset(fatigueIconSprite, item.FatigueModifier));
+
+        #endregion
+
 
         return newConsumableItem;
+    }
+
+    private VisualElement GetStatAsset(Sprite sprite, float value)
+    {
+        var stat = itemStatAsset.Instantiate();
+        var icon = stat.Query("StatIcon").First();
+        icon.style.backgroundImage = new StyleBackground(sprite);
+
+        var valueLabel = stat.Query<Label>("StatValue").First();
+        valueLabel.text = value.ToString();
+        valueLabel.style.color = new StyleColor(value > 0 ? positiveColor : negativeColor);
+
+        return stat;
     }
 
     private ConsumableItem[][] SplitConsumablesToPages(List<ConsumableItem> originalList)

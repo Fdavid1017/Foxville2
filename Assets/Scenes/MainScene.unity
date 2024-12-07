@@ -5513,6 +5513,12 @@ MonoBehaviour:
   categoryScrollController: {fileID: 1353839894}
   categoryTabAsset: {fileID: 9197481963319205126, guid: b5b37cd5df6aa4a0babf62c3b63ed47c, type: 3}
   consumableItemAsset: {fileID: 9197481963319205126, guid: 85aa9c472c63145bc8711f25754c374f, type: 3}
+  itemStatAsset: {fileID: 9197481963319205126, guid: 3f835742f79f62342a936a947b176528, type: 3}
+  hungerIconSprite: {fileID: -8726573824125903919, guid: df94d7f0d52a41e4385fa53384fe6712, type: 3}
+  moodIconSprite: {fileID: -8499366904903173949, guid: 1eba69bc89638b448a17edd8f0b11821, type: 3}
+  fatigueIconSprite: {fileID: -8495506653360166795, guid: 6000e099b857fc5458ab4b00c419e618, type: 3}
+  positiveColor: {r: 0.23529412, g: 0.5568628, b: 0.46666667, a: 1}
+  negativeColor: {r: 0.96862745, g: 0.3372549, b: 0.4862745, a: 1}
   itemsPerPage: 6
   categorySprites:
     _serializedList:
