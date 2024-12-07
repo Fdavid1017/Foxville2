@@ -22,6 +22,10 @@ public class SaveManager<T> where T : new()
         {
             saveTime = DateTime.Now.ToFileTime();
         }
+
+        public void OnAfterDeserialize()
+        {
+        }
     }
 
     public void Save(T data, string path)
