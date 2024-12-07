@@ -7,7 +7,7 @@
 }
 
 .item-main-container:hover .item-stats-container {
-    opacity: 100%;
+    opacity: 100;
 }
 
 .item-stats-container {
@@ -23,7 +23,7 @@
 }
 
 .stat-icon-container{
-    padding: 20 15px;
+    padding: 20px 15px;
 }
 
 .stat-icon {

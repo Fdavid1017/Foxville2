@@ -16,8 +16,8 @@ public class ConsumableItem : IConsumableItem
 
     [NonSerialized]
     [DoNotSerialize]
-    Sprite _icon= null;
-    
+    Sprite _icon = null;
+
     public string ID => _id;
 
     public string IconPath => _iconPath;
@@ -43,7 +43,7 @@ public class ConsumableItem : IConsumableItem
                 _icon = Resources.Load<Sprite>(IconPath);
                 if (!_icon) throw new ArgumentNullException($"Icon could not be loaded from {IconPath}");
             }
-            
+
             return _icon;
         }
     }

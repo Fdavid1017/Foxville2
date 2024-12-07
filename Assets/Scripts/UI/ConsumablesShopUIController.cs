@@ -31,8 +31,9 @@ public class ConsumablesShopUIController : MonoBehaviour
 
     void Start()
     {
-        var itemLoader = new InventoryItemManager<ConsumableItem>();
-        var consumableItems = itemLoader.Load($"{Application.streamingAssetsPath}/Consumables.json");
+        var itemLoader =
+            new InventoryItemManager<ConsumableItem>($"{Application.streamingAssetsPath}/Consumables.json");
+        var consumableItems = itemLoader.Load();
 
         consumableItemsByCategory = consumableItems
             .Values
@@ -135,11 +136,8 @@ public class ConsumablesShopUIController : MonoBehaviour
 
         #endregion
 
-        newConsumableItem.RegisterCallback<ClickEvent>((ClickEvent evt) =>
-        {
-            Debug.Log($"{item._id} clicked");
-        });
-        
+        newConsumableItem.RegisterCallback<ClickEvent>((ClickEvent evt) => { Debug.Log($"{item._id} clicked"); });
+
         return newConsumableItem;
     }
 
