@@ -13,10 +13,6 @@ public class InventoryItemManager<T> where T : IInventoryItem
         public T[] items;
         public Dictionary<string, T> inventory;
 
-        public void OnBeforeSerialize()
-        {
-        }
-
         [OnDeserialized]
         void OnAfterDeserialize(StreamingContext context)
         {

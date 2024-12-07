@@ -135,7 +135,11 @@ public class ConsumablesShopUIController : MonoBehaviour
 
         #endregion
 
-
+        newConsumableItem.RegisterCallback<ClickEvent>((ClickEvent evt) =>
+        {
+            Debug.Log($"{item._id} clicked");
+        });
+        
         return newConsumableItem;
     }
 
