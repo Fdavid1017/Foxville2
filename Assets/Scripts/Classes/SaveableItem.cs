@@ -3,12 +3,12 @@
 public abstract class SaveableItem
 {
     [OnSerializing]
-    public virtual void BeforeSerialize()
+    public void BeforeSerialize(StreamingContext context)
     {
     }
 
     [OnDeserialized]
-    public virtual void AfterDeserialize()
+    public void AfterDeserialize(StreamingContext context)
     {
     }
 }

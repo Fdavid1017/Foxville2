@@ -1,33 +1,38 @@
 ﻿using System;
-using UnityEngine;
+using System.Runtime.Serialization;
+using Newtonsoft.Json;
 
 public class SaveData<T> : SaveableItem where T : new()
 {
-    [SerializeField]
+    [JsonProperty]
     public T data;
+    
+    [JsonProperty]
+    long _saveTime;
 
-    [SerializeField]
-    long saveTime;
-
+    [JsonIgnore]
     public DateTime SaveTime
     {
-        get => DateTime.FromFileTimeUtc(saveTime);
+        get => DateTime.FromFileTime(_saveTime);
     }
-
-    [NonSerialized]
+    
+    [JsonIgnore]
     DateTime loadTime;
 
+    [JsonIgnore]
     public DateTime LoadTime
     {
         get => loadTime;
     }
 
-    public override void BeforeSerialize()
+    [OnSerializing]
+    public new void BeforeSerialize(StreamingContext context)
     {
-        this.saveTime = DateTime.Now.ToFileTimeUtc();
+        this._saveTime = DateTime.Now.ToFileTime();
     }
 
-    public override void AfterDeserialize()
+    [OnDeserialized]
+    public new void AfterDeserialize(StreamingContext context)
     {
         this.loadTime = DateTime.Now;
     }

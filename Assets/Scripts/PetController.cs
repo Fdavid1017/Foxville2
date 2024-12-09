@@ -10,8 +10,8 @@ public class PetController : MonoBehaviour
 
     private void Awake()
     {
-        PetStats.Load();
-        PetStats.onStatChanged.AddListener(_ => PetStats.Save());
+       // PetStats.Load();
+       // PetStats.onStatChanged.AddListener(_ => PetStats.Save());
     }
 
     private void Start()
@@ -23,7 +23,7 @@ public class PetController : MonoBehaviour
 
     private void OnDisable()
     {
-        PetStats.Save();
+      //  PetStats.Save();
     }
 
     private IEnumerator PlayRandomHiAnimation()

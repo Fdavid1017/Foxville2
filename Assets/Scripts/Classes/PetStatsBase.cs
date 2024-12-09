@@ -117,7 +117,7 @@ public class PetStatsBase
 
 
     [Serializable]
-    public class PetStatsSaveWrapper
+    public class PetStatsSaveWrapper : SaveableItem
     {
         public float _mood;
         public float _hunger;
