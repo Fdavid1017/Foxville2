@@ -15,7 +15,6 @@ public class ConsumableItem : IConsumableItem
     public int _fatigueModifier = 0;
 
     [NonSerialized]
-    [DoNotSerialize]
     Sprite _icon = null;
 
     public string ID => _id;

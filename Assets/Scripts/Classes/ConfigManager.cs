@@ -1,21 +1,6 @@
-using System;
 using System.IO;
 using UnityEngine;
 
-#region Configs
-
-[Serializable]
-public struct StatsConfig
-{
-    public float sickMultiplier;
-    public float hungerMultiplier;
-    public float moodMultiplier;
-    public float fatigueMultiplier;
-    public float cleanlinessMultiplier;
-    public float sleepingMultiplier;
-}
-
-#endregion
 
 public static class ConfigManager
 {
