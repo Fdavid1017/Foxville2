@@ -8,6 +8,6 @@ public class ConsumableInventoryManager
     public SerializedDictionary<string, int> consumablesInventory =
         new SerializedDictionary<string, int>();
     
-    private SaveManaxqger<ConsumableInventoryItem> saveManager = new SaveManager<ConsumableInventoryItem>();
+    private SaveManager<ConsumableInventoryItem> saveManager = new SaveManager<ConsumableInventoryItem>();
 
 }

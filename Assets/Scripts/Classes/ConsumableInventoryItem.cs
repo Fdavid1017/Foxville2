@@ -17,6 +17,7 @@ public class ConsumableInventoryItem
         get => this.item;
     }
 
+    public ConsumableInventoryItem(){}
 
     public ConsumableInventoryItem(string id, int count)
     {
