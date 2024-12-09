@@ -83,7 +83,7 @@ public class PetStatsBase
 
     protected void SetFormatedMoney()
     {
-        _formatedMoney = this.Money.ToString("N0", new System.Globalization.CultureInfo("hu-HU"));
+        _formatedMoney = this.Money.ToPrintFormat();
     }
 
     [SerializeField]

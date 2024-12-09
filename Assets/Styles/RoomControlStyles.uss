@@ -6,6 +6,15 @@
     opacity: .5;
 }
 
+.room-control-left {
+    translate: 15px 0;
+}
+
+.room-control-right {
+    translate: -15px 0;
+}
+
 .room-control:hover {
     opacity: 1;
+    translate: 0;
 }

@@ -1,0 +1,11 @@
+<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Styles/ConsumableShopItem.uss?fileID=7433441132597879392&amp;guid=b3b7d65fb8cbd420b9fc90efee42bd4f&amp;type=3#ConsumableShopItem" />
+    <engine:VisualElement name="ItemContainer" class="item-main-container" style="flex-grow: 1;">
+        <engine:VisualElement name="ItemShadow" style="flex-grow: 1; position: absolute; width: 100%; height: 75px; background-color: rgba(0, 0, 0, 0.5); bottom: 0; border-top-left-radius: 1000px; border-top-right-radius: 1000px; border-bottom-right-radius: 1000px; border-bottom-left-radius: 1000px; translate: 0 50%;" />
+        <engine:VisualElement name="ItemIcon" class="shop-item-icon" style="flex-grow: 1; background-image: resource(&apos;ConsumableIcons/Avocado&apos;); height: initial;" />
+        <engine:VisualElement name="ItemStats" class="item-stats-container" style="flex-grow: 1; position: absolute; left: 50%; flex-direction: row; align-items: center; justify-content: center; align-content: auto; translate: -50% -100%;" />
+        <engine:VisualElement name="PriceTag" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/UI/ShopBackground/ShopLabel.png?fileID=2800000&amp;guid=0befff34f6b940946ba4b09b50de8f9d&amp;type=3#ShopLabel&quot;); -unity-background-scale-mode: scale-to-fit; justify-content: center; align-items: center; position: absolute; bottom: -145px; left: 0; right: 0; height: 100px;">
+            <engine:Label text="9 999" name="PriceLabel" style="position: relative; width: 150px; -unity-font-style: bold; -unity-text-align: middle-center; font-size: 45px; height: 60px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Nunito-VariableFont_wght.ttf?fileID=12800000&amp;guid=ddf379908ef614c4db976167c81cbb3a&amp;type=3#Nunito-VariableFont_wght&quot;);" />
+        </engine:VisualElement>
+    </engine:VisualElement>
+</engine:UXML>

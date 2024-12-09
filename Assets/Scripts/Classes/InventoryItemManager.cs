@@ -13,10 +13,6 @@ public class InventoryItemManager<T> where T : IInventoryItem
         public T[] items;
         public Dictionary<string, T> inventory;
 
-        public void OnBeforeSerialize()
-        {
-        }
-
         [OnDeserialized]
         void OnAfterDeserialize(StreamingContext context)
         {
@@ -28,8 +24,15 @@ public class InventoryItemManager<T> where T : IInventoryItem
         }
     }
 
+    string path;
+
+    public InventoryItemManager(string path)
+    {
+        this.path = path;
+    }
+
     // TODO https://github.com/Fdavid1017/Foxville/blob/main/FoxvilleGame/Assets/Scripts/SaveManager.cs
-    public Dictionary<string, T> Load(string path)
+    public Dictionary<string, T> Load()
     {
         if (File.Exists(path))
         {
@@ -40,4 +43,6 @@ public class InventoryItemManager<T> where T : IInventoryItem
 
         throw new FileNotFoundException($"File {path} not found");
     }
+
+    public T GetItem(string id) => Load()[id];
 }

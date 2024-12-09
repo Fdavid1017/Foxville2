@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [Serializable]
@@ -12,6 +13,10 @@ public class ConsumableItem : IConsumableItem
     public int _moodModifier = 0;
     public int _hungerModifier = 0;
     public int _fatigueModifier = 0;
+
+    [NonSerialized]
+    [DoNotSerialize]
+    Sprite _icon = null;
 
     public string ID => _id;
 
@@ -33,9 +38,13 @@ public class ConsumableItem : IConsumableItem
     {
         get
         {
-            var icon = Resources.Load<Sprite>(IconPath);
-            if (!icon) throw new ArgumentNullException("Icon could not be loaded");
-            return icon;
+            if (_icon == null)
+            {
+                _icon = Resources.Load<Sprite>(IconPath);
+                if (!_icon) throw new ArgumentNullException($"Icon could not be loaded from {IconPath}");
+            }
+
+            return _icon;
         }
     }
 }
