@@ -8,6 +8,11 @@ public class PetController : MonoBehaviour
 {
     public PetStats PetStats;
 
+#if DEBUG
+    public DateTime SaveTime = DateTime.Now;
+    public DateTime LoadTime = DateTime.Now;
+#endif
+
     Animator animator;
     SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>> statsSaveController;
     SaveController<StatsConfig> statsConfigController;
@@ -23,9 +28,18 @@ public class PetController : MonoBehaviour
         if (!statsConfigLoaded) throw new FileNotFoundException("Stats config cannot be loaded!");
 
         if (statsLoaded)
+        {
             PetStats = new PetStats(saveData, statsConfig);
+            
+#if DEBUG
+            SaveTime = saveData.SaveTime;
+            LoadTime = saveData.LoadTime;
+#endif
+        }
         else
+        {
             PetStats = new PetStats();
+        }
 
         SaveStats();
         PetStats.onStatChanged.AddListener(_ => SaveStats());
