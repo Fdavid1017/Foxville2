@@ -7,7 +7,7 @@ public class NewSaveManagerTest : MonoBehaviour
     {
         var configManager =
             new SaveController<StatsConfig>($"{Application.streamingAssetsPath}/StatsConfig.cfg", false);
-        StatsConfig config = ConfigManager.LoadConfig<StatsConfig>();
+        configManager.Load(out StatsConfig config);
 
         var saveManager = new SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>>(PetStats.GetSaveLocation());
         var loaded = saveManager.Load(out SaveData<PetStatsBase.PetStatsSaveWrapper> stats);
@@ -18,10 +18,5 @@ public class NewSaveManagerTest : MonoBehaviour
         var invManager =
             new InventoryItemManager<ConsumableItem>($"{Application.streamingAssetsPath}/Consumables.json");
         var items = invManager.Items;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
     }
 }

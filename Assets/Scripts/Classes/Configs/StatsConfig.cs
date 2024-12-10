@@ -1,8 +1,11 @@
 ﻿using System;
+using UnityEngine;
 
 [Serializable]
 public class StatsConfig : SaveableItem
 {
+    public static string ConfigLocation => $"{Application.streamingAssetsPath}/StatsConfig.cfg";
+
     public float sickMultiplier;
     public float hungerMultiplier;
     public float moodMultiplier;

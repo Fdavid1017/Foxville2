@@ -22,7 +22,7 @@ class PetControllerEditor : Editor
 
         if (GUILayout.Button("Show stats in explorer"))
         {
-            // OpenInExpolorer.OpenInFileBrowser(petController.PetStats.GetSaveLocation());
+             OpenInExpolorer.OpenInFileBrowser(PetStats.GetSaveLocation());
         }
 
         if (GUILayout.Button("Save stats"))

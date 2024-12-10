@@ -10,22 +10,27 @@ using UnityEngine.UIElements;
 [Serializable]
 public class PetStats : PetStatsBase
 {
-    public const string SAVE_NAME = "petStats.json";
+    public const string SAVE_NAME = "PetStats.json";
 
     public static string GetSaveLocation() => $"{Application.persistentDataPath}/{SAVE_NAME}";
 
-    public void InitModel(PetStatsSaveWrapper stats, float elapsedTimeSinceSave, StatsConfig modifiers)
+    public PetStats()
     {
-        this._hunger = stats._hunger;
-        this._mood = stats._mood;
-        this._fatigue = stats._fatigue;
-        this._cleanliness = stats._cleanliness;
-        this._money = stats._money;
-        this._isSick = stats._isSick;
-        this._isSleeping = stats._isSleeping;
+    }
+
+    public PetStats(SaveData<PetStatsSaveWrapper> stats, StatsConfig modifiers)
+    {
+        this._hunger = stats.data._hunger;
+        this._mood = stats.data._mood;
+        this._fatigue = stats.data._fatigue;
+        this._cleanliness = stats.data._cleanliness;
+        this._money = stats.data._money;
+        this._isSick = stats.data._isSick;
+        this._isSleeping = stats.data._isSleeping;
         this.SetFormatedMoney();
 
         // TODO: Random megbetegedes
+        float elapsedTimeSinceSave = (float)(stats.LoadTime - stats.SaveTime).TotalHours;
         UpdateStatsByTime(elapsedTimeSinceSave, modifiers);
     }
 

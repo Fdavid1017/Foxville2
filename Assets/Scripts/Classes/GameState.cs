@@ -27,7 +27,7 @@ public class GameState : ISaveable
 
 
     public const string SAVE_NAME = "GameState.json";
-    public string GetSaveLocation() => $"{Application.persistentDataPath}/{SAVE_NAME}";
+    public static string GetSaveLocation() => $"{Application.persistentDataPath}/{SAVE_NAME}";
 
     public UnityEvent onStateChanged = new UnityEvent();
 
