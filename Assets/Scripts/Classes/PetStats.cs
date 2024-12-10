@@ -8,76 +8,48 @@ using UnityEngine.Events;
 using UnityEngine.UIElements;
 
 [Serializable]
-public class PetStats : PetStatsBase, ISaveable
+public class PetStats : PetStatsBase
 {
-    public const string SAVE_NAME = "petStats.json";
+    public const string SAVE_NAME = "PetStats.json";
 
-    public string GetSaveLocation() => $"{Application.persistentDataPath}/{SAVE_NAME}";
+    public static string GetSaveLocation() => $"{Application.persistentDataPath}/{SAVE_NAME}";
 
-    private SaveManager<PetStatsSaveWrapper> saveManager = new SaveManager<PetStatsSaveWrapper>();
-
-    public DateTime PreviousSaveTime { get; private set; } = DateTime.Now;
-
-#if DEBUG
-    public DateTime LoadedSaveTime = DateTime.Now;
-#endif
-
-    #region Save methods
-
-    public void Save()
+    public PetStats()
     {
-        saveManager.Save((PetStatsSaveWrapper)this, GetSaveLocation());
-        PreviousSaveTime = DateTime.Now;
     }
 
-    public bool Load()
+    public PetStats(SaveData<PetStatsSaveWrapper> stats, StatsConfig modifiers)
     {
-        PetStatsSaveWrapper stats;
-        DateTime saveTime;
+        this._hunger = stats.data._hunger;
+        this._mood = stats.data._mood;
+        this._fatigue = stats.data._fatigue;
+        this._cleanliness = stats.data._cleanliness;
+        this._money = stats.data._money;
+        this._isSick = stats.data._isSick;
+        this._isSleeping = stats.data._isSleeping;
+        this.SetFormatedMoney();
 
-        bool loadSuccess = saveManager.Load(GetSaveLocation(), out stats, out saveTime);
-        if (loadSuccess)
-        {
-            this._hunger = stats._hunger;
-            this._mood = stats._mood;
-            this._fatigue = stats._fatigue;
-            this._cleanliness = stats._cleanliness;
-            this._money = stats._money;
-            this._isSick = stats._isSick;
-            this._isSleeping = stats._isSleeping;
-            this.PreviousSaveTime = saveTime;
-            LoadedSaveTime = saveTime;
-            this.SetFormatedMoney();
-            UpdateStatsByTime();
-
-            // TODO: Random megbetegedes
-
-            this.Save();
-        }
-
-        return loadSuccess;
+        // TODO: Random megbetegedes
+        float elapsedTimeSinceSave = (float)(stats.LoadTime - stats.SaveTime).TotalHours;
+        UpdateStatsByTime(elapsedTimeSinceSave, modifiers);
     }
 
-    #endregion
-
-    private void UpdateStatsByTime()
+    void UpdateStatsByTime(float elapsedTime, StatsConfig modifiers)
     {
-        StatsConfig config = ConfigManager.LoadConfig<StatsConfig>();
-        float sicknessMultiplier = IsSick ? config.sickMultiplier : 1;
-        float elapsedTime = (float)(DateTime.Now - PreviousSaveTime).TotalHours;
+        float sicknessMultiplier = IsSick ? modifiers.sickMultiplier : 1;
 
         if (IsSleeping)
         {
-            Fatigue += elapsedTime * config.sleepingMultiplier;
+            Fatigue += elapsedTime * modifiers.sleepingMultiplier;
         }
         else
         {
-            Fatigue -= elapsedTime * (config.fatigueMultiplier * sicknessMultiplier);
+            Fatigue -= elapsedTime * (modifiers.fatigueMultiplier * sicknessMultiplier);
         }
 
-        Hunger -= elapsedTime * (config.hungerMultiplier * sicknessMultiplier);
-        Mood -= elapsedTime * (config.moodMultiplier * sicknessMultiplier);
-        Fatigue -= elapsedTime * (config.fatigueMultiplier * sicknessMultiplier);
-        Cleanliness -= elapsedTime * (config.cleanlinessMultiplier * sicknessMultiplier);
+        Hunger -= elapsedTime * (modifiers.hungerMultiplier * sicknessMultiplier);
+        Mood -= elapsedTime * (modifiers.moodMultiplier * sicknessMultiplier);
+        Fatigue -= elapsedTime * (modifiers.fatigueMultiplier * sicknessMultiplier);
+        Cleanliness -= elapsedTime * (modifiers.cleanlinessMultiplier * sicknessMultiplier);
     }
 }

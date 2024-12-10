@@ -31,11 +31,10 @@ public class ConsumablesShopUIController : MonoBehaviour
 
     void Start()
     {
-        var itemLoader =
+        var inventoryItemManager =
             new InventoryItemManager<ConsumableItem>($"{Application.streamingAssetsPath}/Consumables.json");
-        var consumableItems = itemLoader.Load();
 
-        consumableItemsByCategory = consumableItems
+        consumableItemsByCategory = inventoryItemManager.Items
             .Values
             .GroupBy(item => item.Category)
             .ToDictionary(group => group.Key, group => group.ToList());

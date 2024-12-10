@@ -7,42 +7,20 @@ using Newtonsoft.Json;
 
 public class InventoryItemManager<T> where T : IInventoryItem
 {
-    [Serializable]
-    private class InventoryData
+    private Dictionary<string, T> _items = new Dictionary<string, T>();
+
+    public Dictionary<string, T> Items
     {
-        public T[] items;
-        public Dictionary<string, T> inventory;
-
-        [OnDeserialized]
-        void OnAfterDeserialize(StreamingContext context)
-        {
-            inventory = new Dictionary<string, T>();
-            foreach (T inventoryItem in items)
-            {
-                inventory.Add(inventoryItem.ID, inventoryItem);
-            }
-        }
+        get => new(_items);
     }
-
-    string path;
 
     public InventoryItemManager(string path)
     {
-        this.path = path;
+        var saveController =
+            new SaveController<Dictionary<string, T>>(path, false);
+
+        saveController.Load(out _items);
     }
 
-    // TODO https://github.com/Fdavid1017/Foxville/blob/main/FoxvilleGame/Assets/Scripts/SaveManager.cs
-    public Dictionary<string, T> Load()
-    {
-        if (File.Exists(path))
-        {
-            string json = File.ReadAllText(path);
-            var items = JsonConvert.DeserializeObject<InventoryData>(json);
-            return items.inventory;
-        }
-
-        throw new FileNotFoundException($"File {path} not found");
-    }
-
-    public T GetItem(string id) => Load()[id];
+    public T GetItem(string id) => _items[id];
 }

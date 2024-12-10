@@ -4,8 +4,7 @@ using UnityEngine.Events;
 
 public class PetStatsBase
 {
-    public UnityEvent<PetStatsBase> onStatChanged;
-
+    public UnityEvent<PetStatsBase> onStatChanged = new UnityEvent<PetStatsBase>();
 
     [SerializeField]
     [Range(0, 100)]
@@ -117,7 +116,7 @@ public class PetStatsBase
 
 
     [Serializable]
-    public class PetStatsSaveWrapper
+    public class PetStatsSaveWrapper : SaveableItem
     {
         public float _mood;
         public float _hunger;

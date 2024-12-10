@@ -11,10 +11,10 @@ class PetControllerEditor : Editor
         PetController petController = (PetController)target;
 
         string loadedSaveTime = Application.isPlaying
-            ? petController.PetStats.LoadedSaveTime.ToString("yyyy-MM-dd HH:mm:ss")
+            ? petController.LoadTime.ToString("yyyy-MM-dd HH:mm:ss")
             : "-";
         string previousSaveTime = Application.isPlaying
-            ? petController.PetStats.PreviousSaveTime.ToString("yyyy-MM-dd HH:mm:ss")
+            ? petController.SaveTime.ToString("yyyy-MM-dd HH:mm:ss")
             : "-";
 
         GUILayout.Label($"Loaded save time: {loadedSaveTime}");
@@ -22,12 +22,7 @@ class PetControllerEditor : Editor
 
         if (GUILayout.Button("Show stats in explorer"))
         {
-            OpenInExpolorer.OpenInFileBrowser(petController.PetStats.GetSaveLocation());
-        }
-
-        if (GUILayout.Button("Save stats"))
-        {
-            petController.PetStats.Save();
+            OpenInExpolorer.OpenInFileBrowser(PetStats.GetSaveLocation());
         }
     }
 }
