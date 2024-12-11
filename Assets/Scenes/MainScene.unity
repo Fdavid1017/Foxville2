@@ -5449,7 +5449,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1353839892
 Transform:
   m_ObjectHideFlags: 0
@@ -5538,6 +5538,8 @@ MonoBehaviour:
       Value: {fileID: -8149690574491023600, guid: 9e938a20ed9af69408f2d8546e123ff9, type: 3}
     - Key: 7
       Value: {fileID: 4119959892187872557, guid: cc131c19b943c8e44a3f085f2b325035, type: 3}
+  InventoryManager: {fileID: 1889371704}
+  PetController: {fileID: 1314165467}
 --- !u!331 &1383012982
 SpriteMask:
   m_ObjectHideFlags: 0
@@ -7563,6 +7565,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onItemRemoved:
+    m_PersistentCalls:
+      m_Calls: []
+  onItemModified:
     m_PersistentCalls:
       m_Calls: []
 --- !u!198 &1929656584 stripped
