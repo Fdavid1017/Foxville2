@@ -7517,6 +7517,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1889371703}
+  - component: {fileID: 1889371704}
   m_Layer: 0
   m_Name: Kitchen
   m_TagString: Untagged
@@ -7544,6 +7545,26 @@ Transform:
   - {fileID: 1353839892}
   m_Father: {fileID: 107438182}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1889371704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1889371702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf7ac697b0e2444fa7ff00b0bbbf9e3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  consumablesInventory:
+    _serializedList: []
+  onItemAdded:
+    m_PersistentCalls:
+      m_Calls: []
+  onItemRemoved:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!198 &1929656584 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 4425129568604114668, guid: bbeeb0ddc21369746aaaae5c5c1c09cf, type: 3}

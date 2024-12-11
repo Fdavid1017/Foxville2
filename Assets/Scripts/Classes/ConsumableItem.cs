@@ -5,6 +5,8 @@ using UnityEngine;
 [Serializable]
 public class ConsumableItem : IConsumableItem
 {
+    public static string ConsumableItemJsonPath => $"{Application.streamingAssetsPath}/Consumables.json";
+    
     public string _id;
     public string _iconPath;
     public string _displayName;
