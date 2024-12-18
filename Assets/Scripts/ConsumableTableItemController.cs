@@ -42,9 +42,14 @@ public class ConsumableTableItemController : MonoBehaviour
 
         scrollController.horizontal = false;
         icon.gameObject.SetActive(false);
+        SpawnDragItem();
+    }
+
+    private void SpawnDragItem()
+    {
         instatiatedIcon = new GameObject("DragAndDropIcon");
         instatiatedIcon.transform.parent = mainKitchenTransform;
-        instatiatedIcon.transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
+        instatiatedIcon.transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
         instatiatedIcon.transform.position = transform.position;
         SpriteRenderer sprite = instatiatedIcon.AddComponent<SpriteRenderer>();
         sprite.sprite = consumable.Icon;

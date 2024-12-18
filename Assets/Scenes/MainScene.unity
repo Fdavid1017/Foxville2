@@ -2004,7 +2004,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dragSpeed: 12
   shineEffect: {fileID: 1856267028}
-  petController: {fileID: 1314165467}
 --- !u!114 &504573158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5561,17 +5560,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1980575786130130651, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
   m_PrefabInstance: {fileID: 7900410297599620834}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1314165467 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7200489116356167741, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
-  m_PrefabInstance: {fileID: 7900410297599620834}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7900410297599620844}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 55f39617c98db4d29b14c7ef6dc15dae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1353839891
 GameObject:
   m_ObjectHideFlags: 0
@@ -5680,7 +5668,6 @@ MonoBehaviour:
     - Key: 7
       Value: {fileID: 4119959892187872557, guid: cc131c19b943c8e44a3f085f2b325035, type: 3}
   InventoryManager: {fileID: 1889371704}
-  PetController: {fileID: 1314165467}
 --- !u!331 &1383012982
 SpriteMask:
   m_ObjectHideFlags: 0
@@ -5825,7 +5812,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97397963d644d8a469ef20347eb59bb0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  petController: {fileID: 1314165467}
   cameraController: {fileID: 519420033}
   selectedIconSprite: {fileID: 3408588274769218696, guid: 71585b6de92cdbb48abe0123c8dd5be7, type: 3}
   unSelectedIconSprite: {fileID: -860642589995434665, guid: 71585b6de92cdbb48abe0123c8dd5be7, type: 3}
@@ -9351,9 +9337,6 @@ MonoBehaviour:
   consumableTableItemPrefab: {fileID: 674490001696785638, guid: 2d0d1b4ec64cc71408cc47def348cb07, type: 3}
   scrollbarContentPanel: {fileID: 590263307370697519}
   scrollController: {fileID: 7098933700112205806}
-  inventoryManager: {fileID: 1889371704}
-  petController: {fileID: 1314165467}
-  mouthController: {fileID: 1268498070}
 --- !u!224 &3821309397656744862
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9455,8 +9438,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 8.3878, y: -75.271}
-  m_SizeDelta: {x: 222.78, y: 200}
+  m_AnchoredPosition: {x: 0.00030327, y: -75.271}
+  m_SizeDelta: {x: 331.77, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4917107615855865720
 MonoBehaviour:
