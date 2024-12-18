@@ -7,7 +7,6 @@ public class SoapController : MonoBehaviour
     public float dragSpeed = 5f;
 
     public GameObject shineEffect;
-    public PetController petController;
 
     private Camera mainCamera;
     private Vector3 originalPosition;
@@ -61,8 +60,8 @@ public class SoapController : MonoBehaviour
             if (elapsedSeconds != previousSecond)
             {
                 previousSecond = elapsedSeconds;
-                petController.PetStats.Cleanliness =
-                    Mathf.Clamp(petController.PetStats.Cleanliness + (elapsedSeconds * 1.5f), 0f, 100f);
+                PetController.Instance.PetStats.Cleanliness =
+                    Mathf.Clamp(PetController.Instance.PetStats.Cleanliness + (elapsedSeconds * 1.5f), 0f, 100f);
             }
         }
     }

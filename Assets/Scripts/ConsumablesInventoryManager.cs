@@ -6,7 +6,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class ConsumablesInventoryManager : MonoBehaviour
+public class ConsumablesInventoryManager : SingletonBehaviour<ConsumablesInventoryManager>
 {
     public static string SavePath() => $"{Application.persistentDataPath}/ConsumablesInventory.json";
 
@@ -26,6 +26,7 @@ public class ConsumablesInventoryManager : MonoBehaviour
 
     void Awake()
     {
+        base.Awake();
         itemManager = new InventoryItemManager<ConsumableItem>(ConsumableItem.ConsumableItemJsonPath);
         SaveController = new SaveController<Dictionary<string, int>>(SavePath());
 
@@ -44,7 +45,7 @@ public class ConsumablesInventoryManager : MonoBehaviour
 
     public ConsumableItem GetItem(string itemID) => itemManager.GetItem(itemID);
 
-    public void AddItem(string itemId, int itemCount = 1)
+    public int AddItem(string itemId, int itemCount = 1)
     {
         if (consumablesInventory.ContainsKey(itemId))
         {
@@ -54,6 +55,7 @@ public class ConsumablesInventoryManager : MonoBehaviour
             {
                 consumablesInventory.Remove(itemId);
                 onItemRemoved.Invoke(itemId);
+                return 0;
             }
             else
             {
@@ -68,6 +70,8 @@ public class ConsumablesInventoryManager : MonoBehaviour
             consumablesInventory.Add(itemId, itemCount);
             onItemAdded.Invoke(itemId);
         }
+
+        return consumablesInventory[itemId];
     }
 
 

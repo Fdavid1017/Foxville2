@@ -27,7 +27,6 @@ public class ConsumablesShopUIController : MonoBehaviour
         new SerializedDictionary<ConsumableCategory, Sprite>();
 
     public ConsumablesInventoryManager InventoryManager;
-    public PetController PetController;
 
 
     Dictionary<ConsumableCategory, List<ConsumableItem>> consumableItemsByCategory;
@@ -144,10 +143,10 @@ public class ConsumablesShopUIController : MonoBehaviour
 
     private void BuyItem(ConsumableItem item)
     {
-        if (PetController.PetStats.Money >= item.Price)
+        if (PetController.Instance.PetStats.Money >= item.Price)
         {
             InventoryManager.AddItem(item._id);
-            PetController.PetStats.Money -= item.Price;
+            PetController.Instance.PetStats.Money -= item.Price;
         }
         else
         {
