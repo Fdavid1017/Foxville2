@@ -14,7 +14,7 @@ public class ScrollViewController : MonoBehaviour
     bool isScrolling = false;
     VisualElement root;
 
-    void Start()
+    void OnEnable()
     {
         root = gameObject.GetComponent<UIDocument>().rootVisualElement;
         scrollView = root.Query<ScrollView>(scrollViewName);
@@ -41,6 +41,8 @@ public class ScrollViewController : MonoBehaviour
 
     public void SetupScrollView()
     {
+        if (root == null) return;
+
         int itemCount = root.Q("unity-content-container").childCount;
         maxValue = (itemCount - 1) * itemWidth;
     }

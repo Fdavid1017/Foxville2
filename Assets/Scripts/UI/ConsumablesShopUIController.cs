@@ -32,7 +32,7 @@ public class ConsumablesShopUIController : MonoBehaviour
 
     Dictionary<ConsumableCategory, List<ConsumableItem>> consumableItemsByCategory;
 
-    void Start()
+    void OnEnable()
     {
         var inventoryItemManager = new InventoryItemManager<ConsumableItem>(ConsumableItem.ConsumableItemJsonPath);
 
