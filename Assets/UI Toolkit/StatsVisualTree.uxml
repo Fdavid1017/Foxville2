@@ -1,7 +1,7 @@
 <engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/Styles/StatStyles.uss?fileID=7433441132597879392&amp;guid=b9f64ceb8992f3948a93ef013250e6ce&amp;type=3#StatStyles" />
     <engine:VisualElement name="Container" picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
-        <engine:VisualElement name="TopContainer" style="flex-grow: 1; align-items: flex-start; padding-right: 150px; padding-bottom: 0; padding-left: 150px; padding-top: 50px; height: 50px;">
+        <engine:VisualElement name="TopContainer" picking-mode="Ignore" style="flex-grow: 1; align-items: flex-start; padding-right: 150px; padding-bottom: 0; padding-left: 150px; padding-top: 50px; height: 50px;">
             <engine:VisualElement name="MoneyLabel" style="flex-grow: 1;">
                 <engine:VisualElement name="Background" style="flex-grow: 1; width: initial; height: initial;">
                     <engine:Label text="9 999 999" name="Text" double-click-selects-word="false" triple-click-selects-line="false" display-tooltip-when-elided="false" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/Nunito-VariableFont_wght.ttf?fileID=12800000&amp;guid=ddf379908ef614c4db976167c81cbb3a&amp;type=3#Nunito-VariableFont_wght&quot;); -unity-font-style: bold; font-size: 20px; -unity-text-align: middle-left;">
@@ -15,7 +15,7 @@
                 </engine:VisualElement>
             </engine:VisualElement>
         </engine:VisualElement>
-        <engine:VisualElement name="StatsContainer" style="flex-grow: 1; position: absolute; bottom: 0; left: 0; right: 0; flex-direction: row; align-items: flex-end; justify-content: space-between; width: 100%; height: 250px; max-height: none; padding-right: 150px; padding-left: 150px; padding-bottom: 50px; padding-top: 0;">
+        <engine:VisualElement name="StatsContainer" picking-mode="Ignore" style="flex-grow: 1; position: absolute; bottom: 0; left: 0; right: 0; flex-direction: row; align-items: flex-end; justify-content: space-between; width: 100%; height: 250px; max-height: none; padding-right: 150px; padding-left: 150px; padding-bottom: 50px; padding-top: 0;">
             <engine:VisualElement name="Col-1" class="stat-col" style="flex-grow: 1;">
                 <engine:VisualElement name="MoodPbContainer" class="stat-bar" style="flex-grow: 1;">
                     <engine:ProgressBar value="100" name="MoodPB">

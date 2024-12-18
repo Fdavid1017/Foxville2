@@ -3,24 +3,9 @@ using UnityEngine;
 using UnityEngine.Events;
 
 [Serializable]
-public class GameState
+public class GameState : Singleton<GameState>
 {
-    private static GameState instance = null;
-
-    public static GameState Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                instance = new GameState();
-            }
-
-            return instance;
-        }
-    }
-
-    private GameState()
+    public GameState()
     {
         SaveController = new SaveController<GameStateSaveWrapper>(GetSaveLocation());
         bool loaded = SaveController.Load(out GameStateSaveWrapper save);

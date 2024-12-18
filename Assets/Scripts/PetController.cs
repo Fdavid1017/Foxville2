@@ -4,7 +4,7 @@ using System.IO;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-public class PetController : MonoBehaviour
+public class PetController : SingletonBehaviour<PetController>
 {
     public PetStats PetStats;
 
@@ -19,6 +19,7 @@ public class PetController : MonoBehaviour
 
     private void Awake()
     {
+        base.Awake();
         statsConfigController = new SaveController<StatsConfig>(StatsConfig.ConfigLocation, false);
         statsSaveController =
             new SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>>(PetStats.GetSaveLocation());

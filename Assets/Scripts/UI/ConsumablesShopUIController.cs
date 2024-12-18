@@ -26,13 +26,14 @@ public class ConsumablesShopUIController : MonoBehaviour
     public SerializedDictionary<ConsumableCategory, Sprite> categorySprites =
         new SerializedDictionary<ConsumableCategory, Sprite>();
 
+    public ConsumablesInventoryManager InventoryManager;
+
 
     Dictionary<ConsumableCategory, List<ConsumableItem>> consumableItemsByCategory;
 
-    void Start()
+    void OnEnable()
     {
-        var inventoryItemManager =
-            new InventoryItemManager<ConsumableItem>($"{Application.streamingAssetsPath}/Consumables.json");
+        var inventoryItemManager = new InventoryItemManager<ConsumableItem>(ConsumableItem.ConsumableItemJsonPath);
 
         consumableItemsByCategory = inventoryItemManager.Items
             .Values
@@ -135,9 +136,23 @@ public class ConsumablesShopUIController : MonoBehaviour
 
         #endregion
 
-        newConsumableItem.RegisterCallback<ClickEvent>((ClickEvent evt) => { Debug.Log($"{item._id} clicked"); });
+        newConsumableItem.RegisterCallback<ClickEvent>((ClickEvent evt) => BuyItem(item));
 
         return newConsumableItem;
+    }
+
+    private void BuyItem(ConsumableItem item)
+    {
+        if (PetController.Instance.PetStats.Money >= item.Price)
+        {
+            InventoryManager.AddItem(item._id);
+            PetController.Instance.PetStats.Money -= item.Price;
+        }
+        else
+        {
+            // Todo: Nincs eleg penz figyelmeztetes
+            Debug.LogWarning("Not enough money");
+        }
     }
 
     private VisualElement GetStatAsset(Sprite sprite, float value)
