@@ -1,68 +1,72 @@
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
+using MainGame;
 
-public class StatsUIController : MonoBehaviour
+namespace UI
 {
-    public CameraController cameraController;
-
-    public Sprite selectedIconSprite;
-    public Sprite unSelectedIconSprite;
-
-    VisualElement gamingRoomIconBg;
-    VisualElement kitchenIconBg;
-    VisualElement bedroomIconBg;
-
-    void Awake()
+    public class StatsUIController : MonoBehaviour
     {
-        GameState.Instance.onStateChanged.AddListener(OnCurrentRoomChanged);
-    }
+        public CameraController cameraController;
 
-    void Start()
-    {
-        VisualElement root = gameObject.GetComponent<UIDocument>().rootVisualElement;
-        root.Q<ProgressBar>("MoodPB").dataSource = PetController.Instance.PetStats;
-        root.Q<ProgressBar>("HungerPB").dataSource = PetController.Instance.PetStats;
-        root.Q<ProgressBar>("FatiguePB").dataSource = PetController.Instance.PetStats;
-        root.Q<Label>("Text").dataSource = PetController.Instance.PetStats;
+        public Sprite selectedIconSprite;
+        public Sprite unSelectedIconSprite;
 
-        root.Q<VisualElement>("MoodIcon")
-            .RegisterCallback<ClickEvent>((ClickEvent evt) => { cameraController.MoveToRoom(Room.GamingRoom); });
-        root.Q<VisualElement>("HungerIcon")
-            .RegisterCallback<ClickEvent>((ClickEvent evt) => { cameraController.MoveToRoom(Room.Kitchen); });
-        root.Q<VisualElement>("FatigueIcon")
-            .RegisterCallback<ClickEvent>((ClickEvent evt) => { cameraController.MoveToRoom(Room.Bedroom); });
+        VisualElement gamingRoomIconBg;
+        VisualElement kitchenIconBg;
+        VisualElement bedroomIconBg;
 
-
-        gamingRoomIconBg = root.Q<VisualElement>("MoodIcon");
-        kitchenIconBg = root.Q<VisualElement>("HungerIcon");
-        bedroomIconBg = root.Q<VisualElement>("FatigueIcon");
-
-        OnCurrentRoomChanged();
-    }
-
-    void OnCurrentRoomChanged()
-    {
-        var roomIcons = new[] { gamingRoomIconBg, kitchenIconBg, bedroomIconBg };
-
-        if (roomIcons.Any(x => x == null)) return;
-
-        foreach (VisualElement icon in roomIcons)
+        void Awake()
         {
-            icon.style.backgroundImage = new StyleBackground(unSelectedIconSprite);
+            GameState.Instance.onStateChanged.AddListener(OnCurrentRoomChanged);
         }
 
-        switch (GameState.Instance.CurrentRoom)
+        void Start()
         {
-            case Room.GamingRoom:
-                gamingRoomIconBg.style.backgroundImage = new StyleBackground(selectedIconSprite);
-                break;
-            case Room.Kitchen:
-                kitchenIconBg.style.backgroundImage = new StyleBackground(selectedIconSprite);
-                break;
-            case Room.Bedroom:
-                bedroomIconBg.style.backgroundImage = new StyleBackground(selectedIconSprite);
-                break;
+            VisualElement root = gameObject.GetComponent<UIDocument>().rootVisualElement;
+            root.Q<ProgressBar>("MoodPB").dataSource = PetController.Instance.PetStats;
+            root.Q<ProgressBar>("HungerPB").dataSource = PetController.Instance.PetStats;
+            root.Q<ProgressBar>("FatiguePB").dataSource = PetController.Instance.PetStats;
+            root.Q<Label>("Text").dataSource = PetController.Instance.PetStats;
+
+            root.Q<VisualElement>("MoodIcon")
+                .RegisterCallback<ClickEvent>((ClickEvent evt) => { cameraController.MoveToRoom(Room.GamingRoom); });
+            root.Q<VisualElement>("HungerIcon")
+                .RegisterCallback<ClickEvent>((ClickEvent evt) => { cameraController.MoveToRoom(Room.Kitchen); });
+            root.Q<VisualElement>("FatigueIcon")
+                .RegisterCallback<ClickEvent>((ClickEvent evt) => { cameraController.MoveToRoom(Room.Bedroom); });
+
+
+            gamingRoomIconBg = root.Q<VisualElement>("MoodIcon");
+            kitchenIconBg = root.Q<VisualElement>("HungerIcon");
+            bedroomIconBg = root.Q<VisualElement>("FatigueIcon");
+
+            OnCurrentRoomChanged();
+        }
+
+        void OnCurrentRoomChanged()
+        {
+            var roomIcons = new[] { gamingRoomIconBg, kitchenIconBg, bedroomIconBg };
+
+            if (roomIcons.Any(x => x == null)) return;
+
+            foreach (VisualElement icon in roomIcons)
+            {
+                icon.style.backgroundImage = new StyleBackground(unSelectedIconSprite);
+            }
+
+            switch (GameState.Instance.CurrentRoom)
+            {
+                case Room.GamingRoom:
+                    gamingRoomIconBg.style.backgroundImage = new StyleBackground(selectedIconSprite);
+                    break;
+                case Room.Kitchen:
+                    kitchenIconBg.style.backgroundImage = new StyleBackground(selectedIconSprite);
+                    break;
+                case Room.Bedroom:
+                    bedroomIconBg.style.backgroundImage = new StyleBackground(selectedIconSprite);
+                    break;
+            }
         }
     }
 }

@@ -1,32 +1,35 @@
 using System;
 using UnityEngine;
 
-public class FoxEyeController : MonoBehaviour
+namespace MainGame
 {
-    public Transform reference;
-    public float factor = 0.25f;
-    public float limit = 0.025f;
-
-    private Vector3 center
+    public class FoxEyeController : MonoBehaviour
     {
-        get => reference.position + distance;
-    }
+        public Transform reference;
+        public float factor = 0.25f;
+        public float limit = 0.025f;
 
-    private Vector3 distance;
+        private Vector3 center
+        {
+            get => reference.position + distance;
+        }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        distance = transform.position - reference.position;
-    }
+        private Vector3 distance;
 
-    // Update is called once per frame
-    void Update()
-    {
-        Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        mousePosition.z = 0.0f;
-        Vector3 dir = (mousePosition - reference.position) * factor;
-        dir = Vector3.ClampMagnitude(dir, limit);
-        transform.position = center + dir;
+        // Start is called once before the first execution of Update after the MonoBehaviour is created
+        void Start()
+        {
+            distance = transform.position - reference.position;
+        }
+
+        // Update is called once per frame
+        void Update()
+        {
+            Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            mousePosition.z = 0.0f;
+            Vector3 dir = (mousePosition - reference.position) * factor;
+            dir = Vector3.ClampMagnitude(dir, limit);
+            transform.position = center + dir;
+        }
     }
 }

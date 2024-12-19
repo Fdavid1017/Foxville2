@@ -7,91 +7,94 @@ using AYellowpaper.SerializedCollections;
 using UnityEngine.Events;
 
 
-public class CameraController : MonoBehaviour
+namespace MainGame
 {
-    [SerializedDictionary("Room type", "Transform")]
-    public SerializedDictionary<Room, Transform> rooms =
-        new SerializedDictionary<Room, Transform>();
-
-    public float speed = 5f;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class CameraController : MonoBehaviour
     {
-        var current = transform.position;
-        current.x = GetRoomXPosition(GameState.Instance.CurrentRoom);
-        transform.position = current;
-    }
+        [SerializedDictionary("Room type", "Transform")]
+        public SerializedDictionary<Room, Transform> rooms =
+            new SerializedDictionary<Room, Transform>();
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.LeftArrow))
+        public float speed = 5f;
+
+        // Start is called once before the first execution of Update after the MonoBehaviour is created
+        void Start()
         {
-            MoveToPreviousRoom();
+            var current = transform.position;
+            current.x = GetRoomXPosition(GameState.Instance.CurrentRoom);
+            transform.position = current;
         }
 
-        if (Input.GetKeyDown(KeyCode.RightArrow))
+        // Update is called once per frame
+        void Update()
         {
-            MoveToNextRoom();
-        }
-    }
+            if (Input.GetKeyDown(KeyCode.LeftArrow))
+            {
+                MoveToPreviousRoom();
+            }
 
-    public void MoveToPreviousRoom()
-    {
-        Room previousRoom = GetPreviousRoom();
-        if (previousRoom != GameState.Instance.CurrentRoom)
+            if (Input.GetKeyDown(KeyCode.RightArrow))
+            {
+                MoveToNextRoom();
+            }
+        }
+
+        public void MoveToPreviousRoom()
         {
-            GameState.Instance.CurrentRoom = previousRoom;
-            MoveToRoom(previousRoom);
+            Room previousRoom = GetPreviousRoom();
+            if (previousRoom != GameState.Instance.CurrentRoom)
+            {
+                GameState.Instance.CurrentRoom = previousRoom;
+                MoveToRoom(previousRoom);
+            }
         }
-    }
 
-    public void MoveToNextRoom()
-    {
-        Room nextRoom = GetNextRoom();
-        if (nextRoom != GameState.Instance.CurrentRoom)
+        public void MoveToNextRoom()
         {
-            MoveToRoom(nextRoom);
+            Room nextRoom = GetNextRoom();
+            if (nextRoom != GameState.Instance.CurrentRoom)
+            {
+                MoveToRoom(nextRoom);
+            }
         }
-    }
 
-    private void MoveToRoom(byte roomIndex)
-    {
-        MoveToRoom((Room)Enum.ToObject(typeof(Room), roomIndex));
-    }
+        private void MoveToRoom(byte roomIndex)
+        {
+            MoveToRoom((Room)Enum.ToObject(typeof(Room), roomIndex));
+        }
 
-    public void MoveToRoom(Room roomType)
-    {
-        GameState.Instance.CurrentRoom = roomType;
-        if (LeanTween.isTweening(gameObject))
-            LeanTween.cancel(gameObject);
+        public void MoveToRoom(Room roomType)
+        {
+            GameState.Instance.CurrentRoom = roomType;
+            if (LeanTween.isTweening(gameObject))
+                LeanTween.cancel(gameObject);
 
-        LeanTween.moveX(gameObject, GetRoomXPosition(roomType), speed).setEase(LeanTweenType.easeOutCubic);
-    }
+            LeanTween.moveX(gameObject, GetRoomXPosition(roomType), speed).setEase(LeanTweenType.easeOutCubic);
+        }
 
-    private float GetRoomXPosition(Room roomType)
-    {
-        return this.rooms[roomType].position.x;
-    }
+        private float GetRoomXPosition(Room roomType)
+        {
+            return this.rooms[roomType].position.x;
+        }
 
-    private Room GetPreviousRoom()
-    {
-        var roomKeys = rooms.Keys.ToList();
-        int currentRoomIndex = roomKeys.IndexOf(GameState.Instance.CurrentRoom);
+        private Room GetPreviousRoom()
+        {
+            var roomKeys = rooms.Keys.ToList();
+            int currentRoomIndex = roomKeys.IndexOf(GameState.Instance.CurrentRoom);
 
-        if (currentRoomIndex == -1) throw new IndexOutOfRangeException();
+            if (currentRoomIndex == -1) throw new IndexOutOfRangeException();
 
-        return currentRoomIndex == 0 ? roomKeys[currentRoomIndex] : roomKeys[currentRoomIndex - 1];
-    }
+            return currentRoomIndex == 0 ? roomKeys[currentRoomIndex] : roomKeys[currentRoomIndex - 1];
+        }
 
-    private Room GetNextRoom()
-    {
-        var roomKeys = rooms.Keys.ToList();
-        int currentRoomIndex = roomKeys.IndexOf(GameState.Instance.CurrentRoom);
+        private Room GetNextRoom()
+        {
+            var roomKeys = rooms.Keys.ToList();
+            int currentRoomIndex = roomKeys.IndexOf(GameState.Instance.CurrentRoom);
 
-        if (currentRoomIndex == -1) throw new IndexOutOfRangeException();
+            if (currentRoomIndex == -1) throw new IndexOutOfRangeException();
 
-        return currentRoomIndex == roomKeys.Count - 1 ? roomKeys[currentRoomIndex] : roomKeys[currentRoomIndex + 1];
+            return currentRoomIndex == roomKeys.Count - 1 ? roomKeys[currentRoomIndex] : roomKeys[currentRoomIndex + 1];
+        }
     }
 }

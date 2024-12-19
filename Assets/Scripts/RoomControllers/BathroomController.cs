@@ -2,67 +2,70 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class BathroomController : MonoBehaviour
+namespace MainGame.RoomControllers
 {
-    public GameObject bathtubFront;
-    public GameObject bathtubShine;
-    public Vector3 bathtubCameraPosition = new Vector3(48.5f, 0.5f, -10f);
-    public float bathtubCameraZoomedSize = 3.7f;
-    public SoapController soapController;
-
-    Camera mainCamera;
-    Vector3 ogCameraPosition;
-    float ogCameraSize;
-    bool inBathtub = false;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class BathroomController : MonoBehaviour
     {
-        mainCamera = Camera.main;
-        ogCameraPosition = mainCamera.transform.position;
-        ogCameraSize = mainCamera.orthographicSize;
-        GameState.Instance.onStateChanged.AddListener(() =>
+        public GameObject bathtubFront;
+        public GameObject bathtubShine;
+        public Vector3 bathtubCameraPosition = new Vector3(48.5f, 0.5f, -10f);
+        public float bathtubCameraZoomedSize = 3.7f;
+        public SoapController soapController;
+
+        Camera mainCamera;
+        Vector3 ogCameraPosition;
+        float ogCameraSize;
+        bool inBathtub = false;
+
+        // Start is called once before the first execution of Update after the MonoBehaviour is created
+        void Start()
         {
-            if (inBathtub)
+            mainCamera = Camera.main;
+            ogCameraPosition = mainCamera.transform.position;
+            ogCameraSize = mainCamera.orthographicSize;
+            GameState.Instance.onStateChanged.AddListener(() =>
+            {
+                if (inBathtub)
+                    OnBathtubClick(false);
+            });
+        }
+
+        void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
                 OnBathtubClick(false);
-        });
-    }
-
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            OnBathtubClick(false);
-        }
-    }
-
-    public void OnBathtubClick(bool isInTube)
-    {
-        inBathtub = isInTube;
-        if (isInTube)
-        {
-            EnterBathtub();
-        }
-        else
-        {
-            LeaveBathtub();
+            }
         }
 
-        bathtubFront.SetActive(isInTube);
-        bathtubShine.SetActive(!isInTube);
-        soapController.enabled = isInTube;
-    }
+        public void OnBathtubClick(bool isInTube)
+        {
+            inBathtub = isInTube;
+            if (isInTube)
+            {
+                EnterBathtub();
+            }
+            else
+            {
+                LeaveBathtub();
+            }
 
-    private void EnterBathtub()
-    {
-        ogCameraPosition = mainCamera.transform.position;
-        mainCamera.transform.position = bathtubCameraPosition;
-        mainCamera.orthographicSize = bathtubCameraZoomedSize;
-    }
+            bathtubFront.SetActive(isInTube);
+            bathtubShine.SetActive(!isInTube);
+            soapController.enabled = isInTube;
+        }
 
-    private void LeaveBathtub()
-    {
-        mainCamera.transform.position = ogCameraPosition;
-        mainCamera.orthographicSize = ogCameraSize;
+        private void EnterBathtub()
+        {
+            ogCameraPosition = mainCamera.transform.position;
+            mainCamera.transform.position = bathtubCameraPosition;
+            mainCamera.orthographicSize = bathtubCameraZoomedSize;
+        }
+
+        private void LeaveBathtub()
+        {
+            mainCamera.transform.position = ogCameraPosition;
+            mainCamera.orthographicSize = ogCameraSize;
+        }
     }
 }

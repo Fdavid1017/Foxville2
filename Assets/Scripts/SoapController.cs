@@ -1,75 +1,78 @@
 using System;
 using UnityEngine;
 
-public class SoapController : MonoBehaviour
+namespace MainGame
 {
-    [Range(0f, 100f)]
-    public float dragSpeed = 5f;
-
-    public GameObject shineEffect;
-
-    private Camera mainCamera;
-    private Vector3 originalPosition;
-    private DateTime? dragStartTime = null;
-    private SpriteRenderer spriteRenderer;
-    private float previousSecond = 0;
-
-
-    private void Awake()
+    public class SoapController : MonoBehaviour
     {
-        mainCamera = Camera.main;
-        spriteRenderer = GetComponent<SpriteRenderer>();
-    }
+        [Range(0f, 100f)]
+        public float dragSpeed = 5f;
 
-    private void Start()
-    {
-        originalPosition = transform.position;
-    }
+        public GameObject shineEffect;
 
-    public void OnMouseUp()
-    {
-        transform.position = originalPosition;
-        dragStartTime = null;
+        private Camera mainCamera;
+        private Vector3 originalPosition;
+        private DateTime? dragStartTime = null;
+        private SpriteRenderer spriteRenderer;
+        private float previousSecond = 0;
 
-        if (spriteRenderer != null)
-            spriteRenderer.sortingLayerName = "Background";
 
-        shineEffect.SetActive(true);
-    }
-
-    public void OnMouseDown()
-    {
-        dragStartTime = DateTime.UtcNow;
-        previousSecond = 0;
-
-        if (spriteRenderer != null)
-            spriteRenderer.sortingLayerName = "Foreground";
-
-        shineEffect.SetActive(false);
-    }
-
-    public void OnMouseDrag()
-    {
-        transform.position =
-            Vector3.MoveTowards(transform.position, GetMousePosition(), dragSpeed * Time.deltaTime);
-
-        if (dragStartTime != null)
+        private void Awake()
         {
-            TimeSpan ts = (TimeSpan)(DateTime.UtcNow - dragStartTime);
-            int elapsedSeconds = ts.Seconds;
-            if (elapsedSeconds != previousSecond)
+            mainCamera = Camera.main;
+            spriteRenderer = GetComponent<SpriteRenderer>();
+        }
+
+        private void Start()
+        {
+            originalPosition = transform.position;
+        }
+
+        public void OnMouseUp()
+        {
+            transform.position = originalPosition;
+            dragStartTime = null;
+
+            if (spriteRenderer != null)
+                spriteRenderer.sortingLayerName = "Background";
+
+            shineEffect.SetActive(true);
+        }
+
+        public void OnMouseDown()
+        {
+            dragStartTime = DateTime.UtcNow;
+            previousSecond = 0;
+
+            if (spriteRenderer != null)
+                spriteRenderer.sortingLayerName = "Foreground";
+
+            shineEffect.SetActive(false);
+        }
+
+        public void OnMouseDrag()
+        {
+            transform.position =
+                Vector3.MoveTowards(transform.position, GetMousePosition(), dragSpeed * Time.deltaTime);
+
+            if (dragStartTime != null)
             {
-                previousSecond = elapsedSeconds;
-                PetController.Instance.PetStats.Cleanliness =
-                    Mathf.Clamp(PetController.Instance.PetStats.Cleanliness + (elapsedSeconds * 1.5f), 0f, 100f);
+                TimeSpan ts = (TimeSpan)(DateTime.UtcNow - dragStartTime);
+                int elapsedSeconds = ts.Seconds;
+                if (elapsedSeconds != previousSecond)
+                {
+                    previousSecond = elapsedSeconds;
+                    PetController.Instance.PetStats.Cleanliness =
+                        Mathf.Clamp(PetController.Instance.PetStats.Cleanliness + (elapsedSeconds * 1.5f), 0f, 100f);
+                }
             }
         }
-    }
 
-    private Vector3 GetMousePosition()
-    {
-        var mousePosition = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-        mousePosition.z = -6;
-        return mousePosition;
+        private Vector3 GetMousePosition()
+        {
+            var mousePosition = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+            mousePosition.z = -6;
+            return mousePosition;
+        }
     }
 }

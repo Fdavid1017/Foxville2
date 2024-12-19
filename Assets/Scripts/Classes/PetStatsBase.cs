@@ -2,128 +2,131 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class PetStatsBase
+namespace MainGame
 {
-    public UnityEvent<PetStatsBase> onStatChanged = new UnityEvent<PetStatsBase>();
-
-    [SerializeField]
-    [Range(0, 100)]
-    protected float _hunger = 100;
-
-    public float Hunger
+    public class PetStatsBase
     {
-        get => this._hunger;
-        set
+        public UnityEvent<PetStatsBase> onStatChanged = new UnityEvent<PetStatsBase>();
+
+        [SerializeField]
+        [Range(0, 100)]
+        protected float _hunger = 100;
+
+        public float Hunger
         {
-            this._hunger = Mathf.Clamp(value, 0, 100);
-            onStatChanged?.Invoke(this);
+            get => this._hunger;
+            set
+            {
+                this._hunger = Mathf.Clamp(value, 0, 100);
+                onStatChanged?.Invoke(this);
+            }
         }
-    }
 
-    [SerializeField]
-    [Range(0, 100)]
-    protected float _mood = 100;
+        [SerializeField]
+        [Range(0, 100)]
+        protected float _mood = 100;
 
-    public float Mood
-    {
-        get => this._mood;
-        set
+        public float Mood
         {
-            this._mood = Mathf.Clamp(value, 0, 100);
-            onStatChanged?.Invoke(this);
+            get => this._mood;
+            set
+            {
+                this._mood = Mathf.Clamp(value, 0, 100);
+                onStatChanged?.Invoke(this);
+            }
         }
-    }
 
-    [SerializeField]
-    [Range(0, 100)]
-    protected float _fatigue = 100;
+        [SerializeField]
+        [Range(0, 100)]
+        protected float _fatigue = 100;
 
-    public float Fatigue
-    {
-        get => this._fatigue;
-        set
+        public float Fatigue
         {
-            this._fatigue = Mathf.Clamp(value, 0, 100);
-            onStatChanged?.Invoke(this);
+            get => this._fatigue;
+            set
+            {
+                this._fatigue = Mathf.Clamp(value, 0, 100);
+                onStatChanged?.Invoke(this);
+            }
         }
-    }
 
-    [SerializeField]
-    [Range(0, 100)]
-    protected float _cleanliness = 100;
+        [SerializeField]
+        [Range(0, 100)]
+        protected float _cleanliness = 100;
 
-    public float Cleanliness
-    {
-        get => this._cleanliness;
-        set
+        public float Cleanliness
         {
-            this._cleanliness = Mathf.Clamp(value, 0, 100);
-            onStatChanged?.Invoke(this);
+            get => this._cleanliness;
+            set
+            {
+                this._cleanliness = Mathf.Clamp(value, 0, 100);
+                onStatChanged?.Invoke(this);
+            }
         }
-    }
 
-    [SerializeField]
-    protected int _money = 1000;
+        [SerializeField]
+        protected int _money = 1000;
 
-    [SerializeField]
-    [HideInInspector]
-    protected string _formatedMoney = "1000";
+        [SerializeField]
+        [HideInInspector]
+        protected string _formatedMoney = "1000";
 
-    public int Money
-    {
-        get => this._money;
-        set
+        public int Money
         {
-            this._money = value;
-            this.SetFormatedMoney();
-            onStatChanged?.Invoke(this);
+            get => this._money;
+            set
+            {
+                this._money = value;
+                this.SetFormatedMoney();
+                onStatChanged?.Invoke(this);
+            }
         }
-    }
 
-    protected void SetFormatedMoney()
-    {
-        _formatedMoney = this.Money.ToPrintFormat();
-    }
+        protected void SetFormatedMoney()
+        {
+            _formatedMoney = this.Money.ToPrintFormat();
+        }
 
-    [SerializeField]
-    protected bool _isSick = false;
+        [SerializeField]
+        protected bool _isSick = false;
 
-    public bool IsSick
-    {
-        get => this._isSick;
-        set { this._isSick = value; }
-    }
+        public bool IsSick
+        {
+            get => this._isSick;
+            set { this._isSick = value; }
+        }
 
-    [SerializeField]
-    protected bool _isSleeping = false;
+        [SerializeField]
+        protected bool _isSleeping = false;
 
-    public bool IsSleeping
-    {
-        get => this._isSleeping;
-        set { this._isSleeping = value; }
-    }
+        public bool IsSleeping
+        {
+            get => this._isSleeping;
+            set { this._isSleeping = value; }
+        }
 
-    public static explicit operator PetStatsSaveWrapper(PetStatsBase petStatsBase) => new PetStatsSaveWrapper()
-    {
-        _mood = petStatsBase.Mood,
-        _hunger = petStatsBase.Hunger,
-        _fatigue = petStatsBase.Fatigue,
-        _cleanliness = petStatsBase.Cleanliness,
-        _money = petStatsBase.Money,
-        _isSick = petStatsBase.IsSick,
-        _isSleeping = petStatsBase.IsSleeping
-    };
+        public static explicit operator PetStatsSaveWrapper(PetStatsBase petStatsBase) => new PetStatsSaveWrapper()
+        {
+            _mood = petStatsBase.Mood,
+            _hunger = petStatsBase.Hunger,
+            _fatigue = petStatsBase.Fatigue,
+            _cleanliness = petStatsBase.Cleanliness,
+            _money = petStatsBase.Money,
+            _isSick = petStatsBase.IsSick,
+            _isSleeping = petStatsBase.IsSleeping
+        };
 
 
-    [Serializable]
-    public class PetStatsSaveWrapper : SaveableItem
-    {
-        public float _mood;
-        public float _hunger;
-        public float _fatigue;
-        public float _cleanliness;
-        public int _money;
-        public bool _isSick;
-        public bool _isSleeping;
+        [Serializable]
+        public class PetStatsSaveWrapper : SaveableItem
+        {
+            public float _mood;
+            public float _hunger;
+            public float _fatigue;
+            public float _cleanliness;
+            public int _money;
+            public bool _isSick;
+            public bool _isSleeping;
+        }
     }
 }

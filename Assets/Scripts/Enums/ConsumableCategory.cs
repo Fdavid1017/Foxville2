@@ -1,11 +1,14 @@
-public enum ConsumableCategory
+namespace MainGame
 {
-    Vegetable,
-    Candy,
-    Snack,
-    FastFood,
-    Fruit,
-    Dessert,
-    Drink,
-    Other
+    public enum ConsumableCategory
+    {
+        Vegetable,
+        Candy,
+        Snack,
+        FastFood,
+        Fruit,
+        Dessert,
+        Drink,
+        Other
+    }
 }

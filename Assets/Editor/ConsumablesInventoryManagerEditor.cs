@@ -1,18 +1,21 @@
 using UnityEditor;
 using UnityEngine;
 
-[CustomEditor(typeof(ConsumablesInventoryManager))]
-public class ConsumablesInventoryManagerEditor : Editor
+namespace MainGame
 {
-    public override void OnInspectorGUI()
+    [CustomEditor(typeof(ConsumablesInventoryManager))]
+    public class ConsumablesInventoryManagerEditor : Editor
     {
-        DrawDefaultInspector();
-
-        // ConsumablesInventoryManager petController = (ConsumablesInventoryManager)target;
-
-        if (GUILayout.Button("Show in explorer"))
+        public override void OnInspectorGUI()
         {
-            OpenInExpolorer.OpenInFileBrowser(ConsumablesInventoryManager.SavePath());
+            DrawDefaultInspector();
+
+            // ConsumablesInventoryManager petController = (ConsumablesInventoryManager)target;
+
+            if (GUILayout.Button("Show in explorer"))
+            {
+                OpenInExpolorer.OpenInFileBrowser(ConsumablesInventoryManager.SavePath());
+            }
         }
     }
 }

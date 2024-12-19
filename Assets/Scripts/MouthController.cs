@@ -1,16 +1,19 @@
 using UnityEngine;
 
-public class MouthController : SingletonBehaviour<MouthController>
+namespace MainGame
 {
-    public bool IsMouseOver { get; private set; } = false;
-
-    private void OnMouseEnter()
+    public class MouthController : SingletonBehaviour<MouthController>
     {
-        IsMouseOver = true;
-    }
+        public bool IsMouseOver { get; private set; } = false;
 
-    private void OnMouseExit()
-    {
-        IsMouseOver = false;
+        private void OnMouseEnter()
+        {
+            IsMouseOver = true;
+        }
+
+        private void OnMouseExit()
+        {
+            IsMouseOver = false;
+        }
     }
 }
