@@ -1,7 +1,10 @@
-public enum Room
+namespace MainGame
 {
-    GamingRoom = 0,
-    Kitchen = 1,
-    Bathroom = 2,
-    Bedroom = 3
+    public enum Room
+    {
+        GamingRoom = 0,
+        Kitchen = 1,
+        Bathroom = 2,
+        Bedroom = 3
+    }
 }

@@ -1,11 +1,6 @@
 using System;
-using System.Globalization;
-using System.IO;
-using Newtonsoft.Json;
-using Unity.Properties;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.UIElements;
+using Configs;
 
 [Serializable]
 public class PetStats : PetStatsBase

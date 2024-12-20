@@ -3,6 +3,7 @@ using System.Collections;
 using System.IO;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using Configs;
 
 public class PetController : SingletonBehaviour<PetController>
 {
@@ -17,7 +18,7 @@ public class PetController : SingletonBehaviour<PetController>
     SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>> statsSaveController;
     SaveController<StatsConfig> statsConfigController;
 
-    private void Awake()
+    new void Awake()
     {
         base.Awake();
         statsConfigController = new SaveController<StatsConfig>(StatsConfig.ConfigLocation, false);
@@ -31,7 +32,7 @@ public class PetController : SingletonBehaviour<PetController>
         if (statsLoaded)
         {
             PetStats = new PetStats(saveData, statsConfig);
-            
+
 #if DEBUG
             SaveTime = saveData.SaveTime;
             LoadTime = saveData.LoadTime;

@@ -1,79 +1,79 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using AYellowpaper.SerializedCollections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class ConsumablesInventoryManager : SingletonBehaviour<ConsumablesInventoryManager>
+namespace MainGame
 {
-    public static string SavePath() => $"{Application.persistentDataPath}/ConsumablesInventory.json";
-
-    [SerializedDictionary("ItemID", "Items Count")]
-    [SerializeField]
-    private SerializedDictionary<string, int> consumablesInventory =
-        new SerializedDictionary<string, int>();
-
-    SaveController<Dictionary<string, int>> SaveController;
-    InventoryItemManager<ConsumableItem> itemManager;
-
-    public SerializedDictionary<string, int> ConsumablesInventory => consumablesInventory;
-    public UnityEvent<string> onItemAdded = new UnityEvent<string>();
-    public UnityEvent<string> onItemRemoved = new UnityEvent<string>();
-    public UnityEvent<string> onItemModified = new UnityEvent<string>();
-
-
-    void Awake()
+    public class ConsumablesInventoryManager : SingletonBehaviour<ConsumablesInventoryManager>
     {
-        base.Awake();
-        itemManager = new InventoryItemManager<ConsumableItem>(ConsumableItem.ConsumableItemJsonPath);
-        SaveController = new SaveController<Dictionary<string, int>>(SavePath());
+        public static string SavePath() => $"{Application.persistentDataPath}/ConsumablesInventory.json";
 
-        bool loaded = SaveController.Load(out Dictionary<string, int> consumables);
-        if (loaded)
+        [SerializedDictionary("ItemID", "Items Count")]
+        [SerializeField]
+        private SerializedDictionary<string, int> consumablesInventory =
+            new SerializedDictionary<string, int>();
+
+        SaveController<Dictionary<string, int>> SaveController;
+        InventoryItemManager<ConsumableItem> itemManager;
+
+        public SerializedDictionary<string, int> ConsumablesInventory => consumablesInventory;
+        public UnityEvent<string> onItemAdded = new UnityEvent<string>();
+        public UnityEvent<string> onItemRemoved = new UnityEvent<string>();
+        public UnityEvent<string> onItemModified = new UnityEvent<string>();
+
+
+        new void Awake()
         {
-            consumablesInventory = new SerializedDictionary<string, int>(consumables);
+            base.Awake();
+            itemManager = new InventoryItemManager<ConsumableItem>(ConsumableItem.ConsumableItemJsonPath);
+            SaveController = new SaveController<Dictionary<string, int>>(SavePath());
+
+            bool loaded = SaveController.Load(out Dictionary<string, int> consumables);
+            if (loaded)
+            {
+                consumablesInventory = new SerializedDictionary<string, int>(consumables);
+            }
+
+            onItemAdded.AddListener(Save);
+            onItemRemoved.AddListener(Save);
+            onItemModified.AddListener(Save);
         }
 
-        onItemAdded.AddListener(Save);
-        onItemRemoved.AddListener(Save);
-        onItemModified.AddListener(Save);
-    }
+        public int GetItemCount(string itemID) => consumablesInventory[itemID];
 
-    public int GetItemCount(string itemID) => consumablesInventory[itemID];
+        public ConsumableItem GetItem(string itemID) => itemManager.GetItem(itemID);
 
-    public ConsumableItem GetItem(string itemID) => itemManager.GetItem(itemID);
-
-    public int AddItem(string itemId, int itemCount = 1)
-    {
-        if (consumablesInventory.ContainsKey(itemId))
+        public int AddItem(string itemId, int itemCount = 1)
         {
-            consumablesInventory[itemId] += itemCount;
-
-            if (consumablesInventory[itemId] < 1)
+            if (consumablesInventory.ContainsKey(itemId))
             {
-                consumablesInventory.Remove(itemId);
-                onItemRemoved.Invoke(itemId);
-                return 0;
+                consumablesInventory[itemId] += itemCount;
+
+                if (consumablesInventory[itemId] < 1)
+                {
+                    consumablesInventory.Remove(itemId);
+                    onItemRemoved.Invoke(itemId);
+                    return 0;
+                }
+                else
+                {
+                    onItemModified.Invoke(itemId);
+                }
             }
             else
             {
-                onItemModified.Invoke(itemId);
+                if (itemCount < 0)
+                    throw new System.ArgumentException($"{nameof(itemCount)} cannot be negative");
+
+                consumablesInventory.Add(itemId, itemCount);
+                onItemAdded.Invoke(itemId);
             }
-        }
-        else
-        {
-            if (itemCount < 0)
-                throw new System.ArgumentException($"{nameof(itemCount)} cannot be negative");
 
-            consumablesInventory.Add(itemId, itemCount);
-            onItemAdded.Invoke(itemId);
+            return consumablesInventory[itemId];
         }
 
-        return consumablesInventory[itemId];
+
+        private void Save(string _) => SaveController.Save(consumablesInventory);
     }
-
-
-    private void Save(string _) => SaveController.Save(consumablesInventory);
 }
