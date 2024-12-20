@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace MainGame
 {
     public class MouthController : SingletonBehaviour<MouthController>
