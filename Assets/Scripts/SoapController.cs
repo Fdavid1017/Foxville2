@@ -59,7 +59,7 @@ namespace MainGame
             {
                 TimeSpan ts = (TimeSpan)(DateTime.UtcNow - dragStartTime);
                 int elapsedSeconds = ts.Seconds;
-                if (elapsedSeconds != previousSecond)
+                if (!Mathf.Approximately(elapsedSeconds, previousSecond))
                 {
                     previousSecond = elapsedSeconds;
                     PetController.Instance.PetStats.Cleanliness =
