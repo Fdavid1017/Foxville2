@@ -23,7 +23,7 @@ namespace MainGame
         public UnityEvent<string> onItemModified = new UnityEvent<string>();
 
 
-        void Awake()
+        new void Awake()
         {
             base.Awake();
             itemManager = new InventoryItemManager<ConsumableItem>(ConsumableItem.ConsumableItemJsonPath);

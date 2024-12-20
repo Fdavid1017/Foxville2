@@ -18,7 +18,7 @@ public class PetController : SingletonBehaviour<PetController>
     SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>> statsSaveController;
     SaveController<StatsConfig> statsConfigController;
 
-    private void Awake()
+    new void Awake()
     {
         base.Awake();
         statsConfigController = new SaveController<StatsConfig>(StatsConfig.ConfigLocation, false);
