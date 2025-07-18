@@ -1,0 +1,14 @@
+.board-panel {
+    width: 28.5%;
+    height: 28.5%;
+    max-width: none;
+    max-height: none;
+    margin: 2% 3px 2px 2%;
+    background-color: rgba(0, 0, 0, 0);
+    transition-duration: 0.15s;
+    transition-timing-function: ease-out;
+}
+
+.board-panel:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+}
