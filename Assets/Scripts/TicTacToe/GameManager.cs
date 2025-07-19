@@ -5,14 +5,9 @@ using UnityEngine.Events;
 
 namespace TicTacToe
 {
-    public class GameManager : SingletonBehaviour<GameManager>
+    public class GameManager : MonoBehaviour
     {
-        private CellValue[,] board = new CellValue[3, 3]
-        {
-            { CellValue.Empty, CellValue.Empty, CellValue.Empty },
-            { CellValue.Empty, CellValue.Empty, CellValue.Empty },
-            { CellValue.Empty, CellValue.Empty, CellValue.Empty }
-        };
+        BoardController boardController = new();
 
         private CellValue currentPlayer = CellValue.X;
 
@@ -30,11 +25,11 @@ namespace TicTacToe
                 return;
             }
 
-            board[x, y] = currentPlayer;
+            boardController.Board[x, y] = currentPlayer;
             onCellChange?.Invoke((x, y, currentPlayer));
             currentPlayer = currentPlayer == CellValue.X ? CellValue.O : CellValue.X;
 
-            var result = CheckWin();
+            var result = boardController.CheckWin();
 
             if (result.GameFinished)
             {
@@ -42,37 +37,6 @@ namespace TicTacToe
                 currentPlayer = CellValue.Empty;
                 onGameEnded?.Invoke(result.Position);
             }
-        }
-
-        internal GameState CheckWin()
-        {
-            // Check rows, columns, and diagonals for a win
-            for (int i = 0; i < 3; i++)
-            {
-                if (board[i, 0] == board[i, 1] && board[i, 1] == board[i, 2] && board[i, 0] != CellValue.Empty)
-                {
-                    return new(true, board[i, 0], (WinLinePosition)i);
-                }
-
-                if (board[0, i] == board[1, i] && board[1, i] == board[2, i] && board[0, i] != CellValue.Empty)
-                {
-                    return new(true, board[0, i], (WinLinePosition)(i + 3));
-                }
-            }
-
-            if (board[0, 0] == board[1, 1] && board[1, 1] == board[2, 2] && board[0, 0] != CellValue.Empty)
-            {
-                return new(true, board[0, 0], WinLinePosition.DiagonalTLBR);
-            }
-
-            if (board[0, 2] == board[1, 1] && board[1, 1] == board[2, 0] && board[0, 2] != CellValue.Empty)
-            {
-                return new(true, board[0, 2], WinLinePosition.DiagonalBLTR);
-            }
-
-            // Check if has empty cells
-            bool hasEmptyCells = board.Cast<CellValue>().Any(x => x == CellValue.Empty);
-            return new(!hasEmptyCells, CellValue.Empty, null);
         }
     }
 }

@@ -34,7 +34,7 @@ namespace TicTacToe
 
         private int Minimax(CellValue[,] board, bool isMaximizing, CellValue ai, CellValue enemy)
         {
-            CellValue winner = GetWinner(board);
+            CellValue winner = new BoardController(board).CheckWin().Winner;
             if (winner == ai) return 10;
             if (winner == enemy) return -10;
             if (IsBoardFull(board)) return 0;
@@ -79,7 +79,7 @@ namespace TicTacToe
             }
         }
 
-        private CellValue GetWinner(CellValue[,] board)
+        private CellValue GetWinner_(CellValue[,] board)
         {
             // Sorok és oszlopok
             for (int i = 0; i < 3; i++)
