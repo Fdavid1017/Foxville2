@@ -75,7 +75,7 @@ namespace TicTacToe
 
             // Check if has empty cells
             bool hasEmptyCells = board.Cast<CellState>().Any(x => x == CellState.Empty);
-            return (hasEmptyCells, false, null, CellState.Empty);
+            return (!hasEmptyCells, false, null, CellState.Empty);
         }
     }
 }
