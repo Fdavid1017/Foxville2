@@ -9,6 +9,40 @@
     transition-timing-function: ease-out;
 }
 
-.board-panel:hover {
+.board-panel:disabled {
+    opacity: 1;
+}
+
+.board-panel:hover:enabled {
     background-color: rgba(0, 0, 0, 0.5);
+}
+
+.board-bg {
+    position: absolute;
+    width: 45%;
+    height: 75%;
+}
+
+.win-line {
+    flex-grow: 1;
+    position: absolute;
+    background-image: url("project://database/Assets/Graphics/TicTacToe/horizontal.png?fileID=-1657521366555931655&guid=c4cda39ca32554619b0abe11660534ed&type=3#horizontal_0");
+    width: 85%;
+    height: 25px;
+}
+
+.rotate-90 {
+    rotate: 90deg;
+}
+
+.win-line-diagonal {
+    flex-grow: 1;
+    background-image: url("project://database/Assets/Graphics/TicTacToe/vertical.png?fileID=-8374503666061755580&guid=f660c8fdcb58a45f697bd11517482aca&type=3#vertical_0");
+    width: 90%;
+    height: 90%;
+    max-height: 90%;
+    max-width: 90%;
+    position: absolute;
+    top: 5%;
+    left: 5%;
 }
