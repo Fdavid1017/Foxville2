@@ -51,28 +51,28 @@ namespace TicTacToe
             {
                 if (board[i, 0] == board[i, 1] && board[i, 1] == board[i, 2] && board[i, 0] != CellValue.Empty)
                 {
-                    return new(true, true, board[i, 0], (WinLinePosition)i);
+                    return new(true, board[i, 0], (WinLinePosition)i);
                 }
 
                 if (board[0, i] == board[1, i] && board[1, i] == board[2, i] && board[0, i] != CellValue.Empty)
                 {
-                    return new(true, true, board[0, i], (WinLinePosition)(i + 3));
+                    return new(true, board[0, i], (WinLinePosition)(i + 3));
                 }
             }
 
             if (board[0, 0] == board[1, 1] && board[1, 1] == board[2, 2] && board[0, 0] != CellValue.Empty)
             {
-                return new(true, true, board[0, 0], WinLinePosition.DiagonalTLBR);
+                return new(true, board[0, 0], WinLinePosition.DiagonalTLBR);
             }
 
             if (board[0, 2] == board[1, 1] && board[1, 1] == board[2, 0] && board[0, 2] != CellValue.Empty)
             {
-                return new(true, true, board[0, 2], WinLinePosition.DiagonalBLTR);
+                return new(true, board[0, 2], WinLinePosition.DiagonalBLTR);
             }
 
             // Check if has empty cells
             bool hasEmptyCells = board.Cast<CellValue>().Any(x => x == CellValue.Empty);
-            return new(!hasEmptyCells, false, CellValue.Empty, null);
+            return new(!hasEmptyCells, CellValue.Empty, null);
         }
     }
 }

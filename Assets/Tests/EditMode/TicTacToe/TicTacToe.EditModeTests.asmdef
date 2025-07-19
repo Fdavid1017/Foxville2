@@ -2,7 +2,8 @@
     "name": "TicTacToe.EditModeTests",
     "rootNamespace": "",
     "references": [
-       "TicTacToe"
+        "TicTacToe",
+        "Base"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

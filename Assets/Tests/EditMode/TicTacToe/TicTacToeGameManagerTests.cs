@@ -29,8 +29,8 @@ namespace Tests.EditMode
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
-            Assert.IsTrue(result.gameFinished);
-            Assert.IsFalse(result.hasWinner);
+            Assert.IsTrue(result.GameFinished);
+            Assert.AreEqual(CellValue.Empty, result.Winner);
             Object.DestroyImmediate(go);
         }
 
@@ -46,9 +46,8 @@ namespace Tests.EditMode
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
-            Assert.IsFalse(result.gameFinished);
-            Assert.IsFalse(result.hasWinner);
-            Assert.AreEqual(CellValue.Empty, result.winner);
+            Assert.IsFalse(result.GameFinished);
+            Assert.AreEqual(CellValue.Empty, result.Winner);
             Object.DestroyImmediate(go);
         }
 
@@ -66,10 +65,9 @@ namespace Tests.EditMode
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
-            Assert.IsTrue(result.gameFinished);
-            Assert.IsTrue(result.hasWinner);
-            Assert.AreEqual(WinLinePosition.Horizontal1, result.position);
-            Assert.AreEqual(CellValue.X, result.winner);
+            Assert.IsTrue(result.GameFinished);
+            Assert.AreEqual(WinLinePosition.Horizontal1, result.Position);
+            Assert.AreEqual(CellValue.X, result.Winner);
             Object.DestroyImmediate(go);
         }
 
@@ -85,10 +83,9 @@ namespace Tests.EditMode
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
-            Assert.IsTrue(result.gameFinished);
-            Assert.IsTrue(result.hasWinner);
-            Assert.AreEqual(WinLinePosition.Horizontal2, result.position);
-            Assert.AreEqual(CellValue.X, result.winner);
+            Assert.IsTrue(result.GameFinished);
+            Assert.AreEqual(WinLinePosition.Horizontal2, result.Position);
+            Assert.AreEqual(CellValue.X, result.Winner);
             Object.DestroyImmediate(go);
         }
 
@@ -104,10 +101,9 @@ namespace Tests.EditMode
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
-            Assert.IsTrue(result.gameFinished);
-            Assert.IsTrue(result.hasWinner);
-            Assert.AreEqual(WinLinePosition.Horizontal3, result.position);
-            Assert.AreEqual(CellValue.X, result.winner);
+            Assert.IsTrue(result.GameFinished);
+            Assert.AreEqual(WinLinePosition.Horizontal3, result.Position);
+            Assert.AreEqual(CellValue.X, result.Winner);
             Object.DestroyImmediate(go);
         }
 
@@ -127,10 +123,9 @@ namespace Tests.EditMode
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
-            Assert.IsTrue(result.gameFinished);
-            Assert.IsTrue(result.hasWinner);
-            Assert.AreEqual(WinLinePosition.Vertical1, result.position);
-            Assert.AreEqual(CellValue.O, result.winner);
+            Assert.IsTrue(result.GameFinished);
+            Assert.AreEqual(WinLinePosition.Vertical1, result.Position);
+            Assert.AreEqual(CellValue.O, result.Winner);
             Object.DestroyImmediate(go);
         }
 
@@ -146,10 +141,9 @@ namespace Tests.EditMode
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
-            Assert.IsTrue(result.gameFinished);
-            Assert.IsTrue(result.hasWinner);
-            Assert.AreEqual(WinLinePosition.Vertical2, result.position);
-            Assert.AreEqual(CellValue.O, result.winner);
+            Assert.IsTrue(result.GameFinished);
+            Assert.AreEqual(WinLinePosition.Vertical2, result.Position);
+            Assert.AreEqual(CellValue.O, result.Winner);
             Object.DestroyImmediate(go);
         }
 
@@ -165,10 +159,9 @@ namespace Tests.EditMode
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
-            Assert.IsTrue(result.gameFinished);
-            Assert.IsTrue(result.hasWinner);
-            Assert.AreEqual(WinLinePosition.Vertical3, result.position);
-            Assert.AreEqual(CellValue.O, result.winner);
+            Assert.IsTrue(result.GameFinished);
+            Assert.AreEqual(WinLinePosition.Vertical3, result.Position);
+            Assert.AreEqual(CellValue.O, result.Winner);
             Object.DestroyImmediate(go);
         }
 
@@ -188,10 +181,9 @@ namespace Tests.EditMode
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
-            Assert.IsTrue(result.gameFinished);
-            Assert.IsTrue(result.hasWinner);
-            Assert.AreEqual(WinLinePosition.DiagonalTLBR, result.position);
-            Assert.AreEqual(CellValue.X, result.winner);
+            Assert.IsTrue(result.GameFinished);
+            Assert.AreEqual(WinLinePosition.DiagonalTLBR, result.Position);
+            Assert.AreEqual(CellValue.X, result.Winner);
             Object.DestroyImmediate(go);
         }
 
@@ -207,10 +199,9 @@ namespace Tests.EditMode
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
-            Assert.IsTrue(result.gameFinished);
-            Assert.IsTrue(result.hasWinner);
-            Assert.AreEqual(WinLinePosition.DiagonalBLTR, result.position);
-            Assert.AreEqual(CellValue.O, result.winner);
+            Assert.IsTrue(result.GameFinished);
+            Assert.AreEqual(WinLinePosition.DiagonalBLTR, result.Position);
+            Assert.AreEqual(CellValue.O, result.Winner);
             Object.DestroyImmediate(go);
         }
 

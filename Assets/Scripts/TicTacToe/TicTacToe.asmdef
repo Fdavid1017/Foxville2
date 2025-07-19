@@ -1,7 +1,9 @@
 {
     "name": "TicTacToe",
     "rootNamespace": "TicTacToe",
-    "references": [],
+    "references": [
+        "GUID:ac67a6afb6bd542889d41fccdcdaa8c9"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
