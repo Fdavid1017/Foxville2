@@ -9,9 +9,12 @@ namespace TicTacToe
     {
         public abstract Vector2 GetNextMove(CellValue[,] board, CellValue ai, CellValue enemy);
 
+        protected bool IsBoardFull(CellValue[,] board) =>
+            board.Cast<CellValue>().All(x => x != CellValue.Empty);
+
         protected void ValidateBoard(CellValue[,] board)
         {
-            if (board.Cast<CellValue>().All(x => x != CellValue.Empty))
+            if (IsBoardFull(board))
                 throw new Exception("Board is full, cannot make a move.");
         }
 
