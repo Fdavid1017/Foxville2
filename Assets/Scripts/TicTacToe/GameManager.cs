@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -18,12 +19,29 @@ namespace TicTacToe
         public UnityEvent<(int x, int y, CellState state)> onCellChange =
             new UnityEvent<(int x, int y, CellState state)>();
 
+        [HideInInspector]
+        public UnityEvent<WinLinePosition> onWin = new UnityEvent<WinLinePosition>();
+
         public void MakeMove(int x, int y)
         {
+            if (currentPlayer == CellState.Empty)
+            {
+                Debug.LogError("Game is over, cannot make a move.");
+                return;
+            }
+
             board[x, y] = currentPlayer;
             onCellChange?.Invoke((x, y, currentPlayer));
             currentPlayer = currentPlayer == CellState.X ? CellState.O : CellState.X;
-            Debug.Log(CheckWin());
+
+            var result = CheckWin();
+
+            if (result.hasWinner)
+            {
+                Debug.Log(result);
+                currentPlayer = CellState.Empty;
+                onWin?.Invoke(result.position ?? throw new ArgumentNullException(nameof(result.position)));
+            }
         }
 
         private (bool hasWinner, WinLinePosition? position, CellState winner) CheckWin()
@@ -33,12 +51,12 @@ namespace TicTacToe
             {
                 if (board[i, 0] == board[i, 1] && board[i, 1] == board[i, 2] && board[i, 0] != CellState.Empty)
                 {
-                    return (true, (WinLinePosition)(i + 3), board[i, 0]);
+                    return (true, (WinLinePosition)i, board[i, 0]);
                 }
 
                 if (board[0, i] == board[1, i] && board[1, i] == board[2, i] && board[0, i] != CellState.Empty)
                 {
-                    return (true, (WinLinePosition)(i + 6), board[0, i]);
+                    return (true, (WinLinePosition)(i + 3), board[0, i]);
                 }
             }
 

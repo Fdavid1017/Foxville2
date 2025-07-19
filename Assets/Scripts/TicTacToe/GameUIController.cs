@@ -13,14 +13,15 @@ namespace TicTacToe
         public Sprite oSprite;
 
         private VisualElement[,] boardCells = new VisualElement[3, 3];
-        
+
         private Dictionary<WinLinePosition, VisualElement> winLines = new Dictionary<WinLinePosition, VisualElement>();
 
         void Start()
         {
             var root = gameObject.GetComponent<UIDocument>().rootVisualElement;
 
-            // Board cells initialize
+            #region Board cells initialize
+
             var board = root.Q<VisualElement>("Main").Q<VisualElement>("BoardBg");
             var visualElements = board.Children();
             var panels = visualElements as VisualElement[] ?? visualElements.ToArray();
@@ -34,8 +35,11 @@ namespace TicTacToe
             }
 
             gameManager.onCellChange.AddListener(OnCellChange);
-            
-            // Win lines initialize
+
+            #endregion
+
+            #region Win lines initialize
+
             var winLinesContainer = root.Q<VisualElement>("WinLinesContainer");
             winLines.Add(WinLinePosition.Horizontal1, winLinesContainer.Q<VisualElement>("Horizontal1"));
             winLines.Add(WinLinePosition.Horizontal2, winLinesContainer.Q<VisualElement>("Horizontal2"));
@@ -45,12 +49,21 @@ namespace TicTacToe
             winLines.Add(WinLinePosition.Vertical3, winLinesContainer.Q<VisualElement>("Vertical3"));
             winLines.Add(WinLinePosition.DiagonalTLBR, winLinesContainer.Q<VisualElement>("DiagonalTL_BR"));
             winLines.Add(WinLinePosition.DiagonalBLTR, winLinesContainer.Q<VisualElement>("DiagonalBL_TR"));
-            
+
             // Hide all win lines initially
             foreach (VisualElement line in winLines.Values)
             {
                 line.style.display = DisplayStyle.None;
             }
+
+            #endregion
+
+            gameManager.onWin.AddListener(OnWin);
+        }
+
+        void OnWin(WinLinePosition position)
+        {
+            winLines[position].style.display = DisplayStyle.Flex;
         }
 
         void OnCellChange((int x, int y, CellState state) arg0)
