@@ -21,11 +21,11 @@ namespace Tests.EditMode
         public void NoWinnerTest()
         {
             var go = GenerateTestObject(out var manager, out var boardField);
-            var boardValues = new CellState[3, 3]
+            var boardValues = new CellValue[3, 3]
             {
-                { CellState.X, CellState.O, CellState.X },
-                { CellState.O, CellState.X, CellState.O },
-                { CellState.O, CellState.X, CellState.O }
+                { CellValue.X, CellValue.O, CellValue.X },
+                { CellValue.O, CellValue.X, CellValue.O },
+                { CellValue.O, CellValue.X, CellValue.O }
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
@@ -38,17 +38,17 @@ namespace Tests.EditMode
         public void GameStillInProgressTest()
         {
             var go = GenerateTestObject(out var manager, out var boardField);
-            var boardValues = new CellState[3, 3]
+            var boardValues = new CellValue[3, 3]
             {
-                { CellState.X, CellState.O, CellState.Empty },
-                { CellState.O, CellState.X, CellState.O },
-                { CellState.O, CellState.X, CellState.O }
+                { CellValue.X, CellValue.O, CellValue.Empty },
+                { CellValue.O, CellValue.X, CellValue.O },
+                { CellValue.O, CellValue.X, CellValue.O }
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
             Assert.IsFalse(result.gameFinished);
             Assert.IsFalse(result.hasWinner);
-            Assert.AreEqual(CellState.Empty, result.winner);
+            Assert.AreEqual(CellValue.Empty, result.winner);
             Object.DestroyImmediate(go);
         }
 
@@ -58,18 +58,18 @@ namespace Tests.EditMode
         public void HorizontalWin1Test()
         {
             var go = GenerateTestObject(out var manager, out var boardField);
-            var boardValues = new CellState[3, 3]
+            var boardValues = new CellValue[3, 3]
             {
-                { CellState.X, CellState.X, CellState.X },
-                { CellState.O, CellState.Empty, CellState.O },
-                { CellState.Empty, CellState.Empty, CellState.Empty }
+                { CellValue.X, CellValue.X, CellValue.X },
+                { CellValue.O, CellValue.Empty, CellValue.O },
+                { CellValue.Empty, CellValue.Empty, CellValue.Empty }
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
             Assert.IsTrue(result.gameFinished);
             Assert.IsTrue(result.hasWinner);
             Assert.AreEqual(WinLinePosition.Horizontal1, result.position);
-            Assert.AreEqual(CellState.X, result.winner);
+            Assert.AreEqual(CellValue.X, result.winner);
             Object.DestroyImmediate(go);
         }
 
@@ -77,18 +77,18 @@ namespace Tests.EditMode
         public void HorizontalWin2Test()
         {
             var go = GenerateTestObject(out var manager, out var boardField);
-            var boardValues = new CellState[3, 3]
+            var boardValues = new CellValue[3, 3]
             {
-                { CellState.O, CellState.Empty, CellState.O },
-                { CellState.X, CellState.X, CellState.X },
-                { CellState.Empty, CellState.Empty, CellState.Empty }
+                { CellValue.O, CellValue.Empty, CellValue.O },
+                { CellValue.X, CellValue.X, CellValue.X },
+                { CellValue.Empty, CellValue.Empty, CellValue.Empty }
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
             Assert.IsTrue(result.gameFinished);
             Assert.IsTrue(result.hasWinner);
             Assert.AreEqual(WinLinePosition.Horizontal2, result.position);
-            Assert.AreEqual(CellState.X, result.winner);
+            Assert.AreEqual(CellValue.X, result.winner);
             Object.DestroyImmediate(go);
         }
 
@@ -96,18 +96,18 @@ namespace Tests.EditMode
         public void HorizontalWin3Test()
         {
             var go = GenerateTestObject(out var manager, out var boardField);
-            var boardValues = new CellState[3, 3]
+            var boardValues = new CellValue[3, 3]
             {
-                { CellState.O, CellState.Empty, CellState.O },
-                { CellState.Empty, CellState.Empty, CellState.Empty },
-                { CellState.X, CellState.X, CellState.X }
+                { CellValue.O, CellValue.Empty, CellValue.O },
+                { CellValue.Empty, CellValue.Empty, CellValue.Empty },
+                { CellValue.X, CellValue.X, CellValue.X }
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
             Assert.IsTrue(result.gameFinished);
             Assert.IsTrue(result.hasWinner);
             Assert.AreEqual(WinLinePosition.Horizontal3, result.position);
-            Assert.AreEqual(CellState.X, result.winner);
+            Assert.AreEqual(CellValue.X, result.winner);
             Object.DestroyImmediate(go);
         }
 
@@ -119,18 +119,18 @@ namespace Tests.EditMode
         public void VerticalWin1Test()
         {
             var go = GenerateTestObject(out var manager, out var boardField);
-            var boardValues = new CellState[3, 3]
+            var boardValues = new CellValue[3, 3]
             {
-                { CellState.O, CellState.X, CellState.Empty },
-                { CellState.O, CellState.X, CellState.Empty },
-                { CellState.O, CellState.Empty, CellState.Empty }
+                { CellValue.O, CellValue.X, CellValue.Empty },
+                { CellValue.O, CellValue.X, CellValue.Empty },
+                { CellValue.O, CellValue.Empty, CellValue.Empty }
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
             Assert.IsTrue(result.gameFinished);
             Assert.IsTrue(result.hasWinner);
             Assert.AreEqual(WinLinePosition.Vertical1, result.position);
-            Assert.AreEqual(CellState.O, result.winner);
+            Assert.AreEqual(CellValue.O, result.winner);
             Object.DestroyImmediate(go);
         }
 
@@ -138,18 +138,18 @@ namespace Tests.EditMode
         public void VerticalWin2Test()
         {
             var go = GenerateTestObject(out var manager, out var boardField);
-            var boardValues = new CellState[3, 3]
+            var boardValues = new CellValue[3, 3]
             {
-                { CellState.X, CellState.O, CellState.Empty },
-                { CellState.Empty, CellState.O, CellState.Empty },
-                { CellState.X, CellState.O, CellState.Empty }
+                { CellValue.X, CellValue.O, CellValue.Empty },
+                { CellValue.Empty, CellValue.O, CellValue.Empty },
+                { CellValue.X, CellValue.O, CellValue.Empty }
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
             Assert.IsTrue(result.gameFinished);
             Assert.IsTrue(result.hasWinner);
             Assert.AreEqual(WinLinePosition.Vertical2, result.position);
-            Assert.AreEqual(CellState.O, result.winner);
+            Assert.AreEqual(CellValue.O, result.winner);
             Object.DestroyImmediate(go);
         }
 
@@ -157,18 +157,18 @@ namespace Tests.EditMode
         public void VerticalWin3Test()
         {
             var go = GenerateTestObject(out var manager, out var boardField);
-            var boardValues = new CellState[3, 3]
+            var boardValues = new CellValue[3, 3]
             {
-                { CellState.X, CellState.X, CellState.O },
-                { CellState.Empty, CellState.Empty, CellState.O },
-                { CellState.X, CellState.O, CellState.O }
+                { CellValue.X, CellValue.X, CellValue.O },
+                { CellValue.Empty, CellValue.Empty, CellValue.O },
+                { CellValue.X, CellValue.O, CellValue.O }
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
             Assert.IsTrue(result.gameFinished);
             Assert.IsTrue(result.hasWinner);
             Assert.AreEqual(WinLinePosition.Vertical3, result.position);
-            Assert.AreEqual(CellState.O, result.winner);
+            Assert.AreEqual(CellValue.O, result.winner);
             Object.DestroyImmediate(go);
         }
 
@@ -180,18 +180,18 @@ namespace Tests.EditMode
         public void DiagonalWinTopLeftToBottomRightTest()
         {
             var go = GenerateTestObject(out var manager, out var boardField);
-            var boardValues = new CellState[3, 3]
+            var boardValues = new CellValue[3, 3]
             {
-                { CellState.X, CellState.O, CellState.Empty },
-                { CellState.O, CellState.X, CellState.Empty },
-                { CellState.Empty, CellState.Empty, CellState.X }
+                { CellValue.X, CellValue.O, CellValue.Empty },
+                { CellValue.O, CellValue.X, CellValue.Empty },
+                { CellValue.Empty, CellValue.Empty, CellValue.X }
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
             Assert.IsTrue(result.gameFinished);
             Assert.IsTrue(result.hasWinner);
             Assert.AreEqual(WinLinePosition.DiagonalTLBR, result.position);
-            Assert.AreEqual(CellState.X, result.winner);
+            Assert.AreEqual(CellValue.X, result.winner);
             Object.DestroyImmediate(go);
         }
 
@@ -199,18 +199,18 @@ namespace Tests.EditMode
         public void DiagonalWinBottomLeftToTopRight()
         {
             var go = GenerateTestObject(out var manager, out var boardField);
-            var boardValues = new CellState[3, 3]
+            var boardValues = new CellValue[3, 3]
             {
-                { CellState.Empty, CellState.O, CellState.O },
-                { CellState.X, CellState.O, CellState.Empty },
-                { CellState.O, CellState.Empty, CellState.X }
+                { CellValue.Empty, CellValue.O, CellValue.O },
+                { CellValue.X, CellValue.O, CellValue.Empty },
+                { CellValue.O, CellValue.Empty, CellValue.X }
             };
             boardField.SetValue(manager, boardValues);
             var result = manager.CheckWin();
             Assert.IsTrue(result.gameFinished);
             Assert.IsTrue(result.hasWinner);
             Assert.AreEqual(WinLinePosition.DiagonalBLTR, result.position);
-            Assert.AreEqual(CellState.O, result.winner);
+            Assert.AreEqual(CellValue.O, result.winner);
             Object.DestroyImmediate(go);
         }
 

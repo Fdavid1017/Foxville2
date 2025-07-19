@@ -1,6 +1,6 @@
 namespace TicTacToe
 {
-    public enum CellState
+    public enum CellValue
     {
         Empty,
         X,

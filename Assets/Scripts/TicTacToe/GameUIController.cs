@@ -14,7 +14,7 @@ namespace TicTacToe
 
         private VisualElement[,] boardCells = new VisualElement[3, 3];
 
-        private Dictionary<WinLinePosition, VisualElement> winLines = new Dictionary<WinLinePosition, VisualElement>();
+        private Dictionary<WinLinePosition, VisualElement> winLines = new();
 
         void Start()
         {
@@ -58,26 +58,27 @@ namespace TicTacToe
 
             #endregion
 
-            gameManager.onWin.AddListener(OnWin);
+            gameManager.onGameEnded.AddListener(OnGameEnded);
         }
 
-        void OnWin(WinLinePosition position)
+        void OnGameEnded(WinLinePosition? position)
         {
-            winLines[position].style.display = DisplayStyle.Flex;
+            if (position.HasValue)
+                winLines[position.Value].style.display = DisplayStyle.Flex;
         }
 
-        void OnCellChange((int x, int y, CellState state) arg0)
+        void OnCellChange((int x, int y, CellValue state) arg0)
         {
             // Set the background image of the cell based on the state
             switch (arg0.state)
             {
-                case CellState.X:
+                case CellValue.X:
                     boardCells[arg0.x, arg0.y].style.backgroundImage = new StyleBackground(xSprite);
                     break;
-                case CellState.O:
+                case CellValue.O:
                     boardCells[arg0.x, arg0.y].style.backgroundImage = new StyleBackground(oSprite);
                     break;
-                case CellState.Empty:
+                case CellValue.Empty:
                     throw new ArgumentException("Invalid cell state");
             }
 
