@@ -33,6 +33,9 @@ namespace TicTacToe
             Board = board;
         }
 
+        public bool IsFull =>
+            Board.Cast<CellValue>().All(x => x != CellValue.Empty);
+
         public GameState CheckWin()
         {
             // Check rows, columns, and diagonals for a win
