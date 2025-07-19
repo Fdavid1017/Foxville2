@@ -6,7 +6,7 @@ namespace TicTacToe
     /// <summary>
     /// Medium difficulty AI for tic tac toe
     /// Prioritizes the block that would be the 3rd mark for the enemy in a row.
-    /// If no block found like that, than places one randomly. (BotEasyPlay)
+    /// If no block found like that, than places one randomly. (EasyTicTacToeAI)
     /// </summary>
     public class MediumTicTacToeAI : TicTacToeAIBase
     {
