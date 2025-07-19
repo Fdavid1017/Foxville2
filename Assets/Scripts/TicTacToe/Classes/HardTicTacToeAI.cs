@@ -14,7 +14,7 @@ namespace TicTacToe
             ValidateBoard(board);
             
             // Check if the bpt has 2 mark in a row
-            List<Vector2> priorityBlocks = GetPriorityBlocksForMark(board, enemy);
+            List<Vector2> priorityBlocks = GetPriorityBlocksForMark(board, ai);
 
             return priorityBlocks.Count > 0
                 ? priorityBlocks[Random.Range(0, priorityBlocks.Count)]
