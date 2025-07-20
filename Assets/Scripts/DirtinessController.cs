@@ -20,8 +20,6 @@ namespace MainGame
 
         public void ManageSplatters(PetStatsBase stats)
         {
-            Debug.Log("Splatters");
-            
             int splashesNo;
             switch (stats.Cleanliness)
             {
