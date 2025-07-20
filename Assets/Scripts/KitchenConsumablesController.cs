@@ -15,7 +15,7 @@ namespace MainGame
         private void Start()
         {
             consumableTableItemPrefab.SetActive(false);
-
+            ConsumablesInventoryManager.Instance.onItemAdded.AddListener(ItemBought);
             SpawnItems();
         }
 
@@ -28,8 +28,9 @@ namespace MainGame
             }
         }
 
-        public void ItemBought(ConsumableItem consumable)
+        public void ItemBought(string itemId)
         {
+            ConsumableItem consumable = ConsumablesInventoryManager.Instance.GetItem(itemId);
             int indexOfItem = spawnedItems.IndexOf(consumable);
             if (indexOfItem == -1)
             {
