@@ -184,6 +184,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameManager: {fileID: 880401972}
+  menuController: {fileID: 65098386}
   xSprite: {fileID: -5906973516983679737, guid: 8515cee0649cb4c4a880e406c62862ca, type: 3}
   oSprite: {fileID: -8276262488406422588, guid: 8515cee0649cb4c4a880e406c62862ca, type: 3}
 --- !u!1 &65098383
@@ -425,7 +426,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   Difficulty: 1
-  AIWaitTime: 1
+  AIWaitTime: {x: 0.25, y: 1.25}
 --- !u!4 &880401973
 Transform:
   m_ObjectHideFlags: 0

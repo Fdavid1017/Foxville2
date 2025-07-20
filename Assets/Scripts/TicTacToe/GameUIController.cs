@@ -9,6 +9,7 @@ namespace TicTacToe
     public class GameUIController : MonoBehaviour
     {
         public GameManager gameManager;
+        public MenuController menuController;
         public Sprite xSprite;
         public Sprite oSprite;
 
@@ -74,6 +75,24 @@ namespace TicTacToe
 
             #endregion
 
+            #region Control buttons
+
+            var controlButtons = root.Q<VisualElement>("ControlButtons");
+            controlButtons.Q<VisualElement>("MenuBtn").RegisterCallback<ClickEvent>((ClickEvent evt) =>
+            {
+                // Open back menu
+                menuController.gameObject.SetActive(true);
+                menuController.InitializeValues();
+                gameObject.SetActive(false);
+            });
+            controlButtons.Q<VisualElement>("ExitBtn").RegisterCallback<ClickEvent>((ClickEvent evt) =>
+            {
+                // TODO
+                throw new NotImplementedException();
+            });
+
+            #endregion
+
             gameManager.onGameEnded.AddListener(OnGameEnded);
         }
 
@@ -106,6 +125,8 @@ namespace TicTacToe
                 // Tie
                 tieText.style.display = DisplayStyle.Flex;
             }
+
+            // TODO: add money based on result
         }
 
         void OnCellChange((int x, int y, CellValue state) arg0)

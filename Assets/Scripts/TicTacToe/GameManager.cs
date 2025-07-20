@@ -18,6 +18,7 @@ namespace TicTacToe
         public UnityEvent<GameState> onGameEnded = new();
 
         public Difficulties Difficulty = Difficulties.Easy;
+        public Vector2 AIWaitTime = new Vector2(0.25f, 1.25f);
 
         private CellValue _playerValue = CellValue.X;
 
@@ -33,9 +34,6 @@ namespace TicTacToe
         }
 
         public CellValue CurrentPlayer { get; private set; } = CellValue.X;
-
-        [Min(0)]
-        public float AIWaitTime = 1f;
 
         public bool IsPlayersTurn => CurrentPlayer == PlayerValue;
 
@@ -67,7 +65,7 @@ namespace TicTacToe
             }
             else if (CurrentPlayer == aiValue)
             {
-                Invoke(nameof(MakeAIMove), AIWaitTime);
+                Invoke(nameof(MakeAIMove), UnityEngine.Random.Range(AIWaitTime.x, AIWaitTime.y));
             }
         }
 

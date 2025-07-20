@@ -54,7 +54,7 @@ namespace TicTacToe
             InitializeValues();
         }
 
-        private void InitializeValues()
+        public void InitializeValues()
         {
             SetMark(gameManager.PlayerValue);
             SetDifficulty(gameManager.Difficulty);
@@ -97,6 +97,7 @@ namespace TicTacToe
 
         private void QuitGame()
         {
+            // TODO
             throw new NotImplementedException();
         }
     }
