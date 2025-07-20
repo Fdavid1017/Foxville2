@@ -64,10 +64,7 @@ namespace MainGame
 
             if (MouthController.Instance.IsMouseOver)
             {
-                PetController.Instance.PetStats.Mood += consumable.MoodModifier;
-                PetController.Instance.PetStats.Hunger += consumable.HungerModifier;
-                PetController.Instance.PetStats.Fatigue += consumable.FatigueModifier;
-                PetController.Instance.PetStats.Cleanliness += 0.05f;
+                PetController.Instance.PetStats.UpdateByConsumable(consumable);
 
                 int remainingItem = ConsumablesInventoryManager.Instance.AddItem(consumable.ID, -1);
                 if (remainingItem <= 0)

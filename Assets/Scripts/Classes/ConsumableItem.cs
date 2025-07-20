@@ -6,6 +6,7 @@ namespace MainGame
     [Serializable]
     public class ConsumableItem : IConsumableItem
     {
+        public static readonly float CLEANLINESS_INCREASE = 0.05f;
         public static string ConsumableItemJsonPath => $"{Application.streamingAssetsPath}/Consumables.json";
 
         public string _id;
