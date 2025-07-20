@@ -26,12 +26,12 @@ namespace TicTacToe
             var visualElements = board.Children();
             var panels = (visualElements as VisualElement[] ?? visualElements.ToArray())
                 .Select(x => x.Q<VisualElement>("CellInside")).ToArray();
-            for (int i = 0; i < panels.Count(); i++)
+            for (byte i = 0; i < panels.Count(); i++)
             {
-                int row = i / 3;
-                int col = i % 3;
+                byte row = (byte)(i / 3);
+                byte col = (byte)(i % 3);
                 var cell = panels[i];
-                cell.RegisterCallback<ClickEvent>((ClickEvent evt) => { gameManager.MakeMove(row, col); });
+                cell.RegisterCallback<ClickEvent>((ClickEvent evt) => { PlayerPlace(row, col); });
                 boardCells[row, col] = cell;
             }
 
@@ -60,6 +60,12 @@ namespace TicTacToe
             #endregion
 
             gameManager.onGameEnded.AddListener(OnGameEnded);
+        }
+
+        void PlayerPlace(byte x, byte y)
+        {
+            if (gameManager.IsPlayersTurn)
+                gameManager.MakeMove(x, y);
         }
 
         void OnGameEnded(WinLinePosition? position)
