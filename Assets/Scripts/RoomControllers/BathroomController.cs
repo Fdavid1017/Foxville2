@@ -30,7 +30,7 @@ namespace MainGame.RoomControllers
 
         void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (GameState.Instance.CurrentRoom == Room.Bathroom && Input.GetKeyDown(KeyCode.Escape))
             {
                 OnBathtubClick(false);
             }
