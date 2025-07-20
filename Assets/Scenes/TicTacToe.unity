@@ -184,8 +184,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameManager: {fileID: 880401972}
-  xSprite: {fileID: 3959922740387019359, guid: aa458f0a656a44b4a8e38f73b85d01de, type: 3}
-  oSprite: {fileID: -1937887712669590171, guid: be69e31c5e5874bf58bffd9bbecf2bb3, type: 3}
+  xSprite: {fileID: -5906973516983679737, guid: 8515cee0649cb4c4a880e406c62862ca, type: 3}
+  oSprite: {fileID: -8276262488406422588, guid: 8515cee0649cb4c4a880e406c62862ca, type: 3}
 --- !u!1 &219829102
 GameObject:
   m_ObjectHideFlags: 0
@@ -355,6 +355,10 @@ MonoBehaviour:
   onCellChange:
     m_PersistentCalls:
       m_Calls: []
+  onGameEnded:
+    m_PersistentCalls:
+      m_Calls: []
+  Difficulties: 0
 --- !u!4 &880401973
 Transform:
   m_ObjectHideFlags: 0

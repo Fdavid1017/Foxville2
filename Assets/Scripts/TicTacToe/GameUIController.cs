@@ -24,7 +24,8 @@ namespace TicTacToe
 
             var board = root.Q<VisualElement>("Main").Q<VisualElement>("BoardBg");
             var visualElements = board.Children();
-            var panels = visualElements as VisualElement[] ?? visualElements.ToArray();
+            var panels = (visualElements as VisualElement[] ?? visualElements.ToArray())
+                .Select(x => x.Q<VisualElement>("CellInside")).ToArray();
             for (int i = 0; i < panels.Count(); i++)
             {
                 int row = i / 3;

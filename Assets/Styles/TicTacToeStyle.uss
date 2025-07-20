@@ -1,19 +1,20 @@
 .board-panel {
-    width: 28.5%;
-    height: 28.5%;
+    width: 33%;
+    height: 33%;
     max-width: none;
     max-height: none;
-    margin: 2% 3px 2px 2%;
     background-color: rgba(0, 0, 0, 0);
     transition-duration: 0.15s;
     transition-timing-function: ease-out;
+    background-image: url("project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=-6251682230944352461&guid=8515cee0649cb4c4a880e406c62862ca&type=3#Cell");
+    margin: 0;
 }
 
-.board-panel:disabled {
+.cell-inside:disabled {
     opacity: 1;
 }
 
-.board-panel:hover:enabled {
+.cell-inside:hover:enabled {
     background-color: rgba(0, 0, 0, 0.5);
 }
 
@@ -23,21 +24,25 @@
     height: 75%;
 }
 
-.win-line {
+.horizontal-line {
     flex-grow: 1;
     position: absolute;
-    background-image: url("project://database/Assets/Graphics/TicTacToe/horizontal.png?fileID=-1657521366555931655&guid=c4cda39ca32554619b0abe11660534ed&type=3#horizontal_0");
-    width: 85%;
-    height: 25px;
+    background-image: url("project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=226702753830753226&guid=8515cee0649cb4c4a880e406c62862ca&type=3#HorizontalLine");
+    width: 90%;
+    height: 60px;
 }
 
-.rotate-90 {
-    rotate: 90deg;
+.vertical-line {
+    flex-grow: 1;
+    position: absolute;
+    width: 60px;
+    height: 90%;
+    background-image: url("project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=-7921052967969465774&guid=8515cee0649cb4c4a880e406c62862ca&type=3#VerticalLine");
 }
 
 .win-line-diagonal {
     flex-grow: 1;
-    background-image: url("project://database/Assets/Graphics/TicTacToe/vertical.png?fileID=-8374503666061755580&guid=f660c8fdcb58a45f697bd11517482aca&type=3#vertical_0");
+    background-image: url("project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=-5962389079421231736&guid=8515cee0649cb4c4a880e406c62862ca&type=3#DiagonalLine");
     width: 90%;
     height: 90%;
     max-height: 90%;
@@ -45,4 +50,13 @@
     position: absolute;
     top: 5%;
     left: 5%;
+}
+
+.cell-inside {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    -unity-background-scale-mode: scale-to-fit;
+    background-size: 70% 70%;
+    background-position-x: center 0;
 }
