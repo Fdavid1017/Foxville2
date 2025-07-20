@@ -13,12 +13,27 @@ namespace TicTacToe
         public Sprite oSprite;
 
         private VisualElement[,] boardCells = new VisualElement[3, 3];
-
         private Dictionary<WinLinePosition, VisualElement> winLines = new();
+        private VisualElement wonText;
+        private VisualElement lostText;
+        private VisualElement tieText;
 
         void Start()
         {
             var root = gameObject.GetComponent<UIDocument>().rootVisualElement;
+
+            #region Result texts initialize
+
+            var resultTextsContainer = root.Q<VisualElement>("Results");
+            wonText = resultTextsContainer.Q("Won");
+            lostText = resultTextsContainer.Q("Lost");
+            tieText = resultTextsContainer.Q("Tie");
+
+            wonText.style.display = DisplayStyle.None;
+            lostText.style.display = DisplayStyle.None;
+            tieText.style.display = DisplayStyle.None;
+
+            #endregion
 
             #region Board cells initialize
 
@@ -68,10 +83,29 @@ namespace TicTacToe
                 gameManager.MakeMove(x, y);
         }
 
-        void OnGameEnded(WinLinePosition? position)
+        void OnGameEnded(GameState state)
         {
-            if (position.HasValue)
-                winLines[position.Value].style.display = DisplayStyle.Flex;
+            if (state.Position.HasValue)
+            {
+                // Someone won
+                winLines[state.Position.Value].style.display = DisplayStyle.Flex;
+
+                if (state.Winner == gameManager.PlayerValue)
+                {
+                    // Player
+                    wonText.style.display = DisplayStyle.Flex;
+                }
+                else
+                {
+                    // AI
+                    lostText.style.display = DisplayStyle.Flex;
+                }
+            }
+            else
+            {
+                // Tie
+                tieText.style.display = DisplayStyle.Flex;
+            }
         }
 
         void OnCellChange((int x, int y, CellValue state) arg0)

@@ -2,55 +2,70 @@ using System.Collections.Generic;
 using MainGame;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 namespace TicTacToe
 {
     public class GameManager : MonoBehaviour
     {
         BoardController boardController = new();
-        CellValue currentPlayer = CellValue.X;
+        private CellValue aiValue = CellValue.O;
 
         [HideInInspector]
         public UnityEvent<(int x, int y, CellValue state)> onCellChange = new();
 
         [HideInInspector]
-        public UnityEvent<WinLinePosition?> onGameEnded = new();
+        public UnityEvent<GameState> onGameEnded = new();
 
-        public Difficulties Difficulties = Difficulties.Easy;
-        public CellValue PlayerValue = CellValue.X;
-        public CellValue AIValue = CellValue.O;
+        public Difficulties Difficulty = Difficulties.Easy;
+
+        private CellValue _playerValue = CellValue.X;
+
+        public CellValue PlayerValue
+        {
+            get => _playerValue;
+            set
+            {
+                _playerValue = value;
+                aiValue = value == CellValue.X ? CellValue.O : CellValue.X;
+                CurrentPlayer = _playerValue;
+            }
+        }
+
+        public CellValue CurrentPlayer { get; private set; } = CellValue.X;
 
         [Min(0)]
         public float AIWaitTime = 1f;
 
-        public bool IsPlayersTurn => currentPlayer == PlayerValue;
+        public bool IsPlayersTurn => CurrentPlayer == PlayerValue;
 
-        void Start()
+        public void StartGame()
         {
-            currentPlayer = PlayerValue;
+            boardController = new();
+            CurrentPlayer = PlayerValue;
         }
 
         public void MakeMove(byte x, byte y)
         {
-            if (currentPlayer == CellValue.Empty)
+            if (CurrentPlayer == CellValue.Empty)
             {
                 Debug.LogError("Game is over, cannot make a move.");
                 return;
             }
 
-            boardController.Board[x, y] = currentPlayer;
-            onCellChange?.Invoke((x, y, currentPlayer));
-            currentPlayer = currentPlayer == CellValue.X ? CellValue.O : CellValue.X;
+            boardController.Board[x, y] = CurrentPlayer;
+            onCellChange?.Invoke((x, y, CurrentPlayer));
+            CurrentPlayer = CurrentPlayer == CellValue.X ? CellValue.O : CellValue.X;
 
             var result = boardController.CheckWin();
 
             if (result.GameFinished)
             {
                 Debug.Log(result);
-                currentPlayer = CellValue.Empty;
-                onGameEnded?.Invoke(result.Position);
+                CurrentPlayer = CellValue.Empty;
+                onGameEnded?.Invoke(result);
             }
-            else if (currentPlayer == AIValue)
+            else if (CurrentPlayer == aiValue)
             {
                 Invoke(nameof(MakeAIMove), AIWaitTime);
             }
@@ -59,7 +74,7 @@ namespace TicTacToe
         void MakeAIMove()
         {
             Vector2 nextMove = Vector2.zero;
-            switch (Difficulties)
+            switch (Difficulty)
             {
                 case Difficulties.Easy:
                     nextMove = new EasyTicTacToeAI().GetNextMove(boardController.Board, CellValue.O, CellValue.X);

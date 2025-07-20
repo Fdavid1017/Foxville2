@@ -40,5 +40,10 @@
             <engine:VisualElement name="DiagonalTL_BR" class="win-line-diagonal" />
             <engine:VisualElement name="DiagonalBL_TR" class="win-line-diagonal" style="scale: -1 1;" />
         </engine:VisualElement>
+        <engine:VisualElement name="Results" style="flex-grow: 1; position: absolute; top: 50px;">
+            <engine:VisualElement name="Won" class="game-result-text" style="background-image: url(&quot;project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=1269540525142108225&amp;guid=8515cee0649cb4c4a880e406c62862ca&amp;type=3#WonText&quot;); display: none;" />
+            <engine:VisualElement name="Lost" class="game-result-text" style="background-image: url(&quot;project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=-1370661682523340017&amp;guid=8515cee0649cb4c4a880e406c62862ca&amp;type=3#LostText&quot;); display: none;" />
+            <engine:VisualElement name="Tie" class="game-result-text" style="background-image: url(&quot;project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=5777552420452043588&amp;guid=8515cee0649cb4c4a880e406c62862ca&amp;type=3#TieText&quot;); display: none; height: 300px; width: 785px;" />
+        </engine:VisualElement>
     </engine:VisualElement>
 </engine:UXML>

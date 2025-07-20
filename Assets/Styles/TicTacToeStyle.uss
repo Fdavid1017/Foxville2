@@ -60,3 +60,9 @@
     background-size: 70% 70%;
     background-position-x: center 0;
 }
+
+.game-result-text {
+    flex-grow: 1;
+    width: 800px;
+    height: 265px;
+}
