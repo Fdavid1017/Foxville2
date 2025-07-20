@@ -19,51 +19,12 @@ namespace TicTacToe
         {
             List<Vector2> priorityBlocks = new List<Vector2>();
 
-            // Horizontal
-            for (int x = 0; x < 3; x++)
+            // Use helper to process all win lines
+            foreach (var line in GetAllWinLines())
             {
-                var row = new (Vector2 position, CellValue value)[]
-                {
-                    (new Vector2(x, 0), board[x, 0]),
-                    (new Vector2(x, 1), board[x, 1]),
-                    (new Vector2(x, 2), board[x, 2])
-                };
-
-                AddToEmptyBlocks(row);
+                var section = line.Select(pos => (new Vector2(pos.x, pos.y), board[pos.x, pos.y])).ToArray();
+                AddToEmptyBlocks(section);
             }
-
-            // Vertical
-            for (int x = 0; x < 3; x++)
-            {
-                var column = new (Vector2 position, CellValue value)[]
-                {
-                    (new Vector2(0, x), board[0, x]),
-                    (new Vector2(1, x), board[1, x]),
-                    (new Vector2(2, x), board[2, x])
-                };
-
-
-                AddToEmptyBlocks(column);
-            }
-
-            // Diagonal
-            var diagonal = new (Vector2 position, CellValue value)[]
-            {
-                (new Vector2(0, 0), board[0, 0]),
-                (new Vector2(1, 1), board[1, 1]),
-                (new Vector2(2, 2), board[2, 2])
-            };
-
-            AddToEmptyBlocks(diagonal);
-
-            diagonal = new (Vector2 position, CellValue value)[]
-            {
-                (new Vector2(0, 2), board[0, 2]),
-                (new Vector2(1, 1), board[1, 1]),
-                (new Vector2(2, 0), board[2, 0])
-            };
-
-            AddToEmptyBlocks(diagonal);
 
             return priorityBlocks;
 
@@ -75,6 +36,19 @@ namespace TicTacToe
                 if (emptyBlockIndex.HasValue)
                     priorityBlocks.Add(section[emptyBlockIndex.Value].position);
             }
+        }
+
+        private static IEnumerable<(int x, int y)[]> GetAllWinLines()
+        {
+            // Rows
+            for (int x = 0; x < 3; x++)
+                yield return new[] { (x, 0), (x, 1), (x, 2) };
+            // Columns
+            for (int y = 0; y < 3; y++)
+                yield return new[] { (0, y), (1, y), (2, y) };
+            // Diagonals
+            yield return new[] { (0, 0), (1, 1), (2, 2) };
+            yield return new[] { (0, 2), (1, 1), (2, 0) };
         }
 
         private int? Get3RdBlockIndexInSectionForMark((Vector2 position, CellValue value)[] section,

@@ -38,39 +38,34 @@ namespace TicTacToe
 
         public GameState CheckWin()
         {
-            // Check rows, columns, and diagonals for a win
-            for (int i = 0; i < 3; i++)
+            // Precompute all possible win lines
+            int[][] winLines = new int[][]
             {
-                if (Board[i, 0] == Board[i, 1]
-                    && Board[i, 1] == Board[i, 2]
-                    && Board[i, 0] != CellValue.Empty)
+                new[] {0, 0, 0, 1, 0, 2}, // Row 0
+                new[] {1, 0, 1, 1, 1, 2}, // Row 1
+                new[] {2, 0, 2, 1, 2, 2}, // Row 2
+                new[] {0, 0, 1, 0, 2, 0}, // Col 0
+                new[] {0, 1, 1, 1, 2, 1}, // Col 1
+                new[] {0, 2, 1, 2, 2, 2}, // Col 2
+                new[] {0, 0, 1, 1, 2, 2}, // Diagonal TL-BR
+                new[] {0, 2, 1, 1, 2, 0}  // Diagonal BL-TR
+            };
+
+            for (int i = 0; i < winLines.Length; i++)
+            {
+                var line = winLines[i];
+                var a = Board[line[0], line[1]];
+                var b = Board[line[2], line[3]];
+                var c = Board[line[4], line[5]];
+                if (a == b && b == c && a != CellValue.Empty)
                 {
-                    return new(true, Board[i, 0], (WinLinePosition)i);
-                }
-
-                if (Board[0, i] == Board[1, i]
-                    && Board[1, i] == Board[2, i]
-                    && Board[0, i] != CellValue.Empty)
-                {
-                    return new(true, Board[0, i], (WinLinePosition)(i + 3));
+                    WinLinePosition? pos = i < 3 ? (WinLinePosition)i :
+                                           i < 6 ? (WinLinePosition)(i) :
+                                           i == 6 ? WinLinePosition.DiagonalTLBR : WinLinePosition.DiagonalBLTR;
+                    return new(true, a, pos);
                 }
             }
 
-            if (Board[0, 0] == Board[1, 1]
-                && Board[1, 1] == Board[2, 2]
-                && Board[0, 0] != CellValue.Empty)
-            {
-                return new(true, Board[0, 0], WinLinePosition.DiagonalTLBR);
-            }
-
-            if (Board[0, 2] == Board[1, 1]
-                && Board[1, 1] == Board[2, 0]
-                && Board[0, 2] != CellValue.Empty)
-            {
-                return new(true, Board[0, 2], WinLinePosition.DiagonalBLTR);
-            }
-
-            // Check if has empty cells
             bool hasEmptyCells = Board.Cast<CellValue>().Any(x => x == CellValue.Empty);
             return new(!hasEmptyCells, CellValue.Empty, null);
         }
