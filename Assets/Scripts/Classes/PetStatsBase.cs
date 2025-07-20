@@ -1,4 +1,5 @@
 ﻿using System;
+using MainGame;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -101,6 +102,15 @@ public class PetStatsBase
     {
         get => this._isSleeping;
         set { this._isSleeping = value; }
+    }
+
+    public void UpdateByConsumable(ConsumableItem consumable)
+    {
+        _mood += consumable.MoodModifier;
+        _hunger += consumable.HungerModifier;
+        _fatigue += consumable.FatigueModifier;
+        _cleanliness += ConsumableItem.CLEANLINESS_INCREASE;
+        onStatChanged?.Invoke(this);
     }
 
     public static explicit operator PetStatsSaveWrapper(PetStatsBase petStatsBase) => new PetStatsSaveWrapper()

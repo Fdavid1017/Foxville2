@@ -28,7 +28,7 @@ public class PetStats : PetStatsBase
         float elapsedTimeSinceSave = (float)(stats.LoadTime - stats.SaveTime).TotalHours;
         UpdateStatsByTime(elapsedTimeSinceSave, modifiers);
     }
-
+    
     void UpdateStatsByTime(float elapsedTime, StatsConfig modifiers)
     {
         float sicknessMultiplier = IsSick ? modifiers.sickMultiplier : 1;
