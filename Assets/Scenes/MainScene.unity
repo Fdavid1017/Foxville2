@@ -2004,6 +2004,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dragSpeed: 12
   shineEffect: {fileID: 1856267028}
+  cleaningSpeed: 4
 --- !u!114 &504573158
 MonoBehaviour:
   m_ObjectHideFlags: 0

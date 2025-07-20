@@ -9,6 +9,7 @@ namespace MainGame
         public float dragSpeed = 5f;
 
         public GameObject shineEffect;
+        public float cleaningSpeed = 4f;
 
         private Camera mainCamera;
         private Vector3 originalPosition;
@@ -63,7 +64,7 @@ namespace MainGame
                 {
                     previousSecond = elapsedSeconds;
                     PetController.Instance.PetStats.Cleanliness =
-                        Mathf.Clamp(PetController.Instance.PetStats.Cleanliness + (elapsedSeconds * 1.5f), 0f, 100f);
+                        Mathf.Clamp(PetController.Instance.PetStats.Cleanliness + (elapsedSeconds * cleaningSpeed), 0f, 100f);
                 }
             }
         }
