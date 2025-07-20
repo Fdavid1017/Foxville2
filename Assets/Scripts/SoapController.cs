@@ -1,4 +1,5 @@
 using System;
+using MainGame.RoomControllers;
 using UnityEngine;
 
 namespace MainGame
@@ -10,6 +11,7 @@ namespace MainGame
 
         public GameObject shineEffect;
         public float cleaningSpeed = 4f;
+        public BathroomController bathroomController;
 
         private Camera mainCamera;
         private Vector3 originalPosition;
@@ -31,6 +33,9 @@ namespace MainGame
 
         public void OnMouseUp()
         {
+            if(!bathroomController.InBathtub)
+                return;
+            
             transform.position = originalPosition;
             dragStartTime = null;
 
@@ -42,6 +47,9 @@ namespace MainGame
 
         public void OnMouseDown()
         {
+            if(!bathroomController.InBathtub)
+                return;
+            
             dragStartTime = DateTime.UtcNow;
             previousSecond = 0;
 
@@ -53,6 +61,9 @@ namespace MainGame
 
         public void OnMouseDrag()
         {
+            if(!bathroomController.InBathtub)
+                return;
+            
             transform.position =
                 Vector3.MoveTowards(transform.position, GetMousePosition(), dragSpeed * Time.deltaTime);
 

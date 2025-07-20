@@ -2005,6 +2005,7 @@ MonoBehaviour:
   dragSpeed: 12
   shineEffect: {fileID: 1856267028}
   cleaningSpeed: 4
+  bathroomController: {fileID: 381143990}
 --- !u!114 &504573158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9729,7 +9730,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1718537209819097091, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 1718537209819097091, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -9818,6 +9819,22 @@ PrefabInstance:
     - target: {fileID: 7200489116356167741, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: PetStats.onStatChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7381389029515145596, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7381389029515145596, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7381389029515145596, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.032109674
+      objectReference: {fileID: 0}
+    - target: {fileID: 7381389029515145596, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -3.68
       objectReference: {fileID: 0}
     - target: {fileID: 8001608883439418221, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: m_IsActive
