@@ -15,6 +15,11 @@ public class PetStats : PetStatsBase
 
     public PetStats(SaveData<PetStatsSaveWrapper> stats, StatsConfig modifiers)
     {
+        UpdateFromSave(stats, modifiers);
+    }
+
+    public void UpdateFromSave(SaveData<PetStatsSaveWrapper> stats, StatsConfig modifiers)
+    {
         this._hunger = stats.data._hunger;
         this._mood = stats.data._mood;
         this._fatigue = stats.data._fatigue;
@@ -28,7 +33,7 @@ public class PetStats : PetStatsBase
         float elapsedTimeSinceSave = (float)(stats.LoadTime - stats.SaveTime).TotalHours;
         UpdateStatsByTime(elapsedTimeSinceSave, modifiers);
     }
-    
+
     void UpdateStatsByTime(float elapsedTime, StatsConfig modifiers)
     {
         float sicknessMultiplier = IsSick ? modifiers.sickMultiplier : 1;

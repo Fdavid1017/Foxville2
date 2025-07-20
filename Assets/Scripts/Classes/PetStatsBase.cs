@@ -59,6 +59,7 @@ public class PetStatsBase
         set
         {
             this._cleanliness = Mathf.Clamp(value, 0, 100);
+            Debug.Log("cleanliness");
             onStatChanged?.Invoke(this);
         }
     }

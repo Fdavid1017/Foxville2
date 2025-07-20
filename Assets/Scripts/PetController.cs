@@ -31,16 +31,12 @@ public class PetController : SingletonBehaviour<PetController>
 
         if (statsLoaded)
         {
-            PetStats = new PetStats(saveData, statsConfig);
+            PetStats.UpdateFromSave(saveData, statsConfig);
 
 #if DEBUG
             SaveTime = saveData.SaveTime;
             LoadTime = saveData.LoadTime;
 #endif
-        }
-        else
-        {
-            PetStats = new PetStats();
         }
 
         SaveStats();
@@ -51,14 +47,6 @@ public class PetController : SingletonBehaviour<PetController>
     {
         this.animator = this.GetComponent<Animator>();
         StartCoroutine(PlayRandomHiAnimation());
-    }
-
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            PetStats.Hunger -= 10;
-        }
     }
 
     private void OnDisable()
