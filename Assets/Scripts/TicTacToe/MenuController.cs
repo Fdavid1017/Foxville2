@@ -15,7 +15,7 @@ namespace TicTacToe
         private VisualElement oMark;
         private Dictionary<Difficulties, VisualElement> difficultyButtons = new();
 
-        void Start()
+        void OnEnable()
         {
             gameUI.SetActive(false);
 
@@ -51,11 +51,6 @@ namespace TicTacToe
 
             #endregion
 
-            InitializeValues();
-        }
-
-        public void InitializeValues()
-        {
             SetMark(gameManager.PlayerValue);
             SetDifficulty(gameManager.Difficulty);
         }

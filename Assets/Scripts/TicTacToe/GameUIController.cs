@@ -19,7 +19,7 @@ namespace TicTacToe
         private VisualElement lostText;
         private VisualElement tieText;
 
-        void Start()
+        void OnEnable()
         {
             var root = gameObject.GetComponent<UIDocument>().rootVisualElement;
 
@@ -58,15 +58,18 @@ namespace TicTacToe
             #region Win lines initialize
 
             var winLinesContainer = root.Q<VisualElement>("WinLinesContainer");
-            winLines.Add(WinLinePosition.Horizontal1, winLinesContainer.Q<VisualElement>("Horizontal1"));
-            winLines.Add(WinLinePosition.Horizontal2, winLinesContainer.Q<VisualElement>("Horizontal2"));
-            winLines.Add(WinLinePosition.Horizontal3, winLinesContainer.Q<VisualElement>("Horizontal3"));
-            winLines.Add(WinLinePosition.Vertical1, winLinesContainer.Q<VisualElement>("Vertical1"));
-            winLines.Add(WinLinePosition.Vertical2, winLinesContainer.Q<VisualElement>("Vertical2"));
-            winLines.Add(WinLinePosition.Vertical3, winLinesContainer.Q<VisualElement>("Vertical3"));
-            winLines.Add(WinLinePosition.DiagonalTLBR, winLinesContainer.Q<VisualElement>("DiagonalTL_BR"));
-            winLines.Add(WinLinePosition.DiagonalBLTR, winLinesContainer.Q<VisualElement>("DiagonalBL_TR"));
-
+            winLines = new()
+            {
+                { WinLinePosition.Horizontal1, winLinesContainer.Q<VisualElement>("Horizontal1") },
+                { WinLinePosition.Horizontal2, winLinesContainer.Q<VisualElement>("Horizontal2") },
+                { WinLinePosition.Horizontal3, winLinesContainer.Q<VisualElement>("Horizontal3") },
+                { WinLinePosition.Vertical1, winLinesContainer.Q<VisualElement>("Vertical1") },
+                { WinLinePosition.Vertical2, winLinesContainer.Q<VisualElement>("Vertical2") },
+                { WinLinePosition.Vertical3, winLinesContainer.Q<VisualElement>("Vertical3") },
+                { WinLinePosition.DiagonalTLBR, winLinesContainer.Q<VisualElement>("DiagonalTL_BR") },
+                { WinLinePosition.DiagonalBLTR, winLinesContainer.Q<VisualElement>("DiagonalBL_TR") },
+            };
+            
             // Hide all win lines initially
             foreach (VisualElement line in winLines.Values)
             {
@@ -82,7 +85,6 @@ namespace TicTacToe
             {
                 // Open back menu
                 menuController.gameObject.SetActive(true);
-                menuController.InitializeValues();
                 gameObject.SetActive(false);
             });
             controlButtons.Q<VisualElement>("ExitBtn").RegisterCallback<ClickEvent>((ClickEvent evt) =>
