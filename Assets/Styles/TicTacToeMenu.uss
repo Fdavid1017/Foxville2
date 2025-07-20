@@ -1,0 +1,47 @@
+.mark-selector {
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+    width: 200px;
+    height: 200px;
+    max-width: 200px;
+    opacity: 0.5;
+}
+
+.mark-selector:hover {
+    scale: 1.1 1.1;
+}
+
+.button-text {
+    width: 100%;
+    height: 100%;
+    -unity-text-align: middle-center;
+    -unity-font-style: normal;
+    -unity-font-definition: url("project://database/Assets/Fonts/Jersey15-Regular.ttf?fileID=12800000&guid=810a8391df9b8fd47b96bb5b91c9b50a&type=3#Jersey15-Regular");
+    font-size: 60px;
+    color: rgb(30, 30, 30);
+}
+
+.button {
+    flex-grow: 1;
+    background-image: url("project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=-1259408508766424310&guid=8515cee0649cb4c4a880e406c62862ca&type=3#LabelBackground");
+    width: 300px;
+    height: 100px;
+    max-height: 100px;
+    max-width: 300px;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    -unity-background-scale-mode: scale-to-fit;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+}
+
+.button:hover {
+    scale: 1.1 1.1;
+}
+
+.button-selected {
+    -unity-background-image-tint-color: rgb(252, 208, 21);
+}
+
+.mark-selected {
+    opacity: 1;
+}

@@ -1,0 +1,16 @@
+{
+    "name": "TicTacToe",
+    "rootNamespace": "TicTacToe",
+    "references": [
+        "GUID:ac67a6afb6bd542889d41fccdcdaa8c9"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
