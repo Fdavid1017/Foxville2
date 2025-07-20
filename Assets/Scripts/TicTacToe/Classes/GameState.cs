@@ -15,5 +15,12 @@ namespace TicTacToe
             Winner = winner;
             Position = position;
         }
+
+        public override string ToString()
+        {
+            return $"GameFinished: {GameFinished}, " +
+                   $"Winner: {Winner}, " +
+                   $"Position: {Position}";
+        }
     }
 }
