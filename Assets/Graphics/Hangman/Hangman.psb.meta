@@ -11,7 +11,7 @@ ScriptedImporter:
   textureImporterSettings:
     alphaSource: 1
     mipMapMode: 0
-    enableMipMap: 1
+    enableMipMap: 0
     fadeOut: 0
     borderMipMap: 0
     mipMapsPreserveCoverage: 0
@@ -31,8 +31,8 @@ ScriptedImporter:
     nPOTScale: 1
     sRGBTexture: 1
     spriteMode: 2
-    spriteExtrude: 1
-    spriteMeshType: 1
+    spriteExtrude: 0
+    spriteMeshType: 0
     alignment: 0
     spritePivot: {x: 0.5, y: 0.5}
     spritePixelsToUnits: 100
@@ -111,26 +111,45 @@ ScriptedImporter:
     spriteBone:
     - name: bone_7
       guid: 13f9f58e6a6350842924afa9c9510868
-      position: {x: 4.0040894, y: 8.2771225, z: 0}
-      rotation: {x: 0, y: 0, z: -0.836599, w: 0.54781574}
-      length: 7.0116563
+      position: {x: 4.004093, y: 8.27713, z: 0}
+      rotation: {x: 0, y: 0, z: -0.84499794, w: 0.5347697}
+      length: 3.3149154
       parentId: -1
       color:
         serializedVersion: 2
         rgba: 4278223103
+    - name: bone_12
+      guid: e9de2a78bc6add64ca6faa560e4ec865
+      position: {x: 3.3149166, y: -0.0000017507259, z: 0}
+      rotation: {x: 0, y: 0, z: 0.00820001, w: 0.9999664}
+      length: 5.84065
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4286578943
     spriteOutline: []
     vertices:
-    - position: {x: 4.605, y: 3.415}
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 0.988116
+        weight1: 0.011883964
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 1.1400005, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
         weight2: 0
         weight3: 0
-        boneIndex0: 0
+        boneIndex0: 1
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 4.874, y: 4.03}
+    - position: {x: 3.2800004, y: 9}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -142,15 +161,25 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 5, y: 9}
       boneWeight:
+        weight0: 0.98412013
+        weight1: 0.01587987
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 2.0878406}
+      boneWeight:
         weight0: 1
         weight1: 0
         weight2: 0
         weight3: 0
-        boneIndex0: 0
+        boneIndex0: 1
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 1, y: 9}
+    - position: {x: 5, y: 7.8478413}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -160,35 +189,37 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0.604, y: 3.329}
+    - position: {x: 1.6600064, y: 5.5678406}
       boneWeight:
-        weight0: 1
-        weight1: 0
+        weight0: 0.97832054
+        weight1: 0.021679461
         weight2: 0
         weight3: 0
         boneIndex0: 0
-        boneIndex1: 0
+        boneIndex1: 1
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 1.764, y: 0}
+    - position: {x: 3.3200066, y: 4.4478407}
       boneWeight:
-        weight0: 1
-        weight1: 0
+        weight0: 0.9518935
+        weight1: 0.0481065
         weight2: 0
         weight3: 0
-        boneIndex0: 0
+        boneIndex0: 1
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 000000000400000001000000000000000500000004000000010000000300000002000000010000000400000003000000
+    indices: 000000000400000001000000010000000400000007000000020000000300000005000000020000000500000006000000040000000600000007000000050000000700000006000000
     edges:
     - {x: 0, y: 1}
-    - {x: 0, y: 5}
-    - {x: 1, y: 2}
+    - {x: 0, y: 4}
+    - {x: 1, y: 7}
     - {x: 2, y: 3}
-    - {x: 3, y: 4}
-    - {x: 4, y: 5}
+    - {x: 2, y: 6}
+    - {x: 3, y: 5}
+    - {x: 4, y: 6}
+    - {x: 5, y: 7}
     tessellationDetail: 0
     uvTransform: {x: 53, y: 75}
     spritePosition: {x: 47, y: 48}
@@ -208,16 +239,35 @@ ScriptedImporter:
     spriteBone:
     - name: bone_8
       guid: 2405df4ab4f87ea4a9512dda2c91b461
-      position: {x: 1.0808029, y: 8.550606, z: 0}
-      rotation: {x: 0, y: 0, z: -0.5626905, w: 0.8266676}
-      length: 7.643235
+      position: {x: 1.0808029, y: 8.550613, z: 0}
+      rotation: {x: 0, y: 0, z: -0.55137557, w: 0.8342572}
+      length: 3.8316302
       parentId: -1
       color:
         serializedVersion: 2
         rgba: 4278255488
+    - name: bone_11
+      guid: 13209fbae703e3f419c9be8b90634ac4
+      position: {x: 3.8316305, y: -0.0000058772057, z: 0}
+      rotation: {x: 0, y: 0, z: 0.016570155, w: 0.99986273}
+      length: 5.502994
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4294901888
     spriteOutline: []
     vertices:
-    - position: {x: 4.849, y: 3.945}
+    - position: {x: 5, y: 2.0649996}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 1.5399988, y: 8.98}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -227,7 +277,17 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 5, y: 6}
+    - position: {x: 0, y: 9}
+      boneWeight:
+        weight0: 0.9839107
+        weight1: 0.01608932
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0.06, y: 7.88}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -237,55 +297,57 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 1.607, y: 9}
+    - position: {x: 3.9370003, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
         weight2: 0
         weight3: 0
-        boneIndex0: 0
+        boneIndex0: 1
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 6.605}
+    - position: {x: 5, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
         weight2: 0
         weight3: 0
-        boneIndex0: 0
+        boneIndex0: 1
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 1.519, y: 0.964}
+    - position: {x: 1.9200057, y: 4.1278405}
       boneWeight:
-        weight0: 1
-        weight1: 0
+        weight0: 0.98862463
+        weight1: 0.011375372
         weight2: 0
         weight3: 0
-        boneIndex0: 0
+        boneIndex0: 1
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 3.922, y: 0}
+    - position: {x: 3.3200054, y: 5.367841}
       boneWeight:
-        weight0: 1
-        weight1: 0
+        weight0: 0.9829792
+        weight1: 0.017020822
         weight2: 0
         weight3: 0
         boneIndex0: 0
-        boneIndex1: 0
+        boneIndex1: 1
         boneIndex2: 0
         boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 000000000300000001000000000000000400000003000000000000000500000004000000010000000300000002000000
+    indices: 000000000500000004000000000000000400000006000000000000000600000007000000010000000300000002000000010000000700000003000000030000000700000006000000
     edges:
-    - {x: 0, y: 1}
     - {x: 0, y: 5}
+    - {x: 0, y: 7}
     - {x: 1, y: 2}
+    - {x: 1, y: 7}
     - {x: 2, y: 3}
-    - {x: 3, y: 4}
+    - {x: 3, y: 6}
     - {x: 4, y: 5}
+    - {x: 4, y: 6}
     tessellationDetail: 0
     uvTransform: {x: 4, y: 102}
     spritePosition: {x: 53, y: 48}
@@ -305,18 +367,27 @@ ScriptedImporter:
     spriteBone:
     - name: bone_6
       guid: 82535e8199bbd9f47a97b9cac29a2eb5
-      position: {x: 2.5510597, y: 9.560036, z: 0}
-      rotation: {x: 0, y: 0, z: -0.7761646, w: 0.6305304}
-      length: 9.011028
+      position: {x: 2.5510597, y: 9.560043, z: 0}
+      rotation: {x: 0, y: 0, z: -0.8531904, w: 0.52159965}
+      length: 4.0525255
       parentId: -1
       color:
         serializedVersion: 2
         rgba: 4294902015
+    - name: bone_9
+      guid: d5af96c3c5d19b54985cb41fdd0b45b9
+      position: {x: 4.052535, y: 0.0000015498445, z: 0}
+      rotation: {x: 0, y: 0, z: 0.23459905, w: 0.9720922}
+      length: 5.212974
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4286643968
     spriteOutline: []
     vertices:
     - position: {x: 3, y: 8.999001}
       boneWeight:
-        weight0: 1
+        weight0: 0.99999994
         weight1: 0
         weight2: 0
         weight3: 0
@@ -334,7 +405,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 9}
+    - position: {x: 2.02, y: 10}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -344,13 +415,13 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 3.0019999}
+    - position: {x: 0, y: 6.002001}
       boneWeight:
-        weight0: 1
-        weight1: 0
+        weight0: 0.8885143
+        weight1: 0.11148573
         weight2: 0
         weight3: 0
-        boneIndex0: 0
+        boneIndex0: 1
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
@@ -360,11 +431,31 @@ ScriptedImporter:
         weight1: 0
         weight2: 0
         weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 1.0599996, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0.9677008, y: 9.046636}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
         boneIndex0: 0
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 3, y: 0}
+    - position: {x: 2.0477018, y: 5.9266357}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -375,14 +466,16 @@ ScriptedImporter:
         boneIndex2: 0
         boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 000000000200000001000000000000000300000002000000000000000500000003000000030000000500000004000000
+    indices: 000000000200000001000000000000000600000002000000000000000700000006000000030000000500000004000000030000000700000005000000030000000600000007000000
     edges:
     - {x: 0, y: 1}
-    - {x: 0, y: 5}
+    - {x: 0, y: 7}
     - {x: 1, y: 2}
-    - {x: 2, y: 3}
+    - {x: 2, y: 6}
     - {x: 3, y: 4}
+    - {x: 3, y: 6}
     - {x: 4, y: 5}
+    - {x: 5, y: 7}
     tessellationDetail: 0
     uvTransform: {x: 17, y: 102}
     spritePosition: {x: 49, y: 34}
@@ -402,16 +495,25 @@ ScriptedImporter:
     spriteBone:
     - name: bone_5
       guid: 39db08dff8b1750418167f8c02de806e
-      position: {x: 0.60220337, y: 9.765152, z: 0}
-      rotation: {x: 0, y: 0, z: -0.62397045, w: 0.781448}
-      length: 9.885519
+      position: {x: 0.60219955, y: 9.765152, z: 0}
+      rotation: {x: 0, y: 0, z: -0.52779615, w: 0.84937114}
+      length: 4.2185054
       parentId: -1
       color:
         serializedVersion: 2
         rgba: 4294901760
+    - name: bone_10
+      guid: af0a1ce3e253a4f4596400e71ea426af
+      position: {x: 4.2185063, y: 0.0000055139253, z: 0}
+      rotation: {x: 0, y: 0, z: -0.20076908, w: 0.9796386}
+      length: 5.866824
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4294934528
     spriteOutline: []
     vertices:
-    - position: {x: 3, y: 8.999001}
+    - position: {x: 1.9999998, y: 8.979002}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -421,7 +523,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 3, y: 10}
+    - position: {x: 0.9599996, y: 10}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -431,7 +533,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 8}
+    - position: {x: 0, y: 10}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -441,7 +543,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0.25199997, y: 3.04}
+    - position: {x: 0.9920001, y: 5.98}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -451,35 +553,46 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 1.0009999, y: 0}
+    - position: {x: 1.9810002, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
         weight2: 0
         weight3: 0
-        boneIndex0: 0
+        boneIndex0: 1
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
     - position: {x: 3, y: 0}
       boneWeight:
+        weight0: 0.98537594
+        weight1: 0.014624047
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 3, y: 6.006637}
+      boneWeight:
         weight0: 1
         weight1: 0
         weight2: 0
         weight3: 0
-        boneIndex0: 0
+        boneIndex0: 1
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 000000000200000001000000000000000300000002000000000000000500000003000000030000000500000004000000
+    indices: 000000000200000001000000000000000300000002000000000000000600000003000000030000000600000004000000040000000600000005000000
     edges:
     - {x: 0, y: 1}
-    - {x: 0, y: 5}
+    - {x: 0, y: 6}
     - {x: 1, y: 2}
     - {x: 2, y: 3}
     - {x: 3, y: 4}
     - {x: 4, y: 5}
+    - {x: 5, y: 6}
     tessellationDetail: 0
     uvTransform: {x: 28, y: 102}
     spritePosition: {x: 53, y: 34}
@@ -500,41 +613,30 @@ ScriptedImporter:
     - name: bone_4
       guid: 54c8b04a71b5e5645828049b9082dd3f
       position: {x: 0.4398842, y: 15.011978, z: 0}
-      rotation: {x: 0, y: 0, z: -0.7087341, w: 0.7054758}
-      length: 14.836753
+      rotation: {x: 0, y: 0, z: -0.7037157, w: 0.7104817}
+      length: 7.746113
       parentId: -1
       color:
         serializedVersion: 2
         rgba: 4294967040
+    - name: bone_13
+      guid: 3ee910d23ed58b14994fced259a98f28
+      position: {x: 7.7461114, y: 0.000002508703, z: 0}
+      rotation: {x: 0, y: 0, z: 0.00000012623745, w: 1}
+      length: 7.1064005
+      parentId: 0
+      color:
+        serializedVersion: 2
+        rgba: 4278255615
     spriteOutline: []
     vertices:
-    - position: {x: 0.714, y: 3.0640001}
+    - position: {x: 1, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
         weight2: 0
         weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0.96, y: 8}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0.997, y: 13}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
+        boneIndex0: 1
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
@@ -548,7 +650,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0.227, y: 10.971}
+    - position: {x: 0, y: 15}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -558,7 +660,37 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0.032999992, y: 6}
+    - position: {x: 0, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 4.194421}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 1, y: 8.198011}
+      boneWeight:
+        weight0: 0.95764995
+        weight1: 0.042350054
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 1
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 11.784573}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -568,26 +700,49 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 1}
+    - position: {x: 1, y: 11.768959}
       boneWeight:
         weight0: 1
         weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 1, y: 4.1788077}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 8.138012}
+      boneWeight:
+        weight0: 0.8488215
+        weight1: 0.15117845
+        weight2: 0
+        weight3: 0
+        boneIndex0: 1
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 000000000500000001000000000000000600000005000000010000000400000002000000010000000500000004000000020000000400000003000000
+    indices: 000000000300000008000000010000000600000002000000010000000700000006000000030000000400000008000000040000000900000008000000050000000900000006000000050000000600000007000000050000000800000009000000
     edges:
-    - {x: 0, y: 1}
-    - {x: 0, y: 6}
+    - {x: 0, y: 3}
+    - {x: 0, y: 8}
     - {x: 1, y: 2}
-    - {x: 2, y: 3}
+    - {x: 1, y: 7}
+    - {x: 2, y: 6}
     - {x: 3, y: 4}
-    - {x: 4, y: 5}
-    - {x: 5, y: 6}
+    - {x: 4, y: 9}
+    - {x: 5, y: 7}
+    - {x: 5, y: 8}
+    - {x: 6, y: 9}
     tessellationDetail: 0
     uvTransform: {x: 39, y: 102}
     spritePosition: {x: 52, y: 44}
@@ -608,38 +763,18 @@ ScriptedImporter:
     - name: bone_3
       guid: cb14c913b74738842a2cf90c7c945d35
       position: {x: 3.3459473, y: 5.550064, z: 0}
-      rotation: {x: 0, y: 0, z: -0.6349072, w: 0.7725885}
-      length: 5.6450944
+      rotation: {x: 0, y: 0, z: -0.6349074, w: 0.77258825}
+      length: 5.6450953
       parentId: -1
       color:
         serializedVersion: 2
         rgba: 4278255360
     spriteOutline: []
     vertices:
-    - position: {x: 6.934, y: 0.2989998}
+    - position: {x: 9, y: 0}
       boneWeight:
         weight0: 0
-        weight1: 1
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 9, y: 1}
-      boneWeight:
-        weight0: 0
-        weight1: 1
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 9, y: 8}
-      boneWeight:
-        weight0: 0
-        weight1: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -648,7 +783,7 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 9, y: 9}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -656,29 +791,9 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 4.028, y: 8.775}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 8}
+    - position: {x: 0, y: 9}
       boneWeight:
         weight0: 0
-        weight1: 1
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0.25199986, y: 3.04}
-      boneWeight:
-        weight0: 1
         weight1: 0
         weight2: 0
         weight3: 0
@@ -686,9 +801,9 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 1, y: 0}
+    - position: {x: 0, y: 0}
       boneWeight:
-        weight0: 1
+        weight0: 0
         weight1: 0
         weight2: 0
         weight3: 0
@@ -697,16 +812,12 @@ ScriptedImporter:
         boneIndex2: 0
         boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 000000000200000001000000000000000400000002000000000000000600000004000000000000000700000006000000020000000400000003000000040000000600000005000000
+    indices: 000000000200000001000000000000000300000002000000
     edges:
     - {x: 0, y: 1}
-    - {x: 0, y: 7}
+    - {x: 0, y: 3}
     - {x: 1, y: 2}
     - {x: 2, y: 3}
-    - {x: 3, y: 4}
-    - {x: 4, y: 5}
-    - {x: 5, y: 6}
-    - {x: 6, y: 7}
     tessellationDetail: 0
     uvTransform: {x: 4, y: 75}
     spritePosition: {x: 48, y: 59}
@@ -727,38 +838,18 @@ ScriptedImporter:
     - name: bone_3
       guid: cb14c913b74738842a2cf90c7c945d35
       position: {x: 3.3459473, y: 5.550064, z: 0}
-      rotation: {x: 0, y: 0, z: -0.6349072, w: 0.7725885}
-      length: 5.6450944
+      rotation: {x: 0, y: 0, z: -0.6349074, w: 0.77258825}
+      length: 5.6450953
       parentId: -1
       color:
         serializedVersion: 2
         rgba: 4278255360
     spriteOutline: []
     vertices:
-    - position: {x: 6.934, y: 0.2989998}
+    - position: {x: 9, y: 0}
       boneWeight:
-        weight0: 0
-        weight1: 1
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 9, y: 1}
-      boneWeight:
-        weight0: 0
-        weight1: 1
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 9, y: 8}
-      boneWeight:
-        weight0: 0
-        weight1: 1
+        weight0: 1
+        weight1: 0
         weight2: 0
         weight3: 0
         boneIndex0: 0
@@ -775,7 +866,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 4.028, y: 8.775}
+    - position: {x: 0, y: 9}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -785,27 +876,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0, y: 8}
-      boneWeight:
-        weight0: 0
-        weight1: 1
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0.25199986, y: 3.04}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 1, y: 0}
+    - position: {x: 0, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -816,16 +887,12 @@ ScriptedImporter:
         boneIndex2: 0
         boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 000000000200000001000000000000000400000002000000000000000600000004000000000000000700000006000000020000000400000003000000040000000600000005000000
+    indices: 000000000200000001000000000000000300000002000000
     edges:
     - {x: 0, y: 1}
-    - {x: 0, y: 7}
+    - {x: 0, y: 3}
     - {x: 1, y: 2}
     - {x: 2, y: 3}
-    - {x: 3, y: 4}
-    - {x: 4, y: 5}
-    - {x: 5, y: 6}
-    - {x: 6, y: 7}
     tessellationDetail: 0
     uvTransform: {x: 21, y: 75}
     spritePosition: {x: 48, y: 59}
@@ -854,7 +921,7 @@ ScriptedImporter:
         rgba: 4278255615
     spriteOutline: []
     vertices:
-    - position: {x: 7, y: 1}
+    - position: {x: 0, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -864,7 +931,17 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 7, y: 7}
+    - position: {x: 7, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 9}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -876,46 +953,6 @@ ScriptedImporter:
         boneIndex3: 0
     - position: {x: 7, y: 9}
       boneWeight:
-        weight0: 0
-        weight1: 1
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 2, y: 9}
-      boneWeight:
-        weight0: 0
-        weight1: 1
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 7}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 1}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 3.986, y: 0.40999985}
-      boneWeight:
         weight0: 1
         weight1: 0
         weight2: 0
@@ -925,15 +962,12 @@ ScriptedImporter:
         boneIndex2: 0
         boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 000000000600000001000000010000000300000002000000010000000400000003000000010000000600000004000000040000000600000005000000
+    indices: 000000000200000001000000010000000200000003000000
     edges:
     - {x: 0, y: 1}
-    - {x: 0, y: 6}
-    - {x: 1, y: 2}
+    - {x: 0, y: 2}
+    - {x: 1, y: 3}
     - {x: 2, y: 3}
-    - {x: 3, y: 4}
-    - {x: 4, y: 5}
-    - {x: 5, y: 6}
     tessellationDetail: 0
     uvTransform: {x: 38, y: 75}
     spritePosition: {x: 49, y: 59}
@@ -962,7 +996,7 @@ ScriptedImporter:
         rgba: 4278190335
     spriteOutline: []
     vertices:
-    - position: {x: 1, y: 6}
+    - position: {x: 0, y: 0}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -972,7 +1006,17 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 1, y: 11}
+    - position: {x: 1, y: 0}
+      boneWeight:
+        weight0: 1
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 0, y: 12}
       boneWeight:
         weight0: 1
         weight1: 0
@@ -992,45 +1036,13 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 0.252, y: 7.972}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0.306, y: 3.063}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 1, y: 1}
-      boneWeight:
-        weight0: 1
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 000000000300000001000000000000000400000003000000000000000500000004000000010000000300000002000000
+    indices: 000000000200000001000000010000000200000003000000
     edges:
     - {x: 0, y: 1}
-    - {x: 0, y: 5}
-    - {x: 1, y: 2}
+    - {x: 0, y: 2}
+    - {x: 1, y: 3}
     - {x: 2, y: 3}
-    - {x: 3, y: 4}
-    - {x: 4, y: 5}
     tessellationDetail: 0
     uvTransform: {x: 48, y: 102}
     spritePosition: {x: 52, y: 68}
@@ -1050,117 +1062,7 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices:
-    - position: {x: 27, y: 2}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 22, y: 2}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 17, y: 2}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 12, y: 2}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 7.001, y: 2}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 2, y: 2}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 1, y: 0}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 6, y: 0}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 11, y: 0}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 16, y: 0}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 21, y: 0}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 26, y: 0}
+    - position: {x: 0, y: 0}
       boneWeight:
         weight0: 0
         weight1: 0
@@ -1180,22 +1082,33 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
+    - position: {x: 0, y: 2}
+      boneWeight:
+        weight0: 0
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
+    - position: {x: 27, y: 2}
+      boneWeight:
+        weight0: 0
+        weight1: 0
+        weight2: 0
+        weight3: 0
+        boneIndex0: 0
+        boneIndex1: 0
+        boneIndex2: 0
+        boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 000000000b00000001000000000000000c0000000b000000010000000a00000002000000010000000b0000000a000000020000000900000003000000020000000a00000009000000030000000800000004000000030000000900000008000000040000000700000005000000040000000800000007000000050000000700000006000000
+    indices: 000000000200000001000000010000000200000003000000
     edges:
     - {x: 0, y: 1}
-    - {x: 0, y: 12}
-    - {x: 1, y: 2}
+    - {x: 0, y: 2}
+    - {x: 1, y: 3}
     - {x: 2, y: 3}
-    - {x: 3, y: 4}
-    - {x: 4, y: 5}
-    - {x: 5, y: 6}
-    - {x: 6, y: 7}
-    - {x: 7, y: 8}
-    - {x: 8, y: 9}
-    - {x: 9, y: 10}
-    - {x: 10, y: 11}
-    - {x: 11, y: 12}
     tessellationDetail: 0
     uvTransform: {x: 4, y: 92}
     spritePosition: {x: 28, y: 80}
@@ -1215,7 +1128,7 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices:
-    - position: {x: 22.767, y: 0.048999786}
+    - position: {x: 0, y: 0}
       boneWeight:
         weight0: 0
         weight1: 0
@@ -1225,7 +1138,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 30.543, y: 0.32999992}
+    - position: {x: 52, y: 0}
       boneWeight:
         weight0: 0
         weight1: 0
@@ -1235,7 +1148,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 34.545, y: 0}
+    - position: {x: 0, y: 63}
       boneWeight:
         weight0: 0
         weight1: 0
@@ -1245,317 +1158,7 @@ ScriptedImporter:
         boneIndex1: 0
         boneIndex2: 0
         boneIndex3: 0
-    - position: {x: 42.555, y: 0}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 46.527, y: 0.3409996}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 52, y: 0.33499908}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 52, y: 10.344999}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 45.597, y: 11.625}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 37.633, y: 11.948}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 29.622, y: 11.996}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 21.614, y: 12.007999}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 13.606, y: 12.087}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 6, y: 12.409}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 6.0009995, y: 20.418999}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 6.0039997, y: 28.429}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 6.0559998, y: 36.436}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 6.594, y: 44.336}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 9.073, y: 51.083}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 13.608, y: 57.395}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 15.641, y: 62.36}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 9.298, y: 59.74}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 6, y: 59.215}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 2.7740002, y: 63}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 62.761}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 48.752}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 40.741}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 32.73}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 24.722}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 16.712}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 8.702}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 0, y: 0.691}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 5.2269993, y: 0.2269993}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 8, y: 3}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 9.011, y: 0}
-      boneWeight:
-        weight0: 0
-        weight1: 0
-        weight2: 0
-        weight3: 0
-        boneIndex0: 0
-        boneIndex1: 0
-        boneIndex2: 0
-        boneIndex3: 0
-    - position: {x: 19, y: 0}
+    - position: {x: 52, y: 63}
       boneWeight:
         weight0: 0
         weight1: 0
@@ -1566,43 +1169,12 @@ ScriptedImporter:
         boneIndex2: 0
         boneIndex3: 0
     spritePhysicsOutline: []
-    indices: 0000000009000000010000001d0000001f0000001e0000001500000018000000170000001500000017000000160000001200000014000000130000001100000018000000150000001100000015000000140000001100000014000000120000001000000019000000180000001000000018000000110000000f0000001a000000190000000f00000019000000100000000e0000001b0000001a0000000e0000001a0000000f0000000d0000001c0000001b0000001d000000200000001f0000000d0000001b0000000e0000000c0000001d0000001c0000000c0000001c0000000d0000000b00000022000000200000000b000000200000000c0000000a000000220000000b00000004000000070000000600000004000000060000000500000003000000080000000700000003000000070000000400000002000000090000000800000002000000080000000300000001000000090000000200000000000000220000000a000000000000000a000000090000000c000000200000001d000000200000002200000021000000
+    indices: 000000000200000001000000010000000200000003000000
     edges:
     - {x: 0, y: 1}
-    - {x: 0, y: 34}
-    - {x: 1, y: 2}
+    - {x: 0, y: 2}
+    - {x: 1, y: 3}
     - {x: 2, y: 3}
-    - {x: 3, y: 4}
-    - {x: 4, y: 5}
-    - {x: 5, y: 6}
-    - {x: 6, y: 7}
-    - {x: 7, y: 8}
-    - {x: 8, y: 9}
-    - {x: 9, y: 10}
-    - {x: 10, y: 11}
-    - {x: 11, y: 12}
-    - {x: 12, y: 13}
-    - {x: 13, y: 14}
-    - {x: 14, y: 15}
-    - {x: 15, y: 16}
-    - {x: 16, y: 17}
-    - {x: 17, y: 18}
-    - {x: 18, y: 19}
-    - {x: 19, y: 20}
-    - {x: 20, y: 21}
-    - {x: 21, y: 22}
-    - {x: 22, y: 23}
-    - {x: 23, y: 24}
-    - {x: 24, y: 25}
-    - {x: 25, y: 26}
-    - {x: 26, y: 27}
-    - {x: 27, y: 28}
-    - {x: 28, y: 29}
-    - {x: 29, y: 30}
-    - {x: 30, y: 31}
-    - {x: 31, y: 32}
-    - {x: 32, y: 33}
-    - {x: 33, y: 34}
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
     spritePosition: {x: 24, y: 19}
@@ -1640,7 +1212,7 @@ ScriptedImporter:
     - name: bone_3
       guid: cb14c913b74738842a2cf90c7c945d35
       position: {x: 15.119165, y: -1.5550328, z: 0}
-      rotation: {x: 0, y: 0, z: 0.10018248, w: 0.99496907}
+      rotation: {x: 0, y: 0, z: 0.10018218, w: 0.9949691}
       length: 5.6450944
       parentId: 0
       color:
@@ -1648,49 +1220,94 @@ ScriptedImporter:
         rgba: 4278255360
     - name: bone_4
       guid: 54c8b04a71b5e5645828049b9082dd3f
-      position: {x: 5.645095, y: -0.000001385723, z: 0}
-      rotation: {x: 0, y: 0, z: -0.09964813, w: 0.9950228}
-      length: 14.836754
+      position: {x: 5.6450953, y: 0.0000010886436, z: 0}
+      rotation: {x: 0, y: 0, z: -0.0925924, w: 0.9957041}
+      length: 7.7461123
       parentId: 2
       color:
         serializedVersion: 2
         rgba: 4294967040
     - name: bone_5
       guid: 39db08dff8b1750418167f8c02de806e
-      position: {x: 15.241307, y: 1.2325644, z: 0}
-      rotation: {x: 0, y: 0, z: 0.11364281, w: 0.9935217}
-      length: 9.88552
-      parentId: 3
+      position: {x: 7.511134, y: 1.0163715, z: 0}
+      rotation: {x: 0, y: 0, z: 0.22272612, w: 0.97488105}
+      length: 4.2185054
+      parentId: 12
       color:
         serializedVersion: 2
         rgba: 4294901760
     - name: bone_6
       guid: 82535e8199bbd9f47a97b9cac29a2eb5
-      position: {x: 15.455873, y: -0.817612, z: 0}
-      rotation: {x: 0, y: 0, z: -0.100686915, w: 0.99491817}
-      length: 9.011029
-      parentId: 3
+      position: {x: 7.6966143, y: -1.036637, z: 0}
+      rotation: {x: 0, y: 0, z: -0.23911843, w: 0.9709904}
+      length: 4.0525265
+      parentId: 12
       color:
         serializedVersion: 2
         rgba: 4294902015
     - name: bone_7
       guid: 13f9f58e6a6350842924afa9c9510868
-      position: {x: 2.7414415, y: -1.423176, z: 0}
-      rotation: {x: 0, y: 0, z: -0.20194468, w: 0.97939694}
-      length: 7.0116553
+      position: {x: 2.7209837, y: -1.4618933, z: 0}
+      rotation: {x: 0, y: 0, z: -0.22402973, w: 0.9745823}
+      length: 3.3149161
       parentId: 3
       color:
         serializedVersion: 2
         rgba: 4278223103
     - name: bone_8
       guid: 2405df4ab4f87ea4a9512dda2c91b461
-      position: {x: 2.4537838, y: 1.6522443, z: 0}
-      rotation: {x: 0, y: 0, z: 0.18892299, w: 0.98199195}
-      length: 7.643235
+      position: {x: 2.4769533, y: 1.617292, z: 0}
+      rotation: {x: 0, y: 0, z: 0.19533762, w: 0.9807361}
+      length: 3.8316307
       parentId: 3
       color:
         serializedVersion: 2
         rgba: 4278255488
+    - name: bone_9
+      guid: d5af96c3c5d19b54985cb41fdd0b45b9
+      position: {x: 4.0525265, y: 0.000001444449, z: 0}
+      rotation: {x: 0, y: 0, z: 0.23459904, w: 0.9720923}
+      length: 5.2129745
+      parentId: 5
+      color:
+        serializedVersion: 2
+        rgba: 4286643968
+    - name: bone_10
+      guid: af0a1ce3e253a4f4596400e71ea426af
+      position: {x: 4.218508, y: 0.000004000546, z: 0}
+      rotation: {x: 0, y: 0, z: -0.20076905, w: 0.97963864}
+      length: 5.866823
+      parentId: 4
+      color:
+        serializedVersion: 2
+        rgba: 4294934528
+    - name: bone_11
+      guid: 13209fbae703e3f419c9be8b90634ac4
+      position: {x: 3.831632, y: -0.0000024548867, z: 0}
+      rotation: {x: 0, y: 0, z: 0.016570143, w: 0.9998628}
+      length: 5.5029945
+      parentId: 7
+      color:
+        serializedVersion: 2
+        rgba: 4294901888
+    - name: bone_12
+      guid: e9de2a78bc6add64ca6faa560e4ec865
+      position: {x: 3.3149173, y: -0.00000054637246, z: 0}
+      rotation: {x: 0, y: 0, z: 0.008200028, w: 0.99996644}
+      length: 5.8406506
+      parentId: 6
+      color:
+        serializedVersion: 2
+        rgba: 4286578943
+    - name: bone_13
+      guid: 3ee910d23ed58b14994fced259a98f28
+      position: {x: 7.746111, y: 0.0000024939409, z: 0}
+      rotation: {x: 0, y: 0, z: 0.00000013905326, w: 1}
+      length: 7.1064
+      parentId: 3
+      color:
+        serializedVersion: 2
+        rgba: 4278255615
     parts:
     - spritePosition:
         x: 47
@@ -1698,7 +1315,7 @@ ScriptedImporter:
         width: 5
         height: 9
       spriteId: 0d2d97a749f182147ab85251b53d44ca
-      bones: 06000000
+      bones: 060000000b000000
       parentGroup: 0
       order: 0
     - spritePosition:
@@ -1707,7 +1324,7 @@ ScriptedImporter:
         width: 5
         height: 9
       spriteId: 68cddef6516e5ee4095b8d59607f185a
-      bones: 07000000
+      bones: 070000000a000000
       parentGroup: 0
       order: 0
     - spritePosition:
@@ -1716,7 +1333,7 @@ ScriptedImporter:
         width: 3
         height: 10
       spriteId: cb558b62748caa2488be71085cb38436
-      bones: 05000000
+      bones: 0500000008000000
       parentGroup: 0
       order: 0
     - spritePosition:
@@ -1725,7 +1342,7 @@ ScriptedImporter:
         width: 3
         height: 10
       spriteId: ba8e65a5c6d63e14ea6f48f22c4ee97e
-      bones: 04000000
+      bones: 0400000009000000
       parentGroup: 0
       order: 0
     - spritePosition:
@@ -1734,7 +1351,7 @@ ScriptedImporter:
         width: 1
         height: 15
       spriteId: 119495133bb009348a3c527dad68fbd5
-      bones: 03000000
+      bones: 030000000c000000
       parentGroup: 0
       order: 0
     - spritePosition:
