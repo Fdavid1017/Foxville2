@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 namespace Hangman
 {
-    public class LetterOptionsController : MonoBehaviour
+    public class GameManager : MonoBehaviour
     {
         public VisualTreeAsset letterAsset;
         public StyleColor goodColor = new StyleColor(new Color32(66, 143, 66, 255));

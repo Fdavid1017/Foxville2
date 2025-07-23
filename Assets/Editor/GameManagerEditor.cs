@@ -4,17 +4,17 @@ using UnityEngine;
 
 namespace Hangman
 {
-    [CustomEditor(typeof(LetterOptionsController))]
-    public class LetterOptionsControllerEditor : Editor
+    [CustomEditor(typeof(GameManager))]
+    public class GameManagerEditor : Editor
     {
         public override void OnInspectorGUI()
         {
             DrawDefaultInspector();
 
-            LetterOptionsController letterOptions = (LetterOptionsController)target;
+            GameManager letterOptions = (GameManager)target;
 
             // WordController mező reflectionnel
-            var wordControllerField = typeof(LetterOptionsController)
+            var wordControllerField = typeof(GameManager)
                 .GetField("WordController", BindingFlags.Instance | BindingFlags.NonPublic);
 
             var wordControllerInstance = wordControllerField?.GetValue(letterOptions);
