@@ -1,0 +1,9 @@
+<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Styles/HangmanStyle.uss?fileID=7433441132597879392&amp;guid=3eb02345f2b320b4fa7ae03bc09d07e9&amp;type=3#HangmanStyle" />
+    <engine:VisualElement name="Main" style="flex-grow: 1; flex-direction: row; padding-top: 50px; padding-right: 50px; padding-bottom: 50px; padding-left: 50px;">
+        <engine:VisualElement name="LeftSide" style="flex-grow: 1; width: 75%;" />
+        <engine:VisualElement name="RightSide" style="flex-grow: 1; width: 50%; padding-top: 50px; padding-bottom: 50px;">
+            <engine:VisualElement name="LettersContainer" style="flex-grow: 1; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; align-self: auto; align-content: auto;" />
+        </engine:VisualElement>
+    </engine:VisualElement>
+</engine:UXML>

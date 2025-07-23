@@ -1,0 +1,11 @@
+.letter {
+    font-size: 150px !important;
+}
+
+.letter-option-container .letter:hover:enabled {
+    scale: 1.15 1.15;
+}
+
+.letter-option-container:disabled {
+    opacity: 1;
+}
