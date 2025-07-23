@@ -1,7 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 
 namespace Hangman
@@ -15,8 +15,9 @@ namespace Hangman
 
         private VisualElement lettersContainer;
         private char[] letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
+        private List<KeyCodePanel> keyCodePanels = new List<KeyCodePanel>();
+        WordController WordController = new WordController();
 
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
             var root = gameObject.GetComponent<UIDocument>().rootVisualElement;
@@ -27,17 +28,30 @@ namespace Hangman
             FillLetterOptions();
         }
 
+        void Update()
+        {
+            for (char c = 'A'; c <= 'Z'; c++)
+            {
+                KeyCode keyCode = (KeyCode)Enum.Parse(typeof(KeyCode), c.ToString());
+                if (Input.GetKeyDown(keyCode))
+                {
+                    LetterClicked(keyCode);
+                }
+            }
+        }
+
         private void FillLetterOptions()
         {
             foreach (char letter in letters)
             {
                 string letterValue = letter.ToString();
-                ;
-                lettersContainer.Add(GenerateLetterPanel(letterValue));
+                var letterPanel = GenerateLetterPanel(letterValue);
+                keyCodePanels.Add(letterPanel);
+                lettersContainer.Add(letterPanel.Panel);
             }
         }
 
-        VisualElement GenerateLetterPanel(string letterValue)
+        KeyCodePanel GenerateLetterPanel(string letterValue)
         {
             VisualElement newLetterPanel = letterAsset.Instantiate();
             newLetterPanel.name = letterValue;
@@ -46,18 +60,42 @@ namespace Hangman
             var letterLabel = letterContainer.Q<Label>("Letter");
             letterLabel.text = letterValue;
 
-            newLetterPanel.RegisterCallback<ClickEvent>((ClickEvent evt) =>
-                LetterClicked(StringToKeyCode(letterValue), letterContainer, letterLabel));
-            return newLetterPanel;
+            var keycodePanel = new KeyCodePanel()
+            {
+                Panel = newLetterPanel,
+                Label = letterLabel,
+                KeyCode = StringToKeyCode(letterValue),
+                IsPressed = false
+            };
+
+            newLetterPanel.RegisterCallback<ClickEvent>((ClickEvent evt) => LetterClicked(keycodePanel.KeyCode));
+            return keycodePanel;
         }
 
-        private void LetterClicked(KeyCode letterCode, VisualElement letterPanel, Label label)
+        private void LetterClicked(KeyCode keyCode)
         {
-            label.style.color = wrongColor;
-            letterPanel.SetEnabled(false);
+            var keyCodePanel = keyCodePanels.First(x => x.KeyCode == keyCode);
+
+            if (keyCodePanel.IsPressed) return;
+
+            bool isCorrect = WordController.LetterInWord(keyCodePanel.Letter);
+
+            keyCodePanel.Label.style.color = isCorrect ? goodColor : wrongColor;
+            keyCodePanel.Panel.SetEnabled(false);
+            keyCodePanel.IsPressed = true;
         }
 
         private KeyCode StringToKeyCode(string letter) =>
             (KeyCode)Enum.Parse(typeof(KeyCode), letter.ToUpper());
+
+        private class KeyCodePanel
+        {
+            public VisualElement Panel { get; set; }
+            public Label Label { get; set; }
+            public KeyCode KeyCode { get; set; }
+            public bool IsPressed { get; set; }
+
+            public char Letter => KeyCode.ToString()[0];
+        }
     }
 }
