@@ -15,16 +15,16 @@ namespace Hangman
 
             // WordController mező reflectionnel
             var wordControllerField = typeof(GameManager)
-                .GetField("WordController", BindingFlags.Instance | BindingFlags.NonPublic);
+                .GetField("wordController", BindingFlags.Instance | BindingFlags.NonPublic);
 
             var wordControllerInstance = wordControllerField?.GetValue(letterOptions);
 
             // CurrentWord property lekérése
             var currentWordProperty = wordControllerInstance?.GetType()
                 .GetProperty("CurrentWord", BindingFlags.Instance | BindingFlags.Public);
-
-            var currentWord = (currentWordProperty?.GetValue(wordControllerInstance) as string) ?? "-";
-
+            
+            var currentWord = currentWordProperty?.GetValue(wordControllerInstance) as string;
+            
             GUILayout.Label($"Current word: {(Application.isPlaying ? currentWord : "-")}");
         }
     }
