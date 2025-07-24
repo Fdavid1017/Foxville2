@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UIElements;
 
 namespace Hangman
@@ -12,13 +13,15 @@ namespace Hangman
         public VisualTreeAsset letterAsset;
         public StyleColor goodColor = new StyleColor(new Color32(66, 143, 66, 255));
         public StyleColor wrongColor = new StyleColor(new Color32(148, 36, 26, 255));
+        public UnityEvent<byte> onWrongLetterChosen = new UnityEvent<byte>();
 
-        private VisualElement lettersContainer;
-        private VisualElement wordToGuessContainer;
-        private char[] letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
-        private List<KeyCodeOption> keyCodeOptions = new List<KeyCodeOption>();
-        private List<KeyCodeResult> wordLetterPanels = new List<KeyCodeResult>();
-        WordController WordController = new WordController();
+        VisualElement lettersContainer;
+        VisualElement wordToGuessContainer;
+        char[] letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
+        List<KeyCodeOption> keyCodeOptions = new List<KeyCodeOption>();
+        List<KeyCodeResult> wordLetterPanels = new List<KeyCodeResult>();
+        WordController wordController = new WordController();
+        byte wrongLettersCount = 0;
 
         void Start()
         {
@@ -61,7 +64,7 @@ namespace Hangman
         private void FillWordToGuess()
         {
             wordToGuessContainer.Clear();
-            foreach (char letter in WordController.CurrentWord)
+            foreach (char letter in wordController.CurrentWord)
             {
                 var letterPanel = GenerateLetterResultPanel(letter.ToString());
                 wordLetterPanels.Add(letterPanel);
@@ -116,7 +119,7 @@ namespace Hangman
 
             if (keyCodePanel.IsPressed) return;
 
-            bool isCorrect = WordController.LetterInWord(keyCodePanel.Letter);
+            bool isCorrect = wordController.LetterInWord(keyCodePanel.Letter);
 
             keyCodePanel.SetColor(isCorrect ? goodColor : wrongColor);
             keyCodePanel.Panel.SetEnabled(false);
@@ -130,33 +133,13 @@ namespace Hangman
                     letterInWord.Label.text = letterInWord.Letter.ToString();
                 }
             }
+            else
+            {
+                onWrongLetterChosen?.Invoke(++wrongLettersCount);
+            }
         }
 
         private KeyCode StringToKeyCode(string letter) =>
             (KeyCode)Enum.Parse(typeof(KeyCode), letter.ToUpper());
-
-        private class KeyCodePanel
-        {
-            public VisualElement Panel { get; set; }
-            public Label Label { get; set; }
-            public KeyCode KeyCode { get; set; }
-
-            public char Letter => KeyCode.ToString()[0];
-
-            public void SetColor(StyleColor color)
-            {
-                Label.style.color = color;
-            }
-        }
-
-        private class KeyCodeOption : KeyCodePanel
-        {
-            public bool IsPressed { get; set; }
-        }
-
-        private class KeyCodeResult : KeyCodePanel
-        {
-            public bool IsRevealed { get; set; }
-        }
     }
 }

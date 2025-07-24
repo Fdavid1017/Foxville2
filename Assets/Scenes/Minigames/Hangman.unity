@@ -184,6 +184,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   letterAsset: {fileID: 9197481963319205126, guid: 247fcbfab7d28e34a8cb04210634e728, type: 3}
+  onWrongLetterChosen:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1735541406}
+        m_TargetAssemblyTypeName: Hangman.GallowsController, Assembly-CSharp
+        m_MethodName: OnWrongLetterChosen
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1686026830
 GameObject:
   m_ObjectHideFlags: 0
@@ -279,9 +294,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -8695416825521746284, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -8653719598885068355, guid: c195f6df71d21414bb588d47435ff193, type: 3}
       propertyPath: m_Name
       value: Hangman
+      objectReference: {fileID: 0}
+    - target: {fileID: -8286969786277680935, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7570743650769364128, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.2007694
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: c195f6df71d21414bb588d47435ff193, type: 3}
       propertyPath: m_LocalScale.x
@@ -339,11 +366,108 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -5082798501774514858, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1240721892719223032, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1154235842635149510, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9998627
+      objectReference: {fileID: 0}
+    - target: {fileID: 1154235842635149510, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.01656977
+      objectReference: {fileID: 0}
+    - target: {fileID: 1596357972171728719, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769465101944927738, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2947414824929455936, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3914481243639505100, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4278680681893293499, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.2240298
+      objectReference: {fileID: 0}
+    - target: {fileID: 4411828481385820482, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9999664
+      objectReference: {fileID: 0}
+    - target: {fileID: 6537005073424825193, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.2227265
+      objectReference: {fileID: 0}
+    - target: {fileID: 8057820596843519029, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.2391184
+      objectReference: {fileID: 0}
+    - target: {fileID: 8685848307169537870, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      propertyPath: m_SortingOrder
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1735541406}
+    - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1735541408}
   m_SourcePrefab: {fileID: 4843985084834002234, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+--- !u!1 &1735541405 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8653719598885068355, guid: c195f6df71d21414bb588d47435ff193, type: 3}
+  m_PrefabInstance: {fileID: 1735541404}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1735541406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735541405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67948a222ce34b62afadafbfab8c3995, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!95 &1735541408
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735541405}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 31fbec38de7d7c043af98656bc1157a1, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1907429886
 GameObject:
   m_ObjectHideFlags: 0
