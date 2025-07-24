@@ -1,7 +1,11 @@
 .letter {
-    font-size: 150px !important;
+    font-size: 150px;
 }
 
 .letter-option-container .letter:hover:enabled {
     scale: 1.15 1.15;
+}
+
+.restart-text:hover {
+    scale: 1.1 1.1;
 }

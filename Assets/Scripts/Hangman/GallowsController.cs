@@ -13,7 +13,7 @@ namespace Hangman
         static readonly int RightArmAdded = Animator.StringToHash("RightArmAdded");
         static readonly int LeftLegAdded = Animator.StringToHash("LeftLegAdded");
         static readonly int RightLegAdded = Animator.StringToHash("RightLegAdded");
-        
+
         private Animator animator;
 
         #region Hangman Parts
@@ -36,12 +36,24 @@ namespace Hangman
         void Start()
         {
             animator = GetComponent<Animator>();
+            ResetGallows();
+        }
+
+        public void ResetGallows()
+        {
+            var parts = new GameObject[]
+            {
+                top, rope, loop, head, headDead, body, leftArm, rightArm, leftLeg, rightLeg
+            };
+
+            foreach (var part in parts)
+            {
+                part.SetActive(false);
+            }
         }
 
         public void OnWrongLetterChosen(byte wrongCount)
         {
-            Debug.Log("Wrong letter count: " + wrongCount);
-
             switch (wrongCount)
             {
                 case 1:

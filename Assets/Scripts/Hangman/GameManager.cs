@@ -13,13 +13,15 @@ namespace Hangman
         static readonly byte MaxWrongLettersCount = 9;
 
         public VisualTreeAsset letterAsset;
-        public StyleColor goodColor = new StyleColor(new Color32(66, 143, 66, 255));
-        public StyleColor wrongColor = new StyleColor(new Color32(148, 36, 26, 255));
+        public Color32 goodColor = new Color32(66, 143, 66, 255);
+        public Color32 wrongColor = new Color32(148, 36, 26, 255);
+        public Color32 deafultColor = new Color32(27, 27, 27, 255);
         public UnityEvent<byte> onWrongLetterChosen = new UnityEvent<byte>();
+        public UnityEvent onGameRestarted = new UnityEvent();
 
         VisualElement lettersContainer;
         VisualElement wordToGuessContainer;
-        char[] letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
+        readonly char[] letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
         List<KeyCodeOption> keyCodeOptions = new List<KeyCodeOption>();
         List<KeyCodeResult> wordLetterPanels = new List<KeyCodeResult>();
         WordController wordController = new WordController();
@@ -29,12 +31,20 @@ namespace Hangman
         {
             var root = gameObject.GetComponent<UIDocument>().rootVisualElement;
             var mainElement = root.Q<VisualElement>("Main");
-            lettersContainer = mainElement
-                .Q<VisualElement>("RightSide")
-                .Q<VisualElement>("LettersContainer");
+            var rightSide = mainElement.Q<VisualElement>("RightSide");
+
+            lettersContainer = rightSide.Q<VisualElement>("LettersContainer");
             wordToGuessContainer = mainElement
                 .Q<VisualElement>("LeftSide")
                 .Q<VisualElement>("WordToGuess");
+
+            rightSide.Q<VisualElement>("Footer")
+                .Q<VisualElement>("RestartText")
+                .RegisterCallback<ClickEvent>((ClickEvent evt) =>
+                {
+                    InitGame();
+                    onGameRestarted?.Invoke();
+                });
 
             FillLetterOptions();
             FillWordToGuess();
@@ -52,6 +62,22 @@ namespace Hangman
             }
         }
 
+        private void InitGame()
+        {
+            wordController.SetRandomWord();
+            wrongLettersCount = 0;
+
+            // Reset letters
+            foreach (var keyCodeOption in keyCodeOptions)
+            {
+                keyCodeOption.SetColor(new StyleColor(deafultColor));
+                keyCodeOption.Panel.SetEnabled(true);
+                keyCodeOption.IsPressed = false;
+            }
+
+            FillWordToGuess();
+        }
+
         private void FillLetterOptions()
         {
             foreach (char letter in letters)
@@ -66,6 +92,7 @@ namespace Hangman
         private void FillWordToGuess()
         {
             wordToGuessContainer.Clear();
+            wordLetterPanels.Clear();
             foreach (char letter in wordController.CurrentWord)
             {
                 var letterPanel = GenerateLetterResultPanel(letter.ToString());
@@ -117,7 +144,8 @@ namespace Hangman
 
         private void LetterClicked(KeyCode keyCode)
         {
-            if (wrongLettersCount >= MaxWrongLettersCount) return;
+            var completed = wordLetterPanels.All(x => x.IsRevealed);
+            if (wrongLettersCount >= MaxWrongLettersCount || completed) return;
 
             var keyCodePanel = keyCodeOptions.First(x => x.KeyCode == keyCode);
 
@@ -125,15 +153,16 @@ namespace Hangman
 
             bool isCorrect = wordController.LetterInWord(keyCodePanel.Letter);
 
-            keyCodePanel.SetColor(isCorrect ? goodColor : wrongColor);
+            keyCodePanel.SetColor(new StyleColor(isCorrect ? goodColor : wrongColor));
             keyCodePanel.Panel.SetEnabled(false);
             keyCodePanel.IsPressed = true;
 
             if (isCorrect)
             {
                 var lettersInWord = wordLetterPanels.Where(x => x.KeyCode == keyCode);
-                foreach (KeyCodePanel letterInWord in lettersInWord)
+                foreach (KeyCodeResult letterInWord in lettersInWord)
                 {
+                    letterInWord.IsRevealed = true;
                     letterInWord.Label.text = letterInWord.Letter.ToString();
                 }
             }

@@ -13,6 +13,11 @@ namespace Hangman
 
         public WordController()
         {
+            SetRandomWord();
+        }
+
+        public void SetRandomWord()
+        {
             CurrentWord = GetRandomWord();
         }
 
