@@ -10,6 +10,8 @@ namespace Hangman
 {
     public class GameManager : MonoBehaviour
     {
+        static readonly byte MaxWrongLettersCount = 9;
+
         public VisualTreeAsset letterAsset;
         public StyleColor goodColor = new StyleColor(new Color32(66, 143, 66, 255));
         public StyleColor wrongColor = new StyleColor(new Color32(148, 36, 26, 255));
@@ -115,6 +117,8 @@ namespace Hangman
 
         private void LetterClicked(KeyCode keyCode)
         {
+            if (wrongLettersCount >= MaxWrongLettersCount) return;
+
             var keyCodePanel = keyCodeOptions.First(x => x.KeyCode == keyCode);
 
             if (keyCodePanel.IsPressed) return;
