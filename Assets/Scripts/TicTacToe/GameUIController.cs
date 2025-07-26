@@ -30,9 +30,10 @@ namespace TicTacToe
             lostText = resultTextsContainer.Q("Lost");
             tieText = resultTextsContainer.Q("Tie");
 
-            wonText.style.display = DisplayStyle.None;
-            lostText.style.display = DisplayStyle.None;
-            tieText.style.display = DisplayStyle.None;
+            foreach (var text in new[] { wonText, lostText, tieText })
+            {
+                text.style.display = DisplayStyle.None;
+            }
 
             #endregion
 
@@ -69,7 +70,7 @@ namespace TicTacToe
                 { WinLinePosition.DiagonalTLBR, winLinesContainer.Q<VisualElement>("DiagonalTL_BR") },
                 { WinLinePosition.DiagonalBLTR, winLinesContainer.Q<VisualElement>("DiagonalBL_TR") },
             };
-            
+
             // Hide all win lines initially
             foreach (VisualElement line in winLines.Values)
             {
@@ -146,6 +147,7 @@ namespace TicTacToe
                     throw new ArgumentException("Invalid cell state");
             }
 
+            boardCells[arg0.x, arg0.y].AddToClassList("board-cell-filled");
             boardCells[arg0.x, arg0.y].SetEnabled(false);
         }
     }
