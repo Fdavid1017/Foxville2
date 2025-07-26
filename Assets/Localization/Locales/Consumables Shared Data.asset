@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Consumables Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Consumables
+  m_TableCollectionNameGuidString: e1cacd99182c5644aa6c3e27ca7fa8eb
+  m_Entries:
+  - m_Id: 230882914304
+    m_Key: Vegetable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 240760500224
+    m_Key: Candy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 257223143424
+    m_Key: Snack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270196125696
+    m_Key: FastFood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306841759744
+    m_Key: Dessert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 395899416576
+    m_Key: Drink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 413213503488
+    m_Key: Other
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2385461443922755584
+  references:
+    version: 2
+    RefIds:
+    - rid: 2385461443922755584
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1753525530123

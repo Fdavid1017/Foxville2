@@ -8,24 +8,48 @@
         </engine:VisualElement>
         <engine:VisualElement name="DifficultyContainer" style="flex-grow: 1; align-items: center; justify-content: center; flex-direction: row; height: 100px; max-height: 100px; top: 125px;">
             <engine:VisualElement name="Easy" class="button">
-                <engine:Label text="Easy" name="Label" class="button-text" />
+                <engine:Label text="Easy" name="Label" class="button-text">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(721801031680)" />
+                    </Bindings>
+                </engine:Label>
             </engine:VisualElement>
             <engine:VisualElement name="Medium" class="button">
-                <engine:Label text="Medium" name="Label" class="button-text" />
+                <engine:Label text="Medium" name="Label" class="button-text">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(4788371697664)" />
+                    </Bindings>
+                </engine:Label>
             </engine:VisualElement>
             <engine:VisualElement name="Hard" class="button">
-                <engine:Label text="Hard" name="Label" class="button-text" />
+                <engine:Label text="Hard" name="Label" class="button-text">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5077405380608)" />
+                    </Bindings>
+                </engine:Label>
             </engine:VisualElement>
             <engine:VisualElement name="Impossible" class="button">
-                <engine:Label text="Impossible" name="Label" class="button-text" />
+                <engine:Label text="Impossible" name="Label" class="button-text">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5166500786176)" />
+                    </Bindings>
+                </engine:Label>
             </engine:VisualElement>
         </engine:VisualElement>
         <engine:VisualElement name="ControlButtons" style="flex-grow: 1; align-items: center; justify-content: center; flex-direction: row; height: 100px; max-height: 100px; top: 190px;">
             <engine:VisualElement name="PlayBtn" class="button" style="-unity-background-image-tint-color: rgb(71, 160, 37);">
-                <engine:Label text="Play" name="Label" class="button-text" style="color: rgb(219, 219, 219);" />
+                <engine:Label text="Play" name="Label" class="button-text" style="color: rgb(219, 219, 219);">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5276844535808)" />
+                    </Bindings>
+                </engine:Label>
             </engine:VisualElement>
             <engine:VisualElement name="ExitBtn" class="button" style="-unity-background-image-tint-color: rgb(164, 36, 59);">
-                <engine:Label text="Quit" name="Label" class="button-text" style="color: rgb(219, 219, 219);" />
+                <engine:Label text="Quit" name="Label" class="button-text" style="color: rgb(219, 219, 219);">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5340899946496)" />
+                    </Bindings>
+                </engine:Label>
             </engine:VisualElement>
         </engine:VisualElement>
     </engine:VisualElement>

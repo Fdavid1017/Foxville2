@@ -6,7 +6,6 @@ namespace MainGame
     {
         string ID { get; }
         string IconPath { get; }
-        string DisplayName { get; }
         int Price { get; }
 
         Sprite Icon { get; }
