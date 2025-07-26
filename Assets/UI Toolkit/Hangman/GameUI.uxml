@@ -7,7 +7,11 @@
         <engine:VisualElement name="RightSide" style="flex-grow: 1; width: 50%; padding-top: 50px; padding-bottom: 50px;">
             <engine:VisualElement name="LettersContainer" class="letter-option-container" style="flex-grow: 1; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; align-self: auto; align-content: auto;" />
             <engine:VisualElement name="Footer" style="flex-grow: 1; height: 15%; max-height: 15%;">
-                <engine:Label text="Restart game" name="RestartText" class="restart-text" style="height: 100%; -unity-text-align: middle-center; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Jersey15-Regular.ttf?fileID=12800000&amp;guid=810a8391df9b8fd47b96bb5b91c9b50a&amp;type=3#Jersey15-Regular&quot;); font-size: 85px; transition-duration: 0.15s; transition-timing-function: ease-out;" />
+                <engine:Label text="Restart game" name="RestartText" class="restart-text" style="height: 100%; -unity-text-align: middle-center; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Jersey15-Regular.ttf?fileID=12800000&amp;guid=810a8391df9b8fd47b96bb5b91c9b50a&amp;type=3#Jersey15-Regular&quot;); font-size: 85px; transition-duration: 0.15s; transition-timing-function: ease-out;">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(102440742912)" />
+                    </Bindings>
+                </engine:Label>
             </engine:VisualElement>
         </engine:VisualElement>
     </engine:VisualElement>

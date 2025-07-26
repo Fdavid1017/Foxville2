@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: LocaleTable Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: LocaleTable
+  m_TableCollectionNameGuidString: 2aaedac77b2caee4aa359e10fa82b77a
+  m_Entries:
+  - m_Id: 102440742912
+    m_Key: RestartGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 721801031680
+    m_Key: Difficulity.Easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4788371697664
+    m_Key: Difficulity.Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077405380608
+    m_Key: Difficulity.Hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5166500786176
+    m_Key: Difficulity.Impossible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5276844535808
+    m_Key: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5340899946496
+    m_Key: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5520747507712
+    m_Key: Menu
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2385461443065807104
+  references:
+    version: 2
+    RefIds:
+    - rid: 2385461443065807104
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1753523006107
