@@ -11,7 +11,6 @@ namespace MainGame
 
         public string _id;
         public string _iconPath;
-        public string _displayName;
         public int _price;
         public ConsumableCategory _category;
         public int _moodModifier = 0;
@@ -24,8 +23,6 @@ namespace MainGame
         public string ID => _id;
 
         public string IconPath => _iconPath;
-
-        public string DisplayName => _displayName;
 
         public int Price => _price;
 

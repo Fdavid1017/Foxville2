@@ -9,6 +9,8 @@ namespace UI.RoomControllers
 {
     public class ConsumablesShopUIController : MonoBehaviour
     {
+        private static readonly string CONSUMABLES_TAB_TABLE = "Consumables";
+
         public ScrollViewController categoryScrollController;
         public VisualTreeAsset categoryTabAsset;
         public VisualTreeAsset consumableItemAsset;
@@ -77,7 +79,8 @@ namespace UI.RoomControllers
             tabBackground.style.backgroundImage = new StyleBackground(categorySprites[itemCategory]);
 
             var tabCategoryLabel = newCategoryTab.Query<Label>("CategoryLabel").First();
-            tabCategoryLabel.text = itemCategory.ToString();
+            tabCategoryLabel.text =
+                LocalizationHelper.GetLocalizedString(CONSUMABLES_TAB_TABLE, itemCategory.ToString());
 
             if (consumableItems.Count > itemsPerPage / 2)
             {

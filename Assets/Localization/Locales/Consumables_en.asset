@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Consumables_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: e1cacd99182c5644aa6c3e27ca7fa8eb, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 230882914304
+    m_Localized: Vegetable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 240760500224
+    m_Localized: Candy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 257223143424
+    m_Localized: Snack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270196125696
+    m_Localized: Fast Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306841759744
+    m_Localized: Dessert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 395899416576
+    m_Localized: Drink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 413213503488
+    m_Localized: Other
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

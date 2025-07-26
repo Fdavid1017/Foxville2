@@ -20,6 +20,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e1cacd99182c5644aa6c3e27ca7fa8eb
+    m_Address: Assets/Localization/Locales/Consumables Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: da6b209a9fb2a7f4f9a2e88e0312d80d, type: 2}
   m_SchemaSet:

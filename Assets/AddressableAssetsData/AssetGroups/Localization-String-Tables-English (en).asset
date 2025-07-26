@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-English (en)
   m_GUID: f3bbdb54c5a81344bbd9304f770a6fc8
   m_SerializeEntries:
+  - m_GUID: 6f17ad11ee42c54418f35426619d0e15
+    m_Address: Consumables_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 84ad006689e74be4eb70b0445103c293
     m_Address: LocaleTable_en
     m_ReadOnly: 1
