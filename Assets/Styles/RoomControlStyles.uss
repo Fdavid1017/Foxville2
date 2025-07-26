@@ -2,8 +2,9 @@
     width: 100px;
     height: 130px;
     max-width: 100px;
-    transition: .15s ease-in;
-    opacity: .5;
+    transition: 0.15s ease-in;
+    opacity: 0.5;
+    cursor: url("project://database/Assets/Graphics/UI/Cursors/WoodenHand.png?fileID=2800000&guid=f0cf4cb9f7e5fcf4eb684089537b0f2b&type=3#WoodenHand");
 }
 
 .room-control-left {
