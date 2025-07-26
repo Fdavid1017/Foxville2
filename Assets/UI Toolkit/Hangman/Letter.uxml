@@ -1,0 +1,6 @@
+<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Styles/HangmanStyle.uss?fileID=7433441132597879392&amp;guid=3eb02345f2b320b4fa7ae03bc09d07e9&amp;type=3#HangmanStyle" />
+    <engine:VisualElement name="LetterContainer" class="letter-container" style="flex-grow: 1;">
+        <engine:Label text="A" name="Letter" class="letter" style="align-items: center; justify-content: center; align-self: auto; width: 100%; height: 100%; -unity-text-align: middle-center; color: rgb(13, 23, 30); -unity-font-style: normal; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Jersey15-Regular.ttf?fileID=12800000&amp;guid=810a8391df9b8fd47b96bb5b91c9b50a&amp;type=3#Jersey15-Regular&quot;); transition-duration: 0.15s; transition-timing-function: ease-out;" />
+    </engine:VisualElement>
+</engine:UXML>
