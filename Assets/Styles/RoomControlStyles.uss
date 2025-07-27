@@ -2,8 +2,8 @@
     width: 100px;
     height: 130px;
     max-width: 100px;
-    transition: .15s ease-in;
-    opacity: .5;
+    transition: 0.15s ease-in;
+    opacity: 0.5;
 }
 
 .room-control-left {

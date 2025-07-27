@@ -47,6 +47,9 @@ namespace Hangman
                 });
 
             FillLetterOptions();
+
+            CursorController.Instance.SetupUIElements();
+
             FillWordToGuess();
         }
 
@@ -112,6 +115,7 @@ namespace Hangman
                 IsPressed = false
             };
 
+            newLetterPanel.AddToClassList(CursorController.InteractableUssClassName);
             newLetterPanel.RegisterCallback<ClickEvent>((ClickEvent evt) => LetterClicked(keycodePanel.KeyCode));
             return keycodePanel;
         }

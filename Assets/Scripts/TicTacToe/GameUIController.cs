@@ -18,10 +18,12 @@ namespace TicTacToe
         private VisualElement wonText;
         private VisualElement lostText;
         private VisualElement tieText;
+        private UIDocument uiDocument;
 
         void OnEnable()
         {
-            var root = gameObject.GetComponent<UIDocument>().rootVisualElement;
+            uiDocument = gameObject.GetComponent<UIDocument>();
+            var root = uiDocument.rootVisualElement;
 
             #region Result texts initialize
 
@@ -102,7 +104,10 @@ namespace TicTacToe
         void PlayerPlace(byte x, byte y)
         {
             if (gameManager.IsPlayersTurn)
+            {
                 gameManager.MakeMove(x, y);
+                CursorController.Instance.ResetCursor();
+            }
         }
 
         void OnGameEnded(GameState state)
@@ -149,6 +154,7 @@ namespace TicTacToe
 
             boardCells[arg0.x, arg0.y].AddToClassList("board-cell-filled");
             boardCells[arg0.x, arg0.y].SetEnabled(false);
+            CursorController.Instance.SetupUIElements(uiDocument);
         }
     }
 }
