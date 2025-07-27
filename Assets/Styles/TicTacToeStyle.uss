@@ -75,3 +75,12 @@
 .game-result-text-revealed {
     scale: 1;
 }
+
+.player-icon {
+    flex-grow: 1;
+    background-image: url("project://database/Assets/Graphics/TicTacToe/X_BW.png?fileID=2800000&guid=386d430be4b01c747a13287c9ae3f962&type=3#X_BW");
+    width: 200px;
+    height: auto;
+    max-height: 200px;
+    margin-bottom: 115px;
+}

@@ -47,19 +47,25 @@
             <engine:VisualElement name="Tie" class="game-result-text" style="background-image: url(&quot;project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=5777552420452043588&amp;guid=8515cee0649cb4c4a880e406c62862ca&amp;type=3#TieText&quot;); display: none; height: 300px; width: 785px;" />
         </engine:VisualElement>
         <engine:VisualElement name="ControlButtons" picking-mode="Ignore" style="flex-grow: 1; width: 100%; height: 100px; align-items: center; justify-content: space-between; flex-direction: row; align-self: auto; padding-top: 50px; padding-right: 50px; padding-bottom: 50px; padding-left: 50px;">
-            <engine:VisualElement name="MenuBtn" class="button interactable">
-                <engine:Label text="Menu" name="Label" class="button-text" style="color: rgb(30, 30, 30);">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5520747507712)" />
-                    </Bindings>
-                </engine:Label>
+            <engine:VisualElement name="Left" picking-mode="Ignore" style="flex-grow: 1; width: 50%; height: 100%; align-items: flex-start; justify-content: center;">
+                <engine:VisualElement name="PlayerIcon" picking-mode="Ignore" class="player-icon" />
+                <engine:VisualElement name="MenuBtn" class="button interactable">
+                    <engine:Label text="Menu" name="Label" class="button-text" style="color: rgb(30, 30, 30);">
+                        <Bindings>
+                            <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5520747507712)" />
+                        </Bindings>
+                    </engine:Label>
+                </engine:VisualElement>
             </engine:VisualElement>
-            <engine:VisualElement name="ExitBtn" class="button interactable" style="-unity-background-image-tint-color: rgb(164, 36, 59);">
-                <engine:Label text="Quit" name="Label" class="button-text" style="color: rgb(219, 219, 219);">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5340899946496)" />
-                    </Bindings>
-                </engine:Label>
+            <engine:VisualElement name="Right" picking-mode="Ignore" style="flex-grow: 1; width: 50%; height: 100%; align-items: flex-end; justify-content: center;">
+                <engine:VisualElement name="BotIcon" picking-mode="Ignore" class="player-icon" />
+                <engine:VisualElement name="ExitBtn" class="button interactable" style="-unity-background-image-tint-color: rgb(164, 36, 59);">
+                    <engine:Label text="Quit" name="Label" class="button-text" style="color: rgb(219, 219, 219);">
+                        <Bindings>
+                            <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5340899946496)" />
+                        </Bindings>
+                    </engine:Label>
+                </engine:VisualElement>
             </engine:VisualElement>
         </engine:VisualElement>
     </engine:VisualElement>

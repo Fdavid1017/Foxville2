@@ -13,6 +13,7 @@ namespace TicTacToe
 
         [HideInInspector]
         public UnityEvent<(int x, int y, CellValue state)> onCellChange = new();
+        public UnityEvent onMoveEnded = new();
 
         [HideInInspector]
         public UnityEvent<GameState> onGameEnded = new();
@@ -66,6 +67,8 @@ namespace TicTacToe
             {
                 Invoke(nameof(MakeAIMove), UnityEngine.Random.Range(AIWaitTime.x, AIWaitTime.y));
             }
+            
+            onMoveEnded?.Invoke();
         }
 
         void MakeAIMove()
