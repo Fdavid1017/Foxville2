@@ -1,8 +1,18 @@
 ﻿{
+  "Cleanliness": 15,
   "TicTacToe": {
-    "Win": 100,
-    "Tie": 50,
-    "Lose": 0,
+    "Win": {
+      "Money": 100,
+      "Mood": 20
+    },
+    "Tie": {
+      "Money": 50,
+      "Mood": 10
+    },
+    "Lose": {
+      "Money": 0,
+      "Mood": 5
+    },
     "DifficultyMultiplier": {
       "Easy": 1.0,
       "Medium": 1.5,
@@ -11,6 +21,8 @@
     }
   },
   "Hangman": {
+    "Mood": 15,
+    "GuessedMood": 30,
     "PerCorrectLetter": 10,
     "WordGuessedBonus": 100
   }

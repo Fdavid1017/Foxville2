@@ -9,7 +9,7 @@ namespace TicTacToe
         BoardController boardController = new();
         CellValue aiValue = CellValue.O;
         CellValue _playerValue = CellValue.X;
-        TicTacToeConfig config;
+        MinigameRewardConfig config;
         PetStatsHelper petStatsHelper;
 
         [HideInInspector]
@@ -41,9 +41,8 @@ namespace TicTacToe
 
         void Awake()
         {
-            var rewards = new MinigameRewardConfig();
-            rewards.Load();
-            config = rewards.TicTacToe;
+            config = new MinigameRewardConfig();
+            config.Load();
 
             petStatsHelper = new PetStatsHelper();
         }
@@ -91,23 +90,27 @@ namespace TicTacToe
                 if (result.Winner == PlayerValue)
                 {
                     // Player
-                    reward = config.Win;
+                    reward = config.TicTacToe.Win.Money;
+                    petStatsHelper.PetStatValues.Mood += config.TicTacToe.Win.Mood;
                 }
                 else
                 {
                     // AI
-                    reward = config.Lose;
+                    reward = config.TicTacToe.Lose.Money;
+                    petStatsHelper.PetStatValues.Mood += config.TicTacToe.Lose.Mood;
                 }
             }
             else
             {
                 // Tie
-                reward = config.Tie;
+                reward = config.TicTacToe.Tie.Money;
+                petStatsHelper.PetStatValues.Mood += config.TicTacToe.Tie.Mood;
             }
 
-            reward *= config.DifficultyMultiplier[Difficulty];
+            reward *= config.TicTacToe.DifficultyMultiplier[Difficulty];
 
             petStatsHelper.PetStatValues.Money += Mathf.RoundToInt(reward);
+            petStatsHelper.PetStatValues.Cleanliness +=config.Cleanliness;
             petStatsHelper.Save();
         }
 

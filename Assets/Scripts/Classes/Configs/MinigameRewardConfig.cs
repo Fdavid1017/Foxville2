@@ -7,12 +7,14 @@ public class MinigameRewardConfig
     readonly SaveController<MinigameRewardConfig> saveController =
         new SaveController<MinigameRewardConfig>(ConfigLocation, false);
 
+    public float Cleanliness;
     public TicTacToeConfig TicTacToe;
     public HangmanConfig Hangman;
 
     public void Load()
     {
         saveController.Load(out MinigameRewardConfig config);
+        Cleanliness = config.Cleanliness;
         TicTacToe = config.TicTacToe;
         Hangman = config.Hangman;
     }

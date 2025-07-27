@@ -26,6 +26,15 @@ namespace Hangman
         List<KeyCodeResult> wordLetterPanels = new List<KeyCodeResult>();
         WordController wordController = new WordController();
         byte wrongLettersCount = 0;
+        PetStatsHelper petStatsHelper;
+        MinigameRewardConfig config;
+
+        void Awake()
+        {
+            config = new MinigameRewardConfig();
+            config.Load();
+            petStatsHelper = new PetStatsHelper();
+        }
 
         void Start()
         {
@@ -65,7 +74,7 @@ namespace Hangman
             }
         }
 
-        private void InitGame()
+        void InitGame()
         {
             wordController.SetRandomWord();
             wrongLettersCount = 0;
@@ -81,7 +90,7 @@ namespace Hangman
             FillWordToGuess();
         }
 
-        private void FillLetterOptions()
+        void FillLetterOptions()
         {
             foreach (char letter in letters)
             {
@@ -92,7 +101,7 @@ namespace Hangman
             }
         }
 
-        private void FillWordToGuess()
+        void FillWordToGuess()
         {
             wordToGuessContainer.Clear();
             wordLetterPanels.Clear();
@@ -104,7 +113,7 @@ namespace Hangman
             }
         }
 
-        private KeyCodeOption GenerateLetterOptionPanel(string letterValue)
+        KeyCodeOption GenerateLetterOptionPanel(string letterValue)
         {
             var (newLetterPanel, letterLabel) = GenerateLetterPanel(letterValue);
             var keycodePanel = new KeyCodeOption()
@@ -120,7 +129,7 @@ namespace Hangman
             return keycodePanel;
         }
 
-        private KeyCodeResult GenerateLetterResultPanel(string letterValue)
+        KeyCodeResult GenerateLetterResultPanel(string letterValue)
         {
             var (newLetterPanel, letterLabel) = GenerateLetterPanel(letterValue, "_" /* Initially show underscores */);
             var keycodePanel = new KeyCodeResult()
@@ -134,7 +143,7 @@ namespace Hangman
             return keycodePanel;
         }
 
-        private (VisualElement newLetterPanel, Label letterLabel) GenerateLetterPanel(string letterValue,
+        (VisualElement newLetterPanel, Label letterLabel) GenerateLetterPanel(string letterValue,
             [CanBeNull] string initialText = null)
         {
             VisualElement newLetterPanel = letterAsset.Instantiate();
@@ -146,7 +155,7 @@ namespace Hangman
             return (newLetterPanel, letterLabel);
         }
 
-        private void LetterClicked(KeyCode keyCode)
+        void LetterClicked(KeyCode keyCode)
         {
             var completed = wordLetterPanels.All(x => x.IsRevealed);
             if (wrongLettersCount >= MaxWrongLettersCount || completed) return;
@@ -174,9 +183,32 @@ namespace Hangman
             {
                 onWrongLetterChosen?.Invoke(++wrongLettersCount);
             }
+
+
+            completed = wordLetterPanels.All(x => x.IsRevealed);
+            if (wrongLettersCount >= MaxWrongLettersCount || completed) GameEnded(completed);
         }
 
-        private KeyCode StringToKeyCode(string letter) =>
+        void GameEnded(bool wordGuessed)
+        {
+            petStatsHelper.PetStatValues.Money +=
+                (config.Hangman.PerCorrectLetter * wordLetterPanels.Count(x => x.IsRevealed));
+            petStatsHelper.PetStatValues.Cleanliness += config.Cleanliness;
+
+            if (wordGuessed)
+            {
+                petStatsHelper.PetStatValues.Mood += config.Hangman.GuessedMood;
+                petStatsHelper.PetStatValues.Money += config.Hangman.WordGuessedBonus;
+            }
+            else
+            {
+                petStatsHelper.PetStatValues.Mood += config.Hangman.Mood;
+            }
+
+            petStatsHelper.Save();
+        }
+
+        KeyCode StringToKeyCode(string letter) =>
             (KeyCode)Enum.Parse(typeof(KeyCode), letter.ToUpper());
     }
 }
