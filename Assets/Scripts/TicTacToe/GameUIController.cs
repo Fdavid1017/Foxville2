@@ -12,18 +12,28 @@ namespace TicTacToe
         public MenuController menuController;
         public Sprite xSprite;
         public Sprite oSprite;
+        public Sprite xIconColored;
+        public Sprite xIconBw;
+        public Sprite oIconColored;
+        public Sprite oIconBw;
 
         private VisualElement[,] boardCells = new VisualElement[3, 3];
         private Dictionary<WinLinePosition, VisualElement> winLines = new();
         private VisualElement wonText;
         private VisualElement lostText;
         private VisualElement tieText;
+        private VisualElement playerIcon;
+        private VisualElement botIcon;
         private UIDocument uiDocument;
+        private const string ResultTextRevealClass = "game-result-text-revealed";
 
         void OnEnable()
         {
             uiDocument = gameObject.GetComponent<UIDocument>();
             var root = uiDocument.rootVisualElement;
+
+            playerIcon = root.Q<VisualElement>("PlayerIcon");
+            botIcon = root.Q<VisualElement>("BotIcon");
 
             #region Result texts initialize
 
@@ -32,9 +42,11 @@ namespace TicTacToe
             lostText = resultTextsContainer.Q("Lost");
             tieText = resultTextsContainer.Q("Tie");
 
-            wonText.style.display = DisplayStyle.None;
-            lostText.style.display = DisplayStyle.None;
-            tieText.style.display = DisplayStyle.None;
+            foreach (var text in new[] { wonText, lostText, tieText })
+            {
+                text.style.display = DisplayStyle.None;
+                text.RemoveFromClassList(ResultTextRevealClass);
+            }
 
             #endregion
 
@@ -97,7 +109,39 @@ namespace TicTacToe
 
             #endregion
 
+            DisplayCurrentPlayerIcon();
             gameManager.onGameEnded.AddListener(OnGameEnded);
+            gameManager.onMoveEnded.AddListener(DisplayCurrentPlayerIcon);
+        }
+
+        void DisplayCurrentPlayerIcon()
+        {
+            if (gameManager.IsPlayersTurn)
+            {
+                if (gameManager.PlayerValue == CellValue.X)
+                {
+                    playerIcon.style.backgroundImage = new StyleBackground(xIconColored);
+                    botIcon.style.backgroundImage = new StyleBackground(oIconBw);
+                }
+                else if (gameManager.PlayerValue == CellValue.O)
+                {
+                    playerIcon.style.backgroundImage = new StyleBackground(oIconColored);
+                    botIcon.style.backgroundImage = new StyleBackground(xIconBw);
+                }
+            }
+            else
+            {
+                if (gameManager.PlayerValue == CellValue.X)
+                {
+                    playerIcon.style.backgroundImage = new StyleBackground(xIconBw);
+                    botIcon.style.backgroundImage = new StyleBackground(oIconColored);
+                }
+                else if (gameManager.PlayerValue == CellValue.O)
+                {
+                    playerIcon.style.backgroundImage = new StyleBackground(oIconBw);
+                    botIcon.style.backgroundImage = new StyleBackground(xIconColored);
+                }
+            }
         }
 
         void PlayerPlace(byte x, byte y)
@@ -111,6 +155,8 @@ namespace TicTacToe
 
         void OnGameEnded(GameState state)
         {
+            VisualElement resultText;
+            
             if (state.Position.HasValue)
             {
                 // Someone won
@@ -119,20 +165,22 @@ namespace TicTacToe
                 if (state.Winner == gameManager.PlayerValue)
                 {
                     // Player
-                    wonText.style.display = DisplayStyle.Flex;
+                    resultText = wonText;
                 }
                 else
                 {
                     // AI
-                    lostText.style.display = DisplayStyle.Flex;
+                    resultText = lostText;
                 }
             }
             else
             {
                 // Tie
-                tieText.style.display = DisplayStyle.Flex;
+                resultText = tieText;
             }
 
+            resultText.style.display = DisplayStyle.Flex;
+            resultText.AddToClassList(ResultTextRevealClass);
             // TODO: add money based on result
         }
 
@@ -151,7 +199,9 @@ namespace TicTacToe
                     throw new ArgumentException("Invalid cell state");
             }
 
+            boardCells[arg0.x, arg0.y].AddToClassList("board-cell-filled");
             boardCells[arg0.x, arg0.y].SetEnabled(false);
+            
             CursorController.Instance.SetupUIElements(uiDocument);
         }
     }
