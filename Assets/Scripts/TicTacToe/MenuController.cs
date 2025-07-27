@@ -88,6 +88,8 @@ namespace TicTacToe
             gameManager.StartGame();
             gameUI.SetActive(true);
             gameObject.SetActive(false);
+
+            CursorController.Instance.SetupUIElements();
         }
 
         private void QuitGame()

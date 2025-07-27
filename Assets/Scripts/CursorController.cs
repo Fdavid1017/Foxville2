@@ -21,6 +21,7 @@ public class CursorController : SingletonBehaviour<CursorController>
 
     public void SetupUIElements()
     {
+        ResetCursor();
         foreach (var uiDocument in uiDocuments)
         {
             SetupUIElements(uiDocument);
@@ -45,8 +46,11 @@ public class CursorController : SingletonBehaviour<CursorController>
         element.UnregisterCallback<PointerEnterEvent>(OnPointerInteractEnter);
         element.UnregisterCallback<PointerLeaveEvent>(OnPointerLeave);
 
-        element.RegisterCallback<PointerEnterEvent>(OnPointerInteractEnter);
-        element.RegisterCallback<PointerLeaveEvent>(OnPointerLeave);
+        if (element.enabledSelf)
+        {
+            element.RegisterCallback<PointerEnterEvent>(OnPointerInteractEnter);
+            element.RegisterCallback<PointerLeaveEvent>(OnPointerLeave);
+        }
     }
 
     void OnPointerInteractEnter(PointerEnterEvent evt) => SetToMode(CursorType.Interact);
