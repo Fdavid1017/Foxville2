@@ -8,6 +8,7 @@ public class MinigameRewardConfig
         new SaveController<MinigameRewardConfig>(ConfigLocation, false);
 
     public float Cleanliness;
+    public float Fatigue;
     public TicTacToeConfig TicTacToe;
     public HangmanConfig Hangman;
 
@@ -15,6 +16,7 @@ public class MinigameRewardConfig
     {
         saveController.Load(out MinigameRewardConfig config);
         Cleanliness = config.Cleanliness;
+        Fatigue = config.Fatigue;
         TicTacToe = config.TicTacToe;
         Hangman = config.Hangman;
     }

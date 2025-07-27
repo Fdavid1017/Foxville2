@@ -1,5 +1,6 @@
 ﻿{
   "Cleanliness": 15,
+  "Fatigue": 15,
   "TicTacToe": {
     "Win": {
       "Money": 100,

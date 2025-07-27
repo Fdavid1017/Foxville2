@@ -194,6 +194,7 @@ namespace Hangman
             petStatsHelper.PetStatValues.Money +=
                 (config.Hangman.PerCorrectLetter * wordLetterPanels.Count(x => x.IsRevealed));
             petStatsHelper.PetStatValues.Cleanliness += config.Cleanliness;
+            petStatsHelper.PetStatValues.Fatigue += config.Fatigue;
 
             if (wordGuessed)
             {
