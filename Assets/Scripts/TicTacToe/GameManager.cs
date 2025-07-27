@@ -1,4 +1,3 @@
-using System;
 using MainGame;
 using UnityEngine;
 using UnityEngine.Events;
@@ -11,8 +10,7 @@ namespace TicTacToe
         CellValue aiValue = CellValue.O;
         CellValue _playerValue = CellValue.X;
         TicTacToeConfig config;
-        PetStatsBase petStats;
-        SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>> statsSaveController;
+        PetStatsHelper petStatsHelper;
 
         [HideInInspector]
         public UnityEvent<(int x, int y, CellValue state)> onCellChange = new();
@@ -47,17 +45,7 @@ namespace TicTacToe
             rewards.Load();
             config = rewards.TicTacToe;
 
-            statsSaveController =
-                new SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>>(PetStats.GetSaveLocation());
-
-            var statsLoaded = statsSaveController.Load(out SaveData<PetStatsBase.PetStatsSaveWrapper> saveData);
-
-            if (!statsLoaded)
-            {
-                throw new Exception("Pet stats cannot be loaded!");
-            }
-
-            petStats = (PetStatsBase)saveData.data;
+            petStatsHelper = new PetStatsHelper();
         }
 
         public void StartGame()
@@ -119,11 +107,8 @@ namespace TicTacToe
 
             reward *= config.DifficultyMultiplier[Difficulty];
 
-            petStats.Money += Mathf.RoundToInt(reward);
-
-            SaveData<PetStatsBase.PetStatsSaveWrapper> saveData = new SaveData<PetStatsBase.PetStatsSaveWrapper>();
-            saveData.data = (PetStatsBase.PetStatsSaveWrapper)petStats;
-            statsSaveController.Save(saveData);
+            petStatsHelper.PetStatValues.Money += Mathf.RoundToInt(reward);
+            petStatsHelper.Save();
         }
 
         void MakeAIMove()
