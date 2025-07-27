@@ -181,7 +181,6 @@ namespace TicTacToe
 
             resultText.style.display = DisplayStyle.Flex;
             resultText.AddToClassList(ResultTextRevealClass);
-            // TODO: add money based on result
         }
 
         void OnCellChange((int x, int y, CellValue state) arg0)

@@ -135,5 +135,16 @@ public class PetStatsBase
         public int _money;
         public bool _isSick;
         public bool _isSleeping;
+        
+        public static explicit operator PetStatsBase(PetStatsSaveWrapper wrapper) => new PetStatsBase()
+        {
+            _mood = wrapper._mood,
+            _hunger = wrapper._hunger,
+            _fatigue = wrapper._fatigue,
+            _cleanliness = wrapper._cleanliness,
+            _money = wrapper._money,
+            _isSick = wrapper._isSick,
+            _isSleeping = wrapper._isSleeping
+        };
     }
 }

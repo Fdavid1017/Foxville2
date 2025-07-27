@@ -1,18 +1,20 @@
-using System.Collections.Generic;
 using MainGame;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.Serialization;
 
 namespace TicTacToe
 {
     public class GameManager : MonoBehaviour
     {
         BoardController boardController = new();
-        private CellValue aiValue = CellValue.O;
+        CellValue aiValue = CellValue.O;
+        CellValue _playerValue = CellValue.X;
+        MinigameRewardConfig config;
+        PetStatsHelper petStatsHelper;
 
         [HideInInspector]
         public UnityEvent<(int x, int y, CellValue state)> onCellChange = new();
+
         public UnityEvent onMoveEnded = new();
 
         [HideInInspector]
@@ -21,7 +23,6 @@ namespace TicTacToe
         public Difficulties Difficulty = Difficulties.Easy;
         public Vector2 AIWaitTime = new Vector2(0.25f, 1.25f);
 
-        private CellValue _playerValue = CellValue.X;
 
         public CellValue PlayerValue
         {
@@ -37,6 +38,14 @@ namespace TicTacToe
         public CellValue CurrentPlayer { get; private set; } = CellValue.X;
 
         public bool IsPlayersTurn => CurrentPlayer == PlayerValue;
+
+        void Awake()
+        {
+            config = new MinigameRewardConfig();
+            config.Load();
+
+            petStatsHelper = new PetStatsHelper();
+        }
 
         public void StartGame()
         {
@@ -61,14 +70,48 @@ namespace TicTacToe
             if (result.GameFinished)
             {
                 CurrentPlayer = CellValue.Empty;
-                onGameEnded?.Invoke(result);
+                GameEnded(result);
             }
             else if (CurrentPlayer == aiValue)
             {
                 Invoke(nameof(MakeAIMove), UnityEngine.Random.Range(AIWaitTime.x, AIWaitTime.y));
             }
-            
+
             onMoveEnded?.Invoke();
+        }
+
+        void GameEnded(GameState result)
+        {
+            onGameEnded?.Invoke(result);
+            float reward = 0;
+            if (result.Position.HasValue)
+            {
+                // Someone won
+                if (result.Winner == PlayerValue)
+                {
+                    // Player
+                    reward = config.TicTacToe.Win.Money;
+                    petStatsHelper.PetStatValues.Mood += config.TicTacToe.Win.Mood;
+                }
+                else
+                {
+                    // AI
+                    reward = config.TicTacToe.Lose.Money;
+                    petStatsHelper.PetStatValues.Mood += config.TicTacToe.Lose.Mood;
+                }
+            }
+            else
+            {
+                // Tie
+                reward = config.TicTacToe.Tie.Money;
+                petStatsHelper.PetStatValues.Mood += config.TicTacToe.Tie.Mood;
+            }
+
+            reward *= config.TicTacToe.DifficultyMultiplier[Difficulty];
+
+            petStatsHelper.PetStatValues.Money += Mathf.RoundToInt(reward);
+            petStatsHelper.PetStatValues.Cleanliness +=config.Cleanliness;
+            petStatsHelper.Save();
         }
 
         void MakeAIMove()
