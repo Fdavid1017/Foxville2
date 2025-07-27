@@ -110,8 +110,8 @@ namespace TicTacToe
             reward *= config.TicTacToe.DifficultyMultiplier[Difficulty];
 
             petStatsHelper.PetStatValues.Money += Mathf.RoundToInt(reward);
-            petStatsHelper.PetStatValues.Cleanliness +=config.Cleanliness;
-            petStatsHelper.PetStatValues.Fatigue += config.Fatigue;
+            petStatsHelper.PetStatValues.Cleanliness -=config.Cleanliness;
+            petStatsHelper.PetStatValues.Fatigue -= config.Fatigue;
             petStatsHelper.Save();
         }
 
