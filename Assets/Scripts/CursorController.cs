@@ -5,7 +5,7 @@ using Cursor = UnityEngine.Cursor;
 
 public class CursorController : SingletonBehaviour<CursorController>
 {
-    const string InteractableUssClassName = "interactable";
+    public static readonly string InteractableUssClassName = "interactable";
 
     public Texture2D defaultCursor;
     public Texture2D interactCursor;

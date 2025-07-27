@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 20861484f8ea0354981a8e1d5009f0f6
+guid: 894f69ecec3310240a4771bedaa01fd1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2640284951758219760
-    second: yellowCursor_0
-  - first:
-      213: -4972891770071201872
-    second: yellowCursor_1
+      213: 603948078216174071
+    second: YellowArrow_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -27,7 +24,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 0
+  isReadable: 1
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
@@ -60,7 +57,7 @@ TextureImporter:
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 8
+  textureType: 7
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -103,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: yellowCursor_0
+      name: YellowArrow_0
       rect:
         serializedVersion: 2
-        x: 108
-        y: 29
-        width: 158
-        height: 267
+        x: 12
+        y: 0
+        width: 40
+        height: 64
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -118,30 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0f9ab5fbc2d24a420800000000000000
-      internalID: 2640284951758219760
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: yellowCursor_1
-      rect:
-        serializedVersion: 2
-        x: 361
-        y: 30
-        width: 211
-        height: 267
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0b7417a584dbcfab0800000000000000
-      internalID: -4972891770071201872
+      spriteID: 7f9dad8c397a16800800000000000000
+      internalID: 603948078216174071
       vertices: []
       indices: 
       edges: []
