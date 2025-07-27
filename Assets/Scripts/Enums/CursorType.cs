@@ -1,4 +1,4 @@
-﻿public enum CursorMode
+﻿public enum CursorType
 {
     Default,
     Interact

@@ -3,11 +3,11 @@ using UnityEngine.EventSystems;
 
 public class ChangeCursor : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    public CursorMode mode;
+    public CursorType type;
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        CursorController.Instance.SetToMode(mode);
+        CursorController.Instance.SetToMode(type);
     }
 
     public void OnPointerExit(PointerEventData eventData)
