@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6800457464263186503}
   - component: {fileID: 6393486238943750773}
   - component: {fileID: 3239982368111593874}
+  - component: {fileID: 5746731305667692355}
   m_Layer: 5
   m_Name: ConsumableTableItem
   m_TagString: Untagged
@@ -50,10 +51,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4033efa73ff2b4246aab7027d5558bc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ConsumableItemEatenEvent:
+    m_PersistentCalls:
+      m_Calls: []
   consumable:
     _id: 
     _iconPath: 
-    _displayName: 
     _price: 0
     _category: 0
     _moodModifier: 0
@@ -63,9 +66,6 @@ MonoBehaviour:
   dragSpeed: 35
   mainKitchenTransform: {fileID: 0}
   scrollController: {fileID: 0}
-  petController: {fileID: 0}
-  inventoryManager: {fileID: 0}
-  mouthController: {fileID: 0}
 --- !u!61 &3239982368111593874
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -112,6 +112,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 45.471863, y: 40.223602}
   m_EdgeRadius: 0
+--- !u!114 &5746731305667692355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 674490001696785638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f53cdbc2d4c43e6b8fde0daaf9e94ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 1
 --- !u!1 &5254013438626079011
 GameObject:
   m_ObjectHideFlags: 0

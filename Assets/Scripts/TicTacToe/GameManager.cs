@@ -59,7 +59,6 @@ namespace TicTacToe
 
             if (result.GameFinished)
             {
-                Debug.Log(result);
                 CurrentPlayer = CellValue.Empty;
                 onGameEnded?.Invoke(result);
             }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
@@ -33,9 +34,11 @@ namespace UI.RoomControllers
 
 
         Dictionary<ConsumableCategory, List<ConsumableItem>> consumableItemsByCategory;
+        UIDocument uiDocument;
 
         void OnEnable()
         {
+            uiDocument = GetComponent<UIDocument>();
             var inventoryItemManager = new InventoryItemManager<ConsumableItem>(ConsumableItem.ConsumableItemJsonPath);
 
             consumableItemsByCategory = inventoryItemManager.Items
@@ -46,11 +49,13 @@ namespace UI.RoomControllers
             CreateGuid();
 
             categoryScrollController.SetupScrollView();
+
+            CursorController.Instance.SetupUIElements(uiDocument);
         }
 
         void CreateGuid()
         {
-            var root = gameObject.GetComponent<UIDocument>().rootVisualElement;
+            var root = uiDocument.rootVisualElement;
             VisualElement tabContainer = root.Query("unity-content-container");
 
             foreach (var category in consumableItemsByCategory)
