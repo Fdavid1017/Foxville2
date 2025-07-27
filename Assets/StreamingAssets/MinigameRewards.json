@@ -1,0 +1,17 @@
+﻿{
+  "TicTacToe": {
+    "Win": 100,
+    "Tie": 50,
+    "Lose": 0,
+    "DifficultyMultiplier": {
+      "Easy": 1.0,
+      "Medium": 1.5,
+      "Hard": 2.0,
+      "Impossible": 10.0
+    }
+  },
+  "Hangman": {
+    "PerCorrectLetter": 10,
+    "WordGuessedBonus": 100
+  }
+}
