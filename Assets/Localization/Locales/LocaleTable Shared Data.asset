@@ -47,6 +47,14 @@ MonoBehaviour:
     m_Key: Menu
     m_Metadata:
       m_Items: []
+  - m_Id: 855405713534976
+    m_Key: New Entry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066432
+    m_Key: Minigames.Title
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -36,12 +36,4 @@ public class GamingRoomUIController : MonoBehaviour
             return pixelUV;
         });
     }
-
-    void Start()
-    {
-        uiDocument.rootVisualElement.Q<VisualElement>("main").RegisterCallback<ClickEvent>((ClickEvent evt) =>
-        {
-            Debug.Log("CLICKED MAIN");
-        });
-    }
 }
