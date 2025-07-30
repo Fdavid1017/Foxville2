@@ -11,8 +11,9 @@ namespace UI
         public string scrollViewName = "ScrollView";
 
         [Min(0)]
+        public float scrollTime = 0.1f;
+        [Min(0)]
         public float itemWidth = 100f;
-
         public float itemGap = 0f;
 
         ScrollView scrollView;
@@ -118,7 +119,7 @@ namespace UI
                 scrollView.horizontalScroller.value = Mathf.Lerp(
                     scrollView.horizontalScroller.value,
                     targetPosition,
-                    0.1f
+                    scrollTime
                 );
 
                 isScrolling = Mathf.Abs(scrollView.horizontalScroller.value - targetPosition) > 0.1f;

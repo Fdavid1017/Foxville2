@@ -5852,6 +5852,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scrollViewName: ShopScrollView
+  scrollTime: 0.1
   itemWidth: 1920
   itemGap: 0
 --- !u!114 &1353839895
@@ -6587,6 +6588,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scrollViewName: GamePanel
+  scrollTime: 0.025
   itemWidth: 500
   itemGap: 50
 --- !u!114 &1540602236
@@ -8181,6 +8183,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scrollViewName: GamePanel
+  scrollTime: 0.1
   itemWidth: 150
   itemGap: 25
 --- !u!1 &1989413861
