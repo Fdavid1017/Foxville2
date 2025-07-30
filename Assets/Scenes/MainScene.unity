@@ -148,6 +148,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 846339186}
   - {fileID: 324063090}
   - {fileID: 1989413862}
   - {fileID: 1888057584}
@@ -156,6 +157,7 @@ Transform:
   - {fileID: 818486381}
   - {fileID: 1128014273}
   - {fileID: 308049437}
+  - {fileID: 1540602232}
   m_Father: {fileID: 107438182}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &24653124 stripped
@@ -178,7 +180,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &98190136
 Transform:
   m_ObjectHideFlags: 0
@@ -3762,7 +3764,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!64 &846339183
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3846,13 +3848,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 846339182}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -3}
   m_LocalScale: {x: 18.373, y: 10.3908, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1965618708}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 18095221}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &846339187
 MonoBehaviour:
@@ -3866,7 +3868,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2511420a27f9734e917a32270d20c4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  categoryScrollController: {fileID: 1965618710}
   uiDocument: {fileID: 1965618709}
+  gamePanel: {fileID: 9197481963319205126, guid: e04129a4d9a63364abe50f4e19073621, type: 3}
+  miniGames:
+  - {fileID: 11400000, guid: 2be04d3844c5e3e4a8c55eb9271fe019, type: 2}
+  - {fileID: 11400000, guid: ba0d98c3d93ec1b4fa86ccd744f9a1d1, type: 2}
 --- !u!1 &866710379
 GameObject:
   m_ObjectHideFlags: 0
@@ -5846,6 +5853,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   scrollViewName: ShopScrollView
   itemWidth: 1920
+  itemGap: 0
 --- !u!114 &1353839895
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6511,6 +6519,95 @@ Transform:
   m_Children: []
   m_Father: {fileID: 667392264}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1540602231
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1540602232}
+  - component: {fileID: 1540602236}
+  - component: {fileID: 1540602235}
+  - component: {fileID: 1540602233}
+  m_Layer: 0
+  m_Name: MinigameUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1540602232
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540602231}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 21.5, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 18095221}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1540602233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540602231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2511420a27f9734e917a32270d20c4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  categoryScrollController: {fileID: 1540602235}
+  uiDocument: {fileID: 1540602236}
+  gamePanel: {fileID: 9197481963319205126, guid: e04129a4d9a63364abe50f4e19073621, type: 3}
+  miniGames:
+  - {fileID: 11400000, guid: ba0d98c3d93ec1b4fa86ccd744f9a1d1, type: 2}
+  - {fileID: 11400000, guid: 2be04d3844c5e3e4a8c55eb9271fe019, type: 2}
+  - {fileID: 11400000, guid: 2be04d3844c5e3e4a8c55eb9271fe019, type: 2}
+  - {fileID: 11400000, guid: 2be04d3844c5e3e4a8c55eb9271fe019, type: 2}
+  - {fileID: 11400000, guid: 2be04d3844c5e3e4a8c55eb9271fe019, type: 2}
+--- !u!114 &1540602235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540602231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 035a28a8021cd1f4baddeebf204447d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scrollViewName: GamePanel
+  itemWidth: 500
+  itemGap: 50
+--- !u!114 &1540602236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540602231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: e6572371d3ed13b48978b8df85a77502, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: beddfd1c52861214e9ed6bba1f15dcdb, type: 3}
+  m_SortingOrder: 1
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
 --- !u!331 &1545000749
 SpriteMask:
   m_ObjectHideFlags: 0
@@ -8029,13 +8126,14 @@ GameObject:
   m_Component:
   - component: {fileID: 1965618708}
   - component: {fileID: 1965618709}
+  - component: {fileID: 1965618710}
   m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1965618708
 Transform:
   m_ObjectHideFlags: 0
@@ -8070,6 +8168,21 @@ MonoBehaviour:
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
   m_WorldSpaceHeight: 1080
+--- !u!114 &1965618710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1965618707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 035a28a8021cd1f4baddeebf204447d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scrollViewName: GamePanel
+  itemWidth: 150
+  itemGap: 25
 --- !u!1 &1989413861
 GameObject:
   m_ObjectHideFlags: 0
@@ -10492,4 +10605,3 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 1015112792}
   - {fileID: 107438182}
-  - {fileID: 846339186}
