@@ -12,9 +12,12 @@ namespace UI
 
         [Min(0)]
         public float scrollTime = 0.1f;
+
         [Min(0)]
         public float itemWidth = 100f;
-        public float itemGap = 0f;
+
+        public float itemGapLeft = 0f;
+        public float itemGapRight = 0f;
 
         ScrollView scrollView;
         float maxValue;
@@ -53,13 +56,13 @@ namespace UI
 
             foreach (VisualElement child in contentContainer.Children())
             {
-                child.style.marginRight = itemGap;
+                child.style.marginRight = itemGapRight;
+                child.style.marginLeft = itemGapLeft;
                 child.style.maxWidth = itemWidth;
             }
 
             int itemCount = contentContainer.childCount;
-            Debug.Log(itemCount);
-            itemWidthWMargin = itemWidth + itemGap;
+            itemWidthWMargin = itemWidth + itemGapRight + itemGapLeft;
             maxValue = (itemCount - 1) * itemWidthWMargin;
         }
 

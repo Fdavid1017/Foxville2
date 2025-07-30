@@ -9,6 +9,7 @@ public class GamingRoomUIController : MonoBehaviour
     public UIDocument uiDocument;
     public VisualTreeAsset gamePanel;
     public MiniGame[] miniGames;
+    public GamingRoomController roomController;
 
     VisualElement gamePanelContainer;
 
@@ -16,7 +17,7 @@ public class GamingRoomUIController : MonoBehaviour
     {
         gamePanelContainer = uiDocument.rootVisualElement.Q<VisualElement>("unity-content-container");
         uiDocument.rootVisualElement.Q<VisualElement>("CloseBtn")
-            .RegisterCallback<ClickEvent>((ClickEvent evt) => { Debug.Log("Close"); });
+            .RegisterCallback<ClickEvent>((ClickEvent evt) => { roomController.HideMinigameUI(); });
 
         FillMinigames();
         categoryScrollController.SetupScrollView();

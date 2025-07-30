@@ -41,20 +41,21 @@
     height: 100px;
     max-height: 100px;
     background-image: url("project://database/Assets/Graphics/UI/GameSelect/YellowLabel.png?fileID=2800000&guid=6bfc7c2674c45d44ab4bbb3dc660ef1d&type=3#YellowLabel");
-    -unity-slice-left: 5;
-    -unity-slice-top: 5;
-    -unity-slice-right: 5;
-    -unity-slice-bottom: 5;
-    -unity-slice-scale: 3.5px;
+    -unity-slice-left: 3;
+    -unity-slice-top: 3;
+    -unity-slice-right: 3;
+    -unity-slice-bottom: 3;
+    -unity-slice-scale: 6.5px;
     transition-duration: 0.25s;
     padding-top: 0;
     padding-right: 0;
     padding-bottom: 0;
     padding-left: 0;
+    -unity-background-scale-mode: stretch-to-fill;
 }
 
-.play-button:hover{
-    scale: 1.05;
+.play-button:hover {
+    scale: 1.025;
 }
 
 .play-text {
