@@ -15,7 +15,9 @@ public class GamingRoomUIController : MonoBehaviour
     void OnEnable()
     {
         gamePanelContainer = uiDocument.rootVisualElement.Q<VisualElement>("unity-content-container");
-        Debug.Log(gamePanelContainer.name);
+        uiDocument.rootVisualElement.Q<VisualElement>("CloseBtn")
+            .RegisterCallback<ClickEvent>((ClickEvent evt) => { Debug.Log("Close"); });
+
         FillMinigames();
         categoryScrollController.SetupScrollView();
         CursorController.Instance.SetupUIElements(uiDocument);
@@ -29,7 +31,6 @@ public class GamingRoomUIController : MonoBehaviour
 
     VisualElement GenerateGamePanel(MiniGame miniGame)
     {
-        Debug.Log("Generate: " + miniGame.gameName);
         VisualElement panel = gamePanel.Instantiate();
         panel.name = miniGame.gameName;
 
