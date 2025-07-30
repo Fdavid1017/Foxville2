@@ -14,7 +14,7 @@ namespace Hangman
         static readonly int LeftLegAdded = Animator.StringToHash("LeftLegAdded");
         static readonly int RightLegAdded = Animator.StringToHash("RightLegAdded");
 
-        private Animator animator;
+        Animator animator;
 
         #region Hangman Parts
 
@@ -46,10 +46,7 @@ namespace Hangman
                 top, rope, loop, head, headDead, body, leftArm, rightArm, leftLeg, rightLeg
             };
 
-            foreach (var part in parts)
-            {
-                part.SetActive(false);
-            }
+            foreach (var part in parts) part.SetActive(false);
         }
 
         public void OnWrongLetterChosen(byte wrongCount)

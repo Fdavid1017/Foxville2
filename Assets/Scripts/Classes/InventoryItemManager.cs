@@ -4,12 +4,9 @@ namespace MainGame
 {
     public class InventoryItemManager<T> where T : IInventoryItem
     {
-        private Dictionary<string, T> _items = new Dictionary<string, T>();
+        Dictionary<string, T> _items = new();
 
-        public Dictionary<string, T> Items
-        {
-            get => new(_items);
-        }
+        public Dictionary<string, T> Items => new(_items);
 
         public InventoryItemManager(string path)
         {
@@ -19,6 +16,9 @@ namespace MainGame
             saveController.Load(out _items);
         }
 
-        public T GetItem(string id) => _items[id];
+        public T GetItem(string id)
+        {
+            return _items[id];
+        }
     }
 }

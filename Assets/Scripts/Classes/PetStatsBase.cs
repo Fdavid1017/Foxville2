@@ -5,7 +5,7 @@ using UnityEngine.Events;
 
 public class PetStatsBase
 {
-    public UnityEvent<PetStatsBase> onStatChanged = new UnityEvent<PetStatsBase>();
+    public UnityEvent<PetStatsBase> onStatChanged = new();
 
     [SerializeField]
     [Range(0, 100)]
@@ -13,10 +13,10 @@ public class PetStatsBase
 
     public float Hunger
     {
-        get => this._hunger;
+        get => _hunger;
         set
         {
-            this._hunger = Mathf.Clamp(value, 0, 100);
+            _hunger = Mathf.Clamp(value, 0, 100);
             onStatChanged?.Invoke(this);
         }
     }
@@ -27,10 +27,10 @@ public class PetStatsBase
 
     public float Mood
     {
-        get => this._mood;
+        get => _mood;
         set
         {
-            this._mood = Mathf.Clamp(value, 0, 100);
+            _mood = Mathf.Clamp(value, 0, 100);
             onStatChanged?.Invoke(this);
         }
     }
@@ -41,10 +41,10 @@ public class PetStatsBase
 
     public float Fatigue
     {
-        get => this._fatigue;
+        get => _fatigue;
         set
         {
-            this._fatigue = Mathf.Clamp(value, 0, 100);
+            _fatigue = Mathf.Clamp(value, 0, 100);
             onStatChanged?.Invoke(this);
         }
     }
@@ -55,10 +55,10 @@ public class PetStatsBase
 
     public float Cleanliness
     {
-        get => this._cleanliness;
+        get => _cleanliness;
         set
         {
-            this._cleanliness = Mathf.Clamp(value, 0, 100);
+            _cleanliness = Mathf.Clamp(value, 0, 100);
             onStatChanged?.Invoke(this);
         }
     }
@@ -72,18 +72,18 @@ public class PetStatsBase
 
     public int Money
     {
-        get => this._money;
+        get => _money;
         set
         {
-            this._money = value;
-            this.SetFormatedMoney();
+            _money = value;
+            SetFormatedMoney();
             onStatChanged?.Invoke(this);
         }
     }
 
     protected void SetFormatedMoney()
     {
-        _formatedMoney = this.Money.ToPrintFormat();
+        _formatedMoney = Money.ToPrintFormat();
     }
 
     [SerializeField]
@@ -91,8 +91,8 @@ public class PetStatsBase
 
     public bool IsSick
     {
-        get => this._isSick;
-        set { this._isSick = value; }
+        get => _isSick;
+        set => _isSick = value;
     }
 
     [SerializeField]
@@ -100,8 +100,8 @@ public class PetStatsBase
 
     public bool IsSleeping
     {
-        get => this._isSleeping;
-        set { this._isSleeping = value; }
+        get => _isSleeping;
+        set => _isSleeping = value;
     }
 
     public void UpdateByConsumable(ConsumableItem consumable)
@@ -113,16 +113,19 @@ public class PetStatsBase
         onStatChanged?.Invoke(this);
     }
 
-    public static explicit operator PetStatsSaveWrapper(PetStatsBase petStatsBase) => new PetStatsSaveWrapper()
+    public static explicit operator PetStatsSaveWrapper(PetStatsBase petStatsBase)
     {
-        _mood = petStatsBase.Mood,
-        _hunger = petStatsBase.Hunger,
-        _fatigue = petStatsBase.Fatigue,
-        _cleanliness = petStatsBase.Cleanliness,
-        _money = petStatsBase.Money,
-        _isSick = petStatsBase.IsSick,
-        _isSleeping = petStatsBase.IsSleeping
-    };
+        return new PetStatsSaveWrapper
+        {
+            _mood = petStatsBase.Mood,
+            _hunger = petStatsBase.Hunger,
+            _fatigue = petStatsBase.Fatigue,
+            _cleanliness = petStatsBase.Cleanliness,
+            _money = petStatsBase.Money,
+            _isSick = petStatsBase.IsSick,
+            _isSleeping = petStatsBase.IsSleeping
+        };
+    }
 
 
     [Serializable]
@@ -135,16 +138,19 @@ public class PetStatsBase
         public int _money;
         public bool _isSick;
         public bool _isSleeping;
-        
-        public static explicit operator PetStatsBase(PetStatsSaveWrapper wrapper) => new PetStatsBase()
+
+        public static explicit operator PetStatsBase(PetStatsSaveWrapper wrapper)
         {
-            _mood = wrapper._mood,
-            _hunger = wrapper._hunger,
-            _fatigue = wrapper._fatigue,
-            _cleanliness = wrapper._cleanliness,
-            _money = wrapper._money,
-            _isSick = wrapper._isSick,
-            _isSleeping = wrapper._isSleeping
-        };
+            return new PetStatsBase
+            {
+                _mood = wrapper._mood,
+                _hunger = wrapper._hunger,
+                _fatigue = wrapper._fatigue,
+                _cleanliness = wrapper._cleanliness,
+                _money = wrapper._money,
+                _isSick = wrapper._isSick,
+                _isSleeping = wrapper._isSleeping
+            };
+        }
     }
 }

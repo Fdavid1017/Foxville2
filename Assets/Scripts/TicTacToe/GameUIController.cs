@@ -17,15 +17,15 @@ namespace TicTacToe
         public Sprite oIconColored;
         public Sprite oIconBw;
 
-        private VisualElement[,] boardCells = new VisualElement[3, 3];
-        private Dictionary<WinLinePosition, VisualElement> winLines = new();
-        private VisualElement wonText;
-        private VisualElement lostText;
-        private VisualElement tieText;
-        private VisualElement playerIcon;
-        private VisualElement botIcon;
-        private UIDocument uiDocument;
-        private const string ResultTextRevealClass = "game-result-text-revealed";
+        VisualElement[,] boardCells = new VisualElement[3, 3];
+        Dictionary<WinLinePosition, VisualElement> winLines = new();
+        VisualElement wonText;
+        VisualElement lostText;
+        VisualElement tieText;
+        VisualElement playerIcon;
+        VisualElement botIcon;
+        UIDocument uiDocument;
+        const string ResultTextRevealClass = "game-result-text-revealed";
 
         void OnEnable()
         {
@@ -58,8 +58,8 @@ namespace TicTacToe
                 .Select(x => x.Q<VisualElement>("CellInside")).ToArray();
             for (byte i = 0; i < panels.Count(); i++)
             {
-                byte row = (byte)(i / 3);
-                byte col = (byte)(i % 3);
+                var row = (byte)(i / 3);
+                var col = (byte)(i % 3);
                 var cell = panels[i];
                 cell.RegisterCallback<ClickEvent>((ClickEvent evt) => { PlayerPlace(row, col); });
                 boardCells[row, col] = cell;
@@ -72,7 +72,7 @@ namespace TicTacToe
             #region Win lines initialize
 
             var winLinesContainer = root.Q<VisualElement>("WinLinesContainer");
-            winLines = new()
+            winLines = new Dictionary<WinLinePosition, VisualElement>
             {
                 { WinLinePosition.Horizontal1, winLinesContainer.Q<VisualElement>("Horizontal1") },
                 { WinLinePosition.Horizontal2, winLinesContainer.Q<VisualElement>("Horizontal2") },
@@ -81,14 +81,11 @@ namespace TicTacToe
                 { WinLinePosition.Vertical2, winLinesContainer.Q<VisualElement>("Vertical2") },
                 { WinLinePosition.Vertical3, winLinesContainer.Q<VisualElement>("Vertical3") },
                 { WinLinePosition.DiagonalTLBR, winLinesContainer.Q<VisualElement>("DiagonalTL_BR") },
-                { WinLinePosition.DiagonalBLTR, winLinesContainer.Q<VisualElement>("DiagonalBL_TR") },
+                { WinLinePosition.DiagonalBLTR, winLinesContainer.Q<VisualElement>("DiagonalBL_TR") }
             };
 
             // Hide all win lines initially
-            foreach (VisualElement line in winLines.Values)
-            {
-                line.style.display = DisplayStyle.None;
-            }
+            foreach (var line in winLines.Values) line.style.display = DisplayStyle.None;
 
             #endregion
 
@@ -156,22 +153,18 @@ namespace TicTacToe
         void OnGameEnded(GameState state)
         {
             VisualElement resultText;
-            
+
             if (state.Position.HasValue)
             {
                 // Someone won
                 winLines[state.Position.Value].style.display = DisplayStyle.Flex;
 
                 if (state.Winner == gameManager.PlayerValue)
-                {
                     // Player
                     resultText = wonText;
-                }
                 else
-                {
                     // AI
                     resultText = lostText;
-                }
             }
             else
             {
@@ -200,7 +193,7 @@ namespace TicTacToe
 
             boardCells[arg0.x, arg0.y].AddToClassList("board-cell-filled");
             boardCells[arg0.x, arg0.y].SetEnabled(false);
-            
+
             CursorController.Instance.SetupUIElements(uiDocument);
         }
     }

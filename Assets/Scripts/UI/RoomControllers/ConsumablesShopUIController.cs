@@ -10,7 +10,7 @@ namespace UI.RoomControllers
 {
     public class ConsumablesShopUIController : MonoBehaviour
     {
-        private static readonly string CONSUMABLES_TAB_TABLE = "Consumables";
+        static readonly string CONSUMABLES_TAB_TABLE = "Consumables";
 
         public ScrollViewController categoryScrollController;
         public VisualTreeAsset categoryTabAsset;

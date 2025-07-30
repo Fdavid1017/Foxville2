@@ -54,14 +54,14 @@ namespace UI
         {
             SetupElements();
 
-            foreach (VisualElement child in contentContainer.Children())
+            foreach (var child in contentContainer.Children())
             {
                 child.style.marginRight = itemGapRight;
                 child.style.marginLeft = itemGapLeft;
                 child.style.maxWidth = itemWidth;
             }
 
-            int itemCount = contentContainer.childCount;
+            var itemCount = contentContainer.childCount;
             itemWidthWMargin = itemWidth + itemGapRight + itemGapLeft;
             maxValue = (itemCount - 1) * itemWidthWMargin;
         }
@@ -82,9 +82,9 @@ namespace UI
             if (scrollView == null)
                 throw new NullReferenceException(nameof(scrollView) + " is not assigned or found in the UI document.");
 
-            float scrollPosition = scrollView.horizontalScroller.value;
-            int nearestIndex = Mathf.RoundToInt(scrollPosition / itemWidthWMargin);
-            float targetPosition = ConvertValueToValidPosition(nearestIndex * itemWidthWMargin - itemWidthWMargin);
+            var scrollPosition = scrollView.horizontalScroller.value;
+            var nearestIndex = Mathf.RoundToInt(scrollPosition / itemWidthWMargin);
+            var targetPosition = ConvertValueToValidPosition(nearestIndex * itemWidthWMargin - itemWidthWMargin);
             SnapToItem(scrollView, targetPosition);
         }
 
@@ -93,24 +93,24 @@ namespace UI
             if (scrollView == null)
                 throw new NullReferenceException(nameof(scrollView) + " is not assigned or found in the UI document.");
 
-            float scrollPosition = scrollView.horizontalScroller.value;
-            int nearestIndex = Mathf.RoundToInt(scrollPosition / itemWidthWMargin);
-            float targetPosition = ConvertValueToValidPosition(nearestIndex * itemWidthWMargin + itemWidth);
+            var scrollPosition = scrollView.horizontalScroller.value;
+            var nearestIndex = Mathf.RoundToInt(scrollPosition / itemWidthWMargin);
+            var targetPosition = ConvertValueToValidPosition(nearestIndex * itemWidthWMargin + itemWidth);
             SnapToItem(scrollView, targetPosition);
         }
 
         float ConvertValueToValidPosition(float value)
         {
             var clampedPosition = Mathf.Clamp(value, 0, maxValue);
-            float remainder = clampedPosition % itemWidthWMargin;
+            var remainder = clampedPosition % itemWidthWMargin;
 
             if (remainder == 0)
                 return clampedPosition;
 
-            float lower = clampedPosition - remainder;
-            float higher = lower + itemWidth;
+            var lower = clampedPosition - remainder;
+            var higher = lower + itemWidth;
 
-            return (clampedPosition - lower < higher - clampedPosition) ? lower : higher;
+            return clampedPosition - lower < higher - clampedPosition ? lower : higher;
         }
 
         void SnapToItem(ScrollView scrollView, float targetPosition)

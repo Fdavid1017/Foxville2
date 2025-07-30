@@ -7,7 +7,7 @@ public class TicTacToeConfig
     public TicTacToeReward Tie;
     public TicTacToeReward Lose;
     public Dictionary<Difficulties, float> DifficultyMultiplier;
-    
+
     public class TicTacToeReward
     {
         public int Money;

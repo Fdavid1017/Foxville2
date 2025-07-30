@@ -23,7 +23,7 @@ namespace UI
 
         void Start()
         {
-            VisualElement root = gameObject.GetComponent<UIDocument>().rootVisualElement;
+            var root = gameObject.GetComponent<UIDocument>().rootVisualElement;
             root.Q<ProgressBar>("MoodPB").dataSource = PetController.Instance.PetStats;
             root.Q<ProgressBar>("HungerPB").dataSource = PetController.Instance.PetStats;
             root.Q<ProgressBar>("FatiguePB").dataSource = PetController.Instance.PetStats;
@@ -50,10 +50,7 @@ namespace UI
 
             if (roomIcons.Any(x => x == null)) return;
 
-            foreach (VisualElement icon in roomIcons)
-            {
-                icon.style.backgroundImage = new StyleBackground(unSelectedIconSprite);
-            }
+            foreach (var icon in roomIcons) icon.style.backgroundImage = new StyleBackground(unSelectedIconSprite);
 
             switch (GameState.Instance.CurrentRoom)
             {

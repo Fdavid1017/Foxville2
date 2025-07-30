@@ -24,8 +24,8 @@ public class PetController : SingletonBehaviour<PetController>
         statsConfigController = new SaveController<StatsConfig>(StatsConfig.ConfigLocation, false);
         statsSaveController =
             new SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>>(PetStats.GetSaveLocation());
-        var statsConfigLoaded = statsConfigController.Load(out StatsConfig statsConfig);
-        var statsLoaded = statsSaveController.Load(out SaveData<PetStatsBase.PetStatsSaveWrapper> saveData);
+        var statsConfigLoaded = statsConfigController.Load(out var statsConfig);
+        var statsLoaded = statsSaveController.Load(out var saveData);
 
         if (!statsConfigLoaded) throw new FileNotFoundException("Stats config cannot be loaded!");
 
@@ -43,25 +43,25 @@ public class PetController : SingletonBehaviour<PetController>
         PetStats.onStatChanged.AddListener(_ => SaveStats());
     }
 
-    private void Start()
+    void Start()
     {
-        this.animator = this.GetComponent<Animator>();
+        animator = GetComponent<Animator>();
         StartCoroutine(PlayRandomHiAnimation());
     }
 
-    private void OnDisable()
+    void OnDisable()
     {
         SaveStats();
     }
 
-    private void SaveStats()
+    void SaveStats()
     {
-        SaveData<PetStatsBase.PetStatsSaveWrapper> saveData = new SaveData<PetStatsBase.PetStatsSaveWrapper>();
+        var saveData = new SaveData<PetStatsBase.PetStatsSaveWrapper>();
         saveData.data = (PetStatsBase.PetStatsSaveWrapper)PetStats;
         statsSaveController.Save(saveData);
     }
 
-    private IEnumerator PlayRandomHiAnimation()
+    IEnumerator PlayRandomHiAnimation()
     {
         while (true)
         {

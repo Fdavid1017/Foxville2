@@ -7,7 +7,7 @@ namespace Hangman
 {
     public class WordController
     {
-        private static string WordsJsonPath => $"{Application.streamingAssetsPath}/HangmanWords.json";
+        static string WordsJsonPath => $"{Application.streamingAssetsPath}/HangmanWords.json";
 
         public string CurrentWord { get; private set; }
 
@@ -21,13 +21,13 @@ namespace Hangman
             CurrentWord = GetRandomWord();
         }
 
-        private string GetRandomWord()
+        string GetRandomWord()
         {
             if (!File.Exists(WordsJsonPath))
                 throw new Exception("Words JSON file not found at " + WordsJsonPath);
 
-            string json = File.ReadAllText(WordsJsonPath);
-            string[] words = JsonConvert.DeserializeObject<string[]>(json);
+            var json = File.ReadAllText(WordsJsonPath);
+            var words = JsonConvert.DeserializeObject<string[]>(json);
             if (words == null || words.Length == 0)
                 throw new Exception("No words found in the JSON file.");
 

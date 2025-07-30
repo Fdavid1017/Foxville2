@@ -10,13 +10,13 @@ namespace MainGame
         public Sprite[] dirtSplatters;
 
         [SerializedDictionary("Transform parent", "Sorting Layer")]
-        public SerializedDictionary<Transform, int> parents = new SerializedDictionary<Transform, int>();
+        public SerializedDictionary<Transform, int> parents = new();
 
         public float spawnRange = 1.5f;
         public ParticleSystem smellCloud;
         public ParticleSystem flyParticles;
 
-        private List<GameObject> spawnedDirts = new List<GameObject>();
+        List<GameObject> spawnedDirts = new();
 
         public void ManageSplatters(PetStatsBase stats)
         {
@@ -60,37 +60,33 @@ namespace MainGame
 
             // Manage fly
             if (stats.Cleanliness <= 35f)
-            {
                 flyParticles.Play();
-            }
             else
-            {
                 flyParticles.Stop();
-            }
 
             // Clear spawned effects if more than needed
             while (spawnedDirts.Count > splashesNo)
             {
-                int index = UnityEngine.Random.Range(0, spawnedDirts.Count);
+                var index = Random.Range(0, spawnedDirts.Count);
                 DestroyImmediate(spawnedDirts[index].gameObject);
                 spawnedDirts.RemoveAt(index);
             }
 
             // Spawn more object if needed
-            for (int i = spawnedDirts.Count; i < splashesNo; i++)
+            for (var i = spawnedDirts.Count; i < splashesNo; i++)
             {
                 var parentKeys = parents.Keys.ToArray();
-                var parent = parentKeys[UnityEngine.Random.Range(0, parentKeys.Length)];
+                var parent = parentKeys[Random.Range(0, parentKeys.Length)];
 
-                GameObject newSplash = new GameObject("Splash");
-                SpriteRenderer splashSprite = newSplash.AddComponent<SpriteRenderer>();
-                splashSprite.sprite = dirtSplatters[UnityEngine.Random.Range(0, dirtSplatters.Length)];
+                var newSplash = new GameObject("Splash");
+                var splashSprite = newSplash.AddComponent<SpriteRenderer>();
+                splashSprite.sprite = dirtSplatters[Random.Range(0, dirtSplatters.Length)];
                 splashSprite.sortingLayerName = "Fox";
                 splashSprite.sortingOrder = parents[parent];
                 splashSprite.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
                 newSplash.transform.localScale = new Vector3(0.15f, 0.15f, 0.15f);
                 newSplash.transform.parent = parent;
-                newSplash.transform.localPosition = UnityEngine.Random.insideUnitCircle * spawnRange;
+                newSplash.transform.localPosition = Random.insideUnitCircle * spawnRange;
                 spawnedDirts.Add(newSplash);
             }
         }

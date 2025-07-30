@@ -4,12 +4,12 @@ namespace MainGame
     {
         public bool IsMouseOver { get; private set; } = false;
 
-        private void OnMouseEnter()
+        void OnMouseEnter()
         {
             IsMouseOver = true;
         }
 
-        private void OnMouseExit()
+        void OnMouseExit()
         {
             IsMouseOver = false;
         }

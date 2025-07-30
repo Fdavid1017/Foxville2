@@ -12,9 +12,9 @@ namespace TicTacToe
         public override Vector2 GetNextMove(CellValue[,] board, CellValue ai, CellValue enemy)
         {
             ValidateBoard(board);
-            
+
             // Check if the bpt has 2 mark in a row
-            List<Vector2> priorityBlocks = GetPriorityBlocksForMark(board, ai);
+            var priorityBlocks = GetPriorityBlocksForMark(board, ai);
 
             return priorityBlocks.Count > 0
                 ? priorityBlocks[Random.Range(0, priorityBlocks.Count)]

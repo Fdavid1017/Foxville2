@@ -22,10 +22,7 @@ public class CursorController : SingletonBehaviour<CursorController>
     public void SetupUIElements()
     {
         ResetCursor();
-        foreach (var uiDocument in uiDocuments)
-        {
-            SetupUIElements(uiDocument);
-        }
+        foreach (var uiDocument in uiDocuments) SetupUIElements(uiDocument);
     }
 
     public void SetupUIElements(UIDocument uiDocument)
@@ -35,10 +32,7 @@ public class CursorController : SingletonBehaviour<CursorController>
 
         var elements = root.Query<VisualElement>(className: InteractableUssClassName).ToList();
 
-        foreach (var element in elements)
-        {
-            SetupCallbacks(element);
-        }
+        foreach (var element in elements) SetupCallbacks(element);
     }
 
     void SetupCallbacks(VisualElement element)
@@ -53,15 +47,22 @@ public class CursorController : SingletonBehaviour<CursorController>
         }
     }
 
-    void OnPointerInteractEnter(PointerEnterEvent evt) => SetToMode(CursorType.Interact);
-    void OnPointerLeave(PointerLeaveEvent evt) => SetToMode(CursorType.Default);
+    void OnPointerInteractEnter(PointerEnterEvent evt)
+    {
+        SetToMode(CursorType.Interact);
+    }
+
+    void OnPointerLeave(PointerLeaveEvent evt)
+    {
+        SetToMode(CursorType.Default);
+    }
 
     public void SetToMode(CursorType type)
     {
         switch (type)
         {
             case CursorType.Interact:
-                Cursor.SetCursor(interactCursor, hotspot, UnityEngine.CursorMode.Auto);
+                Cursor.SetCursor(interactCursor, hotspot, CursorMode.Auto);
                 break;
             default:
                 ResetCursor();
@@ -71,6 +72,6 @@ public class CursorController : SingletonBehaviour<CursorController>
 
     public void ResetCursor()
     {
-        Cursor.SetCursor(defaultCursor, hotspot, UnityEngine.CursorMode.Auto);
+        Cursor.SetCursor(defaultCursor, hotspot, CursorMode.Auto);
     }
 }

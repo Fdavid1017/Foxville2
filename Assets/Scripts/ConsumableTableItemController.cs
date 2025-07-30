@@ -6,7 +6,7 @@ namespace MainGame
 {
     public class ConsumableTableItemController : MonoBehaviour
     {
-        public UnityEvent<ConsumableItem> ConsumableItemEatenEvent = new UnityEvent<ConsumableItem>();
+        public UnityEvent<ConsumableItem> ConsumableItemEatenEvent = new();
         public ConsumableItem consumable;
         public Image icon;
 
@@ -18,10 +18,10 @@ namespace MainGame
 
         public ScrollRect scrollController;
 
-        private Camera mainCamera;
-        private GameObject instatiatedIcon;
+        Camera mainCamera;
+        GameObject instatiatedIcon;
 
-        private void Awake()
+        void Awake()
         {
             mainCamera = Camera.main;
         }
@@ -32,31 +32,28 @@ namespace MainGame
             icon.sprite = consumable.Icon;
         }
 
-        private void OnMouseDown()
+        void OnMouseDown()
         {
-            if (instatiatedIcon != null)
-            {
-                Destroy(instatiatedIcon);
-            }
+            if (instatiatedIcon != null) Destroy(instatiatedIcon);
 
             scrollController.horizontal = false;
             icon.gameObject.SetActive(false);
             SpawnDragItem();
         }
 
-        private void SpawnDragItem()
+        void SpawnDragItem()
         {
             instatiatedIcon = new GameObject("DragAndDropIcon");
             instatiatedIcon.transform.parent = mainKitchenTransform;
             instatiatedIcon.transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
             instatiatedIcon.transform.position = transform.position;
-            SpriteRenderer sprite = instatiatedIcon.AddComponent<SpriteRenderer>();
+            var sprite = instatiatedIcon.AddComponent<SpriteRenderer>();
             sprite.sprite = consumable.Icon;
             sprite.sortingOrder = 10;
             sprite.sortingLayerName = "Foreground";
         }
 
-        private void OnMouseUp()
+        void OnMouseUp()
         {
             scrollController.horizontal = true;
             icon.gameObject.SetActive(true);
@@ -66,7 +63,7 @@ namespace MainGame
             {
                 PetController.Instance.PetStats.UpdateByConsumable(consumable);
 
-                int remainingItem = ConsumablesInventoryManager.Instance.AddItem(consumable.ID, -1);
+                var remainingItem = ConsumablesInventoryManager.Instance.AddItem(consumable.ID, -1);
                 if (remainingItem <= 0)
                 {
                     Destroy(gameObject);
@@ -75,16 +72,14 @@ namespace MainGame
             }
         }
 
-        private void OnMouseDrag()
+        void OnMouseDrag()
         {
             if (instatiatedIcon != null)
-            {
                 instatiatedIcon.transform.position = Vector3.MoveTowards(instatiatedIcon.transform.position,
                     GetMousePosition(), dragSpeed * Time.deltaTime);
-            }
         }
 
-        private Vector3 GetMousePosition()
+        Vector3 GetMousePosition()
         {
             var mousePosition = mainCamera.ScreenToWorldPoint(Input.mousePosition);
             mousePosition.z = -6;

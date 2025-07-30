@@ -11,9 +11,9 @@ namespace TicTacToe
         public GameManager gameManager;
         public GameObject gameUI;
 
-        private VisualElement xMark;
-        private VisualElement oMark;
-        private Dictionary<Difficulties, VisualElement> difficultyButtons = new();
+        VisualElement xMark;
+        VisualElement oMark;
+        Dictionary<Difficulties, VisualElement> difficultyButtons = new();
 
         void OnEnable()
         {
@@ -27,21 +27,19 @@ namespace TicTacToe
             oMark = root.Q<VisualElement>("MarkSelect").Q<VisualElement>("OMark");
 
             var difficultyContainer = root.Q<VisualElement>("DifficultyContainer");
-            difficultyButtons = new()
+            difficultyButtons = new Dictionary<Difficulties, VisualElement>
             {
                 { Difficulties.Easy, difficultyContainer.Q<VisualElement>("Easy") },
                 { Difficulties.Medium, difficultyContainer.Q<VisualElement>("Medium") },
                 { Difficulties.Hard, difficultyContainer.Q<VisualElement>("Hard") },
-                { Difficulties.Impossible, difficultyContainer.Q<VisualElement>("Impossible") },
+                { Difficulties.Impossible, difficultyContainer.Q<VisualElement>("Impossible") }
             };
 
             xMark.RegisterCallback<ClickEvent>((ClickEvent evt) => { SetMark(CellValue.X); });
             oMark.RegisterCallback<ClickEvent>((ClickEvent evt) => { SetMark(CellValue.O); });
 
             foreach (var button in difficultyButtons)
-            {
                 button.Value.RegisterCallback<ClickEvent>((ClickEvent evt) => { SetDifficulty(button.Key); });
-            }
 
             var controlButtons = root.Q<VisualElement>("ControlButtons");
             controlButtons.Q<VisualElement>("PlayBtn")
@@ -55,7 +53,7 @@ namespace TicTacToe
             SetDifficulty(gameManager.Difficulty);
         }
 
-        private void SetMark(CellValue mark)
+        void SetMark(CellValue mark)
         {
             gameManager.PlayerValue = mark;
 
@@ -71,19 +69,16 @@ namespace TicTacToe
             }
         }
 
-        private void SetDifficulty(Difficulties difficulty)
+        void SetDifficulty(Difficulties difficulty)
         {
             gameManager.Difficulty = difficulty;
 
-            foreach (VisualElement element in difficultyButtons.Values)
-            {
-                element.RemoveFromClassList("button-selected");
-            }
+            foreach (var element in difficultyButtons.Values) element.RemoveFromClassList("button-selected");
 
             difficultyButtons[difficulty].AddToClassList("button-selected");
         }
 
-        private void StartGame()
+        void StartGame()
         {
             gameManager.StartGame();
             gameUI.SetActive(true);
@@ -92,7 +87,7 @@ namespace TicTacToe
             CursorController.Instance.SetupUIElements();
         }
 
-        private void QuitGame()
+        void QuitGame()
         {
             // TODO
             throw new NotImplementedException();

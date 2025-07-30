@@ -10,26 +10,26 @@ public class SaveController<T>
 
     public SaveController(string path, bool canSave = true)
     {
-        this._path = path;
-        this._canSave = canSave;
+        _path = path;
+        _canSave = canSave;
     }
 
     public void Save(T item)
     {
         if (!_canSave) throw new DataException("This item cannot be saved.");
 
-        string output = JsonConvert.SerializeObject(item, Formatting.Indented);
+        var output = JsonConvert.SerializeObject(item, Formatting.Indented);
         File.WriteAllText(_path, output);
         Debug.Log($"{typeof(T).Name} saved to:\n {_path}");
     }
 
     public bool Load(out T item)
     {
-        item = default(T);
+        item = default;
 
         if (File.Exists(_path))
         {
-            string json = File.ReadAllText(_path);
+            var json = File.ReadAllText(_path);
             item = JsonConvert.DeserializeObject<T>(json);
             return true;
         }

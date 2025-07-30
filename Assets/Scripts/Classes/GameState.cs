@@ -10,16 +10,12 @@ namespace MainGame
         public GameState()
         {
             SaveController = new SaveController<GameStateSaveWrapper>(GetSaveLocation());
-            bool loaded = SaveController.Load(out GameStateSaveWrapper save);
+            var loaded = SaveController.Load(out var save);
 
             if (loaded)
-            {
-                this.CurrentRoom = save._currentRoom;
-            }
+                CurrentRoom = save._currentRoom;
             else
-            {
-                this.CurrentRoom = 0;
-            }
+                CurrentRoom = 0;
 
             onStateChanged.AddListener(Save);
         }
@@ -30,29 +26,36 @@ namespace MainGame
         }
 
         public const string SAVE_NAME = "GameState.json";
-        public static string GetSaveLocation() => $"{Application.persistentDataPath}/{SAVE_NAME}";
 
-        public UnityEvent onStateChanged = new UnityEvent();
+        public static string GetSaveLocation()
+        {
+            return $"{Application.persistentDataPath}/{SAVE_NAME}";
+        }
+
+        public UnityEvent onStateChanged = new();
 
         SaveController<GameStateSaveWrapper> SaveController;
 
         [SerializeField]
-        private Room _currentRoom = 0;
+        Room _currentRoom = 0;
 
         public Room CurrentRoom
         {
-            get => this._currentRoom;
+            get => _currentRoom;
             set
             {
-                this._currentRoom = value;
+                _currentRoom = value;
                 onStateChanged?.Invoke();
             }
         }
 
-        public static explicit operator GameStateSaveWrapper(GameState state) => new GameStateSaveWrapper()
+        public static explicit operator GameStateSaveWrapper(GameState state)
         {
-            _currentRoom = state.CurrentRoom,
-        };
+            return new GameStateSaveWrapper
+            {
+                _currentRoom = state.CurrentRoom
+            };
+        }
 
         [Serializable]
         public class GameStateSaveWrapper

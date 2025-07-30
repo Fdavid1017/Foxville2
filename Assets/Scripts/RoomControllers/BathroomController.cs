@@ -6,7 +6,7 @@ namespace MainGame.RoomControllers
     {
         public GameObject bathtubFront;
         public GameObject bathtubShine;
-        public Vector3 bathtubCameraPosition = new Vector3(48.5f, 0.5f, -10f);
+        public Vector3 bathtubCameraPosition = new(48.5f, 0.5f, -10f);
         public float bathtubCameraZoomedSize = 3.7f;
         public SoapController soapController;
 
@@ -33,36 +33,30 @@ namespace MainGame.RoomControllers
         void Update()
         {
             if (GameState.Instance.CurrentRoom == Room.Bathroom && Input.GetKeyDown(KeyCode.Escape))
-            {
                 OnBathtubClick(false);
-            }
         }
 
         public void OnBathtubClick(bool isInTube)
         {
             inBathtub = isInTube;
             if (isInTube)
-            {
                 EnterBathtub();
-            }
             else
-            {
                 LeaveBathtub();
-            }
 
             bathtubFront.SetActive(isInTube);
             bathtubShine.SetActive(!isInTube);
             soapController.enabled = isInTube;
         }
 
-        private void EnterBathtub()
+        void EnterBathtub()
         {
             ogCameraPosition = mainCamera.transform.position;
             mainCamera.transform.position = bathtubCameraPosition;
             mainCamera.orthographicSize = bathtubCameraZoomedSize;
         }
 
-        private void LeaveBathtub()
+        void LeaveBathtub()
         {
             mainCamera.transform.position = ogCameraPosition;
             mainCamera.orthographicSize = ogCameraSize;

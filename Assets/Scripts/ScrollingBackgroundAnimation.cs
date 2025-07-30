@@ -6,17 +6,17 @@ using UnityEngine;
 [RequireComponent(typeof(MeshRenderer))]
 public class ScrollingBackgroundAnimation : MonoBehaviour
 {
-    private MeshRenderer meshRenderer;
+    MeshRenderer meshRenderer;
 
     public float speedMultiplier = 1f;
     public bool horizontal = false;
 
-    private void Awake()
+    void Awake()
     {
         meshRenderer = GetComponent<MeshRenderer>();
     }
 
-    private void Update()
+    void Update()
     {
         if (horizontal)
             meshRenderer.material.mainTextureOffset += Vector2.right * speedMultiplier * Time.deltaTime;

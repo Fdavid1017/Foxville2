@@ -16,15 +16,9 @@ namespace TicTacToe
 
             var emptyPositions = new System.Collections.Generic.List<Vector2>();
             for (byte i = 0; i < 3; i++)
-            {
-                for (byte j = 0; j < 3; j++)
-                {
-                    if (board[i, j] == CellValue.Empty)
-                    {
-                        emptyPositions.Add(new Vector2(i, j));
-                    }
-                }
-            }
+            for (byte j = 0; j < 3; j++)
+                if (board[i, j] == CellValue.Empty)
+                    emptyPositions.Add(new Vector2(i, j));
 
             var rand = new Random();
             var choice = emptyPositions[rand.Next(emptyPositions.Count)];

@@ -21,7 +21,7 @@ namespace TicTacToe
         public UnityEvent<GameState> onGameEnded = new();
 
         public Difficulties Difficulty = Difficulties.Easy;
-        public Vector2 AIWaitTime = new Vector2(0.25f, 1.25f);
+        public Vector2 AIWaitTime = new(0.25f, 1.25f);
 
 
         public CellValue PlayerValue
@@ -49,7 +49,7 @@ namespace TicTacToe
 
         public void StartGame()
         {
-            boardController = new();
+            boardController = new BoardController();
             CurrentPlayer = PlayerValue;
         }
 
@@ -74,7 +74,7 @@ namespace TicTacToe
             }
             else if (CurrentPlayer == aiValue)
             {
-                Invoke(nameof(MakeAIMove), UnityEngine.Random.Range(AIWaitTime.x, AIWaitTime.y));
+                Invoke(nameof(MakeAIMove), Random.Range(AIWaitTime.x, AIWaitTime.y));
             }
 
             onMoveEnded?.Invoke();
@@ -110,14 +110,14 @@ namespace TicTacToe
             reward *= config.TicTacToe.DifficultyMultiplier[Difficulty];
 
             petStatsHelper.PetStatValues.Money += Mathf.RoundToInt(reward);
-            petStatsHelper.PetStatValues.Cleanliness -=config.Cleanliness;
+            petStatsHelper.PetStatValues.Cleanliness -= config.Cleanliness;
             petStatsHelper.PetStatValues.Fatigue -= config.Fatigue;
             petStatsHelper.Save();
         }
 
         void MakeAIMove()
         {
-            Vector2 nextMove = Vector2.zero;
+            var nextMove = Vector2.zero;
             switch (Difficulty)
             {
                 case Difficulties.Easy:

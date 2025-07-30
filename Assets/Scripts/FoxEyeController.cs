@@ -8,12 +8,9 @@ namespace MainGame
         public float factor = 0.25f;
         public float limit = 0.025f;
 
-        private Vector3 center
-        {
-            get => reference.position + distance;
-        }
+        Vector3 center => reference.position + distance;
 
-        private Vector3 distance;
+        Vector3 distance;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -24,9 +21,9 @@ namespace MainGame
         // Update is called once per frame
         void Update()
         {
-            Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            var mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             mousePosition.z = 0.0f;
-            Vector3 dir = (mousePosition - reference.position) * factor;
+            var dir = (mousePosition - reference.position) * factor;
             dir = Vector3.ClampMagnitude(dir, limit);
             transform.position = center + dir;
         }

@@ -2,7 +2,7 @@
 
 public class Singleton<T> where T : new()
 {
-    static T instance = new T();
+    static T instance = new();
 
     public static T Instance
     {
