@@ -3,7 +3,6 @@ using UI;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-//[RequireComponent(typeof(Renderer))]
 public class GamingRoomUIController : MonoBehaviour
 {
     public ScrollViewController categoryScrollController;
