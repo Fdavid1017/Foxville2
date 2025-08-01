@@ -6,6 +6,11 @@ namespace UI.RoomControllers
     {
         public GameObject consumablesShopUI;
 
+        void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Escape)) HideShopUI();
+        }
+
         public void ShowShopUI()
         {
             consumablesShopUI.SetActive(true);
@@ -14,11 +19,6 @@ namespace UI.RoomControllers
         public void HideShopUI()
         {
             consumablesShopUI.SetActive(false);
-        }
-
-        void Update()
-        {
-            if (Input.GetKeyDown(KeyCode.Escape)) HideShopUI();
         }
     }
 }

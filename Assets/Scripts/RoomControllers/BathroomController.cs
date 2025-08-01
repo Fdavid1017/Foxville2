@@ -13,9 +13,8 @@ namespace MainGame.RoomControllers
         Camera mainCamera;
         Vector3 ogCameraPosition;
         float ogCameraSize;
-        bool inBathtub = false;
 
-        public bool InBathtub => inBathtub;
+        public bool InBathtub { get; private set; }
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -25,7 +24,7 @@ namespace MainGame.RoomControllers
             ogCameraSize = mainCamera.orthographicSize;
             GameState.Instance.onStateChanged.AddListener(() =>
             {
-                if (inBathtub)
+                if (InBathtub)
                     OnBathtubClick(false);
             });
         }
@@ -38,7 +37,7 @@ namespace MainGame.RoomControllers
 
         public void OnBathtubClick(bool isInTube)
         {
-            inBathtub = isInTube;
+            InBathtub = isInTube;
             if (isInTube)
                 EnterBathtub();
             else

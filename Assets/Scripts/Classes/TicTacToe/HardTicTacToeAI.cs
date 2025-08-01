@@ -1,11 +1,11 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace TicTacToe
 {
     /// <summary>
-    /// Prioritizes the block that would make the bot win.
-    /// If not block found like that, than prioritizes the block that would be the 3rd mark for the enemy in a row. (MediumTicTacToeAI)
+    ///     Prioritizes the block that would make the bot win.
+    ///     If not block found like that, than prioritizes the block that would be the 3rd mark for the enemy in a row.
+    ///     (MediumTicTacToeAI)
     /// </summary>
     public class HardTicTacToeAI : TicTacToeAIBase
     {

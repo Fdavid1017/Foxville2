@@ -4,7 +4,7 @@ public class PetStatsHelper
 {
     public readonly PetStatsBase PetStatValues;
 
-    SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>> statsSaveController;
+    readonly SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>> statsSaveController;
 
     public PetStatsHelper()
     {
@@ -20,8 +20,10 @@ public class PetStatsHelper
 
     public void Save()
     {
-        var saveData = new SaveData<PetStatsBase.PetStatsSaveWrapper>();
-        saveData.data = (PetStatsBase.PetStatsSaveWrapper)PetStatValues;
+        var saveData = new SaveData<PetStatsBase.PetStatsSaveWrapper>
+        {
+            data = (PetStatsBase.PetStatsSaveWrapper)PetStatValues
+        };
         statsSaveController.Save(saveData);
     }
 }

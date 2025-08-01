@@ -5,8 +5,8 @@ using UnityEngine;
 
 public class SaveController<T>
 {
-    string _path;
-    bool _canSave = true;
+    readonly bool _canSave = true;
+    readonly string _path;
 
     public SaveController(string path, bool canSave = true)
     {

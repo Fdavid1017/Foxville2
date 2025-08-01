@@ -1,8 +1,7 @@
 using System;
-using UnityEngine;
 using System.Linq;
 using AYellowpaper.SerializedCollections;
-
+using UnityEngine;
 
 namespace MainGame
 {
@@ -32,11 +31,9 @@ namespace MainGame
         public void MoveToPreviousRoom()
         {
             var previousRoom = GetPreviousRoom();
-            if (previousRoom != GameState.Instance.CurrentRoom)
-            {
-                GameState.Instance.CurrentRoom = previousRoom;
-                MoveToRoom(previousRoom);
-            }
+            if (previousRoom == GameState.Instance.CurrentRoom) return;
+            GameState.Instance.CurrentRoom = previousRoom;
+            MoveToRoom(previousRoom);
         }
 
         public void MoveToNextRoom()

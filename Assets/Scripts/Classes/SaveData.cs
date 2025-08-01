@@ -5,19 +5,16 @@ using Newtonsoft.Json;
 public class SaveData<T> : SaveableItem where T : new()
 {
     [JsonProperty]
-    public T data;
+    long _saveTime;
 
     [JsonProperty]
-    long _saveTime;
+    public T data;
 
     [JsonIgnore]
     public DateTime SaveTime => DateTime.FromFileTime(_saveTime);
 
     [JsonIgnore]
-    DateTime loadTime;
-
-    [JsonIgnore]
-    public DateTime LoadTime => loadTime;
+    public DateTime LoadTime { get; private set; }
 
     [OnSerializing]
     public new void BeforeSerialize(StreamingContext context)
@@ -28,6 +25,6 @@ public class SaveData<T> : SaveableItem where T : new()
     [OnDeserialized]
     public new void AfterDeserialize(StreamingContext context)
     {
-        loadTime = DateTime.Now;
+        LoadTime = DateTime.Now;
     }
 }

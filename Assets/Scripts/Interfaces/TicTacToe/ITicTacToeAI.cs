@@ -5,7 +5,7 @@ namespace TicTacToe
     public interface ITicTacToeAI
     {
         /// <summary>
-        /// Get the next move for the AI based on the current board state.
+        ///     Get the next move for the AI based on the current board state.
         /// </summary>
         /// <param name="board">Board with the current state of the game</param>
         /// <param name="ai">Ai player's sign</param>

@@ -6,19 +6,20 @@ namespace MainGame
     [Serializable]
     public class ConsumableItem : IConsumableItem
     {
-        public static readonly float CLEANLINESS_INCREASE = 0.05f;
-        public static string ConsumableItemJsonPath => $"{Application.streamingAssetsPath}/Consumables.json";
+        public const float CleanlinessIncrease = 0.05f;
 
         public string _id;
         public string _iconPath;
         public int _price;
         public ConsumableCategory _category;
-        public int _moodModifier = 0;
-        public int _hungerModifier = 0;
-        public int _fatigueModifier = 0;
+        public int _moodModifier;
+        public int _hungerModifier;
+        public int _fatigueModifier;
 
         [NonSerialized]
-        Sprite _icon = null;
+        Sprite _icon;
+
+        public static string ConsumableItemJsonPath => $"{Application.streamingAssetsPath}/Consumables.json";
 
         public string ID => _id;
 

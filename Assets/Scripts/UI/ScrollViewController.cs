@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-
 namespace UI
 {
     [RequireComponent(typeof(UIDocument))]
@@ -16,38 +15,37 @@ namespace UI
         [Min(0)]
         public float itemWidth = 100f;
 
-        public float itemGapLeft = 0f;
-        public float itemGapRight = 0f;
+        public float itemGapLeft;
+        public float itemGapRight;
+        VisualElement contentContainer;
+        bool isScrolling;
+        float itemWidthWMargin;
+        float maxValue;
+        VisualElement root;
 
         ScrollView scrollView;
-        float maxValue;
-        bool isScrolling = false;
-        VisualElement root;
-        VisualElement contentContainer;
-        float itemWidthWMargin;
+
+        void Update()
+        {
+            if (isScrolling) return;
+
+            if (Input.GetKeyDown(KeyCode.LeftArrow))
+                MoveToPreviousTab();
+
+            if (Input.GetKeyDown(KeyCode.RightArrow))
+                MoveToNextTab();
+        }
 
         void OnEnable()
         {
             SetupElements();
 
             root.Q<VisualElement>("PreviousCategoryIcon")
-                .RegisterCallback<ClickEvent>((ClickEvent evt) => { MoveToPreviousTab(); });
+                .RegisterCallback((ClickEvent _) => { MoveToPreviousTab(); });
             root.Q<VisualElement>("NextCategoryIcon")
-                .RegisterCallback<ClickEvent>((ClickEvent evt) => { MoveToNextTab(); });
+                .RegisterCallback((ClickEvent _) => { MoveToNextTab(); });
 
             SetupScrollView();
-        }
-
-        void Update()
-        {
-            if (!isScrolling)
-            {
-                if (Input.GetKeyDown(KeyCode.LeftArrow))
-                    MoveToPreviousTab();
-
-                if (Input.GetKeyDown(KeyCode.RightArrow))
-                    MoveToNextTab();
-            }
         }
 
         public void SetupScrollView()

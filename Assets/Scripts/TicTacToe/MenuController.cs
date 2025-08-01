@@ -10,10 +10,10 @@ namespace TicTacToe
     {
         public GameManager gameManager;
         public GameObject gameUI;
+        Dictionary<Difficulties, VisualElement> difficultyButtons = new();
+        VisualElement oMark;
 
         VisualElement xMark;
-        VisualElement oMark;
-        Dictionary<Difficulties, VisualElement> difficultyButtons = new();
 
         void OnEnable()
         {
@@ -35,17 +35,17 @@ namespace TicTacToe
                 { Difficulties.Impossible, difficultyContainer.Q<VisualElement>("Impossible") }
             };
 
-            xMark.RegisterCallback<ClickEvent>((ClickEvent evt) => { SetMark(CellValue.X); });
-            oMark.RegisterCallback<ClickEvent>((ClickEvent evt) => { SetMark(CellValue.O); });
+            xMark.RegisterCallback((ClickEvent _) => { SetMark(CellValue.X); });
+            oMark.RegisterCallback((ClickEvent _) => { SetMark(CellValue.O); });
 
             foreach (var button in difficultyButtons)
-                button.Value.RegisterCallback<ClickEvent>((ClickEvent evt) => { SetDifficulty(button.Key); });
+                button.Value.RegisterCallback((ClickEvent _) => { SetDifficulty(button.Key); });
 
             var controlButtons = root.Q<VisualElement>("ControlButtons");
             controlButtons.Q<VisualElement>("PlayBtn")
-                .RegisterCallback<ClickEvent>((ClickEvent evt) => { StartGame(); });
+                .RegisterCallback((ClickEvent _) => { StartGame(); });
             controlButtons.Q<VisualElement>("ExitBtn")
-                .RegisterCallback<ClickEvent>((ClickEvent evt) => { QuitGame(); });
+                .RegisterCallback((ClickEvent _) => { QuitGame(); });
 
             #endregion
 

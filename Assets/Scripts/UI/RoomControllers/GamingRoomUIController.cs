@@ -1,4 +1,3 @@
-using System;
 using UI;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -17,7 +16,7 @@ public class GamingRoomUIController : MonoBehaviour
     {
         gamePanelContainer = uiDocument.rootVisualElement.Q<VisualElement>("unity-content-container");
         uiDocument.rootVisualElement.Q<VisualElement>("CloseBtn")
-            .RegisterCallback<ClickEvent>((ClickEvent evt) => { roomController.HideMinigameUI(); });
+            .RegisterCallback((ClickEvent _) => { roomController.HideMinigameUI(); });
 
         FillMinigames();
         categoryScrollController.SetupScrollView();
@@ -43,7 +42,7 @@ public class GamingRoomUIController : MonoBehaviour
 
 
         panel.Q<VisualElement>("PlayBtn")
-            .RegisterCallback<ClickEvent>((ClickEvent evt) => StartMinigame(miniGame.scene));
+            .RegisterCallback((ClickEvent _) => StartMinigame(miniGame.scene));
 
         return panel;
     }

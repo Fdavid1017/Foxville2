@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 public class Singleton<T> where T : new()
 {
@@ -25,11 +26,9 @@ public class SingletonBehaviour<T> : MonoBehaviour where T : SingletonBehaviour<
         if (Instance != null && Instance != this)
         {
             Destroy(this);
-            throw new System.Exception("An instance of this singleton already exists.");
+            throw new Exception("An instance of this singleton already exists.");
         }
-        else
-        {
-            Instance = (T)this;
-        }
+
+        Instance = (T)this;
     }
 }

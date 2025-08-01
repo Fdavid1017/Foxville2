@@ -6,12 +6,6 @@ namespace TicTacToe
 {
     public class GameManager : MonoBehaviour
     {
-        BoardController boardController = new();
-        CellValue aiValue = CellValue.O;
-        CellValue _playerValue = CellValue.X;
-        MinigameRewardConfig config;
-        PetStatsHelper petStatsHelper;
-
         [HideInInspector]
         public UnityEvent<(int x, int y, CellValue state)> onCellChange = new();
 
@@ -22,6 +16,11 @@ namespace TicTacToe
 
         public Difficulties Difficulty = Difficulties.Easy;
         public Vector2 AIWaitTime = new(0.25f, 1.25f);
+        CellValue _playerValue = CellValue.X;
+        CellValue aiValue = CellValue.O;
+        BoardController boardController = new();
+        MinigameRewardConfig config;
+        PetStatsHelper petStatsHelper;
 
 
         public CellValue PlayerValue
@@ -117,22 +116,16 @@ namespace TicTacToe
 
         void MakeAIMove()
         {
-            var nextMove = Vector2.zero;
-            switch (Difficulty)
+            var nextMove = Difficulty switch
             {
-                case Difficulties.Easy:
-                    nextMove = new EasyTicTacToeAI().GetNextMove(boardController.Board, CellValue.O, CellValue.X);
-                    break;
-                case Difficulties.Medium:
-                    nextMove = new MediumTicTacToeAI().GetNextMove(boardController.Board, CellValue.O, CellValue.X);
-                    break;
-                case Difficulties.Hard:
-                    nextMove = new HardTicTacToeAI().GetNextMove(boardController.Board, CellValue.O, CellValue.X);
-                    break;
-                case Difficulties.Impossible:
-                    nextMove = new ImpossibleTicTacToeAI().GetNextMove(boardController.Board, CellValue.O, CellValue.X);
-                    break;
-            }
+                Difficulties.Easy => new EasyTicTacToeAI().GetNextMove(boardController.Board, CellValue.O, CellValue.X),
+                Difficulties.Medium => new MediumTicTacToeAI().GetNextMove(boardController.Board, CellValue.O,
+                    CellValue.X),
+                Difficulties.Hard => new HardTicTacToeAI().GetNextMove(boardController.Board, CellValue.O, CellValue.X),
+                Difficulties.Impossible => new ImpossibleTicTacToeAI().GetNextMove(boardController.Board, CellValue.O,
+                    CellValue.X),
+                _ => Vector2.zero
+            };
 
             MakeMove((byte)nextMove.x, (byte)nextMove.y);
         }

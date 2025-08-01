@@ -1,7 +1,7 @@
 using System.Linq;
+using MainGame;
 using UnityEngine;
 using UnityEngine.UIElements;
-using MainGame;
 
 namespace UI
 {
@@ -11,10 +11,10 @@ namespace UI
 
         public Sprite selectedIconSprite;
         public Sprite unSelectedIconSprite;
+        VisualElement bedroomIconBg;
 
         VisualElement gamingRoomIconBg;
         VisualElement kitchenIconBg;
-        VisualElement bedroomIconBg;
 
         void Awake()
         {
@@ -30,11 +30,11 @@ namespace UI
             root.Q<Label>("Text").dataSource = PetController.Instance.PetStats;
 
             root.Q<VisualElement>("MoodIcon")
-                .RegisterCallback<ClickEvent>((ClickEvent evt) => { cameraController.MoveToRoom(Room.GamingRoom); });
+                .RegisterCallback((ClickEvent _) => { cameraController.MoveToRoom(Room.GamingRoom); });
             root.Q<VisualElement>("HungerIcon")
-                .RegisterCallback<ClickEvent>((ClickEvent evt) => { cameraController.MoveToRoom(Room.Kitchen); });
+                .RegisterCallback((ClickEvent _) => { cameraController.MoveToRoom(Room.Kitchen); });
             root.Q<VisualElement>("FatigueIcon")
-                .RegisterCallback<ClickEvent>((ClickEvent evt) => { cameraController.MoveToRoom(Room.Bedroom); });
+                .RegisterCallback((ClickEvent _) => { cameraController.MoveToRoom(Room.Bedroom); });
 
 
             gamingRoomIconBg = root.Q<VisualElement>("MoodIcon");

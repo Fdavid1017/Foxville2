@@ -1,16 +1,15 @@
-using System;
 using System.Collections.Generic;
-using UnityEngine;
 using System.Linq;
 using AYellowpaper.SerializedCollections;
-using UnityEngine.UIElements;
 using MainGame;
+using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace UI.RoomControllers
 {
     public class ConsumablesShopUIController : MonoBehaviour
     {
-        static readonly string CONSUMABLES_TAB_TABLE = "Consumables";
+        const string ConsumablesTabTable = "Consumables";
 
         public ScrollViewController categoryScrollController;
         public VisualTreeAsset categoryTabAsset;
@@ -85,7 +84,7 @@ namespace UI.RoomControllers
 
             var tabCategoryLabel = newCategoryTab.Query<Label>("CategoryLabel").First();
             tabCategoryLabel.text =
-                LocalizationHelper.GetLocalizedString(CONSUMABLES_TAB_TABLE, itemCategory.ToString());
+                LocalizationHelper.GetLocalizedString(ConsumablesTabTable, itemCategory.ToString());
 
             if (consumableItems.Count > itemsPerPage / 2)
             {
@@ -142,7 +141,7 @@ namespace UI.RoomControllers
 
             #endregion
 
-            newConsumableItem.RegisterCallback<ClickEvent>((ClickEvent evt) => BuyItem(item));
+            newConsumableItem.RegisterCallback((ClickEvent _) => BuyItem(item));
 
             return newConsumableItem;
         }

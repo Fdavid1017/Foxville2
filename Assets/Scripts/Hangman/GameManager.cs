@@ -10,7 +10,7 @@ namespace Hangman
 {
     public class GameManager : MonoBehaviour
     {
-        static readonly byte MaxWrongLettersCount = 9;
+        const byte MaxWrongLettersCount = 9;
 
         public VisualTreeAsset letterAsset;
         public Color32 goodColor = new(66, 143, 66, 255);
@@ -18,16 +18,16 @@ namespace Hangman
         public Color32 deafultColor = new(27, 27, 27, 255);
         public UnityEvent<byte> onWrongLetterChosen = new();
         public UnityEvent onGameRestarted = new();
+        readonly List<KeyCodeOption> keyCodeOptions = new();
+        readonly char[] letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
+        readonly WordController wordController = new();
+        readonly List<KeyCodeResult> wordLetterPanels = new();
+        MinigameRewardConfig config;
 
         VisualElement lettersContainer;
-        VisualElement wordToGuessContainer;
-        readonly char[] letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
-        List<KeyCodeOption> keyCodeOptions = new();
-        List<KeyCodeResult> wordLetterPanels = new();
-        WordController wordController = new();
-        byte wrongLettersCount = 0;
         PetStatsHelper petStatsHelper;
-        MinigameRewardConfig config;
+        VisualElement wordToGuessContainer;
+        byte wrongLettersCount;
 
         void Awake()
         {
@@ -49,7 +49,7 @@ namespace Hangman
 
             rightSide.Q<VisualElement>("Footer")
                 .Q<VisualElement>("RestartText")
-                .RegisterCallback<ClickEvent>((ClickEvent evt) =>
+                .RegisterCallback((ClickEvent _) =>
                 {
                     InitGame();
                     onGameRestarted?.Invoke();
@@ -117,12 +117,12 @@ namespace Hangman
             {
                 Panel = newLetterPanel,
                 Label = letterLabel,
-                KeyCode = StringToKeyCode(letterValue),
+                KeyCode = letterValue.ToKeyCode(),
                 IsPressed = false
             };
 
             newLetterPanel.AddToClassList(CursorController.InteractableUssClassName);
-            newLetterPanel.RegisterCallback<ClickEvent>((ClickEvent evt) => LetterClicked(keycodePanel.KeyCode));
+            newLetterPanel.RegisterCallback((ClickEvent _) => LetterClicked(keycodePanel.KeyCode));
             return keycodePanel;
         }
 
@@ -133,7 +133,7 @@ namespace Hangman
             {
                 Panel = newLetterPanel,
                 Label = letterLabel,
-                KeyCode = StringToKeyCode(letterValue),
+                KeyCode = letterValue.ToKeyCode(),
                 IsRevealed = false
             };
 
@@ -204,11 +204,6 @@ namespace Hangman
             }
 
             petStatsHelper.Save();
-        }
-
-        KeyCode StringToKeyCode(string letter)
-        {
-            return (KeyCode)Enum.Parse(typeof(KeyCode), letter.ToUpper());
         }
     }
 }

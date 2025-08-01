@@ -5,11 +5,36 @@ using UnityEngine.Events;
 
 public class PetStatsBase
 {
-    public UnityEvent<PetStatsBase> onStatChanged = new();
+    [SerializeField]
+    [Range(0, 100)]
+    protected float _cleanliness = 100;
+
+    [SerializeField]
+    [Range(0, 100)]
+    protected float _fatigue = 100;
+
+    [SerializeField]
+    [HideInInspector]
+    protected string _formatedMoney = "1000";
 
     [SerializeField]
     [Range(0, 100)]
     protected float _hunger = 100;
+
+    [SerializeField]
+    protected bool _isSick;
+
+    [SerializeField]
+    protected bool _isSleeping;
+
+    [SerializeField]
+    protected int _money = 1000;
+
+    [SerializeField]
+    [Range(0, 100)]
+    protected float _mood = 100;
+
+    public UnityEvent<PetStatsBase> onStatChanged = new();
 
     public float Hunger
     {
@@ -21,10 +46,6 @@ public class PetStatsBase
         }
     }
 
-    [SerializeField]
-    [Range(0, 100)]
-    protected float _mood = 100;
-
     public float Mood
     {
         get => _mood;
@@ -34,10 +55,6 @@ public class PetStatsBase
             onStatChanged?.Invoke(this);
         }
     }
-
-    [SerializeField]
-    [Range(0, 100)]
-    protected float _fatigue = 100;
 
     public float Fatigue
     {
@@ -49,10 +66,6 @@ public class PetStatsBase
         }
     }
 
-    [SerializeField]
-    [Range(0, 100)]
-    protected float _cleanliness = 100;
-
     public float Cleanliness
     {
         get => _cleanliness;
@@ -62,13 +75,6 @@ public class PetStatsBase
             onStatChanged?.Invoke(this);
         }
     }
-
-    [SerializeField]
-    protected int _money = 1000;
-
-    [SerializeField]
-    [HideInInspector]
-    protected string _formatedMoney = "1000";
 
     public int Money
     {
@@ -81,22 +87,11 @@ public class PetStatsBase
         }
     }
 
-    protected void SetFormatedMoney()
-    {
-        _formatedMoney = Money.ToPrintFormat();
-    }
-
-    [SerializeField]
-    protected bool _isSick = false;
-
     public bool IsSick
     {
         get => _isSick;
         set => _isSick = value;
     }
-
-    [SerializeField]
-    protected bool _isSleeping = false;
 
     public bool IsSleeping
     {
@@ -104,12 +99,17 @@ public class PetStatsBase
         set => _isSleeping = value;
     }
 
+    protected void SetFormatedMoney()
+    {
+        _formatedMoney = Money.ToPrintFormat();
+    }
+
     public void UpdateByConsumable(ConsumableItem consumable)
     {
         _mood += consumable.MoodModifier;
         _hunger += consumable.HungerModifier;
         _fatigue += consumable.FatigueModifier;
-        _cleanliness += ConsumableItem.CLEANLINESS_INCREASE;
+        _cleanliness += ConsumableItem.CleanlinessIncrease;
         onStatChanged?.Invoke(this);
     }
 

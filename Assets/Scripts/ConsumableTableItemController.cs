@@ -17,9 +17,9 @@ namespace MainGame
         public Transform mainKitchenTransform;
 
         public ScrollRect scrollController;
+        GameObject instatiatedIcon;
 
         Camera mainCamera;
-        GameObject instatiatedIcon;
 
         void Awake()
         {
@@ -41,16 +41,11 @@ namespace MainGame
             SpawnDragItem();
         }
 
-        void SpawnDragItem()
+        void OnMouseDrag()
         {
-            instatiatedIcon = new GameObject("DragAndDropIcon");
-            instatiatedIcon.transform.parent = mainKitchenTransform;
-            instatiatedIcon.transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
-            instatiatedIcon.transform.position = transform.position;
-            var sprite = instatiatedIcon.AddComponent<SpriteRenderer>();
-            sprite.sprite = consumable.Icon;
-            sprite.sortingOrder = 10;
-            sprite.sortingLayerName = "Foreground";
+            if (instatiatedIcon != null)
+                instatiatedIcon.transform.position = Vector3.MoveTowards(instatiatedIcon.transform.position,
+                    GetMousePosition(), dragSpeed * Time.deltaTime);
         }
 
         void OnMouseUp()
@@ -59,24 +54,33 @@ namespace MainGame
             icon.gameObject.SetActive(true);
             Destroy(instatiatedIcon);
 
-            if (MouthController.Instance.IsMouseOver)
-            {
-                PetController.Instance.PetStats.UpdateByConsumable(consumable);
+            if (!MouthController.Instance.IsMouseOver) return;
 
-                var remainingItem = ConsumablesInventoryManager.Instance.AddItem(consumable.ID, -1);
-                if (remainingItem <= 0)
-                {
-                    Destroy(gameObject);
-                    ConsumableItemEatenEvent?.Invoke(consumable);
-                }
-            }
+            PetController.Instance.PetStats.UpdateByConsumable(consumable);
+
+            var remainingItem = ConsumablesInventoryManager.Instance.AddItem(consumable.ID, -1);
+
+            if (remainingItem > 0) return;
+
+            Destroy(gameObject);
+            ConsumableItemEatenEvent?.Invoke(consumable);
         }
 
-        void OnMouseDrag()
+        void SpawnDragItem()
         {
-            if (instatiatedIcon != null)
-                instatiatedIcon.transform.position = Vector3.MoveTowards(instatiatedIcon.transform.position,
-                    GetMousePosition(), dragSpeed * Time.deltaTime);
+            instatiatedIcon = new GameObject("DragAndDropIcon")
+            {
+                transform =
+                {
+                    parent = mainKitchenTransform,
+                    localScale = new Vector3(0.25f, 0.25f, 0.25f),
+                    position = transform.position
+                }
+            };
+            var sprite = instatiatedIcon.AddComponent<SpriteRenderer>();
+            sprite.sprite = consumable.Icon;
+            sprite.sortingOrder = 10;
+            sprite.sortingLayerName = "Foreground";
         }
 
         Vector3 GetMousePosition()

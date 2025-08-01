@@ -1,6 +1,6 @@
+using MainGame;
 using UnityEngine;
 using UnityEngine.UIElements;
-using MainGame;
 
 namespace UI.RoomControllers
 {
@@ -13,9 +13,9 @@ namespace UI.RoomControllers
             var root = gameObject.GetComponent<UIDocument>().rootVisualElement;
 
             root.Q<VisualElement>("PreviousRoomContolIcon")
-                .RegisterCallback<ClickEvent>((ClickEvent evt) => { cameraController.MoveToPreviousRoom(); });
+                .RegisterCallback((ClickEvent _) => { cameraController.MoveToPreviousRoom(); });
             root.Q<VisualElement>("NextRoomContolIcon")
-                .RegisterCallback<ClickEvent>((ClickEvent evt) => { cameraController.MoveToNextRoom(); });
+                .RegisterCallback((ClickEvent _) => { cameraController.MoveToNextRoom(); });
         }
     }
 }

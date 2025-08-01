@@ -1,15 +1,11 @@
-using AYellowpaper.SerializedCollections.Editor.Data;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(MeshRenderer))]
 public class ScrollingBackgroundAnimation : MonoBehaviour
 {
-    MeshRenderer meshRenderer;
-
     public float speedMultiplier = 1f;
-    public bool horizontal = false;
+    public bool horizontal;
+    MeshRenderer meshRenderer;
 
     void Awake()
     {
@@ -19,8 +15,8 @@ public class ScrollingBackgroundAnimation : MonoBehaviour
     void Update()
     {
         if (horizontal)
-            meshRenderer.material.mainTextureOffset += Vector2.right * speedMultiplier * Time.deltaTime;
+            meshRenderer.material.mainTextureOffset += Vector2.right * (speedMultiplier * Time.deltaTime);
         else
-            meshRenderer.material.mainTextureOffset += Vector2.up * speedMultiplier * Time.deltaTime;
+            meshRenderer.material.mainTextureOffset += Vector2.up * (speedMultiplier * Time.deltaTime);
     }
 }

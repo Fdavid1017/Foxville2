@@ -10,7 +10,7 @@ namespace MainGame
         public Transform scrollbarContentPanel;
         public ScrollRect scrollController;
 
-        List<ConsumableItem> spawnedItems = new();
+        readonly List<ConsumableItem> spawnedItems = new();
 
         void Start()
         {

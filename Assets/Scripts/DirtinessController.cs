@@ -16,40 +16,27 @@ namespace MainGame
         public ParticleSystem smellCloud;
         public ParticleSystem flyParticles;
 
-        List<GameObject> spawnedDirts = new();
+        readonly List<GameObject> spawnedDirts = new();
 
         public void ManageSplatters(PetStatsBase stats)
         {
-            int splashesNo;
-            switch (stats.Cleanliness)
+            var splashesNo = stats.Cleanliness switch
             {
-                case >= 75f:
-                    splashesNo = 0;
-                    break;
-                case >= 50f:
-                    splashesNo = 8;
-                    break;
-                case >= 25f:
-                    splashesNo = 11;
-                    break;
-                default:
-                    splashesNo = 15;
-                    break;
-            }
+                >= 75f => 0,
+                >= 50f => 8,
+                >= 25f => 11,
+                _ => 15
+            };
 
             // Manage smell cloud
             if (stats.Cleanliness <= 50f)
             {
                 var particlesMain = smellCloud.main;
-                switch (stats.Cleanliness)
+                particlesMain.maxParticles = stats.Cleanliness switch
                 {
-                    case >= 25f:
-                        particlesMain.maxParticles = 5;
-                        break;
-                    default:
-                        particlesMain.maxParticles = 15;
-                        break;
-                }
+                    >= 25f => 5,
+                    _ => 15
+                };
 
                 smellCloud.Play(true);
             }

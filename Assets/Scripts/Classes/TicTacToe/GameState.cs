@@ -3,8 +3,8 @@ namespace TicTacToe
     public class GameState
     {
         public bool GameFinished;
-        public CellValue Winner;
         public WinLinePosition? Position;
+        public CellValue Winner;
 
         public GameState(bool gameFinished,
             CellValue winner = CellValue.Empty,

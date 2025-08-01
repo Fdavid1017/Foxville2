@@ -4,7 +4,7 @@ using UnityEngine;
 namespace TicTacToe
 {
     /// <summary>
-    /// Implements the Minimax algorithm to find the best move for the AI.
+    ///     Implements the Minimax algorithm to find the best move for the AI.
     /// </summary>
     public class ImpossibleTicTacToeAI : TicTacToeAIBase
     {

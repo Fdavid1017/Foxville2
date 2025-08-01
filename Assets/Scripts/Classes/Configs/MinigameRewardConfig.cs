@@ -2,14 +2,13 @@
 
 public class MinigameRewardConfig
 {
-    public static string ConfigLocation => $"{Application.streamingAssetsPath}/MinigameRewards.json";
-
     readonly SaveController<MinigameRewardConfig> saveController = new(ConfigLocation, false);
 
     public float Cleanliness;
     public float Fatigue;
-    public TicTacToeConfig TicTacToe;
     public HangmanConfig Hangman;
+    public TicTacToeConfig TicTacToe;
+    public static string ConfigLocation => $"{Application.streamingAssetsPath}/MinigameRewards.json";
 
     public void Load()
     {

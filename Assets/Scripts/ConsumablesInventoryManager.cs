@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
@@ -7,22 +8,18 @@ namespace MainGame
 {
     public class ConsumablesInventoryManager : SingletonBehaviour<ConsumablesInventoryManager>
     {
-        public static string SavePath()
-        {
-            return $"{Application.persistentDataPath}/ConsumablesInventory.json";
-        }
-
         [SerializedDictionary("ItemID", "Items Count")]
         [SerializeField]
         SerializedDictionary<string, int> consumablesInventory = new();
 
-        SaveController<Dictionary<string, int>> SaveController;
-        InventoryItemManager<ConsumableItem> itemManager;
-
-        public SerializedDictionary<string, int> ConsumablesInventory => consumablesInventory;
         public UnityEvent<string> onItemAdded = new();
         public UnityEvent<string> onItemRemoved = new();
         public UnityEvent<string> onItemModified = new();
+        InventoryItemManager<ConsumableItem> itemManager;
+
+        SaveController<Dictionary<string, int>> SaveController;
+
+        public SerializedDictionary<string, int> ConsumablesInventory => consumablesInventory;
 
 
         new void Awake()
@@ -37,6 +34,11 @@ namespace MainGame
             onItemAdded.AddListener(Save);
             onItemRemoved.AddListener(Save);
             onItemModified.AddListener(Save);
+        }
+
+        public static string SavePath()
+        {
+            return $"{Application.persistentDataPath}/ConsumablesInventory.json";
         }
 
         public int GetItemCount(string itemID)
@@ -61,15 +63,13 @@ namespace MainGame
                     onItemRemoved.Invoke(itemId);
                     return 0;
                 }
-                else
-                {
-                    onItemModified.Invoke(itemId);
-                }
+
+                onItemModified.Invoke(itemId);
             }
             else
             {
                 if (itemCount < 0)
-                    throw new System.ArgumentException($"{nameof(itemCount)} cannot be negative");
+                    throw new ArgumentException($"{nameof(itemCount)} cannot be negative");
 
                 consumablesInventory.Add(itemId, itemCount);
                 onItemAdded.Invoke(itemId);

@@ -1,12 +1,12 @@
-using System.Linq;
+using System.Collections.Generic;
 using UnityEngine;
 using Random = System.Random;
 
 namespace TicTacToe
 {
     /// <summary>
-    /// Easy difficulty AI for tic tac toe
-    /// Moves randomly to an empty cell.
+    ///     Easy difficulty AI for tic tac toe
+    ///     Moves randomly to an empty cell.
     /// </summary>
     public class EasyTicTacToeAI : TicTacToeAIBase
     {
@@ -14,7 +14,7 @@ namespace TicTacToe
         {
             ValidateBoard(board);
 
-            var emptyPositions = new System.Collections.Generic.List<Vector2>();
+            var emptyPositions = new List<Vector2>();
             for (byte i = 0; i < 3; i++)
             for (byte j = 0; j < 3; j++)
                 if (board[i, j] == CellValue.Empty)

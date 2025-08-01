@@ -2,36 +2,44 @@
 using System.IO;
 using Newtonsoft.Json;
 using UnityEngine;
+using Random = System.Random;
 
 namespace Hangman
 {
     public class WordController
     {
-        static string WordsJsonPath => $"{Application.streamingAssetsPath}/HangmanWords.json";
-
-        public string CurrentWord { get; private set; }
+        string[] words;
 
         public WordController()
         {
             SetRandomWord();
         }
 
+        static string WordsJsonPath => $"{Application.streamingAssetsPath}/HangmanWords.json";
+
+        public string CurrentWord { get; private set; }
+
         public void SetRandomWord()
         {
             CurrentWord = GetRandomWord();
         }
 
-        string GetRandomWord()
+
+        void SetWordsList()
         {
             if (!File.Exists(WordsJsonPath))
                 throw new Exception("Words JSON file not found at " + WordsJsonPath);
 
             var json = File.ReadAllText(WordsJsonPath);
-            var words = JsonConvert.DeserializeObject<string[]>(json);
+            words = JsonConvert.DeserializeObject<string[]>(json);
             if (words == null || words.Length == 0)
                 throw new Exception("No words found in the JSON file.");
+        }
 
-            return words[new System.Random().Next(0, words.Length + 1)].ToUpper();
+        string GetRandomWord()
+        {
+            if (words == null || words.Length == 0) SetWordsList();
+            return words[new Random().Next(0, words.Length + 1)].ToUpper();
         }
 
         public bool LetterInWord(char letter)

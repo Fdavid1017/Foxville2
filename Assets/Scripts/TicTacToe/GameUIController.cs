@@ -8,6 +8,7 @@ namespace TicTacToe
 {
     public class GameUIController : MonoBehaviour
     {
+        const string ResultTextRevealClass = "game-result-text-revealed";
         public GameManager gameManager;
         public MenuController menuController;
         public Sprite xSprite;
@@ -17,15 +18,14 @@ namespace TicTacToe
         public Sprite oIconColored;
         public Sprite oIconBw;
 
-        VisualElement[,] boardCells = new VisualElement[3, 3];
+        readonly VisualElement[,] boardCells = new VisualElement[3, 3];
+        VisualElement botIcon;
+        VisualElement lostText;
+        VisualElement playerIcon;
+        VisualElement tieText;
+        UIDocument uiDocument;
         Dictionary<WinLinePosition, VisualElement> winLines = new();
         VisualElement wonText;
-        VisualElement lostText;
-        VisualElement tieText;
-        VisualElement playerIcon;
-        VisualElement botIcon;
-        UIDocument uiDocument;
-        const string ResultTextRevealClass = "game-result-text-revealed";
 
         void OnEnable()
         {
@@ -61,7 +61,7 @@ namespace TicTacToe
                 var row = (byte)(i / 3);
                 var col = (byte)(i % 3);
                 var cell = panels[i];
-                cell.RegisterCallback<ClickEvent>((ClickEvent evt) => { PlayerPlace(row, col); });
+                cell.RegisterCallback((ClickEvent _) => { PlayerPlace(row, col); });
                 boardCells[row, col] = cell;
             }
 
@@ -92,13 +92,13 @@ namespace TicTacToe
             #region Control buttons
 
             var controlButtons = root.Q<VisualElement>("ControlButtons");
-            controlButtons.Q<VisualElement>("MenuBtn").RegisterCallback<ClickEvent>((ClickEvent evt) =>
+            controlButtons.Q<VisualElement>("MenuBtn").RegisterCallback((ClickEvent _) =>
             {
                 // Open back menu
                 menuController.gameObject.SetActive(true);
                 gameObject.SetActive(false);
             });
-            controlButtons.Q<VisualElement>("ExitBtn").RegisterCallback<ClickEvent>((ClickEvent evt) =>
+            controlButtons.Q<VisualElement>("ExitBtn").RegisterCallback((ClickEvent _) =>
             {
                 // TODO
                 throw new NotImplementedException();
@@ -114,40 +114,37 @@ namespace TicTacToe
         void DisplayCurrentPlayerIcon()
         {
             if (gameManager.IsPlayersTurn)
-            {
-                if (gameManager.PlayerValue == CellValue.X)
+                switch (gameManager.PlayerValue)
                 {
-                    playerIcon.style.backgroundImage = new StyleBackground(xIconColored);
-                    botIcon.style.backgroundImage = new StyleBackground(oIconBw);
+                    case CellValue.X:
+                        playerIcon.style.backgroundImage = new StyleBackground(xIconColored);
+                        botIcon.style.backgroundImage = new StyleBackground(oIconBw);
+                        break;
+                    case CellValue.O:
+                        playerIcon.style.backgroundImage = new StyleBackground(oIconColored);
+                        botIcon.style.backgroundImage = new StyleBackground(xIconBw);
+                        break;
                 }
-                else if (gameManager.PlayerValue == CellValue.O)
-                {
-                    playerIcon.style.backgroundImage = new StyleBackground(oIconColored);
-                    botIcon.style.backgroundImage = new StyleBackground(xIconBw);
-                }
-            }
             else
-            {
-                if (gameManager.PlayerValue == CellValue.X)
+                switch (gameManager.PlayerValue)
                 {
-                    playerIcon.style.backgroundImage = new StyleBackground(xIconBw);
-                    botIcon.style.backgroundImage = new StyleBackground(oIconColored);
+                    case CellValue.X:
+                        playerIcon.style.backgroundImage = new StyleBackground(xIconBw);
+                        botIcon.style.backgroundImage = new StyleBackground(oIconColored);
+                        break;
+                    case CellValue.O:
+                        playerIcon.style.backgroundImage = new StyleBackground(oIconBw);
+                        botIcon.style.backgroundImage = new StyleBackground(xIconColored);
+                        break;
                 }
-                else if (gameManager.PlayerValue == CellValue.O)
-                {
-                    playerIcon.style.backgroundImage = new StyleBackground(oIconBw);
-                    botIcon.style.backgroundImage = new StyleBackground(xIconColored);
-                }
-            }
         }
 
         void PlayerPlace(byte x, byte y)
         {
-            if (gameManager.IsPlayersTurn)
-            {
-                gameManager.MakeMove(x, y);
-                CursorController.Instance.ResetCursor();
-            }
+            if (!gameManager.IsPlayersTurn) return;
+
+            gameManager.MakeMove(x, y);
+            CursorController.Instance.ResetCursor();
         }
 
         void OnGameEnded(GameState state)
@@ -159,12 +156,9 @@ namespace TicTacToe
                 // Someone won
                 winLines[state.Position.Value].style.display = DisplayStyle.Flex;
 
-                if (state.Winner == gameManager.PlayerValue)
-                    // Player
-                    resultText = wonText;
-                else
-                    // AI
-                    resultText = lostText;
+                resultText = state.Winner == gameManager.PlayerValue
+                    ? wonText // Player won
+                    : lostText; // AI won
             }
             else
             {
@@ -179,17 +173,13 @@ namespace TicTacToe
         void OnCellChange((int x, int y, CellValue state) arg0)
         {
             // Set the background image of the cell based on the state
-            switch (arg0.state)
+            boardCells[arg0.x, arg0.y].style.backgroundImage = arg0.state switch
             {
-                case CellValue.X:
-                    boardCells[arg0.x, arg0.y].style.backgroundImage = new StyleBackground(xSprite);
-                    break;
-                case CellValue.O:
-                    boardCells[arg0.x, arg0.y].style.backgroundImage = new StyleBackground(oSprite);
-                    break;
-                case CellValue.Empty:
-                    throw new ArgumentException("Invalid cell state");
-            }
+                CellValue.X => new StyleBackground(xSprite),
+                CellValue.O => new StyleBackground(oSprite),
+                CellValue.Empty => throw new ArgumentException("Invalid cell state"),
+                _ => boardCells[arg0.x, arg0.y].style.backgroundImage
+            };
 
             boardCells[arg0.x, arg0.y].AddToClassList("board-cell-filled");
             boardCells[arg0.x, arg0.y].SetEnabled(false);

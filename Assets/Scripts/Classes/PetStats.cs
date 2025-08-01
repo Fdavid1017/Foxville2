@@ -1,16 +1,11 @@
 using System;
-using UnityEngine;
 using Configs;
+using UnityEngine;
 
 [Serializable]
 public class PetStats : PetStatsBase
 {
-    public const string SAVE_NAME = "PetStats.json";
-
-    public static string GetSaveLocation()
-    {
-        return $"{Application.persistentDataPath}/{SAVE_NAME}";
-    }
+    public const string SaveName = "PetStats.json";
 
     public PetStats()
     {
@@ -19,6 +14,11 @@ public class PetStats : PetStatsBase
     public PetStats(SaveData<PetStatsSaveWrapper> stats, StatsConfig modifiers)
     {
         UpdateFromSave(stats, modifiers);
+    }
+
+    public static string GetSaveLocation()
+    {
+        return $"{Application.persistentDataPath}/{SaveName}";
     }
 
     public void UpdateFromSave(SaveData<PetStatsSaveWrapper> stats, StatsConfig modifiers)

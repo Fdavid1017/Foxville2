@@ -16,23 +16,6 @@ namespace Hangman
 
         Animator animator;
 
-        #region Hangman Parts
-
-        [Header("Hangman parts")]
-        public GameObject top;
-
-        public GameObject rope;
-        public GameObject loop;
-        public GameObject head;
-        public GameObject headDead;
-        public GameObject body;
-        public GameObject leftArm;
-        public GameObject rightArm;
-        public GameObject leftLeg;
-        public GameObject rightLeg;
-
-        #endregion
-
         void Start()
         {
             animator = GetComponent<Animator>();
@@ -41,7 +24,7 @@ namespace Hangman
 
         public void ResetGallows()
         {
-            var parts = new GameObject[]
+            var parts = new[]
             {
                 top, rope, loop, head, headDead, body, leftArm, rightArm, leftLeg, rightLeg
             };
@@ -93,5 +76,22 @@ namespace Hangman
                     throw new Exception("Invalid wrong letter count: " + wrongCount);
             }
         }
+
+        #region Hangman Parts
+
+        [Header("Hangman parts")]
+        public GameObject top;
+
+        public GameObject rope;
+        public GameObject loop;
+        public GameObject head;
+        public GameObject headDead;
+        public GameObject body;
+        public GameObject leftArm;
+        public GameObject rightArm;
+        public GameObject leftLeg;
+        public GameObject rightLeg;
+
+        #endregion
     }
 }

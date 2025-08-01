@@ -7,20 +7,9 @@ namespace TicTacToe
     {
         CellValue[,] _board;
 
-        public CellValue[,] Board
-        {
-            get => _board;
-            set
-            {
-                if (value.GetLength(0) != 3 || value.GetLength(1) != 3)
-                    throw new ArgumentException("Board must be a 3x3 array.");
-                _board = value;
-            }
-        }
-
         public BoardController()
         {
-            Board = new CellValue[3, 3]
+            Board = new[,]
             {
                 { CellValue.Empty, CellValue.Empty, CellValue.Empty },
                 { CellValue.Empty, CellValue.Empty, CellValue.Empty },
@@ -33,13 +22,24 @@ namespace TicTacToe
             Board = board;
         }
 
+        public CellValue[,] Board
+        {
+            get => _board;
+            set
+            {
+                if (value.GetLength(0) != 3 || value.GetLength(1) != 3)
+                    throw new ArgumentException("Board must be a 3x3 array.");
+                _board = value;
+            }
+        }
+
         public bool IsFull =>
             Board.Cast<CellValue>().All(x => x != CellValue.Empty);
 
         public GameState CheckWin()
         {
             // Precompute all possible win lines
-            var winLines = new int[][]
+            var winLines = new[]
             {
                 new[] { 0, 0, 0, 1, 0, 2 }, // Row 0
                 new[] { 1, 0, 1, 1, 1, 2 }, // Row 1
@@ -67,7 +67,7 @@ namespace TicTacToe
             }
 
             var hasEmptyCells = Board.Cast<CellValue>().Any(x => x == CellValue.Empty);
-            return new GameState(!hasEmptyCells, CellValue.Empty, null);
+            return new GameState(!hasEmptyCells);
         }
     }
 }

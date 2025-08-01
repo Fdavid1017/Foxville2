@@ -1,22 +1,18 @@
 using System;
 using System.Collections;
 using System.IO;
+using Configs;
 using UnityEngine;
 using Random = UnityEngine.Random;
-using Configs;
 
 public class PetController : SingletonBehaviour<PetController>
 {
+    static readonly int HiAnimation = Animator.StringToHash("HiAnimation");
     public PetStats PetStats;
 
-#if DEBUG
-    public DateTime SaveTime = DateTime.Now;
-    public DateTime LoadTime = DateTime.Now;
-#endif
-
     Animator animator;
-    SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>> statsSaveController;
     SaveController<StatsConfig> statsConfigController;
+    SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>> statsSaveController;
 
     new void Awake()
     {
@@ -67,7 +63,12 @@ public class PetController : SingletonBehaviour<PetController>
         {
             yield return new WaitForSeconds(Random.Range(0f, 180f));
 
-            animator.SetTrigger("HiAnimation");
+            animator.SetTrigger(HiAnimation);
         }
     }
+
+#if DEBUG
+    public DateTime SaveTime = DateTime.Now;
+    public DateTime LoadTime = DateTime.Now;
+#endif
 }

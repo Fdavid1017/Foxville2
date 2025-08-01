@@ -2,7 +2,7 @@ namespace MainGame
 {
     public class MouthController : SingletonBehaviour<MouthController>
     {
-        public bool IsMouseOver { get; private set; } = false;
+        public bool IsMouseOver { get; private set; }
 
         void OnMouseEnter()
         {
