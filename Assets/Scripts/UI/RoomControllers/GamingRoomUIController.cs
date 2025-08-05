@@ -49,6 +49,6 @@ public class GamingRoomUIController : MonoBehaviour
 
     void StartMinigame(SceneField scene)
     {
-        Debug.Log("Start minigame: " + scene.SceneName);
+        AsyncLoader.Instance.LoadLevel(scene.SceneName);
     }
 }
