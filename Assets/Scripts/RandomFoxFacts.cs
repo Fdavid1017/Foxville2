@@ -24,6 +24,6 @@ public static class RandomFoxFacts
     public static string GetRandomFact()
     {
         if (facts == null || facts.Length == 0) SetFactsList();
-        return facts![new Random().Next(0, facts.Length + 1)].ToUpper();
+        return facts![new Random().Next(0, facts.Length)];
     }
 }

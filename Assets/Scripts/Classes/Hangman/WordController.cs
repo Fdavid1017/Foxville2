@@ -39,7 +39,7 @@ namespace Hangman
         string GetRandomWord()
         {
             if (words == null || words.Length == 0) SetWordsList();
-            return words![new Random().Next(0, words.Length + 1)].ToUpper();
+            return words![new Random().Next(0, words.Length)].ToUpper();
         }
 
         public bool LetterInWord(char letter)

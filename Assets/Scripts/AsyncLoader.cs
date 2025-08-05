@@ -1,45 +1,48 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using Random = System.Random;
 
 public class AsyncLoader : SingletonBehaviour<AsyncLoader>
 {
+    static readonly int[] AnimationClips = new[]
+    {
+        Animator.StringToHash("LookAround"),
+        Animator.StringToHash("Idle"),
+        Animator.StringToHash("Sleep"),
+        Animator.StringToHash("Walk")
+    };
+
     public GameObject loadingScreen;
+    public Animator animator;
     public TextMeshProUGUI randomFactText;
     public float randomFactChangeInterval = 10f;
     public List<GameObject> objectsToDisable;
 
-    private void Start()
-    {
-        loadingScreen.SetActive(false);
-    }
-
-    public void LoadLevel(string name)
+    public void LoadLevel(string levelName)
     {
         ChangeRandomFact();
         loadingScreen.SetActive(true);
+        animator.SetTrigger(AnimationClips[new Random().Next(0, AnimationClips.Length)]);
 
-        StartCoroutine(LoadLevelAsync(name));
-
-        InvokeRepeating("ChangeRandomFact", randomFactChangeInterval, randomFactChangeInterval);
+        InvokeRepeating(nameof(ChangeRandomFact), randomFactChangeInterval, randomFactChangeInterval);
+        StartCoroutine(LoadLevelAsync(levelName));
     }
 
-    private void ChangeRandomFact()
+    void ChangeRandomFact()
     {
         randomFactText.SetText(RandomFoxFacts.GetRandomFact());
     }
 
-    private IEnumerator LoadLevelAsync(string name)
+    IEnumerator LoadLevelAsync(string levelName)
     {
         objectsToDisable.ForEach(obj => { obj.SetActive(false); });
 
-        AsyncOperation loadOperation = SceneManager.LoadSceneAsync(name);
+        var loadOperation = SceneManager.LoadSceneAsync(levelName);
 
-        while (loadOperation is { isDone: false })
-        {
-            yield return null;
-        }
+        while (loadOperation is { isDone: false }) yield return null;
     }
 }
