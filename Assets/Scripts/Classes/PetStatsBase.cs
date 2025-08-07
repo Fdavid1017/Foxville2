@@ -5,31 +5,39 @@ using UnityEngine.Events;
 
 public class PetStatsBase
 {
+    [DisplayOnly]
     [SerializeField]
     [Range(0, 100)]
     protected float _cleanliness = 100;
 
+    [DisplayOnly]
     [SerializeField]
     [Range(0, 100)]
     protected float _fatigue = 100;
 
+    [DisplayOnly]
     [SerializeField]
     [HideInInspector]
     protected string _formatedMoney = "1000";
 
+    [DisplayOnly]
     [SerializeField]
     [Range(0, 100)]
     protected float _hunger = 100;
 
+    [DisplayOnly]
     [SerializeField]
     protected bool _isSick;
 
+    [DisplayOnly]
     [SerializeField]
     protected bool _isSleeping;
 
+    [DisplayOnly]
     [SerializeField]
     protected int _money = 1000;
 
+    [DisplayOnly]
     [SerializeField]
     [Range(0, 100)]
     protected float _mood = 100;

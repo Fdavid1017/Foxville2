@@ -8,6 +8,7 @@ using Random = UnityEngine.Random;
 public class PetController : SingletonBehaviour<PetController>
 {
     static readonly int HiAnimation = Animator.StringToHash("HiAnimation");
+
     public PetStats PetStats;
 
     Animator animator;
