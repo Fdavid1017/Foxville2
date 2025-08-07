@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.IO;
 using Configs;
+using MainGame.FoxParts;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -10,10 +11,36 @@ public class PetController : SingletonBehaviour<PetController>
     static readonly int HiAnimation = Animator.StringToHash("HiAnimation");
 
     public PetStats PetStats;
+    public FoxEyeParts FoxEyeParts;
 
     Animator animator;
     SaveController<StatsConfig> statsConfigController;
     SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>> statsSaveController;
+
+    GameObject[] eyeBaseParts => new[]
+    {
+        FoxEyeParts.leftEye,
+        FoxEyeParts.leftEyePupil,
+        FoxEyeParts.leftEyelash,
+        FoxEyeParts.rightEye,
+        FoxEyeParts.rightEyePupil,
+        FoxEyeParts.rightEyelash
+    };
+
+    GameObject[] eyeLoveParts => new[]
+    {
+        FoxEyeParts.leftEye,
+        FoxEyeParts.leftEyePupil,
+        FoxEyeParts.leftEyelash,
+        FoxEyeParts.rightEye,
+        FoxEyeParts.rightEyePupil,
+        FoxEyeParts.rightEyelash
+    };
+
+#if DEBUG
+    public DateTime SaveTime = DateTime.Now;
+    public DateTime LoadTime = DateTime.Now;
+#endif
 
     new void Awake()
     {
@@ -68,8 +95,29 @@ public class PetController : SingletonBehaviour<PetController>
         }
     }
 
-#if DEBUG
-    public DateTime SaveTime = DateTime.Now;
-    public DateTime LoadTime = DateTime.Now;
-#endif
+    public void EnableLoveEffect()
+    {
+        foreach (var part in eyeBaseParts)
+        {
+            part.SetActive(false);
+        }
+
+        foreach (var part in eyeLoveParts)
+        {
+            part.SetActive(true);
+        }
+    }
+
+    public void DisableLoveEffect()
+    {
+        foreach (var part in eyeBaseParts)
+        {
+            part.SetActive(true);
+        }
+
+        foreach (var part in eyeLoveParts)
+        {
+            part.SetActive(false);
+        }
+    }
 }
