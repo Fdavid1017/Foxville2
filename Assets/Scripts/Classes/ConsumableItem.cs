@@ -15,6 +15,7 @@ namespace MainGame
         public int _moodModifier;
         public int _hungerModifier;
         public int _fatigueModifier;
+        public bool _loved;
 
         [NonSerialized]
         Sprite _icon;
@@ -34,6 +35,8 @@ namespace MainGame
         public int HungerModifier => _hungerModifier;
 
         public int FatigueModifier => _fatigueModifier;
+
+        public bool Loved => _loved;
 
         public Sprite Icon
         {

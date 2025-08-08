@@ -17,5 +17,6 @@ namespace MainGame
         int MoodModifier { get; }
         int HungerModifier { get; }
         int FatigueModifier { get; }
+        bool Loved { get; }
     }
 }

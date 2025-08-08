@@ -19,24 +19,30 @@ namespace MainGame
 
         GameObject[] EyeLoveParts => new[]
         {
-            FoxEyeParts.leftEye,
-            FoxEyeParts.leftEyePupil,
-            FoxEyeParts.leftEyelash,
-            FoxEyeParts.rightEye,
-            FoxEyeParts.rightEyePupil,
-            FoxEyeParts.rightEyelash
+            FoxEyeParts.leftHeartEye,
+            FoxEyeParts.rightHeartEye
         };
+
+        public void SetLoveEffectBasedOnConsumable(ConsumableItem consumable)
+        {
+            if (consumable == null) return;
+
+            if (consumable.Loved)
+            {
+                EnableLoveEffect();
+            }
+        }
 
         public void EnableLoveEffect()
         {
-            foreach (var part in EyeBaseParts)
+            for (var i = 0; i < EyeBaseParts.Length; i++)
             {
-                part.SetActive(false);
+                EyeBaseParts[i].SetActive(false);
             }
 
-            foreach (var part in EyeLoveParts)
+            for (var i = 0; i < EyeLoveParts.Length; i++)
             {
-                part.SetActive(true);
+                EyeLoveParts[i].SetActive(true);
             }
         }
 

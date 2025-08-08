@@ -7,11 +7,11 @@ public class ChangeCursor : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        CursorController.Instance.SetToMode(type);
+        CursorController.Instance?.SetToMode(type);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        CursorController.Instance.ResetCursor();
+        CursorController.Instance?.ResetCursor();
     }
 }

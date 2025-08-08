@@ -6,7 +6,14 @@ namespace MainGame
 {
     public class ConsumableTableItemController : MonoBehaviour
     {
+        static bool isDraggingItem = false;
+
+        public static bool IsDraggingItem => isDraggingItem;
+
         public UnityEvent<ConsumableItem> ConsumableItemEatenEvent = new();
+        public UnityEvent<ConsumableItem> ConsumabeleItemDragStarted = new();
+        public UnityEvent ConsumabeleItemDragEnded = new();
+
         public ConsumableItem consumable;
         public Image icon;
 
@@ -17,8 +24,8 @@ namespace MainGame
         public Transform mainKitchenTransform;
 
         public ScrollRect scrollController;
-        GameObject instatiatedIcon;
 
+        GameObject instatiatedIcon;
         Camera mainCamera;
 
         void Awake()
@@ -39,6 +46,8 @@ namespace MainGame
             scrollController.horizontal = false;
             icon.gameObject.SetActive(false);
             SpawnDragItem();
+            isDraggingItem = true;
+            ConsumabeleItemDragStarted?.Invoke(consumable);
         }
 
         void OnMouseDrag()
@@ -53,13 +62,14 @@ namespace MainGame
             scrollController.horizontal = true;
             icon.gameObject.SetActive(true);
             Destroy(instatiatedIcon);
+            isDraggingItem = false;
+            ConsumabeleItemDragEnded?.Invoke();
 
             if (!MouthController.Instance.IsMouseOver) return;
 
             PetController.Instance.PetStats.UpdateByConsumable(consumable);
 
             var remainingItem = ConsumablesInventoryManager.Instance.AddItem(consumable.ID, -1);
-
             if (remainingItem > 0) return;
 
             Destroy(gameObject);

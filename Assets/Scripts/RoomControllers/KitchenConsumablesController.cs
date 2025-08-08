@@ -44,6 +44,8 @@ namespace MainGame
             controller.scrollController = scrollController;
             controller.mainKitchenTransform = transform.parent;
             controller.ConsumableItemEatenEvent.AddListener(OnItemEaten);
+            controller.ConsumabeleItemDragStarted.AddListener(OnItemDragStarted);
+            controller.ConsumabeleItemDragEnded.AddListener(OnItemDragEnded);
             newConsumable.name = $"{consumable.ID}_TableItem";
             newConsumable.SetActive(true);
 
@@ -54,6 +56,18 @@ namespace MainGame
         {
             var indexOfItem = spawnedItems.IndexOf(item);
             if (indexOfItem == -1) spawnedItems.RemoveAt(indexOfItem);
+        }
+
+        void OnItemDragStarted(ConsumableItem item)
+        {
+            Debug.unityLogger.Log("OnItemDragStarted " + item.ID);
+            PetLoveDisplayController.Instance.SetLoveEffectBasedOnConsumable(item);
+        }
+
+        void OnItemDragEnded()
+        {
+            Debug.unityLogger.Log("OnItemDragEnded");
+            PetLoveDisplayController.Instance.DisableLoveEffect();
         }
     }
 }
