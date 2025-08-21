@@ -60,13 +60,11 @@ namespace MainGame
 
         void OnItemDragStarted(ConsumableItem item)
         {
-            Debug.unityLogger.Log("OnItemDragStarted " + item.ID);
             PetLoveDisplayController.Instance.SetLoveEffectBasedOnConsumable(item);
         }
 
         void OnItemDragEnded()
         {
-            Debug.unityLogger.Log("OnItemDragEnded");
             PetLoveDisplayController.Instance.DisableLoveEffect();
         }
     }
