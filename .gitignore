@@ -74,4 +74,5 @@ crashlytics-build.properties
 .idea/
 
 #Packages
-SaintsField/
+Assets/SaintsField/
+Assets/JMO Assets/
