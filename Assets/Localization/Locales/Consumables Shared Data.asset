@@ -43,6 +43,10 @@ MonoBehaviour:
     m_Key: Other
     m_Metadata:
       m_Items: []
+  - m_Id: 4647779069747200
+    m_Key: Fruit
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

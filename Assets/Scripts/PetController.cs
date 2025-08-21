@@ -2,17 +2,24 @@ using System;
 using System.Collections;
 using System.IO;
 using Configs;
+using MainGame.FoxParts;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class PetController : SingletonBehaviour<PetController>
 {
     static readonly int HiAnimation = Animator.StringToHash("HiAnimation");
+
     public PetStats PetStats;
 
     Animator animator;
     SaveController<StatsConfig> statsConfigController;
     SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>> statsSaveController;
+
+#if DEBUG
+    public DateTime SaveTime = DateTime.Now;
+    public DateTime LoadTime = DateTime.Now;
+#endif
 
     new void Awake()
     {
@@ -66,9 +73,4 @@ public class PetController : SingletonBehaviour<PetController>
             animator.SetTrigger(HiAnimation);
         }
     }
-
-#if DEBUG
-    public DateTime SaveTime = DateTime.Now;
-    public DateTime LoadTime = DateTime.Now;
-#endif
 }
