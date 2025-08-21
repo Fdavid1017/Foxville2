@@ -1,43 +1,44 @@
 ﻿using System;
 using MainGame;
+using SaintsField;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class PetStatsBase
 {
-    [DisplayOnly]
+    [ReadOnly]
     [SerializeField]
     [Range(0, 100)]
     protected float _cleanliness = 100;
 
-    [DisplayOnly]
+    [ReadOnly]
     [SerializeField]
     [Range(0, 100)]
     protected float _fatigue = 100;
 
-    [DisplayOnly]
+    [ReadOnly]
     [SerializeField]
     [HideInInspector]
     protected string _formatedMoney = "1000";
 
-    [DisplayOnly]
+    [ReadOnly]
     [SerializeField]
     [Range(0, 100)]
     protected float _hunger = 100;
 
-    [DisplayOnly]
+    [ReadOnly]
     [SerializeField]
     protected bool _isSick;
 
-    [DisplayOnly]
+    [ReadOnly]
     [SerializeField]
     protected bool _isSleeping;
 
-    [DisplayOnly]
+    [ReadOnly]
     [SerializeField]
     protected int _money = 1000;
 
-    [DisplayOnly]
+    [ReadOnly]
     [SerializeField]
     [Range(0, 100)]
     protected float _mood = 100;

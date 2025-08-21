@@ -2,14 +2,13 @@ using System;
 using System.Collections;
 using System.IO;
 using Configs;
-using MainGame.FoxParts;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class PetController : SingletonBehaviour<PetController>
 {
     static readonly int HiAnimation = Animator.StringToHash("HiAnimation");
-
+    
     public PetStats PetStats;
 
     Animator animator;
