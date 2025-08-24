@@ -9462,9 +9462,13 @@ PrefabInstance:
       propertyPath: PetStats._cleanliness
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 8836165194683835254, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8977191580521887763, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: m_Name
-      value: Fox
+      value: "\U0001F98AFox"
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
