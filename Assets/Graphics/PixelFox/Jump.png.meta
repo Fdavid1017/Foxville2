@@ -287,10 +287,10 @@ TextureImporter:
       name: Jump_7
       rect:
         serializedVersion: 2
-        x: 230
+        x: 227
         y: 4
-        width: 19
-        height: 11
+        width: 22
+        height: 18
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -309,10 +309,10 @@ TextureImporter:
       name: Jump_8
       rect:
         serializedVersion: 2
-        x: 261
+        x: 258
         y: 4
-        width: 19
-        height: 12
+        width: 22
+        height: 18
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -331,10 +331,10 @@ TextureImporter:
       name: Jump_9
       rect:
         serializedVersion: 2
-        x: 293
+        x: 290
         y: 4
-        width: 19
-        height: 13
+        width: 22
+        height: 18
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -353,10 +353,10 @@ TextureImporter:
       name: Jump_10
       rect:
         serializedVersion: 2
-        x: 325
+        x: 322
         y: 4
-        width: 19
-        height: 14
+        width: 22
+        height: 18
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
