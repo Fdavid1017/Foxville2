@@ -1,0 +1,23 @@
+using System;
+using UnityEngine;
+
+namespace FoxRunner
+{
+    public class Ground : MonoBehaviour
+    {
+        private MeshRenderer _meshRenderer;
+        private float _width = 10f;
+
+        void Awake()
+        {
+            _meshRenderer = GetComponent<MeshRenderer>();
+            _width = transform.localScale.x;
+        }
+
+        void Update()
+        {
+            float speed = GameManager.Instance.gameSpeed / _width;
+            _meshRenderer.material.mainTextureOffset += Vector2.right * (speed * Time.deltaTime);
+        }
+    }
+}
