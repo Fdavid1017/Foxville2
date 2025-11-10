@@ -5,6 +5,8 @@ namespace FoxRunner
 {
     public class Ground : MonoBehaviour
     {
+        public float speedMultiplier = 1f;
+
         private MeshRenderer _meshRenderer;
         private float _width = 10f;
 
@@ -17,7 +19,7 @@ namespace FoxRunner
         void Update()
         {
             float speed = GameManager.Instance.gameSpeed / _width;
-            _meshRenderer.material.mainTextureOffset += Vector2.right * (speed * Time.deltaTime);
+            _meshRenderer.material.mainTextureOffset += Vector2.right * (speed * speedMultiplier * Time.deltaTime);
         }
     }
 }
