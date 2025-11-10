@@ -14,7 +14,7 @@ namespace FoxRunner
 
         void Update()
         {
-            transform.position += Vector3.left * (GameManager.Instance.gameSpeed * Time.deltaTime);
+            transform.position += Vector3.left * (GameManager.Instance.GameSpeed * Time.deltaTime);
 
             if (transform.position.x < _leftEdge)
                 Destroy(gameObject);

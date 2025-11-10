@@ -150,6 +150,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FoxRunner.GameManager
   initialGameSpeed: 1
   gameSpeedIncreaseRate: 0.1
+  player: {fileID: 1848163971}
+  spawner: {fileID: 322477230}
 --- !u!4 &315438079
 Transform:
   m_ObjectHideFlags: 0
@@ -210,8 +212,8 @@ MonoBehaviour:
   - {fileID: 5150350649301101305, guid: 161a4159c333d244cb1a4f2dda66b7c3, type: 3}
   - {fileID: 1533845693941228476, guid: 5e52dff22f1dd1f448daf50cfbabe491, type: 3}
   - {fileID: 8189504250431146022, guid: edade0594ebfe3449925bf4a3b039fd9, type: 3}
-  minSpawnInterval: 1.25
-  maxSpawnInterval: 2
+  minSpawnInterval: 2
+  maxSpawnInterval: 4
 --- !u!4 &322477231
 Transform:
   m_ObjectHideFlags: 0

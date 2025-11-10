@@ -18,7 +18,7 @@ namespace FoxRunner
 
         void Update()
         {
-            float speed = GameManager.Instance.gameSpeed / _width;
+            float speed = GameManager.Instance.GameSpeed / _width;
             _meshRenderer.material.mainTextureOffset += Vector2.right * (speed * speedMultiplier * Time.deltaTime);
         }
     }

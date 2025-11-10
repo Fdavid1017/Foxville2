@@ -60,6 +60,14 @@ namespace FoxRunner
             _characterController.Move(_direction * Time.deltaTime);
         }
 
+        void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag("Obstacle"))
+            {
+                GameManager.Instance.GameOver();
+            }
+        }
+
         void InvokeLookAround()
         {
             Invoke(nameof(LookAroundTrigger), UnityEngine.Random.Range(5f, 15f));
