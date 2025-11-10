@@ -119,6 +119,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &242594814
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 242594815}
+  m_Layer: 0
+  m_Name: Obstacles
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &242594815
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 242594814}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &315438077
 GameObject:
   m_ObjectHideFlags: 0
@@ -148,7 +179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 878cf30947f725e4c80f27723fa55225, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoxRunner.GameManager
-  initialGameSpeed: 1
+  initialGameSpeed: 3
   gameSpeedIncreaseRate: 0.1
   player: {fileID: 1848163971}
   spawner: {fileID: 322477230}
@@ -196,6 +227,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 684f927a89dc2014c89699835e55bcc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoxRunner.Spawner
+  obstaclesParent: {fileID: 242594815}
   spawnableObjects:
   - {fileID: 4691411845980030115, guid: f27efa76620514142b6848e236ec44b1, type: 3}
   - {fileID: 6393664513921594325, guid: fbd86b387b32b78499dc4c0c252839e0, type: 3}
@@ -1269,7 +1301,7 @@ Transform:
   m_GameObject: {fileID: 1848163967}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.2, y: 0.464, z: 0}
+  m_LocalPosition: {x: -5.2, y: 0.51, z: 0}
   m_LocalScale: {x: 6, y: 6, z: 6}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -1455,5 +1487,6 @@ SceneRoots:
   - {fileID: 531041697}
   - {fileID: 315438079}
   - {fileID: 322477231}
+  - {fileID: 242594815}
   - {fileID: 954364749}
   - {fileID: 1848163969}
