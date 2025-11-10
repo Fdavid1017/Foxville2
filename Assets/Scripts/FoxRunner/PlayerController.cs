@@ -67,8 +67,15 @@ namespace FoxRunner
 
         void LookAroundTrigger()
         {
-            _animator.SetTrigger(LookAround);
-            InvokeLookAround();
+            // TODO FIX THIS
+            var animatorInfo = _animator.GetCurrentAnimatorClipInfo(0);
+            var currentAnimation = animatorInfo[0].clip.GetHashCode();
+
+            if (currentAnimation == Idle)
+            {
+                _animator.SetTrigger(LookAround);
+                InvokeLookAround();
+            }
         }
     }
 }
