@@ -27,7 +27,7 @@ namespace FoxRunner
         void OnEnable()
         {
             _direction = Vector3.zero;
-            switch (UnityEngine.Random.Range(0, 2))
+            switch (UnityEngine.Random.Range(0, 1))
             {
                 case 1:
                     _animator.SetTrigger(Sleep);
@@ -40,7 +40,7 @@ namespace FoxRunner
             }
         }
 
-        void Update()
+        void FixedUpdate()
         {
             if (_characterController.isGrounded)
             {

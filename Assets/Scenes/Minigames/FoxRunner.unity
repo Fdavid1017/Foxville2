@@ -165,6 +165,68 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &322477229
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 322477231}
+  - component: {fileID: 322477230}
+  m_Layer: 0
+  m_Name: Spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &322477230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322477229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 684f927a89dc2014c89699835e55bcc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FoxRunner.Spawner
+  spawnableObjects:
+  - {fileID: 4691411845980030115, guid: f27efa76620514142b6848e236ec44b1, type: 3}
+  - {fileID: 6393664513921594325, guid: fbd86b387b32b78499dc4c0c252839e0, type: 3}
+  - {fileID: 231589753583551503, guid: c1b86459406b02c429e5bbf20b386c6a, type: 3}
+  - {fileID: 5018989932858786835, guid: 866176724b19fb4419cc4af0760729da, type: 3}
+  - {fileID: 1073619544295997232, guid: ac5c6d3b84290b743aa00d9f39e1dbfa, type: 3}
+  - {fileID: 8352367904005056761, guid: a8488930a07f23f488fb99ab36d1bd17, type: 3}
+  - {fileID: 7685366948307905759, guid: 200e9c2f8edc19648ade3548af7eeb4c, type: 3}
+  - {fileID: 6305898597700247272, guid: becffcd2e13162146af1e20bda3f81eb, type: 3}
+  - {fileID: 677963017786582527, guid: 755dd86ceb884a14bba1599cd968842b, type: 3}
+  - {fileID: 4803940374813618796, guid: 39a750ec2b320c8478b682ced4c7fb36, type: 3}
+  - {fileID: 6521719132992908717, guid: 2ea54ecb3be73fe40a4072157ee5d691, type: 3}
+  - {fileID: 2491781951060357633, guid: 86fdaddac2f7f864a9eb9495fde834e3, type: 3}
+  - {fileID: 5150350649301101305, guid: 161a4159c333d244cb1a4f2dda66b7c3, type: 3}
+  - {fileID: 1533845693941228476, guid: 5e52dff22f1dd1f448daf50cfbabe491, type: 3}
+  - {fileID: 8189504250431146022, guid: edade0594ebfe3449925bf4a3b039fd9, type: 3}
+  minSpawnInterval: 1.25
+  maxSpawnInterval: 2
+--- !u!4 &322477231
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322477229}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.71, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &358081588
 GameObject:
   m_ObjectHideFlags: 0
@@ -290,7 +352,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50978ebbadfd12345bdd4151a41a11ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoxRunner.Ground
-  speedMultiplier: 0.06
+  speedMultiplier: 0.02
 --- !u!1 &531041694
 GameObject:
   m_ObjectHideFlags: 0
@@ -553,7 +615,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50978ebbadfd12345bdd4151a41a11ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoxRunner.Ground
-  speedMultiplier: 0.1
+  speedMultiplier: 0.067
 --- !u!1 &595111684
 GameObject:
   m_ObjectHideFlags: 0
@@ -679,7 +741,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50978ebbadfd12345bdd4151a41a11ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoxRunner.Ground
-  speedMultiplier: 0.09
+  speedMultiplier: 0.05
 --- !u!1 &816462258
 GameObject:
   m_ObjectHideFlags: 0
@@ -805,7 +867,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50978ebbadfd12345bdd4151a41a11ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoxRunner.Ground
-  speedMultiplier: 0.07
+  speedMultiplier: 0.03
 --- !u!1 &954364748
 GameObject:
   m_ObjectHideFlags: 0
@@ -864,8 +926,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 0.1, z: 1}
-  m_Center: {x: 0, y: -0.41, z: 0}
+  m_Size: {x: 1, y: 0.2, z: 1}
+  m_Center: {x: 0, y: -0.45, z: 0}
 --- !u!1 &1005149133
 GameObject:
   m_ObjectHideFlags: 0
@@ -913,7 +975,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50978ebbadfd12345bdd4151a41a11ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoxRunner.Ground
-  speedMultiplier: 0.1
+  speedMultiplier: 0.067
 --- !u!64 &1005149136
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1117,7 +1179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50978ebbadfd12345bdd4151a41a11ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoxRunner.Ground
-  speedMultiplier: 0.08
+  speedMultiplier: 0.04
 --- !u!1 &1848163967
 GameObject:
   m_ObjectHideFlags: 0
@@ -1205,7 +1267,7 @@ Transform:
   m_GameObject: {fileID: 1848163967}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5, y: 1, z: 0}
+  m_LocalPosition: {x: -5.2, y: 0.78, z: 0}
   m_LocalScale: {x: 6, y: 6, z: 6}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -1392,3 +1454,4 @@ SceneRoots:
   - {fileID: 315438079}
   - {fileID: 954364749}
   - {fileID: 1848163969}
+  - {fileID: 322477231}

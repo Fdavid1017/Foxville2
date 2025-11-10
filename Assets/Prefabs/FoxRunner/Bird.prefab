@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3062918814534542208}
   - component: {fileID: 8851572314513081491}
   - component: {fileID: 8212657998734112883}
+  - component: {fileID: 6691361533660890645}
   m_Layer: 0
   m_Name: Bird
   m_TagString: Obstacle
@@ -28,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 4691411845980030115}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 1.6, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -128,3 +129,15 @@ MonoBehaviour:
   sprites:
   - {fileID: 6747129560220156973, guid: 0bc5a808e35ba0d4ea79790403b0ef36, type: 3}
   - {fileID: -5426651296912222567, guid: 0bc5a808e35ba0d4ea79790403b0ef36, type: 3}
+--- !u!114 &6691361533660890645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4691411845980030115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9dcf63b6fab43b7a4892a0f64fee371, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FoxRunner.Obstacle

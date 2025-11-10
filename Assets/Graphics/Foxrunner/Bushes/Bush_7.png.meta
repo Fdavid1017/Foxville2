@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d4fc4a660c95c1e40bda1ae6a2f1dc54
+guid: 2ba9148058831574985ae4e797ab7ec1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3465286685962602723
-    second: 6_0
+      213: -884228284565390510
+    second: Bush_7_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 6_0
+      name: Bush_7_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 31
-        height: 26
+        width: 63
+        height: 27
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3e801b981eb271030800000000000000
-      internalID: 3465286685962602723
+      spriteID: 25b702e5f079ab3f0800000000000000
+      internalID: -884228284565390510
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      6_0: 3465286685962602723
+      Bush_7_0: -884228284565390510
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
