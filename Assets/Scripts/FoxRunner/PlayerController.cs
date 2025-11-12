@@ -46,10 +46,15 @@ namespace FoxRunner
             {
                 _direction = Vector3.down;
 
-                if (Input.GetButton("Jump"))
+                if (Input.GetButton("Jump") || Input.GetKey(KeyCode.W))
                 {
                     _direction = Vector3.up * jumpForce;
                     _animator.SetTrigger(Jump);
+
+                    if (GameManager.Instance.GameSpeed == 0)
+                    {
+                        GameManager.Instance.StartGame();
+                    }
                 }
             }
             else
@@ -75,7 +80,6 @@ namespace FoxRunner
 
         void LookAroundTrigger()
         {
-            // TODO FIX THIS
             var animatorInfo = _animator.GetCurrentAnimatorClipInfo(0);
             var currentAnimation = animatorInfo[0].clip.GetHashCode();
 

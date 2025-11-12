@@ -1,10 +1,15 @@
 using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace FoxRunner
 {
     public class GameManager : SingletonBehaviour<GameManager>
     {
+        public UnityEvent OnNewGame;
+        public UnityEvent OnGameStarted;
+        public UnityEvent OnGameOver;
+
         public float initialGameSpeed = 5f;
         public float gameSpeedIncreaseRate = 0.1f;
         public float GameSpeed { get; private set; }
@@ -18,29 +23,38 @@ namespace FoxRunner
 
         void Update()
         {
-            GameSpeed += Time.deltaTime * gameSpeedIncreaseRate;
+            if (GameSpeed != 0)
+                GameSpeed += Time.deltaTime * gameSpeedIncreaseRate;
         }
 
-        void NewGame()
+        public void NewGame()
         {
-            GameSpeed = initialGameSpeed;
+            GameSpeed = 0;
             enabled = true;
             player.gameObject.SetActive(true);
-            spawner.gameObject.SetActive(true);
+            spawner.gameObject.SetActive(false);
 
             while (spawner.obstaclesParent.transform.childCount > 0)
             {
                 Destroy(spawner.obstaclesParent.transform.GetChild(0));
             }
+
+            OnNewGame?.Invoke();
+        }
+
+        public void StartGame()
+        {
+            GameSpeed = initialGameSpeed;
+            spawner.gameObject.SetActive(true);
+            OnGameStarted?.Invoke();
         }
 
         public void GameOver()
         {
-            Debug.Log("Game Over");
             GameSpeed = 0f;
-            enabled = false;
             player.gameObject.SetActive(false);
             spawner.gameObject.SetActive(false);
+            OnGameOver?.Invoke();
         }
     }
 }
