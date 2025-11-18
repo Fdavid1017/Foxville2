@@ -34,9 +34,29 @@ namespace FoxRunner
             player.gameObject.SetActive(true);
             spawner.gameObject.SetActive(false);
 
-            while (spawner.obstaclesParent.transform.childCount > 0)
+            int backup = 0;
+            // while (spawner.obstaclesParent.childCount > 0)
+            // {
+            //     Destroy(spawner.obstaclesParent.GetChild(0).gameObject);
+            //
+            //      backup++;
+            //     if (backup > 1000)
+            //     {
+            //         Debug.LogError("MAX LOOP SIZE EXCEEDED");
+            //         break;
+            //     }
+            // }
+
+            for (int i = spawner.obstaclesParent.childCount - 1; i >= 0; i--)
             {
-                Destroy(spawner.obstaclesParent.transform.GetChild(0));
+                Destroy(spawner.obstaclesParent.GetChild(i).gameObject);
+
+                backup++;
+                if (backup > 1000)
+                {
+                    Debug.LogError("MAX LOOP SIZE EXCEEDED");
+                    break;
+                }
             }
 
             OnNewGame?.Invoke();
