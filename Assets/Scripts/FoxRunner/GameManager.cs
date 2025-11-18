@@ -1,4 +1,6 @@
 using System;
+using Unity.Properties;
+using UnityEditor.Localization.Plugins.XLIFF.V20;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -16,15 +18,34 @@ namespace FoxRunner
         public PlayerController player;
         public Spawner spawner;
 
+        float score = 0;
+        float highScore = 0;
+
+        [CreateProperty]
+        public string ScoreText =>
+            string.Format(new System.Globalization.CultureInfo("hu-HU"), "{0:N0}", Mathf.RoundToInt(score));
+
+        [CreateProperty]
+        public string HighScoreText =>
+            $"HS {string.Format(new System.Globalization.CultureInfo("hu-HU"), "{0:N0}", Mathf.RoundToInt(highScore))}";
+
         void Start()
         {
             NewGame();
+            highScore = PlayerPrefs.GetFloat("HighScore", 0);
         }
 
         void Update()
         {
             if (GameSpeed != 0)
+            {
                 GameSpeed += Time.deltaTime * gameSpeedIncreaseRate;
+                score += GameSpeed * Time.deltaTime;
+                if (score > highScore)
+                {
+                    highScore = score;
+                }
+            }
         }
 
         public void NewGame()
@@ -35,18 +56,6 @@ namespace FoxRunner
             spawner.gameObject.SetActive(false);
 
             int backup = 0;
-            // while (spawner.obstaclesParent.childCount > 0)
-            // {
-            //     Destroy(spawner.obstaclesParent.GetChild(0).gameObject);
-            //
-            //      backup++;
-            //     if (backup > 1000)
-            //     {
-            //         Debug.LogError("MAX LOOP SIZE EXCEEDED");
-            //         break;
-            //     }
-            // }
-
             for (int i = spawner.obstaclesParent.childCount - 1; i >= 0; i--)
             {
                 Destroy(spawner.obstaclesParent.GetChild(i).gameObject);
@@ -74,6 +83,7 @@ namespace FoxRunner
             GameSpeed = 0f;
             player.gameObject.SetActive(false);
             spawner.gameObject.SetActive(false);
+            PlayerPrefs.SetFloat("HighScore", highScore);
             OnGameOver?.Invoke();
         }
     }

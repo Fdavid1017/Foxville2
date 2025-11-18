@@ -17,6 +17,9 @@ namespace FoxRunner
             _gameOverPanel = root.Q<VisualElement>("GameOverPanel");
             _gameStartPanel = root.Q<VisualElement>("GameStartPanel");
 
+            root.Q<VisualElement>("PointsPanel").Q<Label>("Current").dataSource = GameManager.Instance;
+            root.Q<VisualElement>("PointsPanel").Q<Label>("HS").dataSource = GameManager.Instance;
+
             _gameOverPanel.visible = false;
             _gameStartPanel.visible = true;
         }
