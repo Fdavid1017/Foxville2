@@ -124,4 +124,9 @@ public class PixelProgressBarController : MonoBehaviour
         leftChevronButton.interactable = Value > minValue;
         rightChevronButton.interactable = Value < maxValue;
     }
+
+    public void OnBlockClick(float percent)
+    {
+        Value = Mathf.RoundToInt(maxValue * percent);
+    }
 }
