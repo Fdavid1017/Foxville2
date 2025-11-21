@@ -3,6 +3,7 @@ using System.Linq;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class PixelProgressBarController : MonoBehaviour
@@ -23,6 +24,8 @@ public class PixelProgressBarController : MonoBehaviour
     public Button leftChevronButton;
     public Button rightChevronButton;
 
+    public UnityEvent<int> onValueChanged;
+
     int _value;
     float _progressBlockHeight = 0;
 
@@ -38,6 +41,8 @@ public class PixelProgressBarController : MonoBehaviour
 
             SetProgressBar();
             SetupChevrons();
+
+            onValueChanged?.Invoke(Value);
         }
     }
 
