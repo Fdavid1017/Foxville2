@@ -3,6 +3,7 @@ using System.Linq;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PixelProgressBarController : MonoBehaviour
 {
@@ -16,7 +17,11 @@ public class PixelProgressBarController : MonoBehaviour
     [Min(1)]
     public int maxValue = 100;
 
+    public int defaultValue = 0;
+
     public RectTransform[] progressBlocks = new RectTransform[PROGRESS_BLOCKS_SIZE];
+    public Button leftChevronButton;
+    public Button rightChevronButton;
 
     int _value;
     float _progressBlockHeight = 0;
@@ -32,6 +37,7 @@ public class PixelProgressBarController : MonoBehaviour
             inputField.SetTextWithoutNotify(_value.ToString());
 
             SetProgressBar();
+            SetupChevrons();
         }
     }
 
@@ -44,6 +50,11 @@ public class PixelProgressBarController : MonoBehaviour
 
         // Because the block is rotated by 90 degree
         _progressBlockHeight = progressBlocks[0].rect.width;
+
+        leftChevronButton.onClick.AddListener(() => Value--);
+        rightChevronButton.onClick.AddListener(() => Value++);
+
+        Value = defaultValue;
     }
 
     void SetValue(string text)
@@ -96,7 +107,6 @@ public class PixelProgressBarController : MonoBehaviour
         }
 
         var progressBlockData = GetProgressBlockData(minValue, maxValue, Value);
-        Debug.Log(progressBlockData);
 
         for (int i = 0; i < PROGRESS_BLOCKS_SIZE; i++)
         {
@@ -107,5 +117,11 @@ public class PixelProgressBarController : MonoBehaviour
         RectTransform currentBlock = progressBlocks[progressBlockData.blockIndex];
         currentBlock.sizeDelta =
             new Vector2(_progressBlockHeight * progressBlockData.innerPercent, currentBlock.rect.height);
+    }
+
+    void SetupChevrons()
+    {
+        leftChevronButton.interactable = Value > minValue;
+        rightChevronButton.interactable = Value < maxValue;
     }
 }
