@@ -37,7 +37,7 @@ namespace PixelColoring
 
         void Awake()
         {
-            _debouncer = new Debouncer(500, PixelizeImage);
+            _debouncer = new Debouncer(1000, PixelizeImage);
 
             colorPaletteBar.onValueChanged.AddListener((_) => _debouncer.Call());
             pixelSizeBar.onValueChanged.AddListener((_) => _debouncer.Call());
@@ -84,7 +84,8 @@ namespace PixelColoring
 
             Debug.Log("Generating pixelated image");
 
-            GameObject previewParent = Texture2dHelper.GetAspectType(_originalImage) switch
+            var aspectRatio = Texture2dHelper.GetAspectType(_originalImage);
+            GameObject previewParent = aspectRatio switch
             {
                 ImageAspectType.Square => squarePreviews,
                 ImageAspectType.Landscape => landscapePreviews,
@@ -92,23 +93,44 @@ namespace PixelColoring
                 _ => throw new ArgumentOutOfRangeException()
             };
 
-            StartCoroutine(GenerateImage(QuantizationType.Simple, _originalImage,
-                previewParent.transform.GetChild(0).GetComponent<RawImage>()));
-            StartCoroutine(GenerateImage(QuantizationType.KMeans, _originalImage,
-                previewParent.transform.GetChild(1).GetComponent<RawImage>()));
-            StartCoroutine(GenerateImage(QuantizationType.Octree, _originalImage,
-                previewParent.transform.GetChild(2).GetComponent<RawImage>()));
-            StartCoroutine(GenerateImage(QuantizationType.MedianCut, _originalImage,
-                previewParent.transform.GetChild(3).GetComponent<RawImage>()));
+            foreach (GameObject preview in new[] { squarePreviews, landscapePreviews, verticalPreviews })
+            {
+                preview.SetActive(false);
+            }
+
+            previewParent.SetActive(true);
+
+            var rotate = aspectRatio == ImageAspectType.Vertical;
+            StartCoroutine(GenerateImage(QuantizationType.Simple, _originalImage, GetPreviewPanel(0), rotate));
+            StartCoroutine(GenerateImage(QuantizationType.KMeans, _originalImage, GetPreviewPanel(1), rotate));
+            StartCoroutine(GenerateImage(QuantizationType.Octree, _originalImage, GetPreviewPanel(2), rotate));
+            StartCoroutine(GenerateImage(QuantizationType.MedianCut, _originalImage, GetPreviewPanel(3), rotate));
+
+            RawImage GetPreviewPanel(int index)
+            {
+                var c = previewParent.transform.GetChild(index);
+                Debug.Log(c.name);
+                return c.GetComponentInChildren<RawImage>();
+            }
         }
 
-        IEnumerator GenerateImage(QuantizationType quantizationType, Texture2D texture, RawImage displayImage)
+        IEnumerator GenerateImage(QuantizationType quantizationType, Texture2D texture, RawImage displayImage,
+            bool rotate = false)
         {
-            var pixelatedImage = Pixelate.Convert(texture, texture.width / BlockSize,
-                texture.height / BlockSize, quantizationType, PaletteLimit);
+            var pixelatedImage = MethodMeasure.MeasureExecutionTime(() => Pixelate.Convert(texture,
+                    texture.width / BlockSize,
+                    texture.height / BlockSize,
+                    quantizationType, PaletteLimit),
+                $"{quantizationType}.Convert");
+
+            if (rotate)
+            {
+                pixelatedImage.pixelatedImage = Texture2dHelper.Rotate90(pixelatedImage.pixelatedImage);
+            }
 
             _pixelatedImages[quantizationType] = pixelatedImage;
-            displayImage.texture = pixelatedImage.pixelatedImage;
+            SetRawImageWithFit(displayImage, pixelatedImage.pixelatedImage);
+            displayImage.color = Color.white;
 
             yield return null;
         }

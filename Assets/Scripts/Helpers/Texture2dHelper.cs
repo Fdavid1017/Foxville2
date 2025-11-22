@@ -51,4 +51,43 @@ public static class Texture2dHelper
         // Vertical: magasabb, mint széles
         return ImageAspectType.Vertical;
     }
+
+    public static Texture2D Rotate90(Texture2D src, bool left = true)
+    {
+        int w = src.width;
+        int h = src.height;
+
+        Texture2D dst = new Texture2D(h, w, src.format, false);
+
+        Color32[] srcPx = src.GetPixels32();
+        Color32[] dstPx = new Color32[srcPx.Length];
+
+        // left:  (x,y) -> (y, w-1-x)
+        // right: (x,y) -> (h-1-y, x)
+
+        int i = 0;
+        for (int y = 0; y < h; y++)
+        {
+            int row = y * w;
+            for (int x = 0; x < w; x++, i++)
+            {
+                if (left)
+                {
+                    int nx = y;
+                    int ny = w - 1 - x;
+                    dstPx[ny * h + nx] = srcPx[i];
+                }
+                else
+                {
+                    int nx = h - 1 - y;
+                    int ny = x;
+                    dstPx[ny * h + nx] = srcPx[i];
+                }
+            }
+        }
+
+        dst.SetPixels32(dstPx);
+        dst.Apply(false);
+        return dst;
+    }
 }

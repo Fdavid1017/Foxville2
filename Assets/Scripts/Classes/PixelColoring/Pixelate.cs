@@ -12,6 +12,7 @@ namespace PixelColoring
         {
             var small = Downscale(source, pixelWidth, pixelHeight);
 
+            Debug.Log(quantType);
             Quantizer quantizer = quantType switch
             {
                 QuantizationType.Simple => new SimpleQuantizer(),
