@@ -41,6 +41,8 @@ namespace PixelColoring
 
             colorPaletteBar.onValueChanged.AddListener((_) => _debouncer.Call());
             pixelSizeBar.onValueChanged.AddListener((_) => _debouncer.Call());
+
+            PreviewPanel.onSelected.AddListener(StartGame);
         }
 
         public void OnImageSelected(string path)
@@ -131,8 +133,21 @@ namespace PixelColoring
             _pixelatedImages[quantizationType] = pixelatedImage;
             SetRawImageWithFit(displayImage, pixelatedImage.pixelatedImage);
             displayImage.color = Color.white;
+            displayImage.GetComponent<PreviewPanel>().type = quantizationType;
 
             yield return null;
+        }
+
+        void StartGame(QuantizationType quantizationType)
+        {
+            var selected = _pixelatedImages[quantizationType];
+            MapData mapData = new()
+            {
+                CellSize = pixelSizeBar.Value,
+                OriginalSize = pixelSizeBar.Value,
+                Height = selected.pixelatedImage.height,
+                Width = selected.pixelatedImage.width,
+            };
         }
     }
 }

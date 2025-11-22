@@ -1,18 +1,22 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
 using Cysharp.Threading.Tasks;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 namespace PixelColoring
 {
     [RequireComponent(typeof(RectTransform))]
-    public class PreviewPanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    public class PreviewPanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
+        public static UnityEvent<QuantizationType> onSelected;
+
         [Min(1)]
         public float hoverScaleMultiplier = 1.1f;
 
         public float animationDuration = 0.25f;
         public LeanTweenType ease = LeanTweenType.easeOutCubic;
+        public QuantizationType type;
 
         float originalRotationZ;
         int originalIndex;
@@ -65,6 +69,11 @@ namespace PixelColoring
                 .setEase(ease);
 
             target.SetSiblingIndex(originalIndex);
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            onSelected?.Invoke(type);
         }
     }
 }
