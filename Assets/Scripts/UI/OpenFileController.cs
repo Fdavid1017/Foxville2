@@ -26,19 +26,4 @@ public class OpenFileController : MonoBehaviour, IPointerClickHandler
 
         onSelected?.Invoke(paths[0]);
     }
-
-    public static Texture2D LoadToTexture2d(string path)
-    {
-        if (string.IsNullOrEmpty(path))
-            throw new ArgumentNullException(nameof(path));
-
-        if (!File.Exists(path))
-            throw new FileNotFoundException("File not found", path);
-
-        byte[] bytes = File.ReadAllBytes(path);
-        Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-        bool ok = tex.LoadImage(bytes);
-
-        return ok ? tex : throw new FileLoadException("Failed to load image");
-    }
 }

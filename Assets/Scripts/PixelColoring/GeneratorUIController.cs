@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,12 +17,23 @@ namespace PixelColoring
         public GameObject squarePreviews;
 
         public GameObject landscapePreviews;
-        public GameObject horizontalPreviews;
+        public GameObject verticalPreviews;
 
         Debouncer _debouncer;
 
         [CanBeNull]
-        Texture2D originalImage = null;
+        Texture2D _originalImage = null;
+
+        int BlockSize => pixelSizeBar.Value;
+        int PaletteLimit => colorPaletteBar.Value;
+
+        Dictionary<QuantizationType, (Texture2D pixelatedImage, List<PixelColors> palette)> _pixelatedImages = new()
+        {
+            { QuantizationType.Simple, (null, null) },
+            { QuantizationType.KMeans, (null, null) },
+            { QuantizationType.Octree, (null, null) },
+            { QuantizationType.MedianCut, (null, null) }
+        };
 
         void Awake()
         {
@@ -32,8 +45,8 @@ namespace PixelColoring
 
         public void OnImageSelected(string path)
         {
-            originalImage = OpenFileController.LoadToTexture2d(path);
-            SetRawImageWithFit(defaultImagePreview, originalImage);
+            _originalImage = Texture2dHelper.LoadToTexture2d(path);
+            SetRawImageWithFit(defaultImagePreview, _originalImage);
             PixelizeImage();
         }
 
@@ -66,10 +79,38 @@ namespace PixelColoring
 
         void PixelizeImage()
         {
-            if (originalImage == null)
+            if (_originalImage == null)
                 return;
 
-            Debug.Log("Generate");
+            Debug.Log("Generating pixelated image");
+
+            GameObject previewParent = Texture2dHelper.GetAspectType(_originalImage) switch
+            {
+                ImageAspectType.Square => squarePreviews,
+                ImageAspectType.Landscape => landscapePreviews,
+                ImageAspectType.Vertical => verticalPreviews,
+                _ => throw new ArgumentOutOfRangeException()
+            };
+
+            StartCoroutine(GenerateImage(QuantizationType.Simple, _originalImage,
+                previewParent.transform.GetChild(0).GetComponent<RawImage>()));
+            StartCoroutine(GenerateImage(QuantizationType.KMeans, _originalImage,
+                previewParent.transform.GetChild(1).GetComponent<RawImage>()));
+            StartCoroutine(GenerateImage(QuantizationType.Octree, _originalImage,
+                previewParent.transform.GetChild(2).GetComponent<RawImage>()));
+            StartCoroutine(GenerateImage(QuantizationType.MedianCut, _originalImage,
+                previewParent.transform.GetChild(3).GetComponent<RawImage>()));
+        }
+
+        IEnumerator GenerateImage(QuantizationType quantizationType, Texture2D texture, RawImage displayImage)
+        {
+            var pixelatedImage = Pixelate.Convert(texture, texture.width / BlockSize,
+                texture.height / BlockSize, quantizationType, PaletteLimit);
+
+            _pixelatedImages[quantizationType] = pixelatedImage;
+            displayImage.texture = pixelatedImage.pixelatedImage;
+
+            yield return null;
         }
     }
 }
