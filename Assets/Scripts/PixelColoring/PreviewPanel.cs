@@ -9,7 +9,7 @@ namespace PixelColoring
     [RequireComponent(typeof(RectTransform))]
     public class PreviewPanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
-        public static UnityEvent<QuantizationType> onSelected;
+        public static UnityEvent<QuantizationType> OnSelected = new();
 
         [Min(1)]
         public float hoverScaleMultiplier = 1.1f;
@@ -73,7 +73,7 @@ namespace PixelColoring
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            onSelected?.Invoke(type);
+            OnSelected?.Invoke(type);
         }
     }
 }

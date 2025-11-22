@@ -42,7 +42,7 @@ namespace PixelColoring
             colorPaletteBar.onValueChanged.AddListener((_) => _debouncer.Call());
             pixelSizeBar.onValueChanged.AddListener((_) => _debouncer.Call());
 
-            PreviewPanel.onSelected.AddListener(StartGame);
+            PreviewPanel.OnSelected.AddListener(StartGame);
         }
 
         public void OnImageSelected(string path)
@@ -141,13 +141,19 @@ namespace PixelColoring
         void StartGame(QuantizationType quantizationType)
         {
             var selected = _pixelatedImages[quantizationType];
+            int cellSize = pixelSizeBar.Value;
             MapData mapData = new()
             {
-                CellSize = pixelSizeBar.Value,
-                OriginalSize = pixelSizeBar.Value,
-                Height = selected.pixelatedImage.height,
-                Width = selected.pixelatedImage.width,
+                CellSize = cellSize,
+                OriginalSize = cellSize,
+                Height = selected.pixelatedImage.height / cellSize,
+                Width = selected.pixelatedImage.width / cellSize,
+
+                PixelatedImage = selected.pixelatedImage,
+                Palette = selected.palette
             };
+
+            PixelArtController.Instance.SetupImage(mapData);
         }
     }
 }

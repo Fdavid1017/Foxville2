@@ -1,0 +1,82 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace PixelColoring
+{
+    public class PixelArtController : SingletonBehaviour<PixelArtController>
+    {
+        public MeshRenderer pixelArtMap;
+        public MeshRenderer gridMap;
+        public Vector2 maxMapSize = new(16f, 10f);
+        public Color gridColor = Color.black;
+        public float gridLineWidth = 0.5f;
+        public float minGrey = 0f;
+        public float maxGrey = 0.25f;
+        public int upscaledCellSize = 10;
+
+        PixelArtDrawer drawer;
+        HashSet<Vector2Int> filledPixels = new();
+        Texture2D gridTexture = null;
+        MapData mapData;
+        Material mapMaterial;
+
+        public void SetupImage(MapData data)
+        {
+            mapData = data;
+            mapMaterial = pixelArtMap.material;
+
+            drawer = new PixelArtDrawer
+            {
+                cellSize = data.CellSize,
+                pixelatedImage = data.PixelatedImage
+            };
+
+            MethodMeasure.MeasureExecutionTime(() => drawer.ToGrayscale(minGrey, maxGrey), "ToGrayscale");
+
+            if (mapData.CellSize <= 10 || mapData.CellSize != upscaledCellSize)
+            {
+                Debug.Log("Upscaling image");
+                MethodMeasure.MeasureExecutionTime(() => drawer.UpscalePixelArt(upscaledCellSize), "UpscalePixelArt");
+                mapMaterial.mainTexture = drawer.pixelatedImage;
+                drawer.cellSize = upscaledCellSize;
+                mapData.CellSize = upscaledCellSize;
+            }
+
+            // Draws visible pixels to the bottom of the texture
+            // for (int i = 0; i < drawer.pixelatedImage.width; i++)
+            // {
+            //     drawer.pixelatedImage.SetPixel(i, 0, i % 2 == 0 ? Color.mediumBlue : Color.violetRed);
+            // }
+
+            drawer.pixelatedImage.Apply();
+
+            MethodMeasure.MeasureExecutionTime(() => drawer.DrawPaletteNumbers(mapData.Palette, gridColor),
+                "DrawPaletteNumbers");
+
+            gridTexture =
+                MethodMeasure.MeasureExecutionTime<Texture2D>(
+                    () => drawer.DrawSmartGrid(gridLineWidth, gridColor, filledPixels),
+                    "DrawGrid");
+            gridMap.material.mainTexture = gridTexture;
+
+            SetMap(drawer.pixelatedImage);
+        }
+
+        void SetMap(Texture2D newTex)
+        {
+            if (pixelArtMap == null) throw new ArgumentNullException(nameof(newTex));
+
+            mapMaterial.mainTexture = newTex;
+
+            float width = newTex.width;
+            float height = newTex.height;
+            float scaleX = maxMapSize.x / width;
+            float scaleY = maxMapSize.y / height;
+            float scaleFactor = Mathf.Min(scaleX, scaleY);
+
+            pixelArtMap.transform.localScale = new Vector3(width * scaleFactor, height * scaleFactor, 1f);
+            gridMap.transform.localScale = new Vector3(width * scaleFactor, height * scaleFactor, 1f);
+        }
+    }
+}
