@@ -1,4 +1,5 @@
 using System;
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,6 +8,8 @@ namespace PixelColoring
     public class GeneratorUIController : MonoBehaviour
     {
         public RawImage defaultImagePreview;
+        public PixelProgressBarController colorPaletteBar;
+        public PixelProgressBarController pixelSizeBar;
 
         [Header("Previews")]
         public GameObject squarePreviews;
@@ -14,10 +17,24 @@ namespace PixelColoring
         public GameObject landscapePreviews;
         public GameObject horizontalPreviews;
 
+        Debouncer _debouncer;
+
+        [CanBeNull]
+        Texture2D originalImage = null;
+
+        void Awake()
+        {
+            _debouncer = new Debouncer(500, PixelizeImage);
+
+            colorPaletteBar.onValueChanged.AddListener((_) => _debouncer.Call());
+            pixelSizeBar.onValueChanged.AddListener((_) => _debouncer.Call());
+        }
+
         public void OnImageSelected(string path)
         {
-            Texture2D image = OpenFileController.LoadToTexture2d(path);
-            SetRawImageWithFit(defaultImagePreview, image);
+            originalImage = OpenFileController.LoadToTexture2d(path);
+            SetRawImageWithFit(defaultImagePreview, originalImage);
+            PixelizeImage();
         }
 
         void SetRawImageWithFit(RawImage target, Texture2D tex)
@@ -45,6 +62,14 @@ namespace PixelColoring
             float newH = imgH * scale;
 
             rt.sizeDelta = new Vector2(newW, newH);
+        }
+
+        void PixelizeImage()
+        {
+            if (originalImage == null)
+                return;
+
+            Debug.Log("Generate");
         }
     }
 }

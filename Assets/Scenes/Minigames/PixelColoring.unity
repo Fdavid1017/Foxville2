@@ -1654,6 +1654,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelColoring.GeneratorUIController
   defaultImagePreview: {fileID: 399748519}
+  colorPaletteBar: {fileID: 1466363606}
+  pixelSizeBar: {fileID: 1221980965}
   squarePreviews: {fileID: 2085948606}
   landscapePreviews: {fileID: 171589833}
   horizontalPreviews: {fileID: 1848500168}
@@ -2788,6 +2790,17 @@ MonoBehaviour:
   m_UseGraphicAlpha: 1
   iterations: 10
   shadowSpread: {x: 3, y: 3}
+--- !u!114 &1221980965 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2656242434682902930, guid: 50fe051a392a74521825e17cbc356176, type: 3}
+  m_PrefabInstance: {fileID: 47727687}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7334c3c31ab74401933cf8bdc791cae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PixelProgressBarController
 --- !u!1 &1330532613
 GameObject:
   m_ObjectHideFlags: 0
@@ -2863,6 +2876,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1330532613}
   m_CullTransparentMesh: 1
+--- !u!114 &1466363606 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2656242434682902930, guid: 50fe051a392a74521825e17cbc356176, type: 3}
+  m_PrefabInstance: {fileID: 4222408837793754927}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7334c3c31ab74401933cf8bdc791cae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PixelProgressBarController
 --- !u!1 &1566017150
 GameObject:
   m_ObjectHideFlags: 0
