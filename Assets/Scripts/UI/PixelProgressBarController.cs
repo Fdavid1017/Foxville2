@@ -10,19 +10,28 @@ public class PixelProgressBarController : MonoBehaviour
 {
     const byte PROGRESS_BLOCKS_SIZE = 10;
 
-    public TMP_InputField inputField;
+    [SerializeField]
+    TMP_InputField inputField;
 
     [Min(0)]
-    public int minValue = 0;
+    [SerializeField]
+    int minValue = 0;
 
     [Min(1)]
-    public int maxValue = 100;
+    [SerializeField]
+    int maxValue = 100;
 
-    public int defaultValue = 0;
+    [SerializeField]
+    int defaultValue = 0;
 
-    public RectTransform[] progressBlocks = new RectTransform[PROGRESS_BLOCKS_SIZE];
-    public Button leftChevronButton;
-    public Button rightChevronButton;
+    [SerializeField]
+    RectTransform[] progressBlocks = new RectTransform[PROGRESS_BLOCKS_SIZE];
+
+    [SerializeField]
+    Button leftChevronButton;
+
+    [SerializeField]
+    Button rightChevronButton;
 
     public UnityEvent<int> onValueChanged;
 
