@@ -1742,6 +1742,7 @@ GameObject:
   - component: {fileID: 454392936}
   - component: {fileID: 454392938}
   - component: {fileID: 454392937}
+  - component: {fileID: 454392939}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -1788,7 +1789,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 61fda6cd0699c2c4bbe7cc5edab058d6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 01e3a29c5ed5ba64dbbd8d514651a400, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1806,6 +1807,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 454392935}
   m_CullTransparentMesh: 1
+--- !u!95 &454392939
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454392935}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 43a134946522ce34f90415ccce26d691, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &475810194
 GameObject:
   m_ObjectHideFlags: 0
@@ -4075,6 +4098,25 @@ MonoBehaviour:
   hoverScaleMultiplier: 1.1
   animationDuration: 0.25
   ease: 6
+--- !u!1 &1799354987 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8500474024763586358, guid: 53da5512bac6c8c479aaf1f4647397aa, type: 3}
+  m_PrefabInstance: {fileID: 2255303074923121029}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1799354988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799354987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 987bee0e6a2456f4ba32e1c904083f31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BookController
+  categories:
+    _serializedList: []
 --- !u!1001 &1805232686
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4166,6 +4208,10 @@ PrefabInstance:
     - target: {fileID: 3701192013693528385, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5656394170214702979, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
+      propertyPath: categoryName
+      value: LoadGame
       objectReference: {fileID: 0}
     - target: {fileID: 6427064332324724935, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
       propertyPath: m_Name
@@ -4677,7 +4723,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2085948607
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5030,7 +5076,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8030711386201300716, guid: 53da5512bac6c8c479aaf1f4647397aa, type: 3}
       insertIndex: 2
       addedObject: {fileID: 1555695675}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8500474024763586358, guid: 53da5512bac6c8c479aaf1f4647397aa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1799354988}
   m_SourcePrefab: {fileID: 100100000, guid: 53da5512bac6c8c479aaf1f4647397aa, type: 3}
 --- !u!1001 &4222408837793754927
 PrefabInstance:
@@ -5171,7 +5220,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 32661191269653439, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3701192013693528385, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
       propertyPath: m_Pivot.x
@@ -5253,13 +5302,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5656394170214702979, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
+      propertyPath: categoryName
+      value: GenerateNew
+      objectReference: {fileID: 0}
+    - target: {fileID: 5656394170214702979, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
+      propertyPath: defaultSelected
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6427064332324724935, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
       propertyPath: m_Name
       value: NewCategoryPanel
       objectReference: {fileID: 0}
     - target: {fileID: 8914187725265065481, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
