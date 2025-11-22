@@ -47,11 +47,11 @@ namespace UI
 
         public void OnPointerClick(PointerEventData _)
         {
-            foreach (BookCategoryController controller in _categories.Where(x => x._selected))
-            {
-                controller.Deselect();
-            }
+            var selected = _categories.First(x => x._selected);
+            if (selected != null && selected.categoryName == categoryName)
+                return;
 
+            selected.Deselect();
             Select();
         }
 
