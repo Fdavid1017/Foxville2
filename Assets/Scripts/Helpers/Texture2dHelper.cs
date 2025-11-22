@@ -90,4 +90,12 @@ public static class Texture2dHelper
         dst.Apply(false);
         return dst;
     }
+
+    public static Texture2D GetCopy(Texture2D originalTexture)
+    {
+        Texture2D copyTexture = new Texture2D(originalTexture.width, originalTexture.height);
+        copyTexture.SetPixels(originalTexture.GetPixels());
+        copyTexture.Apply();
+        return copyTexture;
+    }
 }

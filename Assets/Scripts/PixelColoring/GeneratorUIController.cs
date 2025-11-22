@@ -49,7 +49,7 @@ namespace PixelColoring
         {
             _originalImage = Texture2dHelper.LoadToTexture2d(path);
             SetRawImageWithFit(defaultImagePreview, _originalImage);
-            PixelizeImage();
+            _debouncer.Call();
         }
 
         void SetRawImageWithFit(RawImage target, Texture2D tex)
@@ -84,8 +84,6 @@ namespace PixelColoring
             if (_originalImage == null)
                 return;
 
-            Debug.Log("Generating pixelated image");
-
             var aspectRatio = Texture2dHelper.GetAspectType(_originalImage);
             GameObject previewParent = aspectRatio switch
             {
@@ -110,9 +108,7 @@ namespace PixelColoring
 
             RawImage GetPreviewPanel(int index)
             {
-                var c = previewParent.transform.GetChild(index);
-                Debug.Log(c.name);
-                return c.GetComponentInChildren<RawImage>();
+                return previewParent.transform.GetChild(index).GetComponentInChildren<RawImage>();
             }
         }
 
@@ -125,21 +121,23 @@ namespace PixelColoring
                     quantizationType, PaletteLimit),
                 $"{quantizationType}.Convert");
 
+            Texture2D copyTexture = Texture2dHelper.GetCopy(pixelatedImage.pixelatedImage);
             if (rotate)
             {
-                pixelatedImage.pixelatedImage = Texture2dHelper.Rotate90(pixelatedImage.pixelatedImage);
+                copyTexture = Texture2dHelper.Rotate90(copyTexture);
             }
 
             _pixelatedImages[quantizationType] = pixelatedImage;
-            SetRawImageWithFit(displayImage, pixelatedImage.pixelatedImage);
+            SetRawImageWithFit(displayImage, copyTexture);
             displayImage.color = Color.white;
-            displayImage.GetComponent<PreviewPanel>().type = quantizationType;
+            displayImage.transform.parent.GetComponent<PreviewPanel>().type = quantizationType;
 
             yield return null;
         }
 
         void StartGame(QuantizationType quantizationType)
         {
+            Debug.Log("Start Game");
             var selected = _pixelatedImages[quantizationType];
             int cellSize = pixelSizeBar.Value;
             MapData mapData = new()

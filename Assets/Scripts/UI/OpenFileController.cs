@@ -20,8 +20,8 @@ public class OpenFileController : MonoBehaviour, IPointerClickHandler
         var extensions = filters.Select(x => new ExtensionFilter { Name = x.Key, Extensions = x.Value }).ToArray();
 
         var paths = StandaloneFileBrowser.OpenFilePanel("Open Image", "", extensions, false);
-      
-        if (paths.Length == 0)
+
+        if (paths.Length == 0 || string.IsNullOrEmpty(paths[0]))
             return;
 
         onSelected?.Invoke(paths[0]);
