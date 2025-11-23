@@ -3185,7 +3185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PixelColoring.CameraController
   zoomChange: 12
   smoothChange: 2
-  minZoom: 0.5
+  minZoom: 0.25
   maxZoom: 7.5
 --- !u!1 &814353676
 GameObject:
@@ -4011,6 +4011,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1489749518}
   - component: {fileID: 1489749519}
+  - component: {fileID: 1489749520}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -4091,6 +4092,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1489749520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1489749517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6e459ae7e46ab4181e5c442edfb1de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PixelColoring.CameraFiller
 --- !u!1 &1555695674
 GameObject:
   m_ObjectHideFlags: 0
