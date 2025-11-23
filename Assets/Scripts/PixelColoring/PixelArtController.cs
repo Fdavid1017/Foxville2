@@ -22,6 +22,9 @@ namespace PixelColoring
         [ReadOnly]
         public bool isLoading = false;
 
+        [HideInInspector]
+        public Bounds mapBounds;
+
         PixelArtDrawer drawer;
         HashSet<Vector2Int> filledPixels = new();
         Texture2D gridTexture = null;
@@ -84,8 +87,23 @@ namespace PixelColoring
             float scaleY = maxMapSize.y / height;
             float scaleFactor = Mathf.Min(scaleX, scaleY);
 
-            pixelArtMap.transform.localScale = new Vector3(width * scaleFactor, height * scaleFactor, 1f);
-            gridMap.transform.localScale = new Vector3(width * scaleFactor, height * scaleFactor, 1f);
+            float scaledWidth = scaleFactor * width;
+            float scaledHeight = scaleFactor * height;
+
+            mapBounds = new Bounds(new Vector3(scaledWidth / 2, scaledHeight / 2, 0),
+                new Vector3(scaledWidth, scaledHeight, 0));
+            Debug.Log(mapBounds);
+
+            pixelArtMap.transform.localScale = new Vector3(scaledWidth, scaledHeight, 1f);
+            gridMap.transform.localScale = new Vector3(scaledWidth, scaledHeight, 1f);
+        }
+
+        void OnGUI()
+        {
+            if (mapMaterial == null) return;
+
+            Gizmos.DrawSphere(mapBounds.min, 0.5f);
+            Gizmos.DrawSphere(mapBounds.max, 0.5f);
         }
     }
 }

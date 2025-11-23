@@ -1,12 +1,22 @@
 using UnityEngine;
 using System.Collections;
+using SaintsField;
 
 namespace PixelColoring
 {
+    public enum GameState
+    {
+        Menu,
+        Game
+    }
+
     public class GameManager : SingletonBehaviour<GameManager>
     {
         static readonly int Appear = Animator.StringToHash("Appear");
         static readonly int Disappear = Animator.StringToHash("Disappear");
+
+        [ReadOnly]
+        public GameState gameState = GameState.Menu;
 
         public Animator fullscreenTransition;
         public AppearAnimController fullscreenTransitionController;
@@ -26,6 +36,7 @@ namespace PixelColoring
 
         public void StartGame(MapData selectedMap)
         {
+            gameState = GameState.Game;
             PixelArtController.Instance.SetupImage(selectedMap);
             FullscreenDisappear();
             StartCoroutine(PollLoading());
