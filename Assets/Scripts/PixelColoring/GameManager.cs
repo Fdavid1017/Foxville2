@@ -21,6 +21,8 @@ namespace PixelColoring
         public Animator fullscreenTransition;
         public AppearAnimController fullscreenTransitionController;
         public GameObject menuUI;
+        public GameObject gameplayUI;
+        public PaletteController paletteUI;
 
         bool appearAnimCompleted = false;
         bool disappearAnimCompleted = false;
@@ -29,6 +31,7 @@ namespace PixelColoring
         {
             base.Awake();
             menuUI.SetActive(true);
+            gameplayUI.SetActive(false);
 
             fullscreenTransitionController.onAppear.AddListener(() => appearAnimCompleted = true);
             fullscreenTransitionController.onDisappear.AddListener(() => disappearAnimCompleted = true);
@@ -36,8 +39,9 @@ namespace PixelColoring
 
         public void StartGame(MapData selectedMap)
         {
-            gameState = GameState.Game;
             PixelArtController.Instance.SetupImage(selectedMap);
+
+            // Animations
             FullscreenDisappear();
             StartCoroutine(PollLoading());
         }
@@ -49,7 +53,13 @@ namespace PixelColoring
                 yield return null;
             }
 
+            // Hidden and map generation is completed
             menuUI.SetActive(false);
+            gameplayUI.SetActive(true);
+
+            paletteUI.Setup(PixelArtController.Instance.MapData.Palette);
+
+            gameState = GameState.Game;
 
             FullscreenAppear();
         }

@@ -31,6 +31,8 @@ namespace PixelColoring
         MapData mapData;
         Material mapMaterial;
 
+        public MapData MapData => mapData;
+
         public void SetupImage(MapData data)
         {
             isLoading = true;
