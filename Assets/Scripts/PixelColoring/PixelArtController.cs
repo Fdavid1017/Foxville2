@@ -90,20 +90,11 @@ namespace PixelColoring
             float scaledWidth = scaleFactor * width;
             float scaledHeight = scaleFactor * height;
 
-            mapBounds = new Bounds(new Vector3(scaledWidth / 2, scaledHeight / 2, 0),
-                new Vector3(scaledWidth, scaledHeight, 0));
-            Debug.Log(mapBounds);
 
             pixelArtMap.transform.localScale = new Vector3(scaledWidth, scaledHeight, 1f);
             gridMap.transform.localScale = new Vector3(scaledWidth, scaledHeight, 1f);
-        }
 
-        void OnGUI()
-        {
-            if (mapMaterial == null) return;
-
-            Gizmos.DrawSphere(mapBounds.min, 0.5f);
-            Gizmos.DrawSphere(mapBounds.max, 0.5f);
+            mapBounds = pixelArtMap.bounds;
         }
     }
 }
