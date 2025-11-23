@@ -17,6 +17,7 @@ namespace PixelColoring
         public float animationDuration = 0.25f;
         public LeanTweenType ease = LeanTweenType.easeOutCubic;
         public QuantizationType type;
+        public float hoverRotation = 0;
 
         float originalRotationZ;
         int originalIndex;
@@ -42,7 +43,7 @@ namespace PixelColoring
         public void OnPointerEnter(PointerEventData eventData)
         {
             target.SetSiblingIndex(5);
-            LeanTween.rotateZ(gameObject, 0, animationDuration).setEase(ease);
+            LeanTween.rotateZ(gameObject, hoverRotation, animationDuration).setEase(ease);
             LeanTween.scale(gameObject, target.localScale * hoverScaleMultiplier, animationDuration).setEase(ease);
 
             LeanTween.value(gameObject, dropShadow.ShadowSpread, new Vector2(5, 5), animationDuration)

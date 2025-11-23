@@ -553,6 +553,7 @@ MonoBehaviour:
   animationDuration: 0.25
   ease: 6
   type: 0
+  hoverRotation: 0
 --- !u!224 &56547225 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7400528001447235744, guid: 53da5512bac6c8c479aaf1f4647397aa, type: 3}
@@ -900,9 +901,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PixelColoring.PaletteController
   content: {fileID: 849890345}
   colorItemPrefab: {fileID: 3712898221100570954, guid: 338c2203167d35246890ea7cc602b43e, type: 3}
-  selectedColor:
-    serializedVersion: 2
-    rgba: 0
 --- !u!1 &147109790
 GameObject:
   m_ObjectHideFlags: 0
@@ -1212,6 +1210,7 @@ MonoBehaviour:
   animationDuration: 0.25
   ease: 6
   type: 0
+  hoverRotation: 90
 --- !u!1 &213484481
 GameObject:
   m_ObjectHideFlags: 0
@@ -1461,6 +1460,7 @@ MonoBehaviour:
   animationDuration: 0.25
   ease: 6
   type: 0
+  hoverRotation: 0
 --- !u!224 &246624609 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6742413635117535792, guid: 50fe051a392a74521825e17cbc356176, type: 3}
@@ -1651,7 +1651,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 304480542}
-  m_LocalRotation: {x: -0, y: -0, z: 0.744135, w: 0.6680293}
+  m_LocalRotation: {x: 0, y: 0, z: 0.74413663, w: 0.66802746}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1735,6 +1735,7 @@ MonoBehaviour:
   animationDuration: 0.25
   ease: 6
   type: 0
+  hoverRotation: 90
 --- !u!1 &376920785
 GameObject:
   m_ObjectHideFlags: 0
@@ -1990,6 +1991,7 @@ MonoBehaviour:
   animationDuration: 0.25
   ease: 6
   type: 0
+  hoverRotation: 0
 --- !u!1 &454392935
 GameObject:
   m_ObjectHideFlags: 0
@@ -2218,6 +2220,7 @@ MonoBehaviour:
   animationDuration: 0.25
   ease: 6
   type: 0
+  hoverRotation: 90
 --- !u!1 &494211341
 GameObject:
   m_ObjectHideFlags: 0
@@ -2540,6 +2543,7 @@ MonoBehaviour:
   animationDuration: 0.25
   ease: 6
   type: 0
+  hoverRotation: 0
 --- !u!1 &583037759
 GameObject:
   m_ObjectHideFlags: 0
@@ -2567,7 +2571,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 583037759}
-  m_LocalRotation: {x: -0, y: -0, z: 0.11849221, w: -0.99295497}
+  m_LocalRotation: {x: 0, y: 0, z: -0.11849062, w: 0.9929552}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -2651,6 +2655,7 @@ MonoBehaviour:
   animationDuration: 0.25
   ease: 6
   type: 0
+  hoverRotation: 0
 --- !u!1 &639635145
 GameObject:
   m_ObjectHideFlags: 0
@@ -2762,6 +2767,7 @@ MonoBehaviour:
   animationDuration: 0.25
   ease: 6
   type: 0
+  hoverRotation: 0
 --- !u!224 &692047769 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8130925220072819030, guid: 53da5512bac6c8c479aaf1f4647397aa, type: 3}
@@ -2878,6 +2884,7 @@ MonoBehaviour:
   animationDuration: 0.25
   ease: 6
   type: 0
+  hoverRotation: 0
 --- !u!1 &747750294
 GameObject:
   m_ObjectHideFlags: 0
@@ -4480,6 +4487,7 @@ MonoBehaviour:
   animationDuration: 0.25
   ease: 6
   type: 0
+  hoverRotation: 0
 --- !u!1 &1785008206
 GameObject:
   m_ObjectHideFlags: 0
@@ -4591,6 +4599,7 @@ MonoBehaviour:
   animationDuration: 0.25
   ease: 6
   type: 0
+  hoverRotation: 90
 --- !u!1 &1799354987 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8500474024763586358, guid: 53da5512bac6c8c479aaf1f4647397aa, type: 3}
