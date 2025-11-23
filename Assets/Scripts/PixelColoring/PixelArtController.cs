@@ -13,6 +13,7 @@ namespace PixelColoring
         public Vector2 maxMapSize = new(16f, 10f);
         public Color gridColor = Color.black;
         public float gridLineWidth = 0.5f;
+        public Color32 selectedColor = Color.deepPink;
 
         [MinMaxSlider(0, 1)]
         public Vector2 greyRange = new Vector2(0.6f, 1f);
@@ -97,6 +98,18 @@ namespace PixelColoring
             gridMap.transform.localScale = new Vector3(scaledWidth, scaledHeight, 1f);
 
             mapBounds = pixelArtMap.bounds;
+        }
+
+        public void HighlightColor(Color32 color)
+        {
+            MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelsColor(mapData.ColorMap[color], selectedColor),
+                "HighlightPixels");
+        }
+
+        public void DehighlightColor(PixelColors pixels, byte number, Color32 numberColor)
+        {
+            MethodMeasure.MeasureExecutionTime(() => drawer.RestoreGrayscalePixels(pixels, number, numberColor),
+                "HighlightPixels");
         }
     }
 }

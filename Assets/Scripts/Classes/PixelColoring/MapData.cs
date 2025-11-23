@@ -11,6 +11,19 @@ namespace PixelColoring
         public int Width;
 
         public Texture2D PixelatedImage;
-        public List<PixelColors> Palette;
+
+        private List<PixelColors> _palette;
+
+        public List<PixelColors> Palette
+        {
+            get => _palette;
+            set
+            {
+                _palette = value;
+                ColorMap = PixelColors.ToDictionary(_palette);
+            }
+        }
+
+        public Dictionary<Color32, List<Vector2Int>> ColorMap { get; private set; }
     }
 }

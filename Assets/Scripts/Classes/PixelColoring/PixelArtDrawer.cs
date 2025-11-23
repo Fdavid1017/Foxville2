@@ -420,10 +420,13 @@ namespace PixelColoring
             }
         }
 
-        public void SetPixelsColor(PixelColors pixels, Color32 color, bool apply = true)
+        public void SetPixelsColor(PixelColors pixels, Color32 color, bool apply = true) =>
+            SetPixelsColor(pixels.Pixels, color, apply);
+
+        public void SetPixelsColor(List<Vector2Int> pixels, Color32 color, bool apply = true)
         {
             var blockBuffer = CreateColorBuffer(color);
-            foreach (var pixel in pixels.Pixels)
+            foreach (var pixel in pixels)
                 SetPixelColor(pixel, blockBuffer, false);
 
             if (apply)
