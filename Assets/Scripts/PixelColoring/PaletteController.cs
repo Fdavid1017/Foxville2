@@ -14,6 +14,8 @@ namespace PixelColoring
 
         Color32? selectedColor = null;
 
+        public Color32? SelectedColor => selectedColor;
+
         Dictionary<Color32, ColorItem> palette = new();
 
         public void Setup(List<PixelColors> colorPalette)

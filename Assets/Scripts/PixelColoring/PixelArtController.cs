@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Cysharp.Threading.Tasks.Triggers;
 using SaintsField;
 using UnityEngine;
 
@@ -31,8 +30,44 @@ namespace PixelColoring
         Texture2D gridTexture = null;
         MapData mapData;
         Material mapMaterial;
+        MeshRenderer pixelArtRenderer;
+        Camera mainCamera;
 
         public MapData MapData => mapData;
+
+        void Start()
+        {
+            mainCamera = Camera.main;
+            pixelArtRenderer = pixelArtMap.GetComponent<MeshRenderer>();
+        }
+
+        void Update()
+        {
+            if (PaletteController.Instance.SelectedColor.HasValue && Input.GetMouseButtonDown(0))
+            {
+                // Color clicked pixel
+                var pixel = GetCursorPixel.Get(pixelArtRenderer, mainCamera);
+                if (pixel.HasValue)
+                {
+                    var blockPosition = drawer.MapPixelPositionToBlock(pixel.Value);
+
+                    Color32 pixelColor =
+                        MethodMeasure.MeasureExecutionTime<Color32>(() => GetPixelColorForPosition(blockPosition),
+                            "GetPixelColorForPosition");
+
+                    if (pixelColor.Equals(PaletteController.Instance.SelectedColor.Value))
+                    {
+                        MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelColor(blockPosition, pixelColor),
+                            "SetPixelColor");
+
+                        filledPixels.Add(blockPosition);
+                        MethodMeasure.MeasureExecutionTime<Texture2D>(
+                            () => drawer.DrawSmartGrid(gridLineWidth, gridColor, filledPixels, gridTexture),
+                            "DrawGrid");
+                    }
+                }
+            }
+        }
 
         public void SetupImage(MapData data)
         {
@@ -110,6 +145,21 @@ namespace PixelColoring
         {
             MethodMeasure.MeasureExecutionTime(() => drawer.RestoreGrayscalePixels(pixels, number, numberColor),
                 "HighlightPixels");
+        }
+
+
+        Color32 GetPixelColorForPosition(Vector2Int position)
+        {
+            foreach (var color in mapData.Palette)
+            {
+                foreach (var pixel in color.Pixels)
+                {
+                    if (pixel.Equals(position))
+                        return color.Color;
+                }
+            }
+
+            throw new Exception("Pixel not found");
         }
     }
 }
