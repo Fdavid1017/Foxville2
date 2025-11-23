@@ -102,7 +102,7 @@ namespace PixelColoring
 
         public void HighlightColor(Color32 color)
         {
-            MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelsColor(mapData.ColorMap[color], selectedColor),
+            MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelsColor(mapData.ColorMap[color], selectedColor, 1),
                 "HighlightPixels");
         }
 

@@ -420,14 +420,14 @@ namespace PixelColoring
             }
         }
 
-        public void SetPixelsColor(PixelColors pixels, Color32 color, bool apply = true) =>
-            SetPixelsColor(pixels.Pixels, color, apply);
+        public void SetPixelsColor(PixelColors pixels, Color32 color, int offset = 0, bool apply = true) =>
+            SetPixelsColor(pixels.Pixels, color, offset, apply);
 
-        public void SetPixelsColor(List<Vector2Int> pixels, Color32 color, bool apply = true)
+        public void SetPixelsColor(List<Vector2Int> pixels, Color32 color, int offset = 0, bool apply = true)
         {
             var blockBuffer = CreateColorBuffer(color);
             foreach (var pixel in pixels)
-                SetPixelColor(pixel, blockBuffer, false);
+                SetPixelColor(pixel, blockBuffer, offset, false);
 
             if (apply)
                 pixelatedImage.Apply();
@@ -448,12 +448,14 @@ namespace PixelColoring
             return blockBuffer;
         }
 
-        public void SetPixelColor(Vector2Int position, Color[] blockBuffer, bool apply = true)
+        public void SetPixelColor(Vector2Int position, Color[] blockBuffer, int offset = 0, bool apply = true)
         {
-            int px = position.x * cellSize;
-            int py = position.y * cellSize;
+            int positionOffset = offset == 0 ? 0 : offset + 1;
+            int px = position.x * cellSize + positionOffset;
+            int py = position.y * cellSize + positionOffset;
 
-            pixelatedImage.SetPixels(px, py, cellSize, cellSize, blockBuffer);
+            int cellSizeOffset = offset == 0 ? 0 : offset * 2 + 1;
+            pixelatedImage.SetPixels(px, py, cellSize - cellSizeOffset, cellSize - cellSizeOffset, blockBuffer);
 
             if (apply)
                 pixelatedImage.Apply();
@@ -463,7 +465,7 @@ namespace PixelColoring
         {
             Color32 originalGray = ToGrayscaleColor(pixels.Color);
 
-            SetPixelsColor(pixels, originalGray, false);
+            SetPixelsColor(pixels, originalGray, apply: false);
 
             var buffer = pixelatedImage.GetPixels32();
             int texW = pixelatedImage.width;
