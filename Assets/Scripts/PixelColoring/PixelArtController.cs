@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks.Triggers;
+using SaintsField;
 using UnityEngine;
 
 namespace PixelColoring
@@ -11,9 +13,14 @@ namespace PixelColoring
         public Vector2 maxMapSize = new(16f, 10f);
         public Color gridColor = Color.black;
         public float gridLineWidth = 0.5f;
-        public float minGrey = 0f;
-        public float maxGrey = 0.25f;
+
+        [MinMaxSlider(0, 1)]
+        public Vector2 greyRange = new Vector2(0.6f, 1f);
+
         public int upscaledCellSize = 10;
+
+        [ReadOnly]
+        public bool isLoading = false;
 
         PixelArtDrawer drawer;
         HashSet<Vector2Int> filledPixels = new();
@@ -23,6 +30,7 @@ namespace PixelColoring
 
         public void SetupImage(MapData data)
         {
+            isLoading = true;
             mapData = data;
             mapMaterial = pixelArtMap.material;
 
@@ -32,7 +40,7 @@ namespace PixelColoring
                 pixelatedImage = data.PixelatedImage
             };
 
-            MethodMeasure.MeasureExecutionTime(() => drawer.ToGrayscale(minGrey, maxGrey), "ToGrayscale");
+            MethodMeasure.MeasureExecutionTime(() => drawer.ToGrayscale(greyRange.x, greyRange.y), "ToGrayscale");
 
             if (mapData.CellSize <= 10 || mapData.CellSize != upscaledCellSize)
             {
@@ -61,6 +69,7 @@ namespace PixelColoring
             gridMap.material.mainTexture = gridTexture;
 
             SetMap(drawer.pixelatedImage);
+            isLoading = false;
         }
 
         void SetMap(Texture2D newTex)

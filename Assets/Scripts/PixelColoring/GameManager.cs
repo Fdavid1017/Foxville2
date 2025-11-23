@@ -1,0 +1,58 @@
+using UnityEngine;
+using System.Collections;
+
+namespace PixelColoring
+{
+    public class GameManager : SingletonBehaviour<GameManager>
+    {
+        static readonly int Appear = Animator.StringToHash("Appear");
+        static readonly int Disappear = Animator.StringToHash("Disappear");
+
+        public Animator fullscreenTransition;
+        public AppearAnimController fullscreenTransitionController;
+        public GameObject menuUI;
+
+        bool appearAnimCompleted = false;
+        bool disappearAnimCompleted = false;
+
+        void Awake()
+        {
+            base.Awake();
+            menuUI.SetActive(true);
+
+            fullscreenTransitionController.onAppear.AddListener(() => appearAnimCompleted = true);
+            fullscreenTransitionController.onDisappear.AddListener(() => disappearAnimCompleted = true);
+        }
+
+        public void StartGame(MapData selectedMap)
+        {
+            PixelArtController.Instance.SetupImage(selectedMap);
+            FullscreenDisappear();
+            StartCoroutine(PollLoading());
+        }
+
+        IEnumerator PollLoading()
+        {
+            while (PixelArtController.Instance.isLoading || !disappearAnimCompleted)
+            {
+                yield return null;
+            }
+
+            menuUI.SetActive(false);
+
+            FullscreenAppear();
+        }
+
+        void FullscreenAppear()
+        {
+            appearAnimCompleted = false;
+            fullscreenTransition.SetTrigger(Appear);
+        }
+
+        void FullscreenDisappear()
+        {
+            disappearAnimCompleted = false;
+            fullscreenTransition.SetTrigger(Disappear);
+        }
+    }
+}

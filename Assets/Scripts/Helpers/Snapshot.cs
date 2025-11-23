@@ -1,19 +1,14 @@
 using System;
+using SaintsField;
 using UnityEngine;
 
-
-/// <summary>
-/// Használat:
-/// Tegyél egy UISnapshot komponenst egy GameObjectre.
-/// Állítsd be:
-/// Camera → amely a UI-t látja
-/// RenderTexture → a kívánt méretben
-/// Inspectorban a komponens alatt megjelenik a Save as PNG gomb
-/// Gombra katt → megnyílik a fájlválasztó → mentés
-/// </summary>
 public class Snapshot : MonoBehaviour
 {
+    [InfoBox(
+        "Használat: Tegyél egy UISnapshot komponenst egy GameObjectre.\nÁllítsd be:\nCamera → amely a UI-t látja\n" +
+        "RenderTexture → a kívánt méretben\nInspectorban a komponens alatt megjelenik a Save as PNG gomb\nGombra katt → megnyílik a fájlválasztó → mentés")]
     public Camera captureCamera;
+
     public RenderTexture renderTexture;
 
     public void SavePNG(string path)

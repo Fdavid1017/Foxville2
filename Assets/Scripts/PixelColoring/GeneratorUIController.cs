@@ -151,7 +151,7 @@ namespace PixelColoring
                 Palette = selected.palette
             };
 
-            PixelArtController.Instance.SetupImage(mapData);
+            GameManager.Instance.StartGame(mapData);
         }
     }
 }
