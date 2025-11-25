@@ -26,7 +26,6 @@ namespace PixelColoring
         public Bounds mapBounds;
 
         PixelArtDrawer drawer;
-        HashSet<Vector2Int> filledPixels = new();
         Texture2D gridTexture = null;
         MapData mapData;
         Material mapMaterial;
@@ -34,6 +33,7 @@ namespace PixelColoring
         Camera mainCamera;
 
         public MapData MapData => mapData;
+
 
         void Start()
         {
@@ -45,28 +45,32 @@ namespace PixelColoring
         {
             if (PaletteController.Instance.SelectedColor.HasValue && Input.GetMouseButtonDown(0))
             {
-                // Color clicked pixel
-                var pixel = GetCursorPixel.Get(pixelArtRenderer, mainCamera);
-                if (pixel.HasValue)
-                {
-                    var blockPosition = drawer.MapPixelPositionToBlock(pixel.Value);
-
-                    Color32 pixelColor =
-                        MethodMeasure.MeasureExecutionTime<Color32>(() => GetPixelColorForPosition(blockPosition),
-                            "GetPixelColorForPosition");
-
-                    if (pixelColor.Equals(PaletteController.Instance.SelectedColor.Value))
-                    {
-                        MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelColor(blockPosition, pixelColor),
-                            "SetPixelColor");
-
-                        filledPixels.Add(blockPosition);
-                        MethodMeasure.MeasureExecutionTime<Texture2D>(
-                            () => drawer.DrawSmartGrid(gridLineWidth, gridColor, filledPixels, gridTexture),
-                            "DrawGrid");
-                    }
-                }
+                ColorClickedPixel();
             }
+        }
+
+        void ColorClickedPixel()
+        {
+            var pixel = GetCursorPixel.Get(pixelArtRenderer, mainCamera);
+            if (!pixel.HasValue) return;
+
+            var blockPosition = drawer.MapPixelPositionToBlock(pixel.Value);
+
+            if (mapData.FilledPixels.Contains(blockPosition)) return;
+
+            Color32 pixelColor =
+                MethodMeasure.MeasureExecutionTime<Color32>(() => GetPixelColorForPosition(blockPosition),
+                    "GetPixelColorForPosition");
+
+            if (!pixelColor.Equals(PaletteController.Instance.SelectedColor.Value)) return;
+
+            MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelColor(blockPosition, pixelColor),
+                "SetPixelColor");
+
+            mapData.FilledPixels.Add(blockPosition);
+            MethodMeasure.MeasureExecutionTime<Texture2D>(
+                () => drawer.DrawSmartGrid(gridLineWidth, gridColor, mapData.FilledPixels, gridTexture),
+                "DrawGrid");
         }
 
         public void SetupImage(MapData data)
@@ -105,7 +109,7 @@ namespace PixelColoring
 
             gridTexture =
                 MethodMeasure.MeasureExecutionTime<Texture2D>(
-                    () => drawer.DrawSmartGrid(gridLineWidth, gridColor, filledPixels),
+                    () => drawer.DrawSmartGrid(gridLineWidth, gridColor, mapData.FilledPixels),
                     "DrawGrid");
             gridMap.material.mainTexture = gridTexture;
 

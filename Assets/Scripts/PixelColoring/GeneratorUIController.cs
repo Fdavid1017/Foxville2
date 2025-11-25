@@ -143,7 +143,6 @@ namespace PixelColoring
             MapData mapData = new()
             {
                 CellSize = cellSize,
-                OriginalSize = cellSize,
                 Height = selected.pixelatedImage.height / cellSize,
                 Width = selected.pixelatedImage.width / cellSize,
 

@@ -47,7 +47,6 @@ namespace PixelColoring
                     throw new ArgumentOutOfRangeException(nameof(colorIndex));
                 }
 
-                Debug.Log($"Pixels with color: {PixelArtController.Instance.MapData.Palette[colorIndex].Pixels.Count}");
                 PixelArtController.Instance.DehighlightColor(
                     PixelArtController.Instance.MapData.Palette[colorIndex], (byte)(colorIndex + 1),
                     PixelArtController.Instance.gridColor);

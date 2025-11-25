@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PixelColoring
 {
+    [Serializable]
     public struct PixelColors
     {
         public Color32 Color;
