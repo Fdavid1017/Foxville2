@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.UI;
@@ -23,6 +24,8 @@ namespace PixelColoring
 
         [CanBeNull]
         Texture2D _originalImage = null;
+
+        string _imagePath;
 
         int BlockSize => pixelSizeBar.Value;
         int PaletteLimit => colorPaletteBar.Value;
@@ -47,6 +50,7 @@ namespace PixelColoring
 
         public void OnImageSelected(string path)
         {
+            _imagePath = path;
             _originalImage = Texture2dHelper.LoadToTexture2d(path);
             SetRawImageWithFit(defaultImagePreview, _originalImage);
             _debouncer.Call();
@@ -142,6 +146,7 @@ namespace PixelColoring
             int cellSize = pixelSizeBar.Value;
             MapData mapData = new()
             {
+                MapName = Path.GetFileNameWithoutExtension(_imagePath),
                 CellSize = cellSize,
                 Height = selected.pixelatedImage.height / cellSize,
                 Width = selected.pixelatedImage.width / cellSize,

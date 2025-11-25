@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 using UnityEngine;
 
 namespace PixelColoring
@@ -7,7 +8,10 @@ namespace PixelColoring
     [Serializable]
     public struct PixelColors
     {
+        [JsonProperty]
         public Color32 Color;
+
+        [JsonProperty]
         public List<Vector2Int> Pixels;
 
         public PixelColors(Color32 color)

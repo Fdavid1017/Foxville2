@@ -1,5 +1,5 @@
 using System;
-using System.Collections.Generic;
+using System.Linq;
 using SaintsField;
 using UnityEngine;
 
@@ -15,7 +15,7 @@ namespace PixelColoring
         public Color32 selectedColor = Color.deepPink;
 
         [MinMaxSlider(0, 1)]
-        public Vector2 greyRange = new Vector2(0.6f, 1f);
+        public readonly Vector2 greyRange = new Vector2(0.6f, 1f);
 
         public int upscaledCellSize = 10;
 
@@ -25,6 +25,8 @@ namespace PixelColoring
         [HideInInspector]
         public Bounds mapBounds;
 
+        public MapData MapData => mapData;
+
         PixelArtDrawer drawer;
         Texture2D gridTexture = null;
         MapData mapData;
@@ -32,8 +34,7 @@ namespace PixelColoring
         MeshRenderer pixelArtRenderer;
         Camera mainCamera;
 
-        public MapData MapData => mapData;
-
+        SaveController<MapData> saveController;
 
         void Start()
         {
@@ -84,6 +85,8 @@ namespace PixelColoring
                 cellSize = data.CellSize,
                 pixelatedImage = data.PixelatedImage
             };
+
+            PixelColoringSaveManager.Instance.MapData = data;
 
             MethodMeasure.MeasureExecutionTime(() => drawer.ToGrayscale(greyRange.x, greyRange.y), "ToGrayscale");
 
@@ -147,6 +150,7 @@ namespace PixelColoring
 
         public void DehighlightColor(PixelColors pixels, byte number, Color32 numberColor)
         {
+            // TODO: A MÁR SZÍNEZETT PIXELEKRE SZŰRNI
             MethodMeasure.MeasureExecutionTime(() => drawer.RestoreGrayscalePixels(pixels, number, numberColor),
                 "HighlightPixels");
         }
