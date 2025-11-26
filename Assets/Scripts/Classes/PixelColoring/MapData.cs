@@ -10,7 +10,16 @@ namespace PixelColoring
     public class MapData : SaveableItem
     {
         [JsonIgnore]
-        public string SavePath => $"{Application.persistentDataPath}/PixelColoringMap/{Guid.NewGuid()}.map";
+        const string MapExtension =
+#if DEBUG
+            "json";
+#else
+            "map";
+#endif
+
+
+        [JsonIgnore]
+        public string SavePath => $"{Application.persistentDataPath}/PixelColoringMap/{Guid.NewGuid()}.{MapExtension}";
 
         [JsonProperty]
         public string MapName;
@@ -28,12 +37,14 @@ namespace PixelColoring
         public Texture2D PixelatedImage;
 
         [JsonProperty]
+        [JsonConverter(typeof(Vector2IntSimpleConverter))]
         public readonly HashSet<Vector2Int> FilledPixels = new();
 
         [Serialize]
         [JsonProperty]
         private List<PixelColors> _palette;
 
+        [JsonIgnore]
         public List<PixelColors> Palette
         {
             get => _palette;

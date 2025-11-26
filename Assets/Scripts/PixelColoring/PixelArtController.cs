@@ -150,7 +150,6 @@ namespace PixelColoring
 
         public void DehighlightColor(PixelColors pixels, byte number, Color32 numberColor)
         {
-            // TODO: A MÁR SZÍNEZETT PIXELEKRE SZŰRNI
             MethodMeasure.MeasureExecutionTime(() => drawer.RestoreGrayscalePixels(pixels, number, numberColor),
                 "HighlightPixels");
         }

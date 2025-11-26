@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace PixelColoring
@@ -465,13 +466,16 @@ namespace PixelColoring
         {
             Color32 originalGray = ToGrayscaleColor(pixels.Color);
 
-            SetPixelsColor(pixels, originalGray, apply: false);
+            List<Vector2Int> emptyBlocks = pixels.Pixels
+                .Where(p => !PixelArtController.Instance.MapData.FilledPixels.Contains(p)).ToList();
+
+            SetPixelsColor(emptyBlocks, originalGray, apply: false);
 
             var buffer = pixelatedImage.GetPixels32();
             int texW = pixelatedImage.width;
             int texH = pixelatedImage.height;
 
-            DrawNumberOnBlocks(buffer, texW, texH, pixels.Pixels, number, numberColor);
+            DrawNumberOnBlocks(buffer, texW, texH, emptyBlocks, number, numberColor);
 
             pixelatedImage.SetPixels32(buffer);
             pixelatedImage.Apply();
