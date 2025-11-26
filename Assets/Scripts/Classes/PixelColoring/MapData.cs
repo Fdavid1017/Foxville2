@@ -17,9 +17,11 @@ namespace PixelColoring
             "map";
 #endif
 
+        [JsonIgnore]
+        string MapsBaseLocation => $"{Application.persistentDataPath}/PixelColoringMap/";
 
         [JsonIgnore]
-        public string SavePath => $"{Application.persistentDataPath}/PixelColoringMap/{Guid.NewGuid()}.{MapExtension}";
+        public string SavePath => $"{MapsBaseLocation}/{Guid.NewGuid()}.{MapExtension}";
 
         [JsonProperty]
         public string MapName;
