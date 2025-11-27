@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
 using Cysharp.Threading.Tasks;
+using JetBrains.Annotations;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
@@ -10,6 +11,8 @@ namespace PixelColoring
     public class PreviewPanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
         public static UnityEvent<QuantizationType> OnSelected = new();
+
+        public UnityEvent<MapDataMinimal> OnSelectedWData = new();
 
         [Min(1)]
         public float hoverScaleMultiplier = 1.1f;
@@ -27,6 +30,9 @@ namespace PixelColoring
         DropShadow dropShadow;
         Vector2 originalShadowSpread;
         Vector2 originalDistance;
+
+        [CanBeNull]
+        MapDataMinimal mapData;
 
         private void Awake()
         {
@@ -75,6 +81,7 @@ namespace PixelColoring
         public void OnPointerClick(PointerEventData eventData)
         {
             OnSelected?.Invoke(type);
+            OnSelectedWData?.Invoke(mapData);
         }
     }
 }

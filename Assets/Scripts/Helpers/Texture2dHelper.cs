@@ -29,12 +29,11 @@ public static class Texture2dHelper
 
     public static ImageAspectType GetAspectType(Texture2D tex, float bias = 0.05f)
     {
-        if (tex == null)
-            return ImageAspectType.Square;
+        return tex == null ? ImageAspectType.Square : GetAspectType(tex.width, tex.height, bias);
+    }
 
-        float w = tex.width;
-        float h = tex.height;
-
+    public static ImageAspectType GetAspectType(float w, float h, float bias = 0.05f)
+    {
         if (h == 0)
             return ImageAspectType.Square;
 

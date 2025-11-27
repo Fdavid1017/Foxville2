@@ -7,7 +7,7 @@ using UnityEngine;
 namespace PixelColoring
 {
     [Serializable]
-    public class MapData : SaveableItem
+    public class MapDataMinimal : SaveableItem
     {
         [JsonIgnore]
         public static readonly string MapExtension =
@@ -17,22 +17,30 @@ namespace PixelColoring
             "map";
 #endif
 
+        [JsonIgnore]
         public static string MapsBaseLocation => $"{Application.persistentDataPath}/PixelColoringMap";
 
+        [JsonProperty]
+        public Guid Id { get; init; } = Guid.NewGuid();
+
         [JsonIgnore]
-        public string SavePath => $"{MapsBaseLocation}/{Guid.NewGuid()}.{MapExtension}";
+        public string SavePath => $"{MapsBaseLocation}/{Id}.{MapExtension}";
 
         [JsonProperty]
         public string MapName;
-
-        [JsonProperty]
-        public int CellSize;
 
         [JsonProperty]
         public int Height;
 
         [JsonProperty]
         public int Width;
+    }
+
+    [Serializable]
+    public class MapData : MapDataMinimal
+    {
+        [JsonProperty]
+        public int CellSize;
 
         [JsonIgnore]
         public Texture2D PixelatedImage;
