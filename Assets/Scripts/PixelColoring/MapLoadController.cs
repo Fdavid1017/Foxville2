@@ -47,7 +47,7 @@ namespace PixelColoring
                 MapDataMinimal data = JsonConvert.DeserializeObject<MapDataMinimal>(File.ReadAllText(file));
                 ImageAspectType aspectType = Texture2dHelper.GetAspectType(data.Width, data.Height);
 
-                Debug.Log($"{data.MapName}({data.Id}) loaded with {aspectType.ToString()} aspect");
+                Debug.Log($"{data.MapName} loaded with {aspectType.ToString()} aspect");
             }
         }
     }
