@@ -22,7 +22,7 @@ public class SaveController<T>
         // Backup készítése
         if (File.Exists(_path))
         {
-            string backup = Path.GetFileNameWithoutExtension(_path) + ".bak";
+            string backup = $"{Path.GetDirectoryName(_path)}/{Path.GetFileNameWithoutExtension(_path)}.bak";
             File.Copy(_path, backup, true);
         }
 

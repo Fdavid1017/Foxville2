@@ -10,15 +10,14 @@ namespace PixelColoring
     public class MapData : SaveableItem
     {
         [JsonIgnore]
-        const string MapExtension =
+        public static readonly string MapExtension =
 #if DEBUG
             "json";
 #else
             "map";
 #endif
 
-        [JsonIgnore]
-        string MapsBaseLocation => $"{Application.persistentDataPath}/PixelColoringMap/";
+        public static string MapsBaseLocation => $"{Application.persistentDataPath}/PixelColoringMap";
 
         [JsonIgnore]
         public string SavePath => $"{MapsBaseLocation}/{Guid.NewGuid()}.{MapExtension}";
