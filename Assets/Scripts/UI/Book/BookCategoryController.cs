@@ -31,7 +31,7 @@ namespace UI
         bool _selected = false;
         Vector3 originalPosition;
 
-        void Awake()
+        void Start()
         {
             if (string.IsNullOrEmpty(categoryName))
             {

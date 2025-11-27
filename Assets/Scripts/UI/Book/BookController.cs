@@ -5,44 +5,82 @@ using UnityEngine;
 
 public class BookController : MonoBehaviour
 {
+    [Serializable]
+    public class PageItem
+    {
+        public enum PageSide
+        {
+            Left,
+            Right
+        }
+
+        public PageSide side;
+        public GameObject[] items;
+    }
+
     static readonly int Appear = Animator.StringToHash("Appear");
     static readonly int Disappear = Animator.StringToHash("Disappear");
 
     [SerializedDictionary("Category Name", "Objects")]
-    public SerializedDictionary<string, GameObject[]> categories = new();
+    public SerializedDictionary<string, PageItem[]> categories = new();
 
-    public AppearAnimController appearAnimController;
-    public Animator rightPageAnimator;
+    public AppearAnimController leftAppearAnimController;
+    Animator leftPageAnimator;
 
-    string currentCategory = null;
-    string oldCategory = null;
+    public AppearAnimController rightAppearAnimController;
+    Animator rightPageAnimator;
+
+    string currentCategory;
+    string oldCategory;
 
     void Awake()
     {
+        leftPageAnimator = leftAppearAnimController.GetComponent<Animator>();
+        rightPageAnimator = rightAppearAnimController.GetComponent<Animator>();
+
         BookCategoryController.OnSelected.AddListener(categoryName =>
         {
             oldCategory = currentCategory;
             currentCategory = categoryName;
 
             rightPageAnimator.SetTrigger(Disappear);
+            leftPageAnimator.SetTrigger(Disappear);
         });
 
-        appearAnimController.onDisappear.AddListener(() =>
+        rightAppearAnimController.onDisappear.AddListener(() =>
         {
             if (oldCategory != null)
             {
-                foreach (GameObject go in categories[oldCategory])
-                {
-                    go.SetActive(false);
-                }
+                TogglePage(PageItem.PageSide.Right, false, oldCategory);
             }
 
-            foreach (GameObject go in categories[currentCategory])
-            {
-                go.SetActive(true);
-            }
-
+            TogglePage(PageItem.PageSide.Right, true, currentCategory);
             rightPageAnimator.SetTrigger(Appear);
         });
+
+        leftAppearAnimController.onDisappear.AddListener(() =>
+        {
+            if (oldCategory != null)
+            {
+                TogglePage(PageItem.PageSide.Left, false, oldCategory);
+            }
+
+            TogglePage(PageItem.PageSide.Left, true, currentCategory);
+            leftPageAnimator.SetTrigger(Appear);
+        });
+    }
+
+    void TogglePage(PageItem.PageSide side, bool active, string categoryName)
+    {
+        foreach (PageItem item in categories[categoryName])
+        {
+            if (item.side == side)
+            {
+                foreach (GameObject go in item.items)
+                {
+                    go.SetActive(active);
+                }
+            }
+        }
     }
 }
