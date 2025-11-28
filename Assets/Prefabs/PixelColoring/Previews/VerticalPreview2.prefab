@@ -85,6 +85,7 @@ GameObject:
   - component: {fileID: 6169911922002324318}
   - component: {fileID: 2940799252330538808}
   - component: {fileID: 7827783498414126799}
+  - component: {fileID: -7173867921146770538}
   m_Layer: 5
   m_Name: VerticalPreview2
   m_TagString: Untagged
@@ -187,3 +188,23 @@ MonoBehaviour:
   ease: 6
   type: 0
   hoverRotation: 90
+--- !u!114 &-7173867921146770538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100284446524889342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: 500
+  m_PreferredHeight: 300
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1

@@ -1037,6 +1037,7 @@ GameObject:
   m_Component:
   - component: {fileID: 216304340}
   - component: {fileID: 216304341}
+  - component: {fileID: 216304342}
   m_Layer: 5
   m_Name: LoadController
   m_TagString: Untagged
@@ -1076,9 +1077,42 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelColoring.MapLoadController
   itemsOnPage: 5
-  previews:
-    _serializedList: []
-  previewPositions: []
+  pagesPreviewController: {fileID: 216304342}
+--- !u!114 &216304342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216304339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22fd34a6d9b11d44b893a0e13d9c171f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PixelColoring.LoadedPageController
+  pages:
+  - contentContainer: {fileID: 1099931899}
+    rowPrefab: {fileID: 0}
+    maxRowWidth: 0
+  - contentContainer: {fileID: 918667430}
+    rowPrefab: {fileID: 5362824562303984189, guid: a33df011dd8b43045a66b31beed68b44, type: 3}
+    maxRowWidth: 0
+  maxRotationAngle: 5
+  squarePrefabs:
+  - {fileID: 4749880243465245463, guid: 672bffe2b1175434b93ff266e6d2af93, type: 3}
+  - {fileID: 8131977194085700501, guid: 27182e4279efa394e96256dc15c81fae, type: 3}
+  - {fileID: 760125979758360600, guid: 6354e20d7361425439811234ea2b4f04, type: 3}
+  - {fileID: 6131414645726302460, guid: bd8445290d46be746ad99fed21745326, type: 3}
+  landscapePrefabs:
+  - {fileID: 2533087167484789727, guid: f47bbd3b9b1f0ea4a8b58927716cee51, type: 3}
+  - {fileID: 1120532137775296828, guid: a30a9c50bc9e3424c83ef42fe3849373, type: 3}
+  - {fileID: 8593566881891521547, guid: 9013f4ab16ed16d4f99dcfb228d8677a, type: 3}
+  - {fileID: 5657502565423668824, guid: 234767444c01ccf46acf04ea1f8163b6, type: 3}
+  verticalPrefabs:
+  - {fileID: 1035392836947016202, guid: 256b2c598b9a7014da6c282cb484d4cd, type: 3}
+  - {fileID: 2100284446524889342, guid: b85d643dfd133dd41a37ec948e7d29a7, type: 3}
+  - {fileID: 1422219245037085142, guid: 975e1714a3346794e8b061cf3ccf7af1, type: 3}
+  - {fileID: 7275640062249620832, guid: f6b08d47ea3f1af47ace5a6295ec367f, type: 3}
 --- !u!224 &222825105 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5117556710487538237, guid: 6354e20d7361425439811234ea2b4f04, type: 3}
@@ -2045,6 +2079,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 918667430}
+  - component: {fileID: 918667431}
   m_Layer: 5
   m_Name: LoadedPreviews
   m_TagString: Untagged
@@ -2071,6 +2106,32 @@ RectTransform:
   m_AnchoredPosition: {x: -137.5238, y: 1.9786}
   m_SizeDelta: {x: 916.0466, y: 804.3894}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &918667431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 918667429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 1
+  m_Spacing: -50
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &950195755
 GameObject:
   m_ObjectHideFlags: 0
@@ -2421,6 +2482,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1099931899}
+  - component: {fileID: 1099931900}
   m_Layer: 5
   m_Name: LoadedPreviews
   m_TagString: Untagged
@@ -2444,9 +2506,35 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -21.2027, y: 1.9787}
-  m_SizeDelta: {x: 502.5146, y: 800.4321}
+  m_AnchoredPosition: {x: -25.500612, y: 1.2667}
+  m_SizeDelta: {x: 511.1104, y: 807.5866}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1099931900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1099931898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 1
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!114 &1221980965 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2656242434682902930, guid: 50fe051a392a74521825e17cbc356176, type: 3}

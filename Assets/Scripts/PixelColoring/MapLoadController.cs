@@ -13,10 +13,7 @@ namespace PixelColoring
         [Min(1)]
         public int itemsOnPage = 1;
 
-        [SerializedDictionary("Aspect type", "Prefabs")]
-        public SerializedDictionary<ImageAspectType, GameObject[]> previews = new();
-
-        public RectTransform[] previewPositions;
+        public LoadedPageController pagesPreviewController;
 
         String[] _mapFiles;
         int _currentPage = 0;
@@ -42,13 +39,11 @@ namespace PixelColoring
                 .Take(itemsOnPage)
                 .ToArray();
 
-            foreach (var file in toShow)
-            {
-                MapDataMinimal data = JsonConvert.DeserializeObject<MapDataMinimal>(File.ReadAllText(file));
-                ImageAspectType aspectType = Texture2dHelper.GetAspectType(data.Width, data.Height);
+            var mapData = toShow.Select(path => JsonConvert.DeserializeObject<MapDataMinimal>(File.ReadAllText(path)))
+                .ToArray();
 
-                Debug.Log($"{data.MapName} loaded with {aspectType.ToString()} aspect");
-            }
+            pagesPreviewController.FillPage(mapData.Select(d => Texture2dHelper.GetAspectType(d.Width, d.Height))
+                .ToArray());
         }
     }
 }
