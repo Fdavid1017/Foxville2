@@ -1092,7 +1092,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PixelColoring.LoadedPageController
   pages:
   - contentContainer: {fileID: 1099931899}
-    rowPrefab: {fileID: 0}
+    rowPrefab: {fileID: 5362824562303984189, guid: a33df011dd8b43045a66b31beed68b44, type: 3}
     maxRowWidth: 0
   - contentContainer: {fileID: 918667430}
     rowPrefab: {fileID: 5362824562303984189, guid: a33df011dd8b43045a66b31beed68b44, type: 3}
@@ -2529,7 +2529,7 @@ MonoBehaviour:
   m_ChildAlignment: 1
   m_Spacing: 0
   m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 1
+  m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 1
   m_ChildControlHeight: 0
   m_ChildScaleWidth: 0
@@ -3178,6 +3178,10 @@ PrefabInstance:
     - target: {fileID: 5656394170214702979, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
       propertyPath: categoryName
       value: LoadGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 5656394170214702979, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
+      propertyPath: defaultSelected
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6427064332324724935, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
       propertyPath: m_Name
@@ -5156,7 +5160,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5656394170214702979, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
       propertyPath: defaultSelected
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6427064332324724935, guid: 3e28975b3ee47a04b80a92de964ee60e, type: 3}
       propertyPath: m_Name
