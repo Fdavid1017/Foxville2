@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using Random = UnityEngine.Random;
 
@@ -32,23 +33,37 @@ namespace PixelColoring
             ? verticalPrefabs[Random.Range(0, verticalPrefabs.Length)]
             : throw new ArgumentNullException(nameof(verticalPrefabs));
 
-        Vector2 _leftPageSize;
-        Vector2 _rightPageSize;
-
         [CanBeNull]
         RectTransform _currentRow = null;
 
-        void Awake()
+        public int FillPage(IEnumerable<MapDataMinimal> mapData)
         {
-            _leftPageSize = leftPageContent.rect.size;
-            _rightPageSize = rightPageContent.rect.size;
-        }
-
-        public void FillPage(IEnumerable<ImageAspectType> mapData)
-        {
-            foreach (var map in mapData)
+            MapDataMinimal[] mapDataMinimals = mapData as MapDataMinimal[] ?? mapData.ToArray();
+            bool fillingLeftSide = true;
+            
+            
+            foreach (var map in mapDataMinimals)
             {
+                ImageAspectType aspect = Texture2dHelper.GetAspectType(map.Width, map.Height);
+                GameObject prefab = GetPrefab(aspect);
+                Vector2 prefabSize = prefab.GetComponent<RectTransform>().rect.size;
+                prefabSize = aspect == ImageAspectType.Vertical ? new Vector2(prefabSize.y, prefabSize.x) : prefabSize;
+
+                if (_currentRow is null)
+                {
+                    // Check is column has enough height
+
+                    Vector2 panelSize = CurrentColumn().rect.size;
+                }
+                else
+                {
+                    // Check if row has enough width
+                }
             }
+
+            return mapDataMinimals.Count();
+
+            RectTransform CurrentColumn() => fillingLeftSide ? leftPageContent : rightPageContent;
         }
 
         GameObject GetPrefab(ImageAspectType aspectType) => aspectType switch

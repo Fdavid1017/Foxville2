@@ -11,12 +11,12 @@ namespace PixelColoring
     public class MapLoadController : SingletonBehaviour<MapLoadController>
     {
         [Min(1)]
-        public int itemsOnPage = 1;
+        public int maxItemOnPage = 10;
 
         public LoadedPageController pagesPreviewController;
 
         String[] _mapFiles;
-        int _currentPage = 0;
+        int _itemsOffset = 0;
 
         void Start()
         {
@@ -35,15 +35,14 @@ namespace PixelColoring
 
         void ShowPreviews()
         {
-            var toShow = _mapFiles.Skip(_currentPage * itemsOnPage)
-                .Take(itemsOnPage)
+            var toShow = _mapFiles.Skip(_itemsOffset)
+                .Take(maxItemOnPage)
                 .ToArray();
 
             var mapData = toShow.Select(path => JsonConvert.DeserializeObject<MapDataMinimal>(File.ReadAllText(path)))
                 .ToArray();
 
-            pagesPreviewController.FillPage(mapData.Select(d => Texture2dHelper.GetAspectType(d.Width, d.Height))
-                .ToArray());
+            pagesPreviewController.FillPage(mapData);
         }
     }
 }
