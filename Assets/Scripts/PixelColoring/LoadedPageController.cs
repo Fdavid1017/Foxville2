@@ -10,10 +10,7 @@ namespace PixelColoring
 {
     public class LoadedPageController : MonoBehaviour
     {
-        public RectTransform leftPageContent;
-        public RectTransform rightPageContent;
-
-        public GameObject rowPrefab;
+        public PreviewGroup[] previewGroups;
 
         [Header("Card prefabs")]
         public GameObject[] squarePrefabs;
@@ -33,37 +30,21 @@ namespace PixelColoring
             ? verticalPrefabs[Random.Range(0, verticalPrefabs.Length)]
             : throw new ArgumentNullException(nameof(verticalPrefabs));
 
-        [CanBeNull]
-        RectTransform _currentRow = null;
-
-        public int FillPage(IEnumerable<MapDataMinimal> mapData)
+        public void FillPage(IEnumerable<MapDataMinimal> mapData)
         {
             MapDataMinimal[] mapDataMinimals = mapData as MapDataMinimal[] ?? mapData.ToArray();
-            bool fillingLeftSide = true;
-            
-            
-            foreach (var map in mapDataMinimals)
+
+            for (var i = 0; i < mapDataMinimals.Length; i++)
             {
+                Debug.Log(i);
+                var map = mapDataMinimals[i];
                 ImageAspectType aspect = Texture2dHelper.GetAspectType(map.Width, map.Height);
                 GameObject prefab = GetPrefab(aspect);
-                Vector2 prefabSize = prefab.GetComponent<RectTransform>().rect.size;
-                prefabSize = aspect == ImageAspectType.Vertical ? new Vector2(prefabSize.y, prefabSize.x) : prefabSize;
+                GameObject instance = Instantiate(prefab);
+                instance.GetComponentInChildren<RawImage>().texture = map.ReconstructTexture();
 
-                if (_currentRow is null)
-                {
-                    // Check is column has enough height
-
-                    Vector2 panelSize = CurrentColumn().rect.size;
-                }
-                else
-                {
-                    // Check if row has enough width
-                }
+                previewGroups[i].SetPreview(instance, aspect);
             }
-
-            return mapDataMinimals.Count();
-
-            RectTransform CurrentColumn() => fillingLeftSide ? leftPageContent : rightPageContent;
         }
 
         GameObject GetPrefab(ImageAspectType aspectType) => aspectType switch

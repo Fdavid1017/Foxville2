@@ -11,7 +11,7 @@ namespace PixelColoring
     public class MapLoadController : SingletonBehaviour<MapLoadController>
     {
         [Min(1)]
-        public int maxItemOnPage = 10;
+        public int maxItemOnPage = 6;
 
         public LoadedPageController pagesPreviewController;
 
@@ -35,7 +35,8 @@ namespace PixelColoring
 
         void ShowPreviews()
         {
-            var toShow = _mapFiles.Skip(_itemsOffset)
+            var t = _mapFiles.Skip(_itemsOffset);
+            var toShow = t
                 .Take(maxItemOnPage)
                 .ToArray();
 

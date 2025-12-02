@@ -34,6 +34,14 @@ namespace PixelColoring
 
         [JsonProperty]
         public int Width;
+
+        public Texture2D ReconstructTexture()
+        {
+            Texture2D texture = new Texture2D(Width, Height);
+            texture.filterMode = FilterMode.Point;
+
+            return texture;
+        }
     }
 
     [Serializable]

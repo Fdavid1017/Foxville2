@@ -48,7 +48,7 @@ namespace PixelColoring
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            target.SetSiblingIndex(5);
+            target.SetSiblingIndex(target.parent.childCount);
             LeanTween.rotateZ(gameObject, hoverRotation, animationDuration).setEase(ease);
             LeanTween.scale(gameObject, target.localScale * hoverScaleMultiplier, animationDuration).setEase(ease);
 
