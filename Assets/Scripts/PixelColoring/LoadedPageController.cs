@@ -36,12 +36,13 @@ namespace PixelColoring
 
             for (var i = 0; i < mapDataMinimals.Length; i++)
             {
-                Debug.Log(i);
                 var map = mapDataMinimals[i];
                 ImageAspectType aspect = Texture2dHelper.GetAspectType(map.Width, map.Height);
                 GameObject prefab = GetPrefab(aspect);
                 GameObject instance = Instantiate(prefab);
-                instance.GetComponentInChildren<RawImage>().texture = map.ReconstructTexture();
+                RawImage image = instance.GetComponentInChildren<RawImage>();
+                image.texture = map.ReconstructTexture();
+                image.color = Color.white;
 
                 previewGroups[i].SetPreview(instance, aspect);
             }

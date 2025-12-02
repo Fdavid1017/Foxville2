@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Newtonsoft.Json;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -35,10 +36,30 @@ namespace PixelColoring
         [JsonProperty]
         public int Width;
 
+
+        [Serialize]
+        [JsonProperty]
+        protected List<PixelColors> _palette;
+
+        [JsonIgnore]
+        public virtual List<PixelColors> Palette
+        {
+            get => _palette;
+            set => _palette = value;
+        }
+
         public Texture2D ReconstructTexture()
         {
             Texture2D texture = new Texture2D(Width, Height);
             texture.filterMode = FilterMode.Point;
+
+            Color32[] flatColors = PixelColors.PixelGroupsToFlat(Palette, Width, Height);
+            texture.SetPixels32(flatColors);
+            texture.Apply();
+
+            bool vertical = Texture2dHelper.GetAspectType(Width, Height) == ImageAspectType.Vertical;
+            if (vertical)
+                texture = Texture2dHelper.Rotate90(texture);
 
             return texture;
         }
@@ -57,12 +78,7 @@ namespace PixelColoring
         [JsonConverter(typeof(Vector2IntSimpleConverter))]
         public readonly HashSet<Vector2Int> FilledPixels = new();
 
-        [Serialize]
-        [JsonProperty]
-        private List<PixelColors> _palette;
-
-        [JsonIgnore]
-        public List<PixelColors> Palette
+        public override List<PixelColors> Palette
         {
             get => _palette;
             set

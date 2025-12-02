@@ -56,7 +56,10 @@ public static class Texture2dHelper
         int w = src.width;
         int h = src.height;
 
-        Texture2D dst = new Texture2D(h, w, src.format, false);
+        Texture2D dst = new Texture2D(h, w, src.format, false)
+        {
+            filterMode = src.filterMode
+        };
 
         Color32[] srcPx = src.GetPixels32();
         Color32[] dstPx = new Color32[srcPx.Length];
