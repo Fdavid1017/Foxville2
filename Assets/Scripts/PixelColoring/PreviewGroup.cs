@@ -28,7 +28,7 @@ namespace PixelColoring
         SavedTransformData vertical;
         SavedTransformData square;
 
-        void Start()
+        void Awake()
         {
             landscape = CopyRectTransform(landscapeBase);
             vertical = CopyRectTransform(verticalBase);
