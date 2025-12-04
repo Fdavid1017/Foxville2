@@ -61,17 +61,17 @@ namespace PixelColoring
 
             Color32 pixelColor =
                 MethodMeasure.MeasureExecutionTime<Color32>(() => GetPixelColorForPosition(blockPosition),
-                    "GetPixelColorForPosition");
+                    "GetPixelColorForPosition", true);
 
             if (!pixelColor.Equals(PaletteController.Instance.SelectedColor.Value)) return;
 
             MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelColor(blockPosition, pixelColor),
-                "SetPixelColor");
+                "SetPixelColor", true);
 
             mapData.FilledPixels.Add(blockPosition);
             MethodMeasure.MeasureExecutionTime<Texture2D>(
                 () => drawer.DrawSmartGrid(gridLineWidth, gridColor, mapData.FilledPixels, gridTexture),
-                "DrawGrid");
+                "DrawGrid", true);
         }
 
         public void SetupImage(MapData data)

@@ -5,9 +5,9 @@ using UnityEngine;
 
 public static class MethodMeasure
 {
-    public static T MeasureExecutionTime<T>(Func<T> func, string? name = null)
+    public static T MeasureExecutionTime<T>(Func<T> func, string? name = null, bool disabled = false)
     {
-#if DEBUG
+#if DEBUG || !disabled
         var methodName = name ?? func.Method.Name;
         Stopwatch sw = Stopwatch.StartNew();
         T result = func();
@@ -19,9 +19,9 @@ public static class MethodMeasure
 #endif
     }
 
-    public static void MeasureExecutionTime(Action action, string? name = null)
+    public static void MeasureExecutionTime(Action action, string? name = null, bool disabled = false)
     {
-#if DEBUG
+#if DEBUG || !disabled
         var methodName = name ?? action.Method.Name;
         Stopwatch sw = Stopwatch.StartNew();
         action();
