@@ -20,6 +20,9 @@ namespace PixelColoring
 
         void Start()
         {
+            if (!Directory.Exists(MapDataMinimal.MapsBaseLocation))
+                return;
+
             _mapFiles = Directory
                 .EnumerateFiles(MapDataMinimal.MapsBaseLocation, $"*.{MapDataMinimal.MapExtension}",
                     SearchOption.TopDirectoryOnly)

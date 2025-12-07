@@ -35,13 +35,11 @@ namespace PixelColoring
 
         void SelectColor(Color32 color)
         {
-            Debug.Log($"Current selected color: {selectedColor}");
             if (selectedColor.HasValue)
             {
                 palette[selectedColor.Value].Deselect();
 
                 int colorIndex = palette.Keys.ToList().IndexOf(selectedColor.Value);
-                Debug.Log($"Selected color index: {colorIndex}");
                 if (colorIndex < 0)
                 {
                     throw new ArgumentOutOfRangeException(nameof(colorIndex));

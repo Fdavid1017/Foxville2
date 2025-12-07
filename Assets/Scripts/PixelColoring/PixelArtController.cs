@@ -7,6 +7,8 @@ namespace PixelColoring
 {
     public class PixelArtController : SingletonBehaviour<PixelArtController>
     {
+        public static bool Measure = true;
+
         public MeshRenderer pixelArtMap;
         public MeshRenderer gridMap;
         public Vector2 maxMapSize = new(16f, 10f);
@@ -61,17 +63,17 @@ namespace PixelColoring
 
             Color32 pixelColor =
                 MethodMeasure.MeasureExecutionTime<Color32>(() => GetPixelColorForPosition(blockPosition),
-                    "GetPixelColorForPosition", true);
+                    "GetPixelColorForPosition", Measure);
 
             if (!pixelColor.Equals(PaletteController.Instance.SelectedColor.Value)) return;
 
             MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelColor(blockPosition, pixelColor),
-                "SetPixelColor", true);
+                "SetPixelColor", Measure);
 
             mapData.FilledPixels.Add(blockPosition);
             MethodMeasure.MeasureExecutionTime<Texture2D>(
                 () => drawer.DrawSmartGrid(gridLineWidth, gridColor, mapData.FilledPixels, gridTexture),
-                "DrawGrid", true);
+                "DrawGrid", Measure);
         }
 
         public void SetupImage(MapData data)
@@ -145,13 +147,13 @@ namespace PixelColoring
         public void HighlightColor(Color32 color)
         {
             MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelsColor(mapData.ColorMap[color], selectedColor, 1),
-                "HighlightPixels");
+                "HighlightPixels", Measure);
         }
 
         public void DehighlightColor(PixelColors pixels, byte number, Color32 numberColor)
         {
             MethodMeasure.MeasureExecutionTime(() => drawer.RestoreGrayscalePixels(pixels, number, numberColor),
-                "HighlightPixels");
+                "HighlightPixels", Measure);
         }
 
 
