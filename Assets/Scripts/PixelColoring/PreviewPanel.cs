@@ -3,6 +3,7 @@ using UnityEngine.EventSystems;
 using Cysharp.Threading.Tasks;
 using JetBrains.Annotations;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace PixelColoring
@@ -10,27 +11,25 @@ namespace PixelColoring
     [RequireComponent(typeof(RectTransform))]
     public class PreviewPanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
-        public static UnityEvent<QuantizationType> OnSelected = new();
-
-        public UnityEvent<MapDataMinimal> OnSelectedWData = new();
+        public UnityEvent<MapDataMinimal> OnSelected = new();
 
         [Min(1)]
         public float hoverScaleMultiplier = 1.1f;
 
         public float animationDuration = 0.25f;
         public LeanTweenType ease = LeanTweenType.easeOutCubic;
-        public QuantizationType type;
         public float hoverRotation = 0;
+        public RectTransform target;
+        public DropShadow dropShadow;
+        public RawImage displayImage;
 
         [HideInInspector]
         [CanBeNull]
-        public MapDataMinimal mapData;
+        public MapDataMinimal mapDataMinimal;
 
         float originalRotationZ;
         int originalIndex;
         Vector3 originalScale;
-        public RectTransform target;
-        public DropShadow dropShadow;
         Vector2 originalShadowSpread;
         Vector2 originalDistance;
 
@@ -77,12 +76,14 @@ namespace PixelColoring
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            OnSelected?.Invoke(type);
-            OnSelectedWData?.Invoke(mapData);
+            OnSelected?.Invoke(mapDataMinimal);
         }
 
-        public void SetupPreview(Texture2D preview, QuantizationType? type = null, string title = "")
+        public void SetupPreview(MapDataMinimal mapdata, Texture2D texture)
         {
+            this.mapDataMinimal = mapdata;
+            Texture2dHelper.SetRawImageWithFit(displayImage, texture);
+            displayImage.color = Color.white;
         }
     }
 }

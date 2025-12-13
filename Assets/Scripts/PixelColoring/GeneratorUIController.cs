@@ -30,22 +30,12 @@ namespace PixelColoring
         int BlockSize => pixelSizeBar.Value;
         int PaletteLimit => colorPaletteBar.Value;
 
-        Dictionary<QuantizationType, (Texture2D pixelatedImage, List<PixelColors> palette)> _pixelatedImages = new()
-        {
-            { QuantizationType.Simple, (null, null) },
-            { QuantizationType.KMeans, (null, null) },
-            { QuantizationType.Octree, (null, null) },
-            { QuantizationType.MedianCut, (null, null) }
-        };
-
         void Awake()
         {
             _debouncer = new Debouncer(1000, PixelizeImage);
 
             colorPaletteBar.onValueChanged.AddListener((_) => _debouncer.Call());
             pixelSizeBar.onValueChanged.AddListener((_) => _debouncer.Call());
-
-            PreviewPanel.OnSelected.AddListener(StartGame);
         }
 
         public void OnImageSelected(string path)
@@ -83,13 +73,13 @@ namespace PixelColoring
             StartCoroutine(GenerateImage(QuantizationType.Octree, _originalImage, GetPreviewPanel(2), rotate));
             StartCoroutine(GenerateImage(QuantizationType.MedianCut, _originalImage, GetPreviewPanel(3), rotate));
 
-            RawImage GetPreviewPanel(int index)
+            PreviewPanel GetPreviewPanel(int index)
             {
-                return previewParent.transform.GetChild(index).GetComponentInChildren<RawImage>();
+                return previewParent.transform.GetChild(index).GetComponentInChildren<PreviewPanel>();
             }
         }
 
-        IEnumerator GenerateImage(QuantizationType quantizationType, Texture2D texture, RawImage displayImage,
+        IEnumerator GenerateImage(QuantizationType quantizationType, Texture2D texture, PreviewPanel preview,
             bool rotate = false)
         {
             var pixelatedImage = MethodMeasure.MeasureExecutionTime(() => Pixelate.Convert(texture,
@@ -104,31 +94,24 @@ namespace PixelColoring
                 copyTexture = Texture2dHelper.Rotate90(copyTexture);
             }
 
-            _pixelatedImages[quantizationType] = pixelatedImage;
-            Texture2dHelper.SetRawImageWithFit(displayImage, copyTexture);
-            displayImage.color = Color.white;
-            displayImage.transform.parent.GetComponent<PreviewPanel>().type = quantizationType;
+            MapDataMinimal mapData = new()
+            {
+                MapName = Path.GetFileNameWithoutExtension(_imagePath),
+                CellSize = pixelSizeBar.Value,
+                Height = copyTexture.height / pixelSizeBar.Value,
+                Width = copyTexture.width / pixelSizeBar.Value,
 
+                PixelatedImage = copyTexture,
+                Palette = pixelatedImage.palette
+            };
+            preview.SetupPreview(mapData, copyTexture);
             yield return null;
         }
 
-        void StartGame(QuantizationType quantizationType)
+        public void StartGame(MapDataMinimal mapDataMinimal)
         {
             Debug.Log("Start Game");
-            var selected = _pixelatedImages[quantizationType];
-            int cellSize = pixelSizeBar.Value;
-            MapData mapData = new()
-            {
-                MapName = Path.GetFileNameWithoutExtension(_imagePath),
-                CellSize = cellSize,
-                Height = selected.pixelatedImage.height / cellSize,
-                Width = selected.pixelatedImage.width / cellSize,
-
-                PixelatedImage = selected.pixelatedImage,
-                Palette = selected.palette
-            };
-
-            GameManager.Instance.StartGame(mapData);
+            GameManager.Instance.StartGame(mapDataMinimal);
         }
     }
 }

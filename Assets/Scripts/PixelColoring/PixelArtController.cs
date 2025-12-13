@@ -76,6 +76,11 @@ namespace PixelColoring
                 "DrawGrid", Measure);
         }
 
+        public void SetupImage(MapDataMinimal data)
+        {
+            SetupImage(new(data));
+        }
+
         public void SetupImage(MapData data)
         {
             isLoading = true;
@@ -88,7 +93,7 @@ namespace PixelColoring
                 pixelatedImage = data.PixelatedImage
             };
 
-            PixelColoringSaveManager.Instance.MapData = data;
+            PixelColoringSaveManager.Instance.MapData = mapData;
 
             MethodMeasure.MeasureExecutionTime(() => drawer.ToGrayscale(greyRange.x, greyRange.y), "ToGrayscale");
 

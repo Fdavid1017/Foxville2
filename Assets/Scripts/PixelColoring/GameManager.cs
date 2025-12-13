@@ -37,7 +37,7 @@ namespace PixelColoring
             fullscreenTransitionController.onDisappear.AddListener(() => disappearAnimCompleted = true);
         }
 
-        public void StartGame(MapData selectedMap)
+        public void StartGame(MapDataMinimal selectedMap)
         {
             PixelArtController.Instance.SetupImage(selectedMap);
 

@@ -6163,7 +6163,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2145622358}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3122cc6e4a4cd3a5009c04929dfd15, type: 3}
   m_Name: 
@@ -6277,6 +6277,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -3.911
       objectReference: {fileID: 0}
+    - target: {fileID: 7188365164634595289, guid: 6354e20d7361425439811234ea2b4f04, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7188365164634595289, guid: 6354e20d7361425439811234ea2b4f04, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 563891336}
+    - target: {fileID: 7188365164634595289, guid: 6354e20d7361425439811234ea2b4f04, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7188365164634595289, guid: 6354e20d7361425439811234ea2b4f04, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 7188365164634595289, guid: 6354e20d7361425439811234ea2b4f04, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixelColoring.GeneratorUIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7188365164634595289, guid: 6354e20d7361425439811234ea2b4f04, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6290,6 +6314,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2085948607}
     m_Modifications:
+    - target: {fileID: 164647300341896596, guid: 27182e4279efa394e96256dc15c81fae, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 164647300341896596, guid: 27182e4279efa394e96256dc15c81fae, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 563891336}
+    - target: {fileID: 164647300341896596, guid: 27182e4279efa394e96256dc15c81fae, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 164647300341896596, guid: 27182e4279efa394e96256dc15c81fae, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 164647300341896596, guid: 27182e4279efa394e96256dc15c81fae, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixelColoring.GeneratorUIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 164647300341896596, guid: 27182e4279efa394e96256dc15c81fae, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5172205642864197830, guid: 27182e4279efa394e96256dc15c81fae, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -6471,6 +6519,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Preview1
       objectReference: {fileID: 0}
+    - target: {fileID: 9026264526312842378, guid: 672bffe2b1175434b93ff266e6d2af93, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9026264526312842378, guid: 672bffe2b1175434b93ff266e6d2af93, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 563891336}
+    - target: {fileID: 9026264526312842378, guid: 672bffe2b1175434b93ff266e6d2af93, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9026264526312842378, guid: 672bffe2b1175434b93ff266e6d2af93, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 9026264526312842378, guid: 672bffe2b1175434b93ff266e6d2af93, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixelColoring.GeneratorUIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 9026264526312842378, guid: 672bffe2b1175434b93ff266e6d2af93, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6563,6 +6635,30 @@ PrefabInstance:
     - target: {fileID: 1485176330636556907, guid: f47bbd3b9b1f0ea4a8b58927716cee51, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -13.61
+      objectReference: {fileID: 0}
+    - target: {fileID: 2202667825775988508, guid: f47bbd3b9b1f0ea4a8b58927716cee51, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2202667825775988508, guid: f47bbd3b9b1f0ea4a8b58927716cee51, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 563891336}
+    - target: {fileID: 2202667825775988508, guid: f47bbd3b9b1f0ea4a8b58927716cee51, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2202667825775988508, guid: f47bbd3b9b1f0ea4a8b58927716cee51, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 2202667825775988508, guid: f47bbd3b9b1f0ea4a8b58927716cee51, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixelColoring.GeneratorUIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2202667825775988508, guid: f47bbd3b9b1f0ea4a8b58927716cee51, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2533087167484789727, guid: f47bbd3b9b1f0ea4a8b58927716cee51, type: 3}
       propertyPath: m_Name
@@ -6847,6 +6943,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1848500169}
     m_Modifications:
+    - target: {fileID: 591783720380386835, guid: 975e1714a3346794e8b061cf3ccf7af1, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 591783720380386835, guid: 975e1714a3346794e8b061cf3ccf7af1, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 563891336}
+    - target: {fileID: 591783720380386835, guid: 975e1714a3346794e8b061cf3ccf7af1, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 591783720380386835, guid: 975e1714a3346794e8b061cf3ccf7af1, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 591783720380386835, guid: 975e1714a3346794e8b061cf3ccf7af1, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixelColoring.GeneratorUIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 591783720380386835, guid: 975e1714a3346794e8b061cf3ccf7af1, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1422219245037085142, guid: 975e1714a3346794e8b061cf3ccf7af1, type: 3}
       propertyPath: m_Name
       value: VerticalPreview3
@@ -7028,6 +7148,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: VerticalPreview4
       objectReference: {fileID: 0}
+    - target: {fileID: 7357406490592578472, guid: f6b08d47ea3f1af47ace5a6295ec367f, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7357406490592578472, guid: f6b08d47ea3f1af47ace5a6295ec367f, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 563891336}
+    - target: {fileID: 7357406490592578472, guid: f6b08d47ea3f1af47ace5a6295ec367f, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7357406490592578472, guid: f6b08d47ea3f1af47ace5a6295ec367f, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 7357406490592578472, guid: f6b08d47ea3f1af47ace5a6295ec367f, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixelColoring.GeneratorUIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7357406490592578472, guid: f6b08d47ea3f1af47ace5a6295ec367f, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7170,6 +7314,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2085948607}
     m_Modifications:
+    - target: {fileID: 5865787051468510276, guid: bd8445290d46be746ad99fed21745326, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5865787051468510276, guid: bd8445290d46be746ad99fed21745326, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 563891336}
+    - target: {fileID: 5865787051468510276, guid: bd8445290d46be746ad99fed21745326, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5865787051468510276, guid: bd8445290d46be746ad99fed21745326, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 5865787051468510276, guid: bd8445290d46be746ad99fed21745326, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixelColoring.GeneratorUIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5865787051468510276, guid: bd8445290d46be746ad99fed21745326, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6131414645726302460, guid: bd8445290d46be746ad99fed21745326, type: 3}
       propertyPath: m_Name
       value: Preview4
@@ -7351,6 +7519,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 96.17
       objectReference: {fileID: 0}
+    - target: {fileID: 8916676940205633779, guid: 256b2c598b9a7014da6c282cb484d4cd, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8916676940205633779, guid: 256b2c598b9a7014da6c282cb484d4cd, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 563891336}
+    - target: {fileID: 8916676940205633779, guid: 256b2c598b9a7014da6c282cb484d4cd, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8916676940205633779, guid: 256b2c598b9a7014da6c282cb484d4cd, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 8916676940205633779, guid: 256b2c598b9a7014da6c282cb484d4cd, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixelColoring.GeneratorUIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8916676940205633779, guid: 256b2c598b9a7014da6c282cb484d4cd, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7443,6 +7635,30 @@ PrefabInstance:
     - target: {fileID: 82495836041380676, guid: 234767444c01ccf46acf04ea1f8163b6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 5.356
+      objectReference: {fileID: 0}
+    - target: {fileID: 5545760467967191066, guid: 234767444c01ccf46acf04ea1f8163b6, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5545760467967191066, guid: 234767444c01ccf46acf04ea1f8163b6, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 563891336}
+    - target: {fileID: 5545760467967191066, guid: 234767444c01ccf46acf04ea1f8163b6, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5545760467967191066, guid: 234767444c01ccf46acf04ea1f8163b6, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 5545760467967191066, guid: 234767444c01ccf46acf04ea1f8163b6, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixelColoring.GeneratorUIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5545760467967191066, guid: 234767444c01ccf46acf04ea1f8163b6, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 5657502565423668824, guid: 234767444c01ccf46acf04ea1f8163b6, type: 3}
       propertyPath: m_Name
@@ -7658,6 +7874,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: LandscapePreview2
       objectReference: {fileID: 0}
+    - target: {fileID: 9198282416703685716, guid: a30a9c50bc9e3424c83ef42fe3849373, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9198282416703685716, guid: a30a9c50bc9e3424c83ef42fe3849373, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 563891336}
+    - target: {fileID: 9198282416703685716, guid: a30a9c50bc9e3424c83ef42fe3849373, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9198282416703685716, guid: a30a9c50bc9e3424c83ef42fe3849373, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 9198282416703685716, guid: a30a9c50bc9e3424c83ef42fe3849373, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixelColoring.GeneratorUIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 9198282416703685716, guid: a30a9c50bc9e3424c83ef42fe3849373, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7671,6 +7911,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 171589834}
     m_Modifications:
+    - target: {fileID: 1672749497672106707, guid: 9013f4ab16ed16d4f99dcfb228d8677a, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1672749497672106707, guid: 9013f4ab16ed16d4f99dcfb228d8677a, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 563891336}
+    - target: {fileID: 1672749497672106707, guid: 9013f4ab16ed16d4f99dcfb228d8677a, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1672749497672106707, guid: 9013f4ab16ed16d4f99dcfb228d8677a, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 1672749497672106707, guid: 9013f4ab16ed16d4f99dcfb228d8677a, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixelColoring.GeneratorUIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1672749497672106707, guid: 9013f4ab16ed16d4f99dcfb228d8677a, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6214673784097509590, guid: 9013f4ab16ed16d4f99dcfb228d8677a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -7851,6 +8115,30 @@ PrefabInstance:
     - target: {fileID: 7350934006517354223, guid: b85d643dfd133dd41a37ec948e7d29a7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 84.527
+      objectReference: {fileID: 0}
+    - target: {fileID: 7827783498414126799, guid: b85d643dfd133dd41a37ec948e7d29a7, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7827783498414126799, guid: b85d643dfd133dd41a37ec948e7d29a7, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 563891336}
+    - target: {fileID: 7827783498414126799, guid: b85d643dfd133dd41a37ec948e7d29a7, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7827783498414126799, guid: b85d643dfd133dd41a37ec948e7d29a7, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 7827783498414126799, guid: b85d643dfd133dd41a37ec948e7d29a7, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixelColoring.GeneratorUIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7827783498414126799, guid: b85d643dfd133dd41a37ec948e7d29a7, type: 3}
+      propertyPath: OnSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

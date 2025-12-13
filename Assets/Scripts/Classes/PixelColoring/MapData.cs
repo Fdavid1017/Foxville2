@@ -41,6 +41,12 @@ namespace PixelColoring
         [JsonProperty]
         protected List<PixelColors> _palette;
 
+        [JsonProperty]
+        public int CellSize;
+
+        [JsonIgnore]
+        public Texture2D PixelatedImage;
+
         [JsonIgnore]
         public virtual List<PixelColors> Palette
         {
@@ -69,12 +75,6 @@ namespace PixelColoring
     public class MapData : MapDataMinimal
     {
         [JsonProperty]
-        public int CellSize;
-
-        [JsonIgnore]
-        public Texture2D PixelatedImage;
-
-        [JsonProperty]
         [JsonConverter(typeof(Vector2IntSimpleConverter))]
         public readonly HashSet<Vector2Int> FilledPixels = new();
 
@@ -90,5 +90,20 @@ namespace PixelColoring
 
         [JsonIgnore]
         public Dictionary<Color32, List<Vector2Int>> ColorMap { get; private set; }
+
+        public MapData(MapDataMinimal minimal)
+        {
+            this.MapName = minimal.MapName;
+            this.Height = minimal.Height;
+            this.Width = minimal.Width;
+            this.CellSize = minimal.CellSize;
+            this.PixelatedImage = minimal.PixelatedImage;
+            this._palette = minimal.Palette;
+            this.ColorMap = PixelColors.ToDictionary(_palette);
+        }
+
+        public MapData()
+        {
+        }
     }
 }

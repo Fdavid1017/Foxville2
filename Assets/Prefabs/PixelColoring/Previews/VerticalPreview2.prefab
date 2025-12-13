@@ -179,11 +179,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8fa59132c3243b49127d417ea033539, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelColoring.PreviewPanel
-  OnSelectedWData:
+  OnSelected:
     m_PersistentCalls:
       m_Calls: []
   hoverScaleMultiplier: 1.1
   animationDuration: 0.25
   ease: 6
-  type: 0
   hoverRotation: 90
+  target: {fileID: 7350934006517354223}
+  dropShadow: {fileID: 2940799252330538808}
+  displayImage: {fileID: 6830741566610875230}
+  mapDataMinimal:
+    MapName: 
+    Height: 0
+    Width: 0
+    CellSize: 0
+    PixelatedImage: {fileID: 0}
