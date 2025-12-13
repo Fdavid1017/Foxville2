@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using UnityEngine;
+using UnityEngine.UI;
 
 public static class Texture2dHelper
 {
@@ -99,5 +100,32 @@ public static class Texture2dHelper
         copyTexture.SetPixels(originalTexture.GetPixels());
         copyTexture.Apply();
         return copyTexture;
+    }
+    
+    public static void SetRawImageWithFit(RawImage target, Texture2D tex)
+    {
+        if (target == null)
+            throw new ArgumentNullException(nameof(target));
+
+        if (tex == null)
+            throw new ArgumentNullException(nameof(tex));
+
+        target.texture = tex;
+        target.color = Color.white;
+
+        RectTransform rt = target.rectTransform;
+
+        float maxW = rt.sizeDelta.x;
+        float maxH = rt.sizeDelta.y;
+
+        float imgW = tex.width;
+        float imgH = tex.height;
+
+        float scale = Mathf.Min(maxW / imgW, maxH / imgH);
+
+        float newW = imgW * scale;
+        float newH = imgH * scale;
+
+        rt.sizeDelta = new Vector2(newW, newH);
     }
 }

@@ -16,7 +16,8 @@ namespace PixelColoring
         public LoadedPageController pagesPreviewController;
 
         String[] _mapFiles;
-        int _itemsOffset = 0;
+
+        int currentPage = 0;
 
         void Start()
         {
@@ -33,13 +34,25 @@ namespace PixelColoring
 
             Debug.Log("Found maps: " + _mapFiles.Count());
 
-            ShowPreviews();
+            ShowPreviews(currentPage);
         }
 
-        void ShowPreviews()
+        void ShowPreviews(int page)
         {
-            var t = _mapFiles.Skip(_itemsOffset);
-            var toShow = t
+            if (page < 0)
+            {
+                Debug.LogError($"Page {page} is negative");
+                return;
+            }
+
+            if (page * maxItemOnPage > _mapFiles.Length)
+            {
+                Debug.LogError($"{page * maxItemOnPage} is more than {_mapFiles.Length}");
+                return;
+            }
+
+            currentPage = page;
+            var toShow = _mapFiles.Skip(page * maxItemOnPage)
                 .Take(maxItemOnPage)
                 .ToArray();
 
@@ -47,6 +60,18 @@ namespace PixelColoring
                 .ToArray();
 
             pagesPreviewController.FillPage(mapData);
+        }
+
+        public void PreviousPage()
+        {
+            Debug.Log($"Previous page {currentPage - 1}");
+            ShowPreviews(currentPage - 1);
+        }
+
+        public void NextPage()
+        {
+            Debug.Log($"Next page {currentPage + 1}");
+            ShowPreviews(currentPage + 1);
         }
     }
 }

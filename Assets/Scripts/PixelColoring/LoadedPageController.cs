@@ -41,10 +41,16 @@ namespace PixelColoring
                 GameObject prefab = GetPrefab(aspect);
                 GameObject instance = Instantiate(prefab);
                 RawImage image = instance.GetComponentInChildren<RawImage>();
-                image.texture = map.ReconstructTexture();
                 image.color = Color.white;
+                Texture2dHelper.SetRawImageWithFit(image, map.ReconstructTexture());
+                previewGroups[i].gameObject.SetActive(true);
 
                 previewGroups[i].SetPreview(instance, aspect);
+            }
+
+            for (int i = mapDataMinimals.Length; i < previewGroups.Length; i++)
+            {
+                previewGroups[i].gameObject.SetActive(false);
             }
         }
 

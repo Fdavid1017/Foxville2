@@ -52,35 +52,8 @@ namespace PixelColoring
         {
             _imagePath = path;
             _originalImage = Texture2dHelper.LoadToTexture2d(path);
-            SetRawImageWithFit(defaultImagePreview, _originalImage);
+            Texture2dHelper.SetRawImageWithFit(defaultImagePreview, _originalImage);
             _debouncer.Call();
-        }
-
-        void SetRawImageWithFit(RawImage target, Texture2D tex)
-        {
-            if (target == null)
-                throw new ArgumentNullException(nameof(target));
-
-            if (tex == null)
-                throw new ArgumentNullException(nameof(tex));
-
-            target.texture = tex;
-            target.color = Color.white;
-
-            RectTransform rt = target.rectTransform;
-
-            float maxW = rt.sizeDelta.x;
-            float maxH = rt.sizeDelta.y;
-
-            float imgW = tex.width;
-            float imgH = tex.height;
-
-            float scale = Mathf.Min(maxW / imgW, maxH / imgH);
-
-            float newW = imgW * scale;
-            float newH = imgH * scale;
-
-            rt.sizeDelta = new Vector2(newW, newH);
         }
 
         void PixelizeImage()
@@ -132,7 +105,7 @@ namespace PixelColoring
             }
 
             _pixelatedImages[quantizationType] = pixelatedImage;
-            SetRawImageWithFit(displayImage, copyTexture);
+            Texture2dHelper.SetRawImageWithFit(displayImage, copyTexture);
             displayImage.color = Color.white;
             displayImage.transform.parent.GetComponent<PreviewPanel>().type = quantizationType;
 
