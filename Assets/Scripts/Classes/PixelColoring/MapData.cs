@@ -36,13 +36,12 @@ namespace PixelColoring
         [JsonProperty]
         public int Width;
 
+        [JsonProperty]
+        public int CellSize;
 
         [Serialize]
         [JsonProperty]
         protected List<PixelColors> _palette;
-
-        [JsonProperty]
-        public int CellSize;
 
         [JsonIgnore]
         public Texture2D PixelatedImage;
@@ -56,14 +55,35 @@ namespace PixelColoring
 
         public Texture2D ReconstructTexture()
         {
-            Texture2D texture = new Texture2D(Width, Height);
+            int texWidth = Width * CellSize;
+            int texHeight = Height * CellSize;
+            Texture2D texture = new Texture2D(texWidth, texHeight);
             texture.filterMode = FilterMode.Point;
 
             Color32[] flatColors = PixelColors.PixelGroupsToFlat(Palette, Width, Height);
-            texture.SetPixels32(flatColors);
+
+            Color32[] upscaledColors = new Color32[texWidth * texHeight];
+            for (int y = 0; y < Height; y++)
+            {
+                for (int x = 0; x < Width; x++)
+                {
+                    Color32 color = flatColors[y * Width + x];
+                    for (int dy = 0; dy < CellSize; dy++)
+                    {
+                        for (int dx = 0; dx < CellSize; dx++)
+                        {
+                            int upX = x * CellSize + dx;
+                            int upY = y * CellSize + dy;
+                            upscaledColors[upY * texWidth + upX] = color;
+                        }
+                    }
+                }
+            }
+
+            texture.SetPixels32(upscaledColors);
             texture.Apply();
 
-            bool vertical = Texture2dHelper.GetAspectType(Width, Height) == ImageAspectType.Vertical;
+            bool vertical = Texture2dHelper.GetAspectType(texWidth, texHeight) == ImageAspectType.Vertical;
             if (vertical)
                 texture = Texture2dHelper.Rotate90(texture);
 

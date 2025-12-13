@@ -92,7 +92,7 @@ namespace PixelColoring
 
             MethodMeasure.MeasureExecutionTime(() => drawer.ToGrayscale(greyRange.x, greyRange.y), "ToGrayscale");
 
-            if (mapData.CellSize <= 10 || mapData.CellSize != upscaledCellSize)
+            if (mapData.CellSize < 10 || mapData.CellSize != upscaledCellSize)
             {
                 Debug.Log("Upscaling image");
                 MethodMeasure.MeasureExecutionTime(() => drawer.UpscalePixelArt(upscaledCellSize), "UpscalePixelArt");

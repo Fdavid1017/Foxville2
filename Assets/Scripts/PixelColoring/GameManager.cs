@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using Newtonsoft.Json;
 using SaintsField;
 using Unity.VisualScripting;
 
@@ -45,6 +46,10 @@ namespace PixelColoring
 
         public void StartGame(MapData selectedMap)
         {
+            Debug.Log($"Starting game {selectedMap}");
+            Debug.Log(JsonConvert.SerializeObject(selectedMap, Formatting.Indented));
+            Debug.Log($"Width: {selectedMap.PixelatedImage.width}, Height: {selectedMap.PixelatedImage.height}");
+
             PixelArtController.Instance.SetupImage(selectedMap);
 
             // Animations
