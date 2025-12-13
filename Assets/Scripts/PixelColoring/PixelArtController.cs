@@ -75,12 +75,7 @@ namespace PixelColoring
                 () => drawer.DrawSmartGrid(gridLineWidth, gridColor, mapData.FilledPixels, gridTexture),
                 "DrawGrid", Measure);
         }
-
-        public void SetupImage(MapDataMinimal data)
-        {
-            SetupImage(new(data));
-        }
-
+        
         public void SetupImage(MapData data)
         {
             isLoading = true;

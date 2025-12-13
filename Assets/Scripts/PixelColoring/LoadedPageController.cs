@@ -45,8 +45,8 @@ namespace PixelColoring
                 if (panel is null)
                     throw new Exception($"Could not find PreviewPanel component on {instance}");
 
-                panel.SetupPreview(map, map.ReconstructTexture());
-                panel.OnSelected.AddListener(OnMapSelected);
+                panel.SetupPreview(map, map.PixelatedImage);
+                panel.OnSelected.AddListener(MapLoadController.Instance.OnMapSelected);
                 previewGroups[i].gameObject.SetActive(true);
                 previewGroups[i].SetPreview(instance, aspect);
             }
@@ -64,10 +64,5 @@ namespace PixelColoring
             ImageAspectType.Vertical => VerticalPrefab,
             _ => throw new ArgumentOutOfRangeException(nameof(aspectType), aspectType, null)
         };
-
-        void OnMapSelected(MapDataMinimal mapData)
-        {
-            Debug.Log($"Selected Map: {mapData.MapName}");
-        }
     }
 }

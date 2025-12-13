@@ -59,6 +59,11 @@ namespace PixelColoring
             var mapData = toShow.Select(path => JsonConvert.DeserializeObject<MapDataMinimal>(File.ReadAllText(path)))
                 .ToArray();
 
+            foreach (MapDataMinimal mapDataMinimal in mapData)
+            {
+                mapDataMinimal.PixelatedImage = mapDataMinimal.ReconstructTexture();
+            }
+
             pagesPreviewController.FillPage(mapData);
         }
 
@@ -72,6 +77,15 @@ namespace PixelColoring
         {
             Debug.Log($"Next page {currentPage + 1}");
             ShowPreviews(currentPage + 1);
+        }
+
+
+        public void OnMapSelected(MapDataMinimal mapDataMinimal)
+        {
+            Debug.Log($"Selected Map: {mapDataMinimal.MapName}");
+            MapData mapData = JsonConvert.DeserializeObject<MapData>(File.ReadAllText(mapDataMinimal.SavePath));
+            mapData.PixelatedImage = mapData.ReconstructTexture();
+            GameManager.Instance.StartGame(mapData);
         }
     }
 }

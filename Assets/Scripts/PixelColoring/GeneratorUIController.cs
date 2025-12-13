@@ -110,7 +110,6 @@ namespace PixelColoring
 
         public void StartGame(MapDataMinimal mapDataMinimal)
         {
-            Debug.Log("Start Game");
             GameManager.Instance.StartGame(mapDataMinimal);
         }
     }

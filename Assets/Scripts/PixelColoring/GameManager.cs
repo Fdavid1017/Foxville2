@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using SaintsField;
+using Unity.VisualScripting;
 
 namespace PixelColoring
 {
@@ -38,6 +39,11 @@ namespace PixelColoring
         }
 
         public void StartGame(MapDataMinimal selectedMap)
+        {
+            StartGame(new(selectedMap));
+        }
+
+        public void StartGame(MapData selectedMap)
         {
             PixelArtController.Instance.SetupImage(selectedMap);
 
