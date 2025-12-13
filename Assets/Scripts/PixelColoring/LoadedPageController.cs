@@ -41,9 +41,18 @@ namespace PixelColoring
                 GameObject prefab = GetPrefab(aspect);
                 GameObject instance = Instantiate(prefab);
                 RawImage image = instance.GetComponentInChildren<RawImage>();
+
+                var panel = instance.GetComponent<PreviewPanel>();
+                if (panel is null)
+                    throw new Exception($"Could not find PreviewPanel component on {instance}");
+
+                panel.mapData = map;
+                panel.OnSelectedWData.AddListener(OnMapSelected);
+
                 image.color = Color.white;
                 Texture2dHelper.SetRawImageWithFit(image, map.ReconstructTexture());
                 previewGroups[i].gameObject.SetActive(true);
+
 
                 previewGroups[i].SetPreview(instance, aspect);
             }
@@ -61,5 +70,10 @@ namespace PixelColoring
             ImageAspectType.Vertical => VerticalPrefab,
             _ => throw new ArgumentOutOfRangeException(nameof(aspectType), aspectType, null)
         };
+
+        void OnMapSelected(MapDataMinimal mapData)
+        {
+            Debug.Log($"Selected Map: {mapData.MapName}");
+        }
     }
 }

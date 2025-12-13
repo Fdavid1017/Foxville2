@@ -22,23 +22,20 @@ namespace PixelColoring
         public QuantizationType type;
         public float hoverRotation = 0;
 
+        [HideInInspector]
+        [CanBeNull]
+        public MapDataMinimal mapData;
+
         float originalRotationZ;
         int originalIndex;
         Vector3 originalScale;
-        RectTransform target;
-
-        DropShadow dropShadow;
+        public RectTransform target;
+        public DropShadow dropShadow;
         Vector2 originalShadowSpread;
         Vector2 originalDistance;
 
-        [CanBeNull]
-        MapDataMinimal mapData;
-
         private void Awake()
         {
-            target = GetComponent<RectTransform>();
-            dropShadow = GetComponent<DropShadow>();
-
             originalScale = target.localScale;
             originalRotationZ = target.localEulerAngles.z;
             originalIndex = target.GetSiblingIndex();
@@ -82,6 +79,10 @@ namespace PixelColoring
         {
             OnSelected?.Invoke(type);
             OnSelectedWData?.Invoke(mapData);
+        }
+
+        public void SetupPreview(Texture2D preview, QuantizationType? type = null, string title = "")
+        {
         }
     }
 }
