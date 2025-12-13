@@ -98,10 +98,10 @@ namespace PixelColoring
             {
                 MapName = Path.GetFileNameWithoutExtension(_imagePath),
                 CellSize = pixelSizeBar.Value,
-                Height = copyTexture.height / pixelSizeBar.Value,
-                Width = copyTexture.width / pixelSizeBar.Value,
+                Height = pixelatedImage.pixelatedImage.height / pixelSizeBar.Value,
+                Width = pixelatedImage.pixelatedImage.width / pixelSizeBar.Value,
 
-                PixelatedImage = copyTexture,
+                PixelatedImage = pixelatedImage.pixelatedImage,
                 Palette = pixelatedImage.palette
             };
             preview.SetupPreview(mapData, copyTexture);
