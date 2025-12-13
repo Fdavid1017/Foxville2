@@ -61,21 +61,27 @@ namespace PixelColoring
 
             if (mapData.FilledPixels.Contains(blockPosition)) return;
 
+            ColorPixel(blockPosition);
+
+            mapData.FilledPixels.Add(blockPosition);
+        }
+
+        void ColorPixel(Vector2Int blockPosition, bool apply = true)
+        {
             Color32 pixelColor =
                 MethodMeasure.MeasureExecutionTime<Color32>(() => GetPixelColorForPosition(blockPosition),
                     "GetPixelColorForPosition", Measure);
 
             if (!pixelColor.Equals(PaletteController.Instance.SelectedColor.Value)) return;
 
-            MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelColor(blockPosition, pixelColor),
+            MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelColor(blockPosition, pixelColor, apply),
                 "SetPixelColor", Measure);
 
-            mapData.FilledPixels.Add(blockPosition);
             MethodMeasure.MeasureExecutionTime<Texture2D>(
                 () => drawer.DrawSmartGrid(gridLineWidth, gridColor, mapData.FilledPixels, gridTexture),
                 "DrawGrid", Measure);
         }
-        
+
         public void SetupImage(MapData data)
         {
             isLoading = true;
@@ -106,6 +112,11 @@ namespace PixelColoring
             // {
             //     drawer.pixelatedImage.SetPixel(i, 0, i % 2 == 0 ? Color.mediumBlue : Color.violetRed);
             // }
+
+            foreach (Vector2Int filledPixel in mapData.FilledPixels)
+            {
+                ColorPixel(filledPixel, false);
+            }
 
             drawer.pixelatedImage.Apply();
 

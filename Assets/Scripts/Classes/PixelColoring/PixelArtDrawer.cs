@@ -434,9 +434,9 @@ namespace PixelColoring
                 pixelatedImage.Apply();
         }
 
-        public void SetPixelColor(Vector2Int position, Color32 color)
+        public void SetPixelColor(Vector2Int position, Color32 color, bool apply = true)
         {
-            SetPixelColor(position, CreateColorBuffer(color));
+            SetPixelColor(position, CreateColorBuffer(color), apply: apply);
         }
 
         Color[] CreateColorBuffer(Color color)
