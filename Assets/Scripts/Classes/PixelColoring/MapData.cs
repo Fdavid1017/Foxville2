@@ -22,7 +22,7 @@ namespace PixelColoring
         public static string MapsBaseLocation => $"{Application.persistentDataPath}/PixelColoringMap";
 
         [JsonProperty]
-        public Guid Id { get; init; } = Guid.NewGuid();
+        public Guid Id { get; protected set; } = Guid.NewGuid();
 
         [JsonIgnore]
         public string SavePath => $"{MapsBaseLocation}/{Id}.{MapExtension}";
@@ -122,6 +122,7 @@ namespace PixelColoring
 
         public MapData(MapDataMinimal minimal)
         {
+            Id = minimal.Id;
             MapName = minimal.MapName;
             Height = minimal.Height;
             Width = minimal.Width;
