@@ -6,6 +6,16 @@ using UnityEngine;
 namespace PixelColoring
 {
     [Serializable]
+    public class Pixel
+    {
+        [JsonProperty]
+        public Vector2Int Position { get; set; }
+
+        [JsonProperty]
+        public bool Colored { get; set; }
+    }
+    
+    [Serializable]
     public struct PixelColors
     {
         [JsonProperty]
