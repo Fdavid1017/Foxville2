@@ -45,7 +45,16 @@ namespace PixelColoring
                 if (panel is null)
                     throw new Exception($"Could not find PreviewPanel component on {instance}");
 
-                panel.SetupPreview(map, map.PixelatedImage);
+                bool vertical = Texture2dHelper.GetAspectType(map.PixelatedImage.width, map.PixelatedImage.height) ==
+                                ImageAspectType.Vertical;
+                Texture2D texture = map.PixelatedImage;
+                if (vertical)
+                {
+                    texture = Texture2dHelper.GetCopy(map.PixelatedImage);
+                    texture = Texture2dHelper.Rotate90(texture);
+                }
+
+                panel.SetupPreview(map, texture);
                 panel.OnSelected.AddListener(MapLoadController.Instance.OnMapSelected);
                 previewGroups[i].gameObject.SetActive(true);
                 previewGroups[i].SetPreview(instance, aspect);

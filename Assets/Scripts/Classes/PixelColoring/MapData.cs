@@ -82,11 +82,7 @@ namespace PixelColoring
 
             texture.SetPixels32(upscaledColors);
             texture.Apply();
-
-            bool vertical = Texture2dHelper.GetAspectType(texWidth, texHeight) == ImageAspectType.Vertical;
-            if (vertical)
-                texture = Texture2dHelper.Rotate90(texture);
-
+            
             return texture;
         }
     }
