@@ -61,26 +61,32 @@ namespace PixelColoring
 
             if (mapData.FilledPixels.Contains(blockPosition)) return;
 
-            ColorPixel(blockPosition);
-
-            mapData.FilledPixels.Add(blockPosition);
-        }
-
-        void ColorPixel(Vector2Int blockPosition, bool apply = true)
-        {
             Color32 pixelColor =
                 MethodMeasure.MeasureExecutionTime<Color32>(() => GetPixelColorForPosition(blockPosition),
                     "GetPixelColorForPosition", Measure);
 
             if (!pixelColor.Equals(PaletteController.Instance.SelectedColor.Value)) return;
 
-            MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelColor(blockPosition, pixelColor, apply),
+            MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelColor(blockPosition, pixelColor),
                 "SetPixelColor", Measure);
 
             MethodMeasure.MeasureExecutionTime<Texture2D>(
                 () => drawer.DrawSmartGrid(gridLineWidth, gridColor, mapData.FilledPixels, gridTexture),
                 "DrawGrid", Measure);
+
+            mapData.FilledPixels.Add(blockPosition);
+
+            if (mapData.ColorMap[pixelColor].All(x => mapData.FilledPixels.Contains(x)))
+            {
+                Debug.Log($"All pixels of this color ({pixelColor}) are filled.");
+            }
+
+            if (mapData.ColorMap.All(x => x.Value.All(y => mapData.FilledPixels.Contains(y))))
+            {
+                Debug.Log("Map completed!");
+            }
         }
+
 
         public void SetupImage(MapData data)
         {

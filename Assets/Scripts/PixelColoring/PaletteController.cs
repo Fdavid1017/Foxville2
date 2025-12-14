@@ -29,7 +29,8 @@ namespace PixelColoring
                 colorItem.Setup(i + 1, paletteItem.Color);
                 colorItem.OnSelect.AddListener(SelectColor);
 
-                palette.Add(paletteItem.Color, colorItem);
+                if (!palette.ContainsKey(paletteItem.Color))
+                    palette.Add(paletteItem.Color, colorItem);
             }
         }
 
