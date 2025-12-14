@@ -82,7 +82,7 @@ namespace PixelColoring
 
             texture.SetPixels32(upscaledColors);
             texture.Apply();
-            
+
             return texture;
         }
     }
@@ -105,17 +105,30 @@ namespace PixelColoring
         }
 
         [JsonIgnore]
-        public Dictionary<Color32, List<Vector2Int>> ColorMap { get; private set; }
+        Dictionary<Color32, List<Vector2Int>> _colorMap = null;
+
+        [JsonIgnore]
+        public Dictionary<Color32, List<Vector2Int>> ColorMap
+        {
+            get
+            {
+                if (_colorMap is null)
+                    _colorMap = PixelColors.ToDictionary(_palette);
+
+                return _colorMap;
+            }
+            private set => _colorMap = value;
+        }
 
         public MapData(MapDataMinimal minimal)
         {
-            this.MapName = minimal.MapName;
-            this.Height = minimal.Height;
-            this.Width = minimal.Width;
-            this.CellSize = minimal.CellSize;
-            this.PixelatedImage = minimal.PixelatedImage;
-            this._palette = minimal.Palette;
-            this.ColorMap = PixelColors.ToDictionary(_palette);
+            MapName = minimal.MapName;
+            Height = minimal.Height;
+            Width = minimal.Width;
+            CellSize = minimal.CellSize;
+            PixelatedImage = minimal.PixelatedImage;
+            _palette = minimal.Palette;
+            ColorMap = PixelColors.ToDictionary(_palette);
         }
 
         public MapData()

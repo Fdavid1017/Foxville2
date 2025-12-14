@@ -113,15 +113,17 @@ namespace PixelColoring
             //     drawer.pixelatedImage.SetPixel(i, 0, i % 2 == 0 ? Color.mediumBlue : Color.violetRed);
             // }
 
+
+            MethodMeasure.MeasureExecutionTime(() => drawer.DrawPaletteNumbers(mapData.Palette, gridColor, false),
+                "DrawPaletteNumbers");
+
             foreach (Vector2Int filledPixel in mapData.FilledPixels)
             {
-                ColorPixel(filledPixel, false);
+                Color32 pixelColor = GetPixelColorForPosition(filledPixel);
+                drawer.SetPixelColor(filledPixel, pixelColor, false);
             }
 
             drawer.pixelatedImage.Apply();
-
-            MethodMeasure.MeasureExecutionTime(() => drawer.DrawPaletteNumbers(mapData.Palette, gridColor),
-                "DrawPaletteNumbers");
 
             gridTexture =
                 MethodMeasure.MeasureExecutionTime<Texture2D>(
@@ -157,7 +159,9 @@ namespace PixelColoring
 
         public void HighlightColor(Color32 color)
         {
-            MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelsColor(mapData.ColorMap[color], selectedColor, 1),
+            var toHighlight = mapData.ColorMap[color]
+                .Where(x => !mapData.FilledPixels.Contains(x)).ToList();
+            MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelsColor(toHighlight, selectedColor, 1),
                 "HighlightPixels", Measure);
         }
 

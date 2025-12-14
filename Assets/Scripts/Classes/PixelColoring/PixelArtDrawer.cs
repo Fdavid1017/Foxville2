@@ -298,7 +298,10 @@ namespace PixelColoring
         /// <param name="numberColor">
         ///     The color used to render the digits onto the texture.
         /// </param>
-        public void DrawPaletteNumbers(List<PixelColors> palette, Color32 numberColor)
+        /// <param name="apply">
+        ///     Apply the modifications to the texture.
+        /// </param>
+        public void DrawPaletteNumbers(List<PixelColors> palette, Color32 numberColor, bool apply = true)
         {
             var pixels = pixelatedImage.GetPixels32();
             int texW = pixelatedImage.width;
@@ -311,7 +314,9 @@ namespace PixelColoring
             }
 
             pixelatedImage.SetPixels32(pixels);
-            pixelatedImage.Apply();
+
+            if (apply)
+                pixelatedImage.Apply();
         }
 
         /// <summary>

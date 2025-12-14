@@ -83,9 +83,9 @@ namespace PixelColoring
         public void OnMapSelected(MapDataMinimal mapDataMinimal)
         {
             Debug.Log($"Selected Map: {mapDataMinimal.MapName}");
-          //  MapData mapData = JsonConvert.DeserializeObject<MapData>(File.ReadAllText(mapDataMinimal.SavePath));
-         //   mapData.PixelatedImage = mapData.ReconstructTexture();
-            GameManager.Instance.StartGame(mapDataMinimal);
+            MapData mapData = JsonConvert.DeserializeObject<MapData>(File.ReadAllText(mapDataMinimal.SavePath));
+            mapData.PixelatedImage = mapData.ReconstructTexture();
+            GameManager.Instance.StartGame(mapData);
         }
     }
 }
