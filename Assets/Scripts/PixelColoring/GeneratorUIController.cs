@@ -30,6 +30,8 @@ namespace PixelColoring
         int BlockSize => pixelSizeBar.Value;
         int PaletteLimit => colorPaletteBar.Value;
 
+        const int MaxImageSize = 1000;
+
         void Awake()
         {
             _debouncer = new Debouncer(1000, PixelizeImage);
@@ -42,6 +44,12 @@ namespace PixelColoring
         {
             _imagePath = path;
             _originalImage = Texture2dHelper.LoadToTexture2d(path);
+
+            if (_originalImage is null)
+                return;
+
+            if (_originalImage.width > MaxImageSize || _originalImage.height > MaxImageSize)
+                TextureScaler.ScaleKeepAspect(_originalImage, MaxImageSize, MaxImageSize);
             Texture2dHelper.SetRawImageWithFit(defaultImagePreview, _originalImage);
             _debouncer.Call();
         }
