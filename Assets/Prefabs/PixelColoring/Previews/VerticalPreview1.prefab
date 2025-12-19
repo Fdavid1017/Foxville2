@@ -117,12 +117,7 @@ MonoBehaviour:
   target: {fileID: 6864186015680658642}
   dropShadow: {fileID: 8490023125199129128}
   displayImage: {fileID: 7717122015285318471}
-  mapDataMinimal:
-    MapName: 
-    Height: 0
-    Width: 0
-    CellSize: 0
-    PixelatedImage: {fileID: 0}
+  mainContainer: {fileID: 527912649545438741}
 --- !u!1 &6635036710486522587
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,9 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
-using Cysharp.Threading.Tasks;
 using JetBrains.Annotations;
 using UnityEngine.Events;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace PixelColoring
@@ -22,6 +20,7 @@ namespace PixelColoring
         public RectTransform target;
         public DropShadow dropShadow;
         public RawImage displayImage;
+        public UnityEngine.UI.Image mainContainer;
 
         [HideInInspector]
         [CanBeNull]
@@ -33,7 +32,7 @@ namespace PixelColoring
         Vector2 originalShadowSpread;
         Vector2 originalDistance;
 
-        private void Awake()
+        void Awake()
         {
             Reset();
         }
@@ -89,6 +88,9 @@ namespace PixelColoring
             this.mapData = mapData;
             Texture2dHelper.SetRawImageWithFit(displayImage, texture);
             displayImage.color = Color.white;
+
+            if (mapData.Completed)
+                mainContainer.color = new Color32(255, 229, 146, 255);
         }
     }
 }
