@@ -94,11 +94,8 @@ namespace PixelColoring
                 {
                     Pixel p = pixels[i];
 
-                    if (p.Colored)
-                    {
-                        int index = p.Position.y * Width + p.Position.x;
-                        flat[index] = color;
-                    }
+                    int index = p.Position.y * Width + p.Position.x;
+                    flat[index] = color;
                 }
             }
 
