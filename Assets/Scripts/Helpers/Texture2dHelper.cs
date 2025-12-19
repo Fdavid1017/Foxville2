@@ -101,7 +101,7 @@ public static class Texture2dHelper
         copyTexture.Apply();
         return copyTexture;
     }
-    
+
     public static void SetRawImageWithFit(RawImage target, Texture2D tex)
     {
         if (target == null)
@@ -127,5 +127,17 @@ public static class Texture2dHelper
         float newH = imgH * scale;
 
         rt.sizeDelta = new Vector2(newW, newH);
+    }
+
+    public static void ExportTextureAsPng(Texture2D texture, string path)
+    {
+        if (texture == null)
+            throw new ArgumentNullException(nameof(texture));
+
+        if (string.IsNullOrEmpty(path))
+            throw new ArgumentNullException(nameof(path));
+
+        byte[] pngData = texture.EncodeToPNG();
+        File.WriteAllBytes(path, pngData);
     }
 }

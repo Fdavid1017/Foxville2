@@ -15,6 +15,8 @@ namespace PixelColoring
         public Vector2 maxMapSize = new(16f, 10f);
         public Color gridColor = Color.black;
         public float gridLineWidth = 0.5f;
+
+        [HideInInspector]
         public Color32 selectedColor = Color.deepPink;
 
         [MinMaxSlider(0, 1)]
@@ -27,6 +29,8 @@ namespace PixelColoring
 
         [HideInInspector]
         public Bounds mapBounds;
+
+        public CompletedUiController completedUiController;
 
         public MapData MapData => mapData;
 
@@ -90,6 +94,10 @@ namespace PixelColoring
                 Debug.Log("Map completed!");
                 mapData.Completed = true;
                 _ = new SaveController<MapData>(mapData.SavePath).SaveAsync(mapData);
+
+                GameManager.Instance.gameState = GameState.Menu;
+                completedUiController.gameObject.SetActive(true);
+                completedUiController.Setup(mapData.PixelatedImage, mapData.MapName);
             }
         }
 
