@@ -102,7 +102,7 @@ namespace PixelColoring
                 copyTexture = Texture2dHelper.Rotate90(copyTexture);
             }
 
-            MapDataMinimal mapData = new()
+            MapData mapData = new()
             {
                 MapName = Path.GetFileNameWithoutExtension(_imagePath),
                 CellSize = pixelSizeBar.Value,
@@ -110,13 +110,13 @@ namespace PixelColoring
                 Width = pixelatedImage.pixelatedImage.width / pixelSizeBar.Value,
 
                 PixelatedImage = pixelatedImage.pixelatedImage,
-                Palette = pixelatedImage.palette
+                Pixels = pixelatedImage.palette
             };
             preview.SetupPreview(mapData, copyTexture);
             yield return null;
         }
 
-        public void StartGame(MapDataMinimal mapDataMinimal)
+        public void StartGame(MapData mapDataMinimal)
         {
             GameManager.Instance.StartGame(mapDataMinimal);
         }

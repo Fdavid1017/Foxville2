@@ -18,19 +18,20 @@ namespace PixelColoring
 
         Dictionary<Color32, ColorItem> palette = new();
 
-        public void Setup(List<PixelColors> colorPalette)
+        public void Setup(Dictionary<Color32, List<Pixel>> colorPalette)
         {
             palette.Clear();
-            for (var i = 0; i < colorPalette.Count; i++)
+            Color32[] keys = colorPalette.Keys.ToArray();
+            for (var i = 0; i < keys.Length; i++)
             {
-                var paletteItem = colorPalette[i];
+                Color32 color = keys[i];
                 GameObject newColorItem = Instantiate(colorItemPrefab, Vector3.zero, Quaternion.identity, content);
                 ColorItem colorItem = newColorItem.GetComponent<ColorItem>();
-                colorItem.Setup(i + 1, paletteItem.Color);
+                colorItem.Setup(i + 1, color);
                 colorItem.OnSelect.AddListener(SelectColor);
 
-                if (!palette.ContainsKey(paletteItem.Color))
-                    palette.Add(paletteItem.Color, colorItem);
+                if (!palette.ContainsKey(color))
+                    palette.Add(color, colorItem);
             }
         }
 
@@ -41,13 +42,10 @@ namespace PixelColoring
                 palette[selectedColor.Value].Deselect();
 
                 int colorIndex = palette.Keys.ToList().IndexOf(selectedColor.Value);
-                if (colorIndex < 0)
-                {
-                    throw new ArgumentOutOfRangeException(nameof(colorIndex));
-                }
 
                 PixelArtController.Instance.DehighlightColor(
-                    PixelArtController.Instance.MapData.Palette[colorIndex], (byte)(colorIndex + 1),
+                    PixelArtController.Instance.MapData[selectedColor.Value], selectedColor.Value,
+                    (byte)(colorIndex + 1),
                     PixelArtController.Instance.gridColor);
             }
 

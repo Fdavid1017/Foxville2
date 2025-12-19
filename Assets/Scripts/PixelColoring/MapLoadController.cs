@@ -21,11 +21,11 @@ namespace PixelColoring
 
         void Start()
         {
-            if (!Directory.Exists(MapDataMinimal.MapsBaseLocation))
+            if (!Directory.Exists(MapData.MapsBaseLocation))
                 return;
 
             _mapFiles = Directory
-                .EnumerateFiles(MapDataMinimal.MapsBaseLocation, $"*.{MapDataMinimal.MapExtension}",
+                .EnumerateFiles(MapData.MapsBaseLocation, $"*.{MapData.MapExtension}",
                     SearchOption.TopDirectoryOnly)
                 .Select(file => new FileInfo(file))
                 .OrderByDescending(fileInfo => fileInfo.LastWriteTime)
@@ -56,10 +56,10 @@ namespace PixelColoring
                 .Take(maxItemOnPage)
                 .ToArray();
 
-            var mapData = toShow.Select(path => JsonConvert.DeserializeObject<MapDataMinimal>(File.ReadAllText(path)))
+            var mapData = toShow.Select(path => JsonConvert.DeserializeObject<MapData>(File.ReadAllText(path)))
                 .ToArray();
 
-            foreach (MapDataMinimal mapDataMinimal in mapData)
+            foreach (MapData mapDataMinimal in mapData)
             {
                 mapDataMinimal.PixelatedImage = mapDataMinimal.ReconstructTexture();
             }
@@ -80,7 +80,7 @@ namespace PixelColoring
         }
 
 
-        public void OnMapSelected(MapDataMinimal mapDataMinimal)
+        public void OnMapSelected(MapData mapDataMinimal)
         {
             Debug.Log($"Selected Map: {mapDataMinimal.MapName}");
             MapData mapData = JsonConvert.DeserializeObject<MapData>(File.ReadAllText(mapDataMinimal.SavePath));

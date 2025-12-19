@@ -6,7 +6,8 @@ namespace PixelColoring
 {
     public static class Pixelate
     {
-        public static (Texture2D pixelatedImage, List<PixelColors> palette) Convert(Texture2D source, int pixelWidth,
+        public static (Texture2D pixelatedImage, Dictionary<Color32, List<Pixel>> palette) Convert(Texture2D source,
+            int pixelWidth,
             int pixelHeight, QuantizationType quantType,
             int paletteLimit = 16)
         {

@@ -11,7 +11,7 @@ namespace PixelColoring
     [RequireComponent(typeof(RectTransform))]
     public class PreviewPanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
-        public UnityEvent<MapDataMinimal> OnSelected = new();
+        public UnityEvent<MapData> OnSelected = new();
 
         [Min(1)]
         public float hoverScaleMultiplier = 1.1f;
@@ -25,7 +25,7 @@ namespace PixelColoring
 
         [HideInInspector]
         [CanBeNull]
-        public MapDataMinimal mapDataMinimal;
+        public MapData mapData;
 
         float originalRotationZ;
         int originalIndex;
@@ -76,12 +76,12 @@ namespace PixelColoring
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            OnSelected?.Invoke(mapDataMinimal);
+            OnSelected?.Invoke(mapData);
         }
 
-        public void SetupPreview(MapDataMinimal mapdata, Texture2D texture)
+        public void SetupPreview(MapData mapData, Texture2D texture)
         {
-            this.mapDataMinimal = mapdata;
+            this.mapData = mapData;
             Texture2dHelper.SetRawImageWithFit(displayImage, texture);
             displayImage.color = Color.white;
         }

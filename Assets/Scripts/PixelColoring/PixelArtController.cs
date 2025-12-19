@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using SaintsField;
 using UnityEngine;
@@ -59,10 +60,10 @@ namespace PixelColoring
 
             var blockPosition = drawer.MapPixelPositionToBlock(pixel.Value);
 
-            if (mapData.FilledPixels.Contains(blockPosition)) return;
+            if (mapData.IsPixelFilled(blockPosition)) return;
 
             Color32 pixelColor =
-                MethodMeasure.MeasureExecutionTime<Color32>(() => GetPixelColorForPosition(blockPosition),
+                MethodMeasure.MeasureExecutionTime<Color32>(() => mapData.PixelColor(blockPosition),
                     "GetPixelColorForPosition", Measure);
 
             if (!pixelColor.Equals(PaletteController.Instance.SelectedColor.Value)) return;
@@ -70,18 +71,21 @@ namespace PixelColoring
             MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelColor(blockPosition, pixelColor),
                 "SetPixelColor", Measure);
 
-            MethodMeasure.MeasureExecutionTime<Texture2D>(
-                () => drawer.DrawSmartGrid(gridLineWidth, gridColor, mapData.FilledPixels, gridTexture),
+            List<Vector2Int> coloredPixels = mapData.GetAllColoredPixel();
+
+            MethodMeasure.MeasureExecutionTime(
+                () => drawer.DrawSmartGrid(gridLineWidth, gridColor, coloredPixels, gridTexture),
                 "DrawGrid", Measure);
 
-            mapData.FilledPixels.Add(blockPosition);
+            Pixel currentPixel = mapData[blockPosition];
+            currentPixel.Colored = true;
 
-            if (mapData.ColorMap[pixelColor].All(x => mapData.FilledPixels.Contains(x)))
+            if (mapData[pixelColor].All(x => x.Colored))
             {
                 Debug.Log($"All pixels of this color ({pixelColor}) are filled.");
             }
 
-            if (mapData.ColorMap.All(x => x.Value.All(y => mapData.FilledPixels.Contains(y))))
+            if (mapData.Pixels.All(x => x.Value.All(y => y.Colored)))
             {
                 Debug.Log("Map completed!");
             }
@@ -120,12 +124,14 @@ namespace PixelColoring
             // }
 
 
-            MethodMeasure.MeasureExecutionTime(() => drawer.DrawPaletteNumbers(mapData.Palette, gridColor, false),
+            MethodMeasure.MeasureExecutionTime(() => drawer.DrawPaletteNumbers(mapData.Pixels, gridColor, false),
                 "DrawPaletteNumbers");
 
-            foreach (Vector2Int filledPixel in mapData.FilledPixels)
+            List<Vector2Int> coloredPixels = mapData.GetAllColoredPixel();
+
+            foreach (Vector2Int filledPixel in coloredPixels)
             {
-                Color32 pixelColor = GetPixelColorForPosition(filledPixel);
+                Color32 pixelColor = mapData.PixelColor(filledPixel);
                 drawer.SetPixelColor(filledPixel, pixelColor, false);
             }
 
@@ -133,7 +139,7 @@ namespace PixelColoring
 
             gridTexture =
                 MethodMeasure.MeasureExecutionTime<Texture2D>(
-                    () => drawer.DrawSmartGrid(gridLineWidth, gridColor, mapData.FilledPixels),
+                    () => drawer.DrawSmartGrid(gridLineWidth, gridColor, coloredPixels),
                     "DrawGrid");
             gridMap.material.mainTexture = gridTexture;
 
@@ -165,31 +171,16 @@ namespace PixelColoring
 
         public void HighlightColor(Color32 color)
         {
-            var toHighlight = mapData.ColorMap[color]
-                .Where(x => !mapData.FilledPixels.Contains(x)).ToList();
+            var toHighlight = mapData.Pixels[color].Where(x => !x.Colored).Select(p => p.Position).ToList();
             MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelsColor(toHighlight, selectedColor, 1),
                 "HighlightPixels", Measure);
         }
 
-        public void DehighlightColor(PixelColors pixels, byte number, Color32 numberColor)
+        public void DehighlightColor(List<Pixel> pixels, Color32 originalColor, byte number, Color32 numberColor)
         {
-            MethodMeasure.MeasureExecutionTime(() => drawer.RestoreGrayscalePixels(pixels, number, numberColor),
+            MethodMeasure.MeasureExecutionTime(
+                () => drawer.RestoreGrayscalePixels(pixels, originalColor, number, numberColor),
                 "HighlightPixels", Measure);
-        }
-
-
-        Color32 GetPixelColorForPosition(Vector2Int position)
-        {
-            foreach (var color in mapData.Palette)
-            {
-                foreach (var pixel in color.Pixels)
-                {
-                    if (pixel.Equals(position))
-                        return color.Color;
-                }
-            }
-
-            throw new Exception("Pixel not found");
         }
     }
 }

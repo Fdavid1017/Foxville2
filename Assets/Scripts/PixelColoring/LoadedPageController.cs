@@ -30,13 +30,13 @@ namespace PixelColoring
             ? verticalPrefabs[Random.Range(0, verticalPrefabs.Length)]
             : throw new ArgumentNullException(nameof(verticalPrefabs));
 
-        public void FillPage(IEnumerable<MapDataMinimal> mapData)
+        public void FillPage(IEnumerable<MapData> mapData)
         {
-            MapDataMinimal[] mapDataMinimals = mapData as MapDataMinimal[] ?? mapData.ToArray();
+            MapData[] MapDatas = mapData as MapData[] ?? mapData.ToArray();
 
-            for (var i = 0; i < mapDataMinimals.Length; i++)
+            for (var i = 0; i < MapDatas.Length; i++)
             {
-                MapDataMinimal map = mapDataMinimals[i];
+                MapData map = MapDatas[i];
                 ImageAspectType aspect = Texture2dHelper.GetAspectType(map.Width, map.Height);
                 GameObject prefab = GetPrefab(aspect);
                 GameObject instance = Instantiate(prefab);
@@ -60,7 +60,7 @@ namespace PixelColoring
                 previewGroups[i].SetPreview(instance, aspect);
             }
 
-            for (int i = mapDataMinimals.Length; i < previewGroups.Length; i++)
+            for (int i = MapDatas.Length; i < previewGroups.Length; i++)
             {
                 previewGroups[i].gameObject.SetActive(false);
             }

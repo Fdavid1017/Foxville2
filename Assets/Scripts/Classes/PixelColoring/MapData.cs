@@ -8,7 +8,7 @@ using UnityEngine;
 namespace PixelColoring
 {
     [Serializable]
-    public class MapDataMinimal : SaveableItem
+    public class MapData : SaveableItem
     {
         [JsonIgnore]
         public static readonly string MapExtension =
@@ -41,17 +41,11 @@ namespace PixelColoring
 
         [Serialize]
         [JsonProperty]
-        protected List<PixelColors> _palette;
+        [JsonConverter(typeof(PixelsDataConverter))]
+        public Dictionary<Color32, List<Pixel>> Pixels;
 
         [JsonIgnore]
         public Texture2D PixelatedImage;
-
-        [JsonIgnore]
-        public virtual List<PixelColors> Palette
-        {
-            get => _palette;
-            set => _palette = value;
-        }
 
         public Texture2D ReconstructTexture()
         {
@@ -60,7 +54,7 @@ namespace PixelColoring
             Texture2D texture = new Texture2D(texWidth, texHeight);
             texture.filterMode = FilterMode.Point;
 
-            Color32[] flatColors = PixelColors.PixelGroupsToFlat(Palette, Width, Height);
+            Color32[] flatColors = FlatPixels();
 
             Color32[] upscaledColors = new Color32[texWidth * texHeight];
             for (int y = 0; y < Height; y++)
@@ -85,55 +79,157 @@ namespace PixelColoring
 
             return texture;
         }
-    }
 
-    [Serializable]
-    public class MapData : MapDataMinimal
-    {
-        [JsonProperty]
-        [JsonConverter(typeof(Vector2IntSimpleConverter))]
-        public readonly HashSet<Vector2Int> FilledPixels = new();
-
-        public override List<PixelColors> Palette
+        public Color32[] FlatPixels()
         {
-            get => _palette;
-            set
+            int total = Width * Height;
+            Color32[] flat = new Color32[total];
+
+            foreach (var kvp in Pixels)
             {
-                _palette = value;
-                ColorMap = PixelColors.ToDictionary(_palette);
+                Color32 color = kvp.Key;
+                List<Pixel> pixels = kvp.Value;
+
+                for (int i = 0; i < pixels.Count; i++)
+                {
+                    Pixel p = pixels[i];
+
+                    if (p.Colored)
+                    {
+                        int index = p.Position.y * Width + p.Position.x;
+                        flat[index] = color;
+                    }
+                }
             }
+
+            return flat;
         }
 
-        [JsonIgnore]
-        Dictionary<Color32, List<Vector2Int>> _colorMap = null;
+        public bool IsPixelFilled(Vector2 pixelPosition)
+        {
+            foreach (var kvp in Pixels)
+            {
+                List<Pixel> pixels = kvp.Value;
 
-        [JsonIgnore]
-        public Dictionary<Color32, List<Vector2Int>> ColorMap
+                for (int i = 0; i < pixels.Count; i++)
+                {
+                    Pixel p = pixels[i];
+
+                    if (p.Position == pixelPosition)
+                    {
+                        return p.Colored;
+                    }
+                }
+            }
+
+            throw new KeyNotFoundException("Pixel position not found in the map data.");
+        }
+
+        public List<Vector2Int> GetAllColoredPixel()
+        {
+            List<Vector2Int> coloredPixels = new List<Vector2Int>();
+
+            foreach (var kvp in Pixels)
+            {
+                List<Pixel> pixels = kvp.Value;
+
+                foreach (var p in pixels)
+                {
+                    if (p.Colored)
+                    {
+                        coloredPixels.Add(p.Position);
+                    }
+                }
+            }
+
+            return coloredPixels;
+        }
+
+        public List<Pixel> this[Color32 index]
+        {
+            get => Pixels[index];
+            set => Pixels[index] = value;
+        }
+
+        public Pixel this[Vector2Int index]
         {
             get
             {
-                if (_colorMap is null)
-                    _colorMap = PixelColors.ToDictionary(_palette);
+                foreach (KeyValuePair<Color32, List<Pixel>> pixels in Pixels)
+                {
+                    foreach (Pixel p in pixels.Value)
+                    {
+                        if (p.Position == index)
+                            return p;
+                    }
+                }
 
-                return _colorMap;
+                throw new IndexOutOfRangeException("Pixel position not found in the map data.");
             }
-            private set => _colorMap = value;
         }
 
-        public MapData(MapDataMinimal minimal)
+        public Color32 PixelColor(Vector2Int pixelPosition)
         {
-            Id = minimal.Id;
-            MapName = minimal.MapName;
-            Height = minimal.Height;
-            Width = minimal.Width;
-            CellSize = minimal.CellSize;
-            PixelatedImage = minimal.PixelatedImage;
-            _palette = minimal.Palette;
-            ColorMap = PixelColors.ToDictionary(_palette);
-        }
+            foreach (var color in Pixels)
+            {
+                foreach (var pixel in color.Value)
+                {
+                    if (pixel.Position.Equals(pixelPosition))
+                        return color.Key;
+                }
+            }
 
-        public MapData()
-        {
+            throw new Exception("Pixel not found");
         }
     }
+
+    //[Serializable]
+    // public class MapData : MapDataMinimal
+    // {
+    //     [JsonProperty]
+    //     [JsonConverter(typeof(Vector2IntSimpleConverter))]
+    //     public readonly HashSet<Vector2Int> FilledPixels = new();
+    //
+    //     public override List<PixelColors> Palette
+    //     {
+    //         get => _palette;
+    //         set
+    //         {
+    //             _palette = value;
+    //             ColorMap = PixelColors.ToDictionary(_palette);
+    //         }
+    //     }
+    //
+    //     [JsonIgnore]
+    //     Dictionary<Color32, List<Vector2Int>> _colorMap = null;
+    //
+    //     [JsonIgnore]
+    //     public Dictionary<Color32, List<Vector2Int>> ColorMap
+    //     {
+    //         get
+    //         {
+    //             if (_colorMap is null)
+    //                 _colorMap = PixelColors.ToDictionary(_palette);
+    //
+    //             return _colorMap;
+    //         }
+    //         private set => _colorMap = value;
+    //     }
+    //
+    //     public MapData(MapDataMinimal minimal)
+    //     {
+    //         Id = minimal.Id;
+    //         MapName = minimal.MapName;
+    //         Height = minimal.Height;
+    //         Width = minimal.Width;
+    //         CellSize = minimal.CellSize;
+    //         PixelatedImage = minimal.PixelatedImage;
+    //         _palette = minimal.Palette;
+    //         ColorMap = PixelColors.ToDictionary(_palette);
+    //     }
+    //
+    //     public MapData()
+    //     {
+    //     }
+    // }
 }

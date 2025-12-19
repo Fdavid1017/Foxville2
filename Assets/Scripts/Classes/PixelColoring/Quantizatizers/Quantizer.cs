@@ -5,7 +5,7 @@ namespace PixelColoring.Quantizatizers
 {
     public abstract class Quantizer
     {
-        public abstract List<PixelColors> Quantize(Texture2D texture, int maxColors);
+        public abstract Dictionary<Color32, List<Pixel>> Quantize(Texture2D texture, int maxColors);
 
         protected static float Distance(Color a, Color b)
         {

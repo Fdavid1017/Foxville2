@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -6,12 +7,14 @@ namespace PixelColoring.Quantizatizers
 {
     public class KMeansQuantizer : Quantizer
     {
-        public override List<PixelColors> Quantize(Texture2D texture, int maxColors)
+        public override Dictionary<Color32, List<Pixel>> Quantize(Texture2D texture, int maxColors)
         {
-            if (texture == null) throw new System.ArgumentNullException(nameof(texture));
-            if (maxColors < 1) return new List<PixelColors>();
+            if (texture is null) throw new ArgumentNullException(nameof(texture));
+            if (maxColors < 1) throw new ArgumentOutOfRangeException(nameof(maxColors));
 
-            var pixels = texture.GetPixels();
+            Color32[] pixels = texture.GetPixels32();
+            if (pixels == null || pixels.Length == 0) throw new ArgumentNullException(nameof(texture));
+
             var centers = new List<Color>();
 
             // Kezdeti minták (egyenletesen elosztva)
@@ -66,9 +69,9 @@ namespace PixelColoring.Quantizatizers
 
             // PixelColors lista inicializálása
             var palette = centers.Select(c => (Color32)c).ToList();
-            var pixelColors = new List<PixelColors>();
+            Dictionary<Color32, List<Pixel>> pixelColors = new Dictionary<Color32, List<Pixel>>();
             for (int i = 0; i < palette.Count; i++)
-                pixelColors.Add(new PixelColors(palette[i]));
+                pixelColors.Add(palette[i], new List<Pixel>());
 
             // Minden pixel hozzárendelése a legközelebbi paletta-színhez
             int width = texture.width;
@@ -92,11 +95,11 @@ namespace PixelColoring.Quantizatizers
                     }
 
                     pixels[y * width + x] = palette[closestIndex];
-                    pixelColors[closestIndex].Pixels.Add(new Vector2Int(x, y));
+                    pixelColors[palette[closestIndex]].Add(new Pixel(x, y));
                 }
             }
 
-            texture.SetPixels(pixels);
+            texture.SetPixels32(pixels);
             texture.Apply();
 
             return pixelColors;

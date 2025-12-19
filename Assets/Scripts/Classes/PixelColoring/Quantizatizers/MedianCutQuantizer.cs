@@ -6,13 +6,13 @@ namespace PixelColoring.Quantizatizers
 {
     public class MedianCutQuantizer : Quantizer
     {
-        public override List<PixelColors> Quantize(Texture2D texture, int maxColors)
+        public override Dictionary<Color32, List<Pixel>> Quantize(Texture2D texture, int maxColors)
         {
-            if (texture == null) throw new ArgumentNullException(nameof(texture));
-            if (maxColors < 1) return new List<PixelColors>();
+            if (texture is null) throw new ArgumentNullException(nameof(texture));
+            if (maxColors < 1) throw new ArgumentOutOfRangeException(nameof(maxColors));
 
             var pixels = texture.GetPixels32();
-            if (pixels == null || pixels.Length == 0) return new List<PixelColors>();
+            if (pixels == null || pixels.Length == 0) throw new ArgumentNullException(nameof(texture));
 
             maxColors = Mathf.Clamp(maxColors, 1, pixels.Length);
 
@@ -50,9 +50,9 @@ namespace PixelColoring.Quantizatizers
                 palette.Add(b.AverageColor());
 
             // PixelColors lista inicializálása
-            var pixelColors = new List<PixelColors>();
+            Dictionary<Color32, List<Pixel>> pixelColors = new Dictionary<Color32, List<Pixel>>();
             for (int i = 0; i < palette.Count; i++)
-                pixelColors.Add(new PixelColors(palette[i]));
+                pixelColors.Add(palette[i], new List<Pixel>());
 
             // Map pixels to nearest palette color
             int width = texture.width;
@@ -76,7 +76,7 @@ namespace PixelColoring.Quantizatizers
                     }
 
                     pixels[y * width + x] = palette[closestIndex];
-                    pixelColors[closestIndex].Pixels.Add(new Vector2Int(x, y));
+                    pixelColors[palette[closestIndex]].Add(new Pixel(x, y));
                 }
             }
 

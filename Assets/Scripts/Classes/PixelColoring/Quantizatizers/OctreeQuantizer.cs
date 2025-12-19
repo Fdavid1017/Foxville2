@@ -6,13 +6,13 @@ namespace PixelColoring.Quantizatizers
 {
     public class OctreeQuantizer : Quantizer
     {
-        public override List<PixelColors> Quantize(Texture2D texture, int maxPalette)
+        public override Dictionary<Color32, List<Pixel>> Quantize(Texture2D texture, int maxPalette)
         {
-            if (texture == null) throw new ArgumentNullException(nameof(texture));
+            if (texture is null) throw new ArgumentNullException(nameof(texture));
             if (maxPalette < 1) throw new ArgumentOutOfRangeException(nameof(maxPalette));
 
             var pixels = texture.GetPixels32();
-            if (pixels.Length == 0) throw new ArgumentNullException(nameof(texture));
+            if (pixels == null || pixels.Length == 0) throw new ArgumentNullException(nameof(texture));
 
             var octree = new Octree(maxPalette);
 
@@ -27,9 +27,9 @@ namespace PixelColoring.Quantizatizers
             var palette = octree.GeneratePalette();
 
             // 4) PixelColors lista inicializálása
-            var pixelColors = new List<PixelColors>();
+            Dictionary<Color32, List<Pixel>> pixelColors = new Dictionary<Color32, List<Pixel>>();
             for (int i = 0; i < palette.Count; i++)
-                pixelColors.Add(new PixelColors(palette[i]));
+                pixelColors.Add(palette[i], new List<Pixel>());
 
             // 5) Minden pixel hozzárendelése a legközelebbi paletta-színhez
             int width = texture.width;
@@ -60,7 +60,7 @@ namespace PixelColoring.Quantizatizers
                     // Textúra frissítése a paletta színére
                     pixels[y * width + x] = palette[closestIndex];
                     // Hozzárendelés a PixelColors-hoz
-                    pixelColors[closestIndex].Pixels.Add(new Vector2Int(x, y));
+                    pixelColors[palette[closestIndex]].Add(new Pixel(x, y));
                 }
             }
 

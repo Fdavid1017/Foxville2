@@ -115,7 +115,7 @@ namespace PixelColoring
         public Texture2D DrawSmartGrid(
             float gridLineWidth,
             Color32 borderColor,
-            HashSet<Vector2Int> filled,
+            List<Vector2Int> filled,
             Texture2D gridTexture = null)
         {
             int texWidth = pixelatedImage.width;
@@ -301,16 +301,18 @@ namespace PixelColoring
         /// <param name="apply">
         ///     Apply the modifications to the texture.
         /// </param>
-        public void DrawPaletteNumbers(List<PixelColors> palette, Color32 numberColor, bool apply = true)
+        public void DrawPaletteNumbers(Dictionary<Color32, List<Pixel>> palette, Color32 numberColor, bool apply = true)
         {
             var pixels = pixelatedImage.GetPixels32();
             int texW = pixelatedImage.width;
             int texH = pixelatedImage.height;
 
-            for (int i = 0; i < palette.Count; i++)
+            Color32[] keys = palette.Keys.ToArray();
+            for (int i = 0; i < keys.Length; i++)
             {
                 int value = i + 1;
-                DrawNumberOnBlocks(pixels, texW, texH, palette[i].Pixels, value, numberColor);
+                DrawNumberOnBlocks(pixels, texW, texH, palette[keys[i]].Select(x => x.Position).ToList(), value,
+                    numberColor);
             }
 
             pixelatedImage.SetPixels32(pixels);
@@ -426,9 +428,6 @@ namespace PixelColoring
             }
         }
 
-        public void SetPixelsColor(PixelColors pixels, Color32 color, int offset = 0, bool apply = true) =>
-            SetPixelsColor(pixels.Pixels, color, offset, apply);
-
         public void SetPixelsColor(List<Vector2Int> pixels, Color32 color, int offset = 0, bool apply = true)
         {
             var blockBuffer = CreateColorBuffer(color);
@@ -467,12 +466,14 @@ namespace PixelColoring
                 pixelatedImage.Apply();
         }
 
-        public void RestoreGrayscalePixels(PixelColors pixels, byte number, Color32 numberColor)
+        public void RestoreGrayscalePixels(List<Pixel> pixels, Color32 originalColor, byte number,
+            Color32 numberColor)
         {
-            Color32 originalGray = ToGrayscaleColor(pixels.Color);
+            Color32 originalGray = ToGrayscaleColor(originalColor);
 
-            List<Vector2Int> emptyBlocks = pixels.Pixels
-                .Where(p => !PixelArtController.Instance.MapData.FilledPixels.Contains(p)).ToList();
+            List<Vector2Int> emptyBlocks = pixels.Where(p => !p.Colored)
+                .Select(p => p.Position)
+                .ToList();
 
             SetPixelsColor(emptyBlocks, originalGray, apply: false);
 

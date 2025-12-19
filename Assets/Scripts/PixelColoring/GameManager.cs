@@ -39,11 +39,6 @@ namespace PixelColoring
             fullscreenTransitionController.onDisappear.AddListener(() => disappearAnimCompleted = true);
         }
 
-        public void StartGame(MapDataMinimal selectedMap)
-        {
-            StartGame(new(selectedMap));
-        }
-
         public void StartGame(MapData selectedMap)
         {
             PixelArtController.Instance.SetupImage(selectedMap);
@@ -64,7 +59,7 @@ namespace PixelColoring
             menuUI.SetActive(false);
             gameplayUI.SetActive(true);
 
-            paletteUI.Setup(PixelArtController.Instance.MapData.Palette);
+            paletteUI.Setup(PixelArtController.Instance.MapData.Pixels);
 
             gameState = GameState.Game;
 

@@ -6,9 +6,10 @@ namespace PixelColoring.Quantizatizers
 {
     public class SimpleQuantizer : Quantizer
     {
-        public override List<PixelColors> Quantize(Texture2D texture, int maxColors)
+        public override Dictionary<Color32, List<Pixel>> Quantize(Texture2D texture, int maxColors)
         {
-            if (texture == null) throw new ArgumentNullException(nameof(texture));
+            if (texture is null) throw new ArgumentNullException(nameof(texture));
+            if (maxColors < 1) throw new ArgumentOutOfRangeException(nameof(maxColors));
 
             int width = texture.width;
             int height = texture.height;
@@ -22,9 +23,9 @@ namespace PixelColoring.Quantizatizers
             if (colors.Count <= maxColors)
             {
                 // Minden színhez hozzárendeljük a pixeleket
-                var pixelMapping = new List<PixelColors>();
+                Dictionary<Color32, List<Pixel>> pixelMapping = new Dictionary<Color32, List<Pixel>>();
                 foreach (var c in colors)
-                    pixelMapping.Add(new PixelColors(c));
+                    pixelMapping.Add(c, new List<Pixel>());
                 return pixelMapping;
             }
 
@@ -35,9 +36,9 @@ namespace PixelColoring.Quantizatizers
                 palette.Add(colors[(int)(i * step)]);
 
             // 3) Pixel hozzárendelés a legközelebbi paletta-színhez
-            var pixelColors = new List<PixelColors>();
+            Dictionary<Color32, List<Pixel>> pixelColors = new Dictionary<Color32, List<Pixel>>();
             for (int i = 0; i < palette.Count; i++)
-                pixelColors.Add(new PixelColors(palette[i]));
+                pixelColors.Add(palette[i], new List<Pixel>());
 
             for (int y = 0; y < height; y++)
             {
@@ -60,7 +61,7 @@ namespace PixelColoring.Quantizatizers
                     // Textúra frissítése
                     texture.SetPixel(x, y, palette[closestIndex]);
                     // Hozzárendelés a PixelColors-hoz
-                    pixelColors[closestIndex].Pixels.Add(new Vector2Int(x, y));
+                    pixelColors[palette[closestIndex]].Add(new Pixel(x, y));
                 }
             }
 
