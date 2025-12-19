@@ -55,6 +55,7 @@ namespace PixelColoring
             previewRect.anchoredPosition = baseTransform.anchoredPosition;
             previewRect.localScale = baseTransform.scale;
             previewRect.rotation = baseTransform.rotation;
+            preview.GetComponent<PreviewPanel>().Reset();
         }
 
         SavedTransformData CopyRectTransform(RectTransform rectTrans)

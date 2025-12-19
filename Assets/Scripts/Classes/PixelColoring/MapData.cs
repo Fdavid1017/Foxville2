@@ -28,24 +28,27 @@ namespace PixelColoring
         public string SavePath => $"{MapsBaseLocation}/{Id}.{MapExtension}";
 
         [JsonProperty]
-        public string MapName;
+        public string MapName { get; set; }
 
         [JsonProperty]
-        public int Height;
+        public int Height { get; set; }
 
         [JsonProperty]
-        public int Width;
+        public int Width { get; set; }
 
         [JsonProperty]
-        public int CellSize;
+        public int CellSize { get; set; }
 
         [Serialize]
         [JsonProperty]
         [JsonConverter(typeof(PixelsDataConverter))]
-        public Dictionary<Color32, List<Pixel>> Pixels;
+        public Dictionary<Color32, List<Pixel>> Pixels { get; set; }
 
         [JsonIgnore]
-        public Texture2D PixelatedImage;
+        public Texture2D PixelatedImage { get; set; }
+
+        [JsonProperty]
+        public bool Completed { get; set; }
 
         public Texture2D ReconstructTexture()
         {

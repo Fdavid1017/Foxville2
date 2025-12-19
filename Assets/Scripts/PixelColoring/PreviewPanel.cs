@@ -35,6 +35,11 @@ namespace PixelColoring
 
         private void Awake()
         {
+            Reset();
+        }
+
+        public void Reset()
+        {
             originalScale = target.localScale;
             originalRotationZ = target.localEulerAngles.z;
             originalIndex = target.GetSiblingIndex();

@@ -88,6 +88,8 @@ namespace PixelColoring
             if (mapData.Pixels.All(x => x.Value.All(y => y.Colored)))
             {
                 Debug.Log("Map completed!");
+                mapData.Completed = true;
+                _ = new SaveController<MapData>(mapData.SavePath).SaveAsync(mapData);
             }
         }
 
