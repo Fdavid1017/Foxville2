@@ -6116,6 +6116,7 @@ MonoBehaviour:
   miniGames:
   - {fileID: 11400000, guid: ba0d98c3d93ec1b4fa86ccd744f9a1d1, type: 2}
   - {fileID: 11400000, guid: 2be04d3844c5e3e4a8c55eb9271fe019, type: 2}
+  - {fileID: 11400000, guid: 61ca1563f32f37746b1c88528edd40ed, type: 2}
   roomController: {fileID: 18095222}
 --- !u!114 &1540602235
 MonoBehaviour:
