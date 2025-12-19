@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEditor;
 
 [CustomEditor(typeof(Snapshot))]
-public class SnapshotEditor : Editor
+public class SnapshotEditor : UnityEditor.Editor
 {
     public override void OnInspectorGUI()
     {

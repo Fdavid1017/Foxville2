@@ -4,7 +4,7 @@ using UnityEngine;
 namespace MainGame
 {
     [CustomEditor(typeof(PetController))]
-    class PetControllerEditor : Editor
+    class PetControllerEditor : UnityEditor.Editor
     {
         public override void OnInspectorGUI()
         {

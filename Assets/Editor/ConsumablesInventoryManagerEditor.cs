@@ -4,7 +4,7 @@ using UnityEngine;
 namespace MainGame
 {
     [CustomEditor(typeof(ConsumablesInventoryManager))]
-    public class ConsumablesInventoryManagerEditor : Editor
+    public class ConsumablesInventoryManagerEditor : UnityEditor.Editor
     {
         public override void OnInspectorGUI()
         {
