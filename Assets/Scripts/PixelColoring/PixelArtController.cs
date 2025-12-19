@@ -8,7 +8,7 @@ namespace PixelColoring
 {
     public class PixelArtController : SingletonBehaviour<PixelArtController>
     {
-        public static bool Measure = true;
+        public bool measure = true;
 
         public MeshRenderer pixelArtMap;
         public MeshRenderer gridMap;
@@ -64,21 +64,21 @@ namespace PixelColoring
 
             Color32 pixelColor =
                 MethodMeasure.MeasureExecutionTime<Color32>(() => mapData.PixelColor(blockPosition),
-                    "GetPixelColorForPosition", Measure);
+                    "GetPixelColorForPosition", !measure);
 
             if (!pixelColor.Equals(PaletteController.Instance.SelectedColor.Value)) return;
 
             MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelColor(blockPosition, pixelColor),
-                "SetPixelColor", Measure);
-
-            List<Vector2Int> coloredPixels = mapData.GetAllColoredPixel();
-
-            MethodMeasure.MeasureExecutionTime(
-                () => drawer.DrawSmartGrid(gridLineWidth, gridColor, coloredPixels, gridTexture),
-                "DrawGrid", Measure);
+                "SetPixelColor", !measure);
 
             Pixel currentPixel = mapData[blockPosition];
             currentPixel.Colored = true;
+
+            List<Vector2Int> coloredPixels = mapData.GetAllColoredPixel();
+            MethodMeasure.MeasureExecutionTime(
+                () => drawer.DrawSmartGrid(gridLineWidth, gridColor, coloredPixels, gridTexture),
+                "DrawGrid", !measure);
+
 
             if (mapData[pixelColor].All(x => x.Colored))
             {
@@ -106,12 +106,14 @@ namespace PixelColoring
 
             PixelColoringSaveManager.Instance.MapData = mapData;
 
-            MethodMeasure.MeasureExecutionTime(() => drawer.ToGrayscale(greyRange.x, greyRange.y), "ToGrayscale");
+            MethodMeasure.MeasureExecutionTime(() => drawer.ToGrayscale(greyRange.x, greyRange.y), "ToGrayscale",
+                !measure);
 
             if (mapData.CellSize < 10 || mapData.CellSize != upscaledCellSize)
             {
                 Debug.Log("Upscaling image");
-                MethodMeasure.MeasureExecutionTime(() => drawer.UpscalePixelArt(upscaledCellSize), "UpscalePixelArt");
+                MethodMeasure.MeasureExecutionTime(() => drawer.UpscalePixelArt(upscaledCellSize), "UpscalePixelArt",
+                    !measure);
                 mapMaterial.mainTexture = drawer.pixelatedImage;
                 drawer.cellSize = upscaledCellSize;
                 mapData.CellSize = upscaledCellSize;
@@ -125,7 +127,7 @@ namespace PixelColoring
 
 
             MethodMeasure.MeasureExecutionTime(() => drawer.DrawPaletteNumbers(mapData.Pixels, gridColor, false),
-                "DrawPaletteNumbers");
+                "DrawPaletteNumbers", !measure);
 
             List<Vector2Int> coloredPixels = mapData.GetAllColoredPixel();
 
@@ -140,7 +142,7 @@ namespace PixelColoring
             gridTexture =
                 MethodMeasure.MeasureExecutionTime<Texture2D>(
                     () => drawer.DrawSmartGrid(gridLineWidth, gridColor, coloredPixels),
-                    "DrawGrid");
+                    "DrawGrid", !measure);
             gridMap.material.mainTexture = gridTexture;
 
             SetMap(drawer.pixelatedImage);
@@ -173,14 +175,14 @@ namespace PixelColoring
         {
             var toHighlight = mapData.Pixels[color].Where(x => !x.Colored).Select(p => p.Position).ToList();
             MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelsColor(toHighlight, selectedColor, 1),
-                "HighlightPixels", Measure);
+                "HighlightPixels", !measure);
         }
 
         public void DehighlightColor(List<Pixel> pixels, Color32 originalColor, byte number, Color32 numberColor)
         {
             MethodMeasure.MeasureExecutionTime(
                 () => drawer.RestoreGrayscalePixels(pixels, originalColor, number, numberColor),
-                "HighlightPixels", Measure);
+                "HighlightPixels", !measure);
         }
     }
 }

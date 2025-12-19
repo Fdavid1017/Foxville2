@@ -121,10 +121,13 @@ namespace PixelColoring
             int texWidth = pixelatedImage.width;
             int texHeight = pixelatedImage.height;
 
+            HashSet<Vector2Int> filledSet = new HashSet<Vector2Int>(filled);
+
             Texture2D gridTex = gridTexture ?? new Texture2D(texWidth, texHeight, TextureFormat.RGBA32, false)
                 { filterMode = FilterMode.Point };
-            Color32[] pixels = new Color32[texWidth * texHeight];
 
+            Color32[] pixels = new Color32[texWidth * texHeight];
+            Color32 transparent = new Color32(0, 0, 0, 0);
 
             int maxX = texWidth - 1;
             int maxY = texHeight - 1;
@@ -132,13 +135,13 @@ namespace PixelColoring
             for (int y = 0; y < texHeight; y++)
             {
                 int cy = y / cellSize;
-                bool horiz = y % cellSize < gridLineWidth;
+                bool horiz = (y % cellSize) < gridLineWidth;
+                int rowOffset = y * texWidth;
 
                 for (int x = 0; x < texWidth; x++)
                 {
                     int cx = x / cellSize;
-                    bool vert = x % cellSize < gridLineWidth;
-
+                    bool vert = (x % cellSize) < gridLineWidth;
                     bool draw = false;
 
                     if (x == 0 || y == 0 || x == maxX || y == maxY)
@@ -147,16 +150,18 @@ namespace PixelColoring
                     }
                     else
                     {
-                        if (horiz && DrawHorizontal(cx, cy))
+                        // Draw Horizontal lines
+                        if (horiz && (!filledSet.Contains(new Vector2Int(cx, cy)) ||
+                                      !filledSet.Contains(new Vector2Int(cx, cy - 1))))
                             draw = true;
 
-                        if (vert && DrawVertical(cx, cy))
+                        // Draw Vertical lines
+                        if (!draw && vert && (!filledSet.Contains(new Vector2Int(cx, cy)) ||
+                                              !filledSet.Contains(new Vector2Int(cx - 1, cy))))
                             draw = true;
                     }
 
-                    pixels[y * texWidth + x] = draw
-                        ? borderColor
-                        : new Color32(0, 0, 0, 0);
+                    pixels[rowOffset + x] = draw ? borderColor : transparent;
                 }
             }
 
@@ -164,35 +169,8 @@ namespace PixelColoring
             gridTex.Apply(false, false);
 
             return gridTex;
-
-            bool DrawVertical(int cx, int cy)
-            {
-                // aktuális cella nincs kitöltve → legyen border
-                if (!filled.Contains(new Vector2Int(cx, cy)))
-                    return true;
-
-                // bal szomszéd sincs kitöltve → legyen border
-                if (!filled.Contains(new Vector2Int(cx - 1, cy)))
-                    return true;
-
-                return false;
-            }
-
-            bool DrawHorizontal(int cx, int cy)
-            {
-                // aktuális nincs kitöltve
-                if (!filled.Contains(new Vector2Int(cx, cy)))
-                    return true;
-
-                // alsó szomszéd nincs kitöltve
-                if (!filled.Contains(new Vector2Int(cx, cy - 1)))
-                    return true;
-
-                return false;
-            }
         }
-
-
+        
         /// <summary>
         ///     Dinamikus fekete-fehér előnézet: a kép világos-sötét arányát a min/max luminancia alapján skálázza.
         /// </summary>
