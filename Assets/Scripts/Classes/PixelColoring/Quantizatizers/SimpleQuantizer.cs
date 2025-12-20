@@ -18,7 +18,11 @@ namespace PixelColoring.Quantizatizers
             var colors = new List<Color32>();
             for (int y = 0; y < height; y++)
             for (int x = 0; x < width; x++)
-                colors.Add(texture.GetPixel(x, y));
+            {
+                Color32 c = texture.GetPixel(x, y);
+                if (c.Equals(new Color32(0, 0, 0, 0))) // Átlátszó pixel kihagyása
+                    colors.Add(c);
+            }
 
             if (colors.Count <= maxColors)
             {
@@ -33,7 +37,27 @@ namespace PixelColoring.Quantizatizers
             var palette = new List<Color32>();
             float step = colors.Count / (float)maxColors;
             for (int i = 0; i < maxColors; i++)
-                palette.Add(colors[(int)(i * step)]);
+            {
+                // Duplikált színek elkerülése
+                Color32? c = null;
+
+                int colorExtra = 0;
+                do
+                {
+                    int colorIndex = (int)(i * step + colorExtra);
+                    if (colorIndex >= colors.Count)
+                        break;
+                    Color32 temp = colors[colorIndex];
+
+                    if (!palette.Contains(temp))
+                        c = temp;
+
+                    colorExtra++;
+                } while (!c.HasValue);
+
+                if (c.HasValue)
+                    palette.Add(c.Value);
+            }
 
             // 3) Pixel hozzárendelés a legközelebbi paletta-színhez
             Dictionary<Color32, List<Pixel>> pixelColors = new Dictionary<Color32, List<Pixel>>();
