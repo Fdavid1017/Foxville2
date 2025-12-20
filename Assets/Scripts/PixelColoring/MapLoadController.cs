@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using AYellowpaper.SerializedCollections;
@@ -14,9 +15,9 @@ namespace PixelColoring
         public int maxItemOnPage = 6;
 
         public LoadedPageController pagesPreviewController;
+        public string[] baseMapNames;
 
-        String[] _mapFiles;
-
+        List<string> _mapFiles;
         int currentPage = 0;
 
         void Start()
@@ -30,9 +31,19 @@ namespace PixelColoring
                 .Select(file => new FileInfo(file))
                 .OrderByDescending(fileInfo => fileInfo.LastWriteTime)
                 .Select(fileInfo => fileInfo.FullName)
-                .ToArray();
+                .ToList();
 
-            Debug.Log("Found maps: " + _mapFiles.Count());
+            List<string> baseMaps = baseMapNames
+                .Where(map =>
+                    !_mapFiles.Any(x =>
+                        Path.GetFileNameWithoutExtension(x)
+                            .Equals(map, StringComparison.OrdinalIgnoreCase))
+                ).Select(x => $"{Application.streamingAssetsPath}/PixelColoringMaps/{x}.json")
+                .ToList();
+
+            _mapFiles.AddRange(baseMaps);
+
+            Debug.Log($"Found maps: {_mapFiles.Count}, with {baseMaps.Count} added base maps.");
 
             ShowPreviews(currentPage);
         }
@@ -45,9 +56,9 @@ namespace PixelColoring
                 return;
             }
 
-            if (page * maxItemOnPage > _mapFiles.Length)
+            if (page * maxItemOnPage > _mapFiles.Count)
             {
-                Debug.LogError($"{page * maxItemOnPage} is more than {_mapFiles.Length}");
+                Debug.LogError($"{page * maxItemOnPage} is more than {_mapFiles.Count}");
                 return;
             }
 
@@ -80,11 +91,9 @@ namespace PixelColoring
         }
 
 
-        public void OnMapSelected(MapData mapDataMinimal)
+        public void OnMapSelected(MapData mapData)
         {
-            Debug.Log($"Selected Map: {mapDataMinimal.MapName}");
-            MapData mapData = JsonConvert.DeserializeObject<MapData>(File.ReadAllText(mapDataMinimal.SavePath));
-            mapData.PixelatedImage = mapData.ReconstructTexture();
+            Debug.Log($"Selected Map: {mapData.MapName}");
             GameManager.Instance.StartGame(mapData);
         }
     }

@@ -1339,6 +1339,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PixelColoring.MapLoadController
   maxItemOnPage: 6
   pagesPreviewController: {fileID: 216304342}
+  baseMapNames:
+  - 795f77ad-3108-4f1c-9a60-2b508dd55b65
 --- !u!114 &216304342
 MonoBehaviour:
   m_ObjectHideFlags: 0
