@@ -1340,7 +1340,9 @@ MonoBehaviour:
   maxItemOnPage: 6
   pagesPreviewController: {fileID: 216304342}
   baseMapNames:
+  - 4918b6b6-e617-449d-9575-a2ca24cd19ce
   - 795f77ad-3108-4f1c-9a60-2b508dd55b65
+  - cda947d8-a179-4aa1-9bda-060ebc009d46
 --- !u!114 &216304342
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8057,19 +8059,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6706849946916466322, guid: 11ceaa5e40004c04493428ffa8e70abf, type: 3}
       propertyPath: filters._serializedList.Array.data[0].Value.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6706849946916466322, guid: 11ceaa5e40004c04493428ffa8e70abf, type: 3}
       propertyPath: 'filters._serializedList.Array.data[0].Value.Array.data[0]'
-      value: png
-      objectReference: {fileID: 0}
-    - target: {fileID: 6706849946916466322, guid: 11ceaa5e40004c04493428ffa8e70abf, type: 3}
-      propertyPath: 'filters._serializedList.Array.data[0].Value.Array.data[1]'
       value: jpg
       objectReference: {fileID: 0}
     - target: {fileID: 6706849946916466322, guid: 11ceaa5e40004c04493428ffa8e70abf, type: 3}
-      propertyPath: 'filters._serializedList.Array.data[0].Value.Array.data[2]'
+      propertyPath: 'filters._serializedList.Array.data[0].Value.Array.data[1]'
       value: jpeg
+      objectReference: {fileID: 0}
+    - target: {fileID: 6706849946916466322, guid: 11ceaa5e40004c04493428ffa8e70abf, type: 3}
+      propertyPath: 'filters._serializedList.Array.data[0].Value.Array.data[2]'
+      value: png
       objectReference: {fileID: 0}
     - target: {fileID: 6706849946916466322, guid: 11ceaa5e40004c04493428ffa8e70abf, type: 3}
       propertyPath: onSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
