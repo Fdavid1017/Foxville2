@@ -170,7 +170,7 @@ namespace PixelColoring
 
             return gridTex;
         }
-        
+
         /// <summary>
         ///     Dinamikus fekete-fehér előnézet: a kép világos-sötét arányát a min/max luminancia alapján skálázza.
         /// </summary>
@@ -181,18 +181,25 @@ namespace PixelColoring
             if (pixelatedImage is null) throw new ArgumentNullException(nameof(pixelatedImage));
 
             pixelatedImage.filterMode = FilterMode.Point;
-
-            Color[] pixels = pixelatedImage.GetPixels();
+            Color32[] pixels = pixelatedImage.GetPixels32();
 
             lumMin = float.MaxValue;
             float lumMax = float.MinValue;
+            bool hasOpaque = false;
 
+            // 1) Luminancia tartomány meghatározása (csak opak pixeleken)
             for (int i = 0; i < pixels.Length; i++)
             {
-                float lum = pixels[i].r * 0.299f + pixels[i].g * 0.587f + pixels[i].b * 0.114f;
+                if (pixels[i].a < 128) continue;
+
+                hasOpaque = true;
+                // Átváltás 0-1 tartományra a bájtokból
+                float lum = (pixels[i].r * 0.299f + pixels[i].g * 0.587f + pixels[i].b * 0.114f) / 255f;
                 if (lum < lumMin) lumMin = lum;
                 if (lum > lumMax) lumMax = lum;
             }
+
+            if (!hasOpaque) return;
 
             lumRange = lumMax - lumMin;
             if (lumRange < 0.0001f) lumRange = 1f;
@@ -200,12 +207,22 @@ namespace PixelColoring
             minGrayGlobal = minGray;
             maxGrayGlobal = maxGray;
 
+            // 2) Konverzió a különálló metódus használatával
             for (int i = 0; i < pixels.Length; i++)
             {
-                pixels[i] = ToGrayscaleColor(pixels[i]);
+                if (pixels[i].a >= 128)
+                {
+                    // Visszaalakítjuk Color-ra a metódus kedvéért, de az alfát megőrizzük
+                    Color originalColor = pixels[i];
+                    Color grayColor = ToGrayscaleColor(originalColor);
+
+                    // Visszaírjuk a Color32 tömbbe (alfa megtartásával)
+                    byte g = (byte)(Mathf.Clamp01(grayColor.r) * 255);
+                    pixels[i] = new Color32(g, g, g, pixels[i].a);
+                }
             }
 
-            pixelatedImage.SetPixels(pixels);
+            pixelatedImage.SetPixels32(pixels);
             pixelatedImage.Apply();
         }
 
