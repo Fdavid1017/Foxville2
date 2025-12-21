@@ -10,82 +10,77 @@ namespace PixelColoring.Quantizatizers
         public override Dictionary<Color32, List<Pixel>> Quantize(Texture2D texture, int maxColors)
         {
             if (texture is null) throw new ArgumentNullException(nameof(texture));
-            if (maxColors < 1) throw new ArgumentOutOfRangeException(nameof(maxColors));
 
             int width = texture.width;
-            int height = texture.height;
             Color32[] allPixels = texture.GetPixels32();
+            int totalPixels = allPixels.Length;
+
             Color32 transparentKey = new Color32(0, 0, 0, 0);
 
-            // 1) Összes szín begyűjtése
-            var opaqueColors = allPixels.Where(c => c.a > 0).ToList();
-
-            if (opaqueColors.Distinct().Count() <= maxColors)
+            // 1) Opak színek gyűjtése allokáció minimalizálásával
+            List<Color32> opaqueColors = new List<Color32>(totalPixels);
+            for (int i = 0; i < totalPixels; i++)
             {
-                // Minden színhez hozzárendeljük a pixeleket
-                Dictionary<Color32, List<Pixel>> pixelMapping = new Dictionary<Color32, List<Pixel>>();
-                foreach (var c in opaqueColors.Distinct())
-                    pixelMapping.Add(c, new List<Pixel>());
-
-                if (!pixelMapping.ContainsKey(transparentKey))
-                    pixelMapping.Add(transparentKey, new List<Pixel>());
-
-                return pixelMapping;
+                if (allPixels[i].a > 0) opaqueColors.Add(allPixels[i]);
             }
 
-            // 2) Paletta kiválasztása (egyenletes mintavétel)
-            var palette = new List<Color32>();
-            float step = opaqueColors.Count / (float)maxColors;
-            for (int i = 0; i < maxColors; i++)
+            // 2) Paletta kiválasztása és duplikáció szűrés HashSet-tel
+            HashSet<Color32> paletteSet = new HashSet<Color32>();
+            int opaqueCount = opaqueColors.Count;
+
+            if (opaqueCount > 0)
             {
-                Color32 sampledColor = opaqueColors[(int)(i * step)];
-                if (!palette.Contains(sampledColor))
-                    palette.Add(sampledColor);
-            }
-
-            // 3) Pixel hozzárendelés a legközelebbi paletta-színhez
-            Dictionary<Color32, List<Pixel>> pixelColors = new Dictionary<Color32, List<Pixel>>();
-            foreach (var pColor in palette)
-                pixelColors.Add(pColor, new List<Pixel>());
-
-            pixelColors.Add(transparentKey, new List<Pixel>());
-
-            for (int y = 0; y < height; y++)
-            {
-                for (int x = 0; x < width; x++)
+                float step = (float)opaqueCount / maxColors;
+                for (int i = 0; i < maxColors; i++)
                 {
-                    Color32 c = allPixels[y * width + x];
-                    Color32 finalColor;
-
-                    if (c.a < 128) // Ha nagyrészt transzparens (küszöbérték)
-                    {
-                        finalColor = transparentKey;
-                    }
-                    else
-                    {
-                        int closestIndex = 0;
-                        float bestDist = Distance(c, palette[0]);
-
-                        for (int i = 1; i < palette.Count; i++)
-                        {
-                            float d = Distance(c, palette[i]);
-                            if (d < bestDist)
-                            {
-                                bestDist = d;
-                                closestIndex = i;
-                            }
-                        }
-
-                        finalColor = palette[closestIndex];
-                    }
-
-                    // Textúra frissítése
-                    texture.SetPixel(x, y, finalColor);
-                    // Hozzárendelés a PixelColors-hoz
-                    pixelColors[finalColor].Add(new Pixel(x, y));
+                    paletteSet.Add(opaqueColors[(int)(i * step)]);
                 }
             }
 
+            List<Color32> palette = new List<Color32>(paletteSet);
+            Dictionary<Color32, List<Pixel>> pixelColors = new Dictionary<Color32, List<Pixel>>(palette.Count + 1);
+
+            foreach (var col in palette) pixelColors.Add(col, new List<Pixel>());
+            pixelColors.Add(transparentKey, new List<Pixel>());
+
+            // 3) Pixel hozzárendelés - Cache-elt paletta méret és direkt tömb elérés
+            int paletteCount = palette.Count;
+            for (int i = 0; i < totalPixels; i++)
+            {
+                Color32 c = allPixels[i];
+                Color32 finalColor;
+
+                if (c.a < 128)
+                {
+                    finalColor = transparentKey;
+                }
+                else if (paletteCount > 0)
+                {
+                    int closestIndex = 0;
+                    float bestDist = Distance(c, palette[0]);
+
+                    for (int j = 1; j < paletteCount; j++)
+                    {
+                        float d = Distance(c, palette[j]);
+                        if (d < bestDist)
+                        {
+                            bestDist = d;
+                            closestIndex = j;
+                        }
+                    }
+
+                    finalColor = palette[closestIndex];
+                }
+                else
+                {
+                    finalColor = transparentKey;
+                }
+
+                allPixels[i] = finalColor;
+                pixelColors[finalColor].Add(new Pixel(i % width, i / width));
+            }
+
+            texture.SetPixels32(allPixels);
             texture.Apply();
             return pixelColors;
         }
