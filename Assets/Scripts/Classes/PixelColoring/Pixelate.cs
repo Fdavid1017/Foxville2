@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using PixelColoring.Quantizatizers;
 using UnityEngine;
 
@@ -24,7 +25,12 @@ namespace PixelColoring
 
             var palette = quantizer.Quantize(small, paletteLimit);
             var upscaled = Upscale(small, source.width, source.height);
-            return (upscaled, palette);
+
+            var filteredPalette = palette
+                .Where(kvp => kvp.Key.a > 0)
+                .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+
+            return (upscaled, filteredPalette);
         }
 
         static Texture2D Downscale(Texture2D src, int w, int h)
