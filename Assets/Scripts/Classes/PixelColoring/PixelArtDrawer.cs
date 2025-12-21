@@ -303,11 +303,18 @@ namespace PixelColoring
             int texH = pixelatedImage.height;
 
             Color32[] keys = palette.Keys.ToArray();
+            int currentNumber = 1;
             for (int i = 0; i < keys.Length; i++)
             {
+                // Ha a kulcs teljesen transzparens, átugorjuk a számozást
+                if (keys[i].a < 128) continue;
+
                 int value = i + 1;
-                DrawNumberOnBlocks(pixels, texW, texH, palette[keys[i]].Select(x => x.Position).ToList(), value,
-                    numberColor);
+                var blockPositions = new List<Vector2Int>();
+                foreach (var p in palette[keys[i]]) blockPositions.Add(p.Position);
+
+                DrawNumberOnBlocks(pixels, texW, texH, blockPositions, currentNumber, numberColor);
+                currentNumber++;
             }
 
             pixelatedImage.SetPixels32(pixels);
