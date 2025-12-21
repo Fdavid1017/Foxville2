@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace PixelColoring.Quantizatizers
@@ -11,17 +12,24 @@ namespace PixelColoring.Quantizatizers
             if (texture is null) throw new ArgumentNullException(nameof(texture));
             if (maxColors < 1) throw new ArgumentOutOfRangeException(nameof(maxColors));
 
-            var pixels = texture.GetPixels32();
-            if (pixels == null || pixels.Length == 0) throw new ArgumentNullException(nameof(texture));
+            Color32[] pixels = texture.GetPixels32();
+            int totalPixels = pixels.Length;
+            Color32 transparentKey = new Color32(0, 0, 0, 0);
 
-            maxColors = Mathf.Clamp(maxColors, 1, pixels.Length);
+            // 1) Csak opak színek gyűjtése a felosztáshoz
+            List<Color32> opaqueColors = new List<Color32>(totalPixels);
+            for (int i = 0; i < totalPixels; i++)
+                if (pixels[i].a >= 128)
+                    opaqueColors.Add(pixels[i]);
 
-            // Initial box
-            var all = new List<Color32>(pixels);
-            var boxes = new List<ColorBox> { new(all) };
+            if (opaqueColors.Count == 0)
+                return new Dictionary<Color32, List<Pixel>> { { transparentKey, new List<Pixel>() } };
+
+            int targetBoxes = Math.Min(maxColors, opaqueColors.Count);
+            List<ColorBox> boxes = new List<ColorBox> { new ColorBox(opaqueColors) };
 
             // Split until enough boxes
-            while (boxes.Count < maxColors)
+            while (boxes.Count < targetBoxes)
             {
                 int splitIndex = -1;
                 int maxRange = -1;
@@ -38,36 +46,47 @@ namespace PixelColoring.Quantizatizers
                 if (splitIndex == -1) break;
 
                 var boxToSplit = boxes[splitIndex];
-                var pair = boxToSplit.Split();
+                var (boxA, boxB) = boxToSplit.Split();
                 boxes.RemoveAt(splitIndex);
-                boxes.Add(pair.Item1);
-                boxes.Add(pair.Item2);
+                boxes.Add(boxA);
+                boxes.Add(boxB);
             }
 
-            // Build palette
-            var palette = new List<Color32>(boxes.Count);
+            // Build palette (duplikációk kiszűrése HashSet-tel)
+            HashSet<Color32> uniquePalette = new HashSet<Color32>();
             foreach (var b in boxes)
-                palette.Add(b.AverageColor());
+                uniquePalette.Add(b.AverageColor());
+
+            Color32[] paletteArray = uniquePalette.ToArray();
+            int paletteSize = paletteArray.Length;
 
             // PixelColors lista inicializálása
-            Dictionary<Color32, List<Pixel>> pixelColors = new Dictionary<Color32, List<Pixel>>();
-            for (int i = 0; i < palette.Count; i++)
-                pixelColors.Add(palette[i], new List<Pixel>());
+            Dictionary<Color32, List<Pixel>> pixelColors = new Dictionary<Color32, List<Pixel>>(paletteSize + 1);
+            foreach (var col in uniquePalette)
+                pixelColors.Add(col, new List<Pixel>());
+
+            if (!pixelColors.ContainsKey(transparentKey))
+                pixelColors.Add(transparentKey, new List<Pixel>());
 
             // Map pixels to nearest palette color
             int width = texture.width;
-            int height = texture.height;
-            for (int y = 0; y < height; y++)
+            for (int i = 0; i < totalPixels; i++)
             {
-                for (int x = 0; x < width; x++)
-                {
-                    Color32 p = pixels[y * width + x];
-                    int closestIndex = 0;
-                    var bestDist = Distance(p, palette[0]);
+                Color32 p = pixels[i];
+                Color32 finalColor;
 
-                    for (int j = 1; j < palette.Count; j++)
+                if (p.a < 128)
+                {
+                    finalColor = transparentKey;
+                }
+                else
+                {
+                    int closestIndex = 0;
+                    float bestDist = GetDistSq(p, paletteArray[0]);
+
+                    for (int j = 1; j < paletteSize; j++)
                     {
-                        var d = Distance(p, palette[j]);
+                        float d = GetDistSq(p, paletteArray[j]);
                         if (d < bestDist)
                         {
                             bestDist = d;
@@ -75,34 +94,38 @@ namespace PixelColoring.Quantizatizers
                         }
                     }
 
-                    pixels[y * width + x] = palette[closestIndex];
-                    pixelColors[palette[closestIndex]].Add(new Pixel(x, y));
+                    finalColor = paletteArray[closestIndex];
                 }
+
+                pixels[i] = finalColor;
+                pixelColors[finalColor].Add(new Pixel(i % width, i / width));
             }
 
             texture.SetPixels32(pixels);
             texture.Apply();
-
             return pixelColors;
+        }
+
+        private float GetDistSq(Color32 c1, Color32 c2)
+        {
+            float dr = c1.r - c2.r;
+            float dg = c1.g - c2.g;
+            float db = c1.b - c2.b;
+            return dr * dr + dg * dg + db * db;
         }
 
         class ColorBox
         {
-            List<Color32> Colors;
+            public List<Color32> Colors;
 
-            public ColorBox(List<Color32> colors)
-            {
-                Colors = colors ?? new List<Color32>();
-            }
+            public ColorBox(List<Color32> colors) => Colors = colors ?? new List<Color32>();
 
             public int Count => Colors.Count;
 
             public int Range()
             {
                 if (Colors.Count == 0) return 0;
-                byte minR = 255, maxR = 0;
-                byte minG = 255, maxG = 0;
-                byte minB = 255, maxB = 0;
+                byte minR = 255, maxR = 0, minG = 255, maxG = 0, minB = 255, maxB = 0;
 
                 foreach (var c in Colors)
                 {
@@ -114,25 +137,15 @@ namespace PixelColoring.Quantizatizers
                     if (c.b > maxB) maxB = c.b;
                 }
 
-                var rangeR = maxR - minR;
-                var rangeG = maxG - minG;
-                var rangeB = maxB - minB;
-                return Math.Max(rangeR, Math.Max(rangeG, rangeB));
+                return Math.Max(maxR - minR, Math.Max(maxG - minG, maxB - minB));
             }
 
-            // Split the box into two by the channel with largest range.
-            // Returns tuple (boxA, boxB)
-            public Tuple<ColorBox, ColorBox> Split()
+            public (ColorBox, ColorBox) Split()
             {
                 if (Colors.Count <= 1)
-                    return new Tuple<ColorBox, ColorBox>(new ColorBox(new List<Color32>(Colors)),
-                        new ColorBox(new List<Color32>()));
+                    return (new ColorBox(new List<Color32>(Colors)), new ColorBox(new List<Color32>()));
 
-                // find channel with largest spread
-                byte minR = 255, maxR = 0;
-                byte minG = 255, maxG = 0;
-                byte minB = 255, maxB = 0;
-
+                byte minR = 255, maxR = 0, minG = 255, maxG = 0, minB = 255, maxB = 0;
                 foreach (var c in Colors)
                 {
                     if (c.r < minR) minR = c.r;
@@ -143,56 +156,33 @@ namespace PixelColoring.Quantizatizers
                     if (c.b > maxB) maxB = c.b;
                 }
 
-                var rangeR = maxR - minR;
-                var rangeG = maxG - minG;
-                var rangeB = maxB - minB;
+                int rR = maxR - minR, rG = maxG - minG, rB = maxB - minB;
+                int channel = (rR >= rG && rR >= rB) ? 0 : (rG >= rR && rG >= rB) ? 1 : 2;
 
-                // choose channel: 0=R,1=G,2=B
-                var channel = 0;
-                if (rangeG >= rangeR && rangeG >= rangeB) channel = 1;
-                else if (rangeB >= rangeR && rangeB >= rangeG) channel = 2;
-
-                // sort colors by chosen channel
                 Colors.Sort((a, b) =>
                 {
-                    switch (channel)
-                    {
-                        case 0: return a.r.CompareTo(b.r);
-                        case 1: return a.g.CompareTo(b.g);
-                        default: return a.b.CompareTo(b.b);
-                    }
+                    return channel == 0
+                        ? a.r.CompareTo(b.r)
+                        : (channel == 1 ? a.g.CompareTo(b.g) : a.b.CompareTo(b.b));
                 });
 
-                var median = Colors.Count / 2;
-                // ensure both sides non-empty
-                if (median == 0)
-                    // cannot split, return same box + empty
-                    return new Tuple<ColorBox, ColorBox>(new ColorBox(new List<Color32>(Colors)),
-                        new ColorBox(new List<Color32>()));
-
-                var listA = Colors.GetRange(0, median);
-                var listB = Colors.GetRange(median, Colors.Count - median);
-
-                return new Tuple<ColorBox, ColorBox>(new ColorBox(listA), new ColorBox(listB));
+                int median = Colors.Count / 2;
+                return (new ColorBox(Colors.GetRange(0, median)),
+                    new ColorBox(Colors.GetRange(median, Colors.Count - median)));
             }
 
-            // Compute average color of the box
             public Color32 AverageColor()
             {
                 if (Colors.Count == 0) return new Color32(0, 0, 0, 255);
-
-                long sumR = 0, sumG = 0, sumB = 0;
+                long r = 0, g = 0, b = 0;
                 foreach (var c in Colors)
                 {
-                    sumR += c.r;
-                    sumG += c.g;
-                    sumB += c.b;
+                    r += c.r;
+                    g += c.g;
+                    b += c.b;
                 }
 
-                var r = (byte)(sumR / Colors.Count);
-                var g = (byte)(sumG / Colors.Count);
-                var b = (byte)(sumB / Colors.Count);
-                return new Color32(r, g, b, 255);
+                return new Color32((byte)(r / Colors.Count), (byte)(g / Colors.Count), (byte)(b / Colors.Count), 255);
             }
         }
     }
