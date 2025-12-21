@@ -14,11 +14,15 @@ namespace PixelColoring.Quantizatizers
             var pixels = texture.GetPixels32();
             if (pixels == null || pixels.Length == 0) throw new ArgumentNullException(nameof(texture));
 
+            Color32 transparentKey = new Color32(0, 0, 0, 0);
             var octree = new Octree(maxPalette);
 
-            // 1) Színek hozzáadása az Octree-hoz
+            // 1) Színek hozzáadása az Octree-hoz (csak ha nem transzparens)
             foreach (var c in pixels)
-                octree.AddColor(c);
+            {
+                if (c.a >= 128)
+                    octree.AddColor(c);
+            }
 
             // 2) Paletta csökkentés
             octree.Reduce();
@@ -31,36 +35,52 @@ namespace PixelColoring.Quantizatizers
             for (int i = 0; i < palette.Count; i++)
                 pixelColors.Add(palette[i], new List<Pixel>());
 
-            // 5) Minden pixel hozzárendelése a legközelebbi paletta-színhez
+            // Transzparens kulcs hozzáadása a szótárhoz
+            if (!pixelColors.ContainsKey(transparentKey))
+                pixelColors.Add(transparentKey, new List<Pixel>());
+
+            // 5) Minden pixel hozzárendelése a legközelebbi paletta-színhez vagy transzparenciához
             int width = texture.width;
             int height = texture.height;
             for (int y = 0; y < height; y++)
             {
                 for (int x = 0; x < width; x++)
                 {
-                    Color32 c = pixels[y * width + x];
-                    int closestIndex = 0;
-                    int bestDist = int.MaxValue;
+                    int index = y * width + x;
+                    Color32 c = pixels[index];
+                    Color32 finalColor;
 
-                    for (int i = 0; i < palette.Count; i++)
+                    if (c.a < 128)
                     {
-                        var p = palette[i];
-                        int dr = c.r - p.r;
-                        int dg = c.g - p.g;
-                        int db = c.b - p.b;
-                        int dist = dr * dr + dg * dg + db * db;
+                        finalColor = transparentKey;
+                    }
+                    else
+                    {
+                        int closestIndex = 0;
+                        int bestDist = int.MaxValue;
 
-                        if (dist < bestDist)
+                        for (int i = 0; i < palette.Count; i++)
                         {
-                            bestDist = dist;
-                            closestIndex = i;
+                            var p = palette[i];
+                            int dr = c.r - p.r;
+                            int dg = c.g - p.g;
+                            int db = c.b - p.b;
+                            int dist = dr * dr + dg * dg + db * db;
+
+                            if (dist < bestDist)
+                            {
+                                bestDist = dist;
+                                closestIndex = i;
+                            }
                         }
+
+                        finalColor = palette[closestIndex];
                     }
 
                     // Textúra frissítése a paletta színére
-                    pixels[y * width + x] = palette[closestIndex];
+                    pixels[index] = finalColor;
                     // Hozzárendelés a PixelColors-hoz
-                    pixelColors[palette[closestIndex]].Add(new Pixel(x, y));
+                    pixelColors[finalColor].Add(new Pixel(x, y));
                 }
             }
 
