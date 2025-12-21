@@ -93,7 +93,8 @@ namespace PixelColoring
             var pixelatedImage = MethodMeasure.MeasureExecutionTime(() => Pixelate.Convert(texture,
                     texture.width / BlockSize,
                     texture.height / BlockSize,
-                    quantizationType, PaletteLimit),
+                    quantizationType,
+                    PaletteLimit),
                 $"{quantizationType}.Convert");
 
             Texture2D copyTexture = Texture2dHelper.GetCopy(pixelatedImage.pixelatedImage);

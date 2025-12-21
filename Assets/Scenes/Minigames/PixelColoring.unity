@@ -8059,7 +8059,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6706849946916466322, guid: 11ceaa5e40004c04493428ffa8e70abf, type: 3}
       propertyPath: filters._serializedList.Array.data[0].Value.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6706849946916466322, guid: 11ceaa5e40004c04493428ffa8e70abf, type: 3}
       propertyPath: 'filters._serializedList.Array.data[0].Value.Array.data[0]'
