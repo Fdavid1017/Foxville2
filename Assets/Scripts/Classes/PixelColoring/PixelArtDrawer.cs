@@ -120,23 +120,20 @@ namespace PixelColoring
         {
             int texWidth = pixelatedImage.width;
             int texHeight = pixelatedImage.height;
-
             HashSet<Vector2Int> filledSet = new HashSet<Vector2Int>(filled);
+            Color32[] imgPixels = pixelatedImage.GetPixels32();
 
             Texture2D gridTex = gridTexture ?? new Texture2D(texWidth, texHeight, TextureFormat.RGBA32, false)
                 { filterMode = FilterMode.Point };
 
-            Color32[] pixels = new Color32[texWidth * texHeight];
+            Color32[] gridPixels = new Color32[texWidth * texHeight];
             Color32 transparent = new Color32(0, 0, 0, 0);
-
-            int maxX = texWidth - 1;
-            int maxY = texHeight - 1;
 
             for (int y = 0; y < texHeight; y++)
             {
                 int cy = y / cellSize;
-                bool horiz = (y % cellSize) < gridLineWidth;
                 int rowOffset = y * texWidth;
+                bool horiz = (y % cellSize) < gridLineWidth;
 
                 for (int x = 0; x < texWidth; x++)
                 {
@@ -144,30 +141,48 @@ namespace PixelColoring
                     bool vert = (x % cellSize) < gridLineWidth;
                     bool draw = false;
 
-                    if (x == 0 || y == 0 || x == maxX || y == maxY)
+                    if (horiz && y > 0)
                     {
-                        draw = true;
+                        bool currTrans = imgPixels[rowOffset + x].a < 128;
+                        bool aboveTrans = imgPixels[rowOffset - texWidth + x].a < 128;
+
+                        // Ha mindkettő transzparens, nem rajzolunk (9. eset javítva)
+                        if (!(currTrans && aboveTrans))
+                        {
+                            bool currFilled = filledSet.Contains(new Vector2Int(cx, cy));
+                            bool aboveFilled = filledSet.Contains(new Vector2Int(cx, cy - 1));
+
+                            // Csak akkor nem rajzolunk, ha mindkettő Filled (1. eset)
+                            if (!(currFilled && aboveFilled)) draw = true;
+                        }
                     }
-                    else
+
+                    if (!draw && vert && x > 0)
                     {
-                        // Draw Horizontal lines
-                        if (horiz && (!filledSet.Contains(new Vector2Int(cx, cy)) ||
-                                      !filledSet.Contains(new Vector2Int(cx, cy - 1))))
-                            draw = true;
+                        bool currTrans = imgPixels[rowOffset + x].a < 128;
+                        bool leftTrans = imgPixels[rowOffset + x - 1].a < 128;
 
-                        // Draw Vertical lines
-                        if (!draw && vert && (!filledSet.Contains(new Vector2Int(cx, cy)) ||
-                                              !filledSet.Contains(new Vector2Int(cx - 1, cy))))
-                            draw = true;
+                        if (!(currTrans && leftTrans))
+                        {
+                            bool currFilled = filledSet.Contains(new Vector2Int(cx, cy));
+                            bool leftFilled = filledSet.Contains(new Vector2Int(cx - 1, cy));
+
+                            if (!(currFilled && leftFilled)) draw = true;
+                        }
                     }
 
-                    pixels[rowOffset + x] = draw ? borderColor : transparent;
+                    // Szélek kezelése: csak ha nem transzparens
+                    if (!draw && (x == 0 || y == 0 || x == texWidth - 1 || y == texHeight - 1))
+                    {
+                        if (imgPixels[rowOffset + x].a >= 128) draw = true;
+                    }
+
+                    gridPixels[rowOffset + x] = draw ? borderColor : transparent;
                 }
             }
 
-            gridTex.SetPixels32(pixels);
+            gridTex.SetPixels32(gridPixels);
             gridTex.Apply(false, false);
-
             return gridTex;
         }
 
