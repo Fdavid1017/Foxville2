@@ -12,121 +12,145 @@ namespace PixelColoring.Quantizatizers
             if (texture is null) throw new ArgumentNullException(nameof(texture));
             if (maxColors < 1) throw new ArgumentOutOfRangeException(nameof(maxColors));
 
-            Color32[] pixels = texture.GetPixels32();
-            if (pixels == null || pixels.Length == 0) throw new ArgumentNullException(nameof(texture));
-
+            Color32[] allPixels = texture.GetPixels32();
+            int totalPixels = allPixels.Length;
             Color32 transparentKey = new Color32(0, 0, 0, 0);
-            // Csak az opak pixeleket használjuk a klaszterezéshez
-            var opaquePixels = pixels.Where(p => p.a >= 128).ToList();
+
+            // 1) Opak pixelek gyűjtése
+            List<Color32> opaquePixels = new List<Color32>(totalPixels);
+            for (int i = 0; i < totalPixels; i++)
+                if (allPixels[i].a >= 128)
+                    opaquePixels.Add(allPixels[i]);
 
             if (opaquePixels.Count == 0)
                 return new Dictionary<Color32, List<Pixel>> { { transparentKey, new List<Pixel>() } };
 
-            var centers = new List<Color>();
+            int opaqueCount = opaquePixels.Count;
+            int actualMaxColors = Math.Min(maxColors, opaqueCount);
 
-            // Kezdeti minták (egyenletesen elosztva az opak pixelekből)
-            var step = opaquePixels.Count / (float)maxColors;
-            for (var i = 0; i < maxColors; i++)
-                centers.Add(opaquePixels[(int)(i * step)]);
+            // Color helyett Color32-vel vagy float tömbökkel dolgozunk a pontosságért
+            float[] centersR = new float[actualMaxColors];
+            float[] centersG = new float[actualMaxColors];
+            float[] centersB = new float[actualMaxColors];
+
+            // Kezdeti minták (0-255 tartományban tartva)
+            float initStep = opaqueCount / (float)actualMaxColors;
+            for (int i = 0; i < actualMaxColors; i++)
+            {
+                Color32 startCol = opaquePixels[(int)(i * initStep)];
+                centersR[i] = startCol.r;
+                centersG[i] = startCol.g;
+                centersB[i] = startCol.b;
+            }
 
             const int iterations = 6;
-            var clusters = new List<List<Color>>();
+            float[] sumR = new float[actualMaxColors];
+            float[] sumG = new float[actualMaxColors];
+            float[] sumB = new float[actualMaxColors];
+            int[] clusterCounts = new int[actualMaxColors];
 
-            for (var iter = 0; iter < iterations; iter++)
+            for (int iter = 0; iter < iterations; iter++)
             {
-                clusters.Clear();
-                for (var i = 0; i < maxColors; i++)
-                    clusters.Add(new List<Color>());
+                Array.Clear(sumR, 0, actualMaxColors);
+                Array.Clear(sumG, 0, actualMaxColors);
+                Array.Clear(sumB, 0, actualMaxColors);
+                Array.Clear(clusterCounts, 0, actualMaxColors);
 
                 // hozzárendelés
-                foreach (var c in opaquePixels)
+                for (int p = 0; p < opaqueCount; p++)
                 {
-                    var bestIndex = 0;
-                    var best = Distance(c, centers[0]);
+                    Color32 c = opaquePixels[p];
+                    int bestIndex = 0;
 
-                    for (var i = 1; i < centers.Count; i++)
+                    // Első távolság számítása manuálisan centersR/G/B tömbökből
+                    float bestDist = GetDistSq(c.r, c.g, c.b, centersR[0], centersG[0], centersB[0]);
+
+                    for (int i = 1; i < actualMaxColors; i++)
                     {
-                        var d = Distance(c, centers[i]);
-                        if (d < best)
+                        float d = GetDistSq(c.r, c.g, c.b, centersR[i], centersG[i], centersB[i]);
+                        if (d < bestDist)
                         {
-                            best = d;
+                            bestDist = d;
                             bestIndex = i;
                         }
                     }
 
-                    clusters[bestIndex].Add(c);
+                    sumR[bestIndex] += c.r;
+                    sumG[bestIndex] += c.g;
+                    sumB[bestIndex] += c.b;
+                    clusterCounts[bestIndex]++;
                 }
 
                 // centroid update
-                for (var i = 0; i < maxColors; i++)
+                for (int i = 0; i < actualMaxColors; i++)
                 {
-                    if (clusters[i].Count == 0) continue;
-                    float r = 0, g = 0, b = 0;
-                    foreach (var c in clusters[i])
-                    {
-                        r += c.r;
-                        g += c.g;
-                        b += c.b;
-                    }
-
-                    float cnt = clusters[i].Count;
-                    centers[i] = new Color(r / cnt, g / cnt, b / cnt);
+                    if (clusterCounts[i] == 0) continue;
+                    centersR[i] = sumR[i] / clusterCounts[i];
+                    centersG[i] = sumG[i] / clusterCounts[i];
+                    centersB[i] = sumB[i] / clusterCounts[i];
                 }
             }
 
-            // PixelColors lista inicializálása (duplikációk szűrése HashSet-tel)
-            var palette = centers.Select(c => (Color32)c).Distinct().ToList();
-            Dictionary<Color32, List<Pixel>> pixelColors = new Dictionary<Color32, List<Pixel>>();
-
-            for (int i = 0; i < palette.Count; i++)
-                pixelColors.Add(palette[i], new List<Pixel>());
-
-            // Transzparens kulcs hozzáadása
-            if (!pixelColors.ContainsKey(transparentKey))
-                pixelColors.Add(transparentKey, new List<Pixel>());
-
-            // Minden pixel hozzárendelése a legközelebbi paletta-színhez vagy transzparenciához
-            int width = texture.width;
-            int height = texture.height;
-            for (int y = 0; y < height; y++)
+            // PixelColors lista inicializálása
+            HashSet<Color32> uniquePalette = new HashSet<Color32>();
+            for (int i = 0; i < actualMaxColors; i++)
             {
-                for (int x = 0; x < width; x++)
-                {
-                    int index = y * width + x;
-                    Color32 c = pixels[index];
-                    Color32 finalColor;
-
-                    if (c.a < 128)
-                    {
-                        finalColor = transparentKey;
-                    }
-                    else
-                    {
-                        int closestIndex = 0;
-                        var bestDist = Distance(c, palette[0]);
-
-                        for (int i = 1; i < palette.Count; i++)
-                        {
-                            var d = Distance(c, palette[i]);
-                            if (d < bestDist)
-                            {
-                                bestDist = d;
-                                closestIndex = i;
-                            }
-                        }
-
-                        finalColor = palette[closestIndex];
-                    }
-
-                    pixels[index] = finalColor;
-                    pixelColors[finalColor].Add(new Pixel(x, y));
-                }
+                uniquePalette.Add(new Color32((byte)centersR[i], (byte)centersG[i], (byte)centersB[i], 255));
             }
 
-            texture.SetPixels32(pixels);
-            texture.Apply();
+            Dictionary<Color32, List<Pixel>>
+                pixelColors = new Dictionary<Color32, List<Pixel>>(uniquePalette.Count + 1);
+            foreach (var col in uniquePalette) pixelColors.Add(col, new List<Pixel>());
+            if (!pixelColors.ContainsKey(transparentKey)) pixelColors.Add(transparentKey, new List<Pixel>());
 
+            Color32[] paletteArray = uniquePalette.ToArray();
+            int paletteSize = paletteArray.Length;
+            int width = texture.width;
+
+            // Minden pixel hozzárendelése a legközelebbi paletta-színhez
+            for (int i = 0; i < totalPixels; i++)
+            {
+                Color32 c = allPixels[i];
+                Color32 finalColor;
+
+                if (c.a < 128)
+                {
+                    finalColor = transparentKey;
+                }
+                else
+                {
+                    int closestIndex = 0;
+                    float bestDist = GetDistSq(c.r, c.g, c.b, paletteArray[0].r, paletteArray[0].g, paletteArray[0].b);
+
+                    for (int j = 1; j < paletteSize; j++)
+                    {
+                        float d = GetDistSq(c.r, c.g, c.b, paletteArray[j].r, paletteArray[j].g, paletteArray[j].b);
+                        if (d < bestDist)
+                        {
+                            bestDist = d;
+                            closestIndex = j;
+                        }
+                    }
+
+                    finalColor = paletteArray[closestIndex];
+                }
+
+                allPixels[i] = finalColor;
+                pixelColors[finalColor].Add(new Pixel(i % width, i / width));
+            }
+
+            texture.SetPixels32(allPixels);
+            texture.Apply();
             return pixelColors;
+        }
+
+        // Gyorsított távolságmérés (négyzetes távolság a gyökvonás elkerülésére)
+        private float GetDistSq(float r1, float g1, float b1, float r2, float g2, float b2)
+        {
+            float dr = r1 - r2;
+            float dg = g1 - g2;
+            float db = b1 - b2;
+            return dr * dr + dg * dg + db * db;
         }
     }
 }
