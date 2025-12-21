@@ -3,11 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using SaintsField;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace PixelColoring
 {
     public class PixelArtController : SingletonBehaviour<PixelArtController>
     {
+        public static UnityEvent OnColorCompleted = new();
+        public static UnityEvent OnImageCompleted = new();
+
         public bool measure = true;
 
         public MeshRenderer pixelArtMap;
@@ -66,12 +70,14 @@ namespace PixelColoring
 
             if (mapData.IsPixelFilled(blockPosition)) return;
 
-            Color32 pixelColor =
-                MethodMeasure.MeasureExecutionTime<Color32>(() => mapData.PixelColor(blockPosition),
+            Color32? pc =
+                MethodMeasure.MeasureExecutionTime<Color32?>(() => mapData.PixelColor(blockPosition),
                     "GetPixelColorForPosition", !measure);
 
-            if (!pixelColor.Equals(PaletteController.Instance.SelectedColor.Value)) return;
+            if (!pc.HasValue) return;
+            if (!pc.Equals(PaletteController.Instance.SelectedColor.Value)) return;
 
+            Color32 pixelColor = pc.Value;
             MethodMeasure.MeasureExecutionTime(() => drawer.SetPixelColor(blockPosition, pixelColor),
                 "SetPixelColor", !measure);
 
@@ -83,12 +89,6 @@ namespace PixelColoring
                 () => drawer.DrawSmartGrid(gridLineWidth, gridColor, coloredPixels, gridTexture),
                 "DrawGrid", !measure);
 
-
-            if (mapData[pixelColor].All(x => x.Colored))
-            {
-                Debug.Log($"All pixels of this color ({pixelColor}) are filled.");
-            }
-
             if (mapData.Pixels.All(x => x.Value.All(y => y.Colored)))
             {
                 Debug.Log("Map completed!");
@@ -98,6 +98,12 @@ namespace PixelColoring
                 GameManager.Instance.gameState = GameState.Menu;
                 completedUiController.gameObject.SetActive(true);
                 completedUiController.Setup(mapData.PixelatedImage, mapData.MapName);
+                OnImageCompleted?.Invoke();
+            }
+            else if (mapData[pixelColor].All(x => x.Colored))
+            {
+                Debug.Log($"All pixels of this color ({pixelColor}) are filled.");
+                OnColorCompleted?.Invoke();
             }
         }
 
@@ -143,8 +149,9 @@ namespace PixelColoring
 
             foreach (Vector2Int filledPixel in coloredPixels)
             {
-                Color32 pixelColor = mapData.PixelColor(filledPixel);
-                drawer.SetPixelColor(filledPixel, pixelColor, false);
+                Color32? pixelColor = mapData.PixelColor(filledPixel);
+                if (pixelColor.HasValue)
+                    drawer.SetPixelColor(filledPixel, pixelColor.Value, false);
             }
 
             drawer.pixelatedImage.Apply();

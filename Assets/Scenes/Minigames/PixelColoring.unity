@@ -887,7 +887,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ccb735ca02f149e6bfe7a130b90c58c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelColoring.PixelArtController
-  measure: 0
+  measure: 1
   pixelArtMap: {fileID: 34756916}
   gridMap: {fileID: 2002649375}
   maxMapSize: {x: 16, y: 10}
@@ -7453,8 +7453,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e3122cc6e4a4cd3a5009c04929dfd15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelColoring.PixelColoringSaveManager
-  SaveIntervalSecs: 30
-  _timer: 0
+  saveIntervalSecs: 120
+  timer: 0
 --- !u!4 &2145622360
 Transform:
   m_ObjectHideFlags: 0

@@ -122,7 +122,7 @@ namespace PixelColoring
                 }
             }
 
-            throw new KeyNotFoundException("Pixel position not found in the map data.");
+            return false;
         }
 
         public List<Vector2Int> GetAllColoredPixel()
@@ -168,7 +168,7 @@ namespace PixelColoring
             }
         }
 
-        public Color32 PixelColor(Vector2Int pixelPosition)
+        public Color32? PixelColor(Vector2Int pixelPosition)
         {
             foreach (var color in Pixels)
             {
@@ -179,7 +179,7 @@ namespace PixelColoring
                 }
             }
 
-            throw new Exception("Pixel not found");
+            return null;
         }
     }
 }
