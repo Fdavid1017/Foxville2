@@ -134,44 +134,60 @@ namespace PixelColoring
                 int cy = y / cellSize;
                 int rowOffset = y * texWidth;
                 bool horiz = (y % cellSize) < gridLineWidth;
+                bool isTopBorder = y < gridLineWidth;
 
                 for (int x = 0; x < texWidth; x++)
                 {
                     int cx = x / cellSize;
                     bool vert = (x % cellSize) < gridLineWidth;
+                    bool isLeftBorder = x < gridLineWidth;
                     bool draw = false;
 
+                    // 1. Vízszintes és függőleges vonalak ellenőrzése
                     if (horiz && y > 0)
                     {
-                        bool currTrans = imgPixels[rowOffset + x].a < 128;
-                        bool aboveTrans = imgPixels[rowOffset - texWidth + x].a < 128;
-
-                        // Ha mindkettő transzparens, nem rajzolunk (9. eset javítva)
-                        if (!(currTrans && aboveTrans))
+                        if (!(imgPixels[rowOffset + x].a < 128 && imgPixels[rowOffset - texWidth + x].a < 128))
                         {
-                            bool currFilled = filledSet.Contains(new Vector2Int(cx, cy));
-                            bool aboveFilled = filledSet.Contains(new Vector2Int(cx, cy - 1));
-
-                            // Csak akkor nem rajzolunk, ha mindkettő Filled (1. eset)
-                            if (!(currFilled && aboveFilled)) draw = true;
+                            if (!(filledSet.Contains(new Vector2Int(cx, cy)) &&
+                                  filledSet.Contains(new Vector2Int(cx, cy - 1))))
+                                draw = true;
                         }
                     }
 
                     if (!draw && vert && x > 0)
                     {
-                        bool currTrans = imgPixels[rowOffset + x].a < 128;
-                        bool leftTrans = imgPixels[rowOffset + x - 1].a < 128;
-
-                        if (!(currTrans && leftTrans))
+                        if (!(imgPixels[rowOffset + x].a < 128 && imgPixels[rowOffset + x - 1].a < 128))
                         {
-                            bool currFilled = filledSet.Contains(new Vector2Int(cx, cy));
-                            bool leftFilled = filledSet.Contains(new Vector2Int(cx - 1, cy));
-
-                            if (!(currFilled && leftFilled)) draw = true;
+                            if (!(filledSet.Contains(new Vector2Int(cx, cy)) &&
+                                  filledSet.Contains(new Vector2Int(cx - 1, cy))))
+                                draw = true;
                         }
                     }
 
-                    // Szélek kezelése: csak ha nem transzparens
+                    // 2. Sarok-pixel javítás (L-alakú és T-alakú metszéspontok betöltése)
+                    if (!draw && horiz && vert && x > 0 && y > 0)
+                    {
+                        // A sarok körüli 4 blokk állapota (Filled: true/false)
+                        bool tl = filledSet.Contains(new Vector2Int(cx - 1, cy - 1));
+                        bool tr = filledSet.Contains(new Vector2Int(cx, cy - 1));
+                        bool bl = filledSet.Contains(new Vector2Int(cx - 1, cy));
+                        bool br = filledSet.Contains(new Vector2Int(cx, cy));
+
+                        // A sarok körüli 4 pixel transzparenciája
+                        bool tlT = imgPixels[rowOffset - texWidth + x - 1].a < 128;
+                        bool trT = imgPixels[rowOffset - texWidth + x].a < 128;
+                        bool blT = imgPixels[rowOffset + x - 1].a < 128;
+                        bool brT = imgPixels[rowOffset + x].a < 128;
+
+                        // Ha nem mind a négy transzparens
+                        if (!(tlT && trT && blT && brT))
+                        {
+                            // Ha nem mind a négy színezett, akkor a metszéspont a rács része
+                            if (!(tl && tr && bl && br)) draw = true;
+                        }
+                    }
+
+                    // 3. Szélek
                     if (!draw && (x == 0 || y == 0 || x == texWidth - 1 || y == texHeight - 1))
                     {
                         if (imgPixels[rowOffset + x].a >= 128) draw = true;
