@@ -20,6 +20,7 @@ namespace PixelColoring
         Image image;
 
         int index;
+        bool disabled;
 
         public void Setup(int index, Color32 color)
         {
@@ -32,6 +33,8 @@ namespace PixelColoring
 
         public void OnPointerClick(PointerEventData eventData)
         {
+            if (disabled) return;
+
             OnSelect?.Invoke(color);
             selectedDisplay.SetActive(true);
         }
@@ -39,6 +42,13 @@ namespace PixelColoring
         public void Deselect()
         {
             selectedDisplay.SetActive(false);
+        }
+
+        public void Disable()
+        {
+            disabled = true;
+            text.gameObject.SetActive(false);
+            image.GetComponent<RectTransform>().localScale = new Vector3(.75f, .75f, 1);
         }
     }
 }

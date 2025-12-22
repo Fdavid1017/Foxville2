@@ -18,9 +18,15 @@ namespace PixelColoring
 
         Dictionary<Color32, ColorItem> palette = new();
 
-        public void Setup(Dictionary<Color32, List<Pixel>> colorPalette)
+        void Start()
+        {
+            PixelArtController.OnColorCompleted.AddListener(MarkColorCompleted);
+        }
+
+        public void Setup(MapData mapData)
         {
             palette.Clear();
+            Dictionary<Color32, List<Pixel>> colorPalette = mapData.Pixels;
             Color32[] keys = colorPalette.Keys.ToArray();
             for (var i = 0; i < keys.Length; i++)
             {
@@ -30,6 +36,11 @@ namespace PixelColoring
                 colorItem.Setup(i + 1, color);
                 colorItem.OnSelect.AddListener(SelectColor);
                 palette.Add(color, colorItem);
+
+                if (mapData[color].All(x => x.Colored))
+                {
+                    colorItem.Disable();
+                }
             }
         }
 
@@ -49,6 +60,11 @@ namespace PixelColoring
 
             selectedColor = color;
             PixelArtController.Instance.HighlightColor(selectedColor.Value);
+        }
+
+        void MarkColorCompleted(Color32 color)
+        {
+            palette[color].Disable();
         }
     }
 }

@@ -9,7 +9,7 @@ namespace PixelColoring
 {
     public class PixelArtController : SingletonBehaviour<PixelArtController>
     {
-        public static UnityEvent OnColorCompleted = new();
+        public static UnityEvent<Color32> OnColorCompleted = new();
         public static UnityEvent OnImageCompleted = new();
 
         public bool measure = true;
@@ -103,7 +103,7 @@ namespace PixelColoring
             else if (mapData[pixelColor].All(x => x.Colored))
             {
                 Debug.Log($"All pixels of this color ({pixelColor}) are filled.");
-                OnColorCompleted?.Invoke();
+                OnColorCompleted?.Invoke(pixelColor);
             }
         }
 
@@ -140,22 +140,22 @@ namespace PixelColoring
             // {
             //     drawer.pixelatedImage.SetPixel(i, 0, i % 2 == 0 ? Color.mediumBlue : Color.violetRed);
             // }
-
-
+            
             MethodMeasure.MeasureExecutionTime(() => drawer.DrawPaletteNumbers(mapData.Pixels, gridColor, false),
                 "DrawPaletteNumbers", !measure);
 
-            List<Vector2Int> coloredPixels = mapData.GetAllColoredPixel();
 
-            foreach (Vector2Int filledPixel in coloredPixels)
+            MethodMeasure.MeasureExecutionTime(() =>
             {
-                Color32? pixelColor = mapData.PixelColor(filledPixel);
-                if (pixelColor.HasValue)
-                    drawer.SetPixelColor(filledPixel, pixelColor.Value, false);
-            }
+                foreach (var entry in mapData.Pixels)
+                {
+                    drawer.SetPixelsColor(entry.Value, entry.Key, 0, false);
+                }
+            }, "Color filled pixels", !measure);
 
             drawer.pixelatedImage.Apply();
 
+            List<Vector2Int> coloredPixels = mapData.GetAllColoredPixel();
             gridTexture =
                 MethodMeasure.MeasureExecutionTime<Texture2D>(
                     () => drawer.DrawSmartGrid(gridLineWidth, gridColor, coloredPixels),

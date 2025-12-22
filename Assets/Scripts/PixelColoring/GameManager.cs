@@ -59,7 +59,7 @@ namespace PixelColoring
             menuUI.SetActive(false);
             gameplayUI.SetActive(true);
 
-            paletteUI.Setup(PixelArtController.Instance.MapData.Pixels);
+            paletteUI.Setup(PixelArtController.Instance.MapData);
 
             gameState = GameState.Game;
 

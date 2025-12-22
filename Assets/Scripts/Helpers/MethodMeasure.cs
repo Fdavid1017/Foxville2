@@ -15,7 +15,7 @@ public static class MethodMeasure
         Stopwatch sw = Stopwatch.StartNew();
         T result = func();
         sw.Stop();
-        UnityEngine.Debug.Log($"Method {methodName} took {sw.Elapsed.TotalMilliseconds:N} ms");
+        UnityEngine.Debug.Log($"Method <b>{methodName}</b> took {sw.Elapsed.TotalMilliseconds:N} ms");
         return result;
 #else
         return func();
@@ -35,7 +35,7 @@ public static class MethodMeasure
         Stopwatch sw = Stopwatch.StartNew();
         action();
         sw.Stop();
-        UnityEngine.Debug.Log($"Method {methodName} took {sw.Elapsed.TotalMilliseconds:N} ms");
+        UnityEngine.Debug.Log($"Method <b>{methodName}</b> took {sw.Elapsed.TotalMilliseconds:N} ms");
 #else
         action();
 #endif

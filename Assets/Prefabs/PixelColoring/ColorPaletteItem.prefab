@@ -132,7 +132,6 @@ MonoBehaviour:
   color:
     serializedVersion: 2
     rgba: 0
-  index: 0
   selectedDisplay: {fileID: 299089557514020569}
   text: {fileID: 5749776230070423604}
   image: {fileID: 3098308089779073369}
@@ -203,8 +202,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 99
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: fbce554e6419b5e4091901277ca92804, type: 2}
-  m_sharedMaterial: {fileID: -8813496640761477903, guid: fbce554e6419b5e4091901277ca92804, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7bb0d93bc2034424b82368fa45b1b9cf, type: 2}
+  m_sharedMaterial: {fileID: -8813496640761477903, guid: 7bb0d93bc2034424b82368fa45b1b9cf, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

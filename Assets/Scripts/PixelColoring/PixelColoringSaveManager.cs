@@ -48,7 +48,7 @@ namespace PixelColoring
 
         void Start()
         {
-            PixelArtController.OnColorCompleted.AddListener(() =>
+            PixelArtController.OnColorCompleted.AddListener((_) =>
             {
                 petStatsHelper.PetStatValues.Mood += config.PixelColoring.CompletedColorMood;
                 petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedColorReward;

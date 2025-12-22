@@ -305,5 +305,33 @@ namespace PixelColoring
         /// </summary>
         public Vector2Int MapPixelPositionToBlock(Vector2Int position) =>
             new Vector2Int(position.x / cellSize, position.y / cellSize);
+
+        /// <summary>
+        /// Pixel objektumok listája alapján színezi ki a blokkokat.
+        /// </summary>
+        public void SetPixelsColor(List<Pixel> pixels, Color32 color, int offset = 0, bool apply = true)
+        {
+            Color32[] buffer = pixelatedImage.GetPixels32();
+            int texW = pixelatedImage.width;
+            int shrink = offset == 0 ? 0 : offset * 2 + 1;
+            int startOff = offset == 0 ? 0 : offset + 1;
+
+            foreach (var p in pixels)
+            {
+                if (!p.Colored) continue; // Csak ha tényleg ki van színezve
+
+                int startX = p.Position.x * cellSize + startOff;
+                int startY = p.Position.y * cellSize + startOff;
+                for (int y = 0; y < cellSize - shrink; y++)
+                {
+                    int row = (startY + y) * texW;
+                    for (int x = 0; x < cellSize - shrink; x++)
+                        buffer[row + startX + x] = color;
+                }
+            }
+
+            pixelatedImage.SetPixels32(buffer);
+            if (apply) pixelatedImage.Apply();
+        }
     }
 }
