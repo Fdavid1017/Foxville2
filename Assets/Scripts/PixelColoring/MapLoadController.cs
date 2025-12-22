@@ -15,7 +15,9 @@ namespace PixelColoring
         public int maxItemOnPage = 6;
 
         public LoadedPageController pagesPreviewController;
+        public CompletedUiController completedUiController;
         public string[] baseMapNames;
+
 
         List<string> _mapFiles;
         int currentPage = 0;
@@ -94,7 +96,16 @@ namespace PixelColoring
         public void OnMapSelected(MapData mapData)
         {
             Debug.Log($"Selected Map: {mapData.MapName}");
-            GameManager.Instance.StartGame(mapData);
+
+            if (mapData.Completed)
+            {
+                completedUiController.gameObject.SetActive(true);
+                completedUiController.Setup(mapData.PixelatedImage, mapData.MapName);
+            }
+            else
+            {
+                GameManager.Instance.StartGame(mapData);
+            }
         }
     }
 }

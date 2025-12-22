@@ -1339,6 +1339,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PixelColoring.MapLoadController
   maxItemOnPage: 6
   pagesPreviewController: {fileID: 216304342}
+  completedUiController: {fileID: 782727822}
   baseMapNames:
   - 4918b6b6-e617-449d-9575-a2ca24cd19ce
   - 795f77ad-3108-4f1c-9a60-2b508dd55b65
@@ -3725,7 +3726,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Main Menu
+  m_text: Back
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fbce554e6419b5e4091901277ca92804, type: 2}
   m_sharedMaterial: {fileID: -8813496640761477903, guid: fbce554e6419b5e4091901277ca92804, type: 2}
