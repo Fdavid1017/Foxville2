@@ -14,7 +14,7 @@ namespace UI
         public static UnityEvent<string> OnSelected = new();
 
         static List<BookCategoryController> _categories = new();
-        static Vector3 _highlightOffset = new Vector3(-25, 0, 0);
+        static Vector3 _highlightOffset = new(-25, 0, 0);
         static float _highlightAnimDuration = 0.15f;
 
         public string categoryName;
@@ -61,6 +61,20 @@ namespace UI
             Select();
         }
 
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            if (!_selected)
+                LeanTween.moveLocal(gameObject, originalPosition + _highlightOffset, _highlightAnimDuration)
+                    .setEase(LeanTweenType.easeOutQuad);
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            if (!_selected)
+                LeanTween.moveLocal(gameObject, originalPosition, _highlightAnimDuration)
+                    .setEase(LeanTweenType.easeOutQuad);
+        }
+
         void Select()
         {
             selectedBg.SetActive(true);
@@ -79,20 +93,6 @@ namespace UI
             _selected = false;
             LeanTween.moveLocal(gameObject, originalPosition, _highlightAnimDuration)
                 .setEase(LeanTweenType.easeOutQuad);
-        }
-
-        public void OnPointerEnter(PointerEventData eventData)
-        {
-            if (!_selected)
-                LeanTween.moveLocal(gameObject, originalPosition + _highlightOffset, _highlightAnimDuration)
-                    .setEase(LeanTweenType.easeOutQuad);
-        }
-
-        public void OnPointerExit(PointerEventData eventData)
-        {
-            if (!_selected)
-                LeanTween.moveLocal(gameObject, originalPosition, _highlightAnimDuration)
-                    .setEase(LeanTweenType.easeOutQuad);
         }
     }
 }

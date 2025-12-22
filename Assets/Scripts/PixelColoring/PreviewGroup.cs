@@ -5,28 +5,14 @@ namespace PixelColoring
 {
     public class PreviewGroup : MonoBehaviour
     {
-        struct SavedTransformData
-        {
-            public Vector2 anchoredPosition;
-            public Quaternion rotation;
-            public Vector3 scale;
-
-            public SavedTransformData(Vector2 anchoredPosition, Quaternion rotation, Vector3 scale)
-            {
-                this.anchoredPosition = anchoredPosition;
-                this.rotation = rotation;
-                this.scale = scale;
-            }
-        }
-
         public RectTransform landscapeBase;
         public RectTransform verticalBase;
         public RectTransform squareBase;
 
 
         SavedTransformData landscape;
-        SavedTransformData vertical;
         SavedTransformData square;
+        SavedTransformData vertical;
 
         void Awake()
         {
@@ -63,6 +49,20 @@ namespace PixelColoring
             if (rectTrans == null) throw new ArgumentNullException(nameof(rectTrans));
 
             return new SavedTransformData(rectTrans.anchoredPosition, rectTrans.localRotation, rectTrans.localScale);
+        }
+
+        struct SavedTransformData
+        {
+            public Vector2 anchoredPosition;
+            public Quaternion rotation;
+            public Vector3 scale;
+
+            public SavedTransformData(Vector2 anchoredPosition, Quaternion rotation, Vector3 scale)
+            {
+                this.anchoredPosition = anchoredPosition;
+                this.rotation = rotation;
+                this.scale = scale;
+            }
         }
     }
 }

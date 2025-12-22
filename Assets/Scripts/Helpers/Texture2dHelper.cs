@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public static class Texture2dHelper
 {
     /// <summary>
-    /// Loads the image from the given path to a <code>Texture2D</code>
+    ///     Loads the image from the given path to a <code>Texture2D</code>
     /// </summary>
     /// <param name="path">Path of the image</param>
     /// <returns>Loaded Image</returns>
@@ -41,7 +41,7 @@ public static class Texture2dHelper
         float ratio = w / h;
 
         // Square: ~1:1 arány tűréshatárral
-        if (ratio >= (1f - bias) && ratio <= (1f + bias))
+        if (ratio >= 1f - bias && ratio <= 1f + bias)
             return ImageAspectType.Square;
 
         // Landscape: szélesebb, mint magas

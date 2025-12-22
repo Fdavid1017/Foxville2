@@ -145,7 +145,7 @@ namespace PixelColoring.Quantizatizers
         }
 
         // Gyorsított távolságmérés (négyzetes távolság a gyökvonás elkerülésére)
-        private float GetDistSq(float r1, float g1, float b1, float r2, float g2, float b2)
+        float GetDistSq(float r1, float g1, float b1, float r2, float g2, float b2)
         {
             float dr = r1 - r2;
             float dg = g1 - g2;

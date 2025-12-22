@@ -9,12 +9,14 @@ namespace PixelColoring
         public float smoothChange;
         public float minZoom;
         public float maxZoom;
-
-        Vector3 origin;
+        Camera _camera;
         Vector3 difference;
         bool drag = false;
-        Camera _camera;
+
+        Vector3 origin;
         float zPosition;
+
+        bool IsCameraMovementLocked => GameManager.Instance.gameState != GameState.Game;
 
         void Start()
         {
@@ -68,7 +70,5 @@ namespace PixelColoring
                 );
             }
         }
-
-        bool IsCameraMovementLocked => GameManager.Instance.gameState != GameState.Game;
     }
 }

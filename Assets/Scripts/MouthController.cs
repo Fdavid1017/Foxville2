@@ -4,8 +4,8 @@ namespace MainGame
 {
     public class MouthController : SingletonBehaviour<MouthController>
     {
-        public UnityEvent OnMouseEnterMouth = new UnityEvent();
-        public UnityEvent OnMouseLeaveMouth = new UnityEvent();
+        public UnityEvent OnMouseEnterMouth = new();
+        public UnityEvent OnMouseLeaveMouth = new();
         public bool IsMouseOver { get; private set; }
 
         void OnMouseEnter()

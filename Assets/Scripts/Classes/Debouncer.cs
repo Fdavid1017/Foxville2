@@ -4,13 +4,13 @@ using Cysharp.Threading.Tasks;
 
 public class Debouncer
 {
-    private readonly float debounceTime;
-    private readonly Action action;
-    private CancellationTokenSource cts;
+    readonly Action action;
+    readonly float debounceTime;
+    CancellationTokenSource cts;
 
     public Debouncer(float ms, Action action)
     {
-        this.debounceTime = ms;
+        debounceTime = ms;
         this.action = action;
     }
 
@@ -21,7 +21,7 @@ public class Debouncer
         DebounceCall(cts.Token).Forget();
     }
 
-    private async UniTask DebounceCall(CancellationToken cancellationToken)
+    async UniTask DebounceCall(CancellationToken cancellationToken)
     {
         await UniTask.Delay(TimeSpan.FromMilliseconds(debounceTime), cancellationToken: cancellationToken);
 

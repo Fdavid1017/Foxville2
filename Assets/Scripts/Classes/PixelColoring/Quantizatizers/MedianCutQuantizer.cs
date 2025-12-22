@@ -26,7 +26,7 @@ namespace PixelColoring.Quantizatizers
                 return new Dictionary<Color32, List<Pixel>> { { transparentKey, new List<Pixel>() } };
 
             int targetBoxes = Math.Min(maxColors, opaqueColors.Count);
-            List<ColorBox> boxes = new List<ColorBox> { new ColorBox(opaqueColors) };
+            List<ColorBox> boxes = new List<ColorBox> { new(opaqueColors) };
 
             // Split until enough boxes
             while (boxes.Count < targetBoxes)
@@ -106,7 +106,7 @@ namespace PixelColoring.Quantizatizers
             return pixelColors;
         }
 
-        private float GetDistSq(Color32 c1, Color32 c2)
+        float GetDistSq(Color32 c1, Color32 c2)
         {
             float dr = c1.r - c2.r;
             float dg = c1.g - c2.g;
@@ -118,7 +118,10 @@ namespace PixelColoring.Quantizatizers
         {
             public List<Color32> Colors;
 
-            public ColorBox(List<Color32> colors) => Colors = colors ?? new List<Color32>();
+            public ColorBox(List<Color32> colors)
+            {
+                Colors = colors ?? new List<Color32>();
+            }
 
             public int Count => Colors.Count;
 
@@ -157,13 +160,15 @@ namespace PixelColoring.Quantizatizers
                 }
 
                 int rR = maxR - minR, rG = maxG - minG, rB = maxB - minB;
-                int channel = (rR >= rG && rR >= rB) ? 0 : (rG >= rR && rG >= rB) ? 1 : 2;
+                int channel = rR >= rG && rR >= rB ? 0 : rG >= rR && rG >= rB ? 1 : 2;
 
                 Colors.Sort((a, b) =>
                 {
                     return channel == 0
                         ? a.r.CompareTo(b.r)
-                        : (channel == 1 ? a.g.CompareTo(b.g) : a.b.CompareTo(b.b));
+                        : channel == 1
+                            ? a.g.CompareTo(b.g)
+                            : a.b.CompareTo(b.b);
                 });
 
                 int median = Colors.Count / 2;

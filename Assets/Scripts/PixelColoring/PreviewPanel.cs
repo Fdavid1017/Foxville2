@@ -20,17 +20,18 @@ namespace PixelColoring
         public RectTransform target;
         public DropShadow dropShadow;
         public RawImage displayImage;
-        public UnityEngine.UI.Image mainContainer;
+        public Image mainContainer;
 
         [HideInInspector]
         [CanBeNull]
         public MapData mapData;
 
-        float originalRotationZ;
+        Vector2 originalDistance;
         int originalIndex;
+
+        float originalRotationZ;
         Vector3 originalScale;
         Vector2 originalShadowSpread;
-        Vector2 originalDistance;
 
         void Awake()
         {
@@ -44,6 +45,11 @@ namespace PixelColoring
             originalIndex = target.GetSiblingIndex();
             originalShadowSpread = dropShadow.ShadowSpread;
             originalDistance = dropShadow.EffectDistance;
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            OnSelected?.Invoke(mapData);
         }
 
         public void OnPointerEnter(PointerEventData eventData)
@@ -76,11 +82,6 @@ namespace PixelColoring
                 .setEase(ease);
 
             target.SetSiblingIndex(originalIndex);
-        }
-
-        public void OnPointerClick(PointerEventData eventData)
-        {
-            OnSelected?.Invoke(mapData);
         }
 
         public void SetupPreview(MapData mapData, Texture2D texture)

@@ -5,13 +5,6 @@ using UnityEngine;
 
 public class Vector2IntSimpleConverter : JsonConverter
 {
-    [Serializable]
-    class SimpleVector2Int
-    {
-        public int x;
-        public int y;
-    }
-
     public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
     {
         if (value is HashSet<Vector2Int> hashSet)
@@ -19,7 +12,7 @@ public class Vector2IntSimpleConverter : JsonConverter
             writer.WriteStartArray();
             foreach (var vector2Int in hashSet)
             {
-                var simpleVector2Int = new SimpleVector2Int()
+                var simpleVector2Int = new SimpleVector2Int
                 {
                     x = vector2Int.x,
                     y = vector2Int.y
@@ -32,7 +25,7 @@ public class Vector2IntSimpleConverter : JsonConverter
         }
         else if (value is Vector2Int vector2Int)
         {
-            var simpleVector2Int = new SimpleVector2Int()
+            var simpleVector2Int = new SimpleVector2Int
             {
                 x = vector2Int.x,
                 y = vector2Int.y
@@ -95,5 +88,12 @@ public class Vector2IntSimpleConverter : JsonConverter
         }
 
         return false;
+    }
+
+    [Serializable]
+    class SimpleVector2Int
+    {
+        public int x;
+        public int y;
     }
 }

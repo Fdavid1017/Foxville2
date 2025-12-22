@@ -19,8 +19,17 @@ namespace PixelColoring
         [SerializeField]
         Image image;
 
-        int index;
         bool disabled;
+
+        int index;
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (disabled) return;
+
+            OnSelect?.Invoke(color);
+            selectedDisplay.SetActive(true);
+        }
 
         public void Setup(int index, Color32 color)
         {
@@ -29,14 +38,6 @@ namespace PixelColoring
 
             text.SetText(this.index.ToString());
             image.color = color;
-        }
-
-        public void OnPointerClick(PointerEventData eventData)
-        {
-            if (disabled) return;
-
-            OnSelect?.Invoke(color);
-            selectedDisplay.SetActive(true);
         }
 
         public void Deselect()

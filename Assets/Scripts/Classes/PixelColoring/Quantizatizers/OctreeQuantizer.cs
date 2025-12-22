@@ -162,8 +162,8 @@ namespace PixelColoring.Quantizatizers
                 }
 
                 int shift = 7 - currentLevel;
-                int index = ((color.r >> shift) & 1) << 2 |
-                            ((color.g >> shift) & 1) << 1 |
+                int index = (((color.r >> shift) & 1) << 2) |
+                            (((color.g >> shift) & 1) << 1) |
                             ((color.b >> shift) & 1);
 
                 if (children == null) children = new OctreeNode[8];

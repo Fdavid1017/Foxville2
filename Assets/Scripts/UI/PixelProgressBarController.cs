@@ -34,9 +34,9 @@ public class PixelProgressBarController : MonoBehaviour
     Button rightChevronButton;
 
     public UnityEvent<int> onValueChanged;
+    float _progressBlockHeight = 0;
 
     int _value;
-    float _progressBlockHeight = 0;
 
     public int Value
     {

@@ -1,16 +1,14 @@
 ﻿using UnityEngine;
 
 /// <summary>
-/// A unility class with functions to scale Texture2D Data.
-///
-/// Scale is performed on the GPU using RTT, so it's blazing fast.
-/// Setting up and Getting back the texture data is the bottleneck. 
-/// But Scaling itself costs only 1 draw call and 1 RTT State setup!
-/// WARNING: This script override the RTT Setup! (It sets a RTT!)	 
-///
-/// Note: This scaler does NOT support aspect ratio based scaling. You will have to do it yourself!
-/// It supports Alpha, but you will have to divide by alpha in your shaders, 
-/// because of premultiplied alpha effect. Or you should use blend modes.
+///     A unility class with functions to scale Texture2D Data.
+///     Scale is performed on the GPU using RTT, so it's blazing fast.
+///     Setting up and Getting back the texture data is the bottleneck.
+///     But Scaling itself costs only 1 draw call and 1 RTT State setup!
+///     WARNING: This script override the RTT Setup! (It sets a RTT!)
+///     Note: This scaler does NOT support aspect ratio based scaling. You will have to do it yourself!
+///     It supports Alpha, but you will have to divide by alpha in your shaders,
+///     because of premultiplied alpha effect. Or you should use blend modes.
 /// </summary>
 public class TextureScaler
 {
@@ -28,7 +26,7 @@ public class TextureScaler
     }
 
     /// <summary>
-    ///	Returns a scaled copy of given texture. 
+    ///     Returns a scaled copy of given texture.
     /// </summary>
     /// <param name="tex">Source texure to scale</param>
     /// <param name="width">Destination texture width</param>
@@ -60,7 +58,7 @@ public class TextureScaler
     }
 
     /// <summary>
-    /// Scales the texture data of the given texture.
+    ///     Scales the texture data of the given texture.
     /// </summary>
     /// <param name="tex">Texure to scale</param>
     /// <param name="width">New width</param>

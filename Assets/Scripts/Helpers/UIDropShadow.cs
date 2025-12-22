@@ -6,34 +6,26 @@ namespace UnityEngine.UI
     public class DropShadow : BaseMeshEffect
     {
         [SerializeField]
-        private Color shadowColor = new Color(0f, 0f, 0f, 0.5f);
+        Color shadowColor = new(0f, 0f, 0f, 0.5f);
 
         [SerializeField]
-        private Vector2 shadowDistance = new Vector2(1f, -1f);
+        Vector2 shadowDistance = new(1f, -1f);
 
         [SerializeField]
-        private bool m_UseGraphicAlpha = true;
+        bool m_UseGraphicAlpha = true;
 
         [Min(1)]
         public int iterations = 5;
+
         public Vector2 shadowSpread = Vector2.one;
 
         protected DropShadow()
         {
         }
 
-#if UNITY_EDITOR
-        protected override void OnValidate()
-        {
-            EffectDistance = shadowDistance;
-            base.OnValidate();
-        }
-
-#endif
-
         public Color effectColor
         {
-            get { return shadowColor; }
+            get => shadowColor;
             set
             {
                 shadowColor = value;
@@ -44,7 +36,7 @@ namespace UnityEngine.UI
 
         public Vector2 ShadowSpread
         {
-            get { return shadowSpread; }
+            get => shadowSpread;
             set
             {
                 shadowSpread = value;
@@ -55,7 +47,7 @@ namespace UnityEngine.UI
 
         public int Iterations
         {
-            get { return iterations; }
+            get => iterations;
             set
             {
                 iterations = value;
@@ -66,7 +58,7 @@ namespace UnityEngine.UI
 
         public Vector2 EffectDistance
         {
-            get { return shadowDistance; }
+            get => shadowDistance;
             set
             {
                 shadowDistance = value;
@@ -78,7 +70,7 @@ namespace UnityEngine.UI
 
         public bool useGraphicAlpha
         {
-            get { return m_UseGraphicAlpha; }
+            get => m_UseGraphicAlpha;
             set
             {
                 m_UseGraphicAlpha = value;
@@ -86,6 +78,15 @@ namespace UnityEngine.UI
                     graphic.SetVerticesDirty();
             }
         }
+
+#if UNITY_EDITOR
+        protected override void OnValidate()
+        {
+            EffectDistance = shadowDistance;
+            base.OnValidate();
+        }
+
+#endif
 
 
         void DropShadowEffect(List<UIVertex> verts)
@@ -103,8 +104,8 @@ namespace UnityEngine.UI
                     vt = vertsCopy[v];
                     Vector3 position = vt.position;
                     float fac = (float)i / (float)iterations;
-                    position.x *= (1 + shadowSpread.x * fac * 0.01f);
-                    position.y *= (1 + shadowSpread.y * fac * 0.01f);
+                    position.x *= 1 + shadowSpread.x * fac * 0.01f;
+                    position.y *= 1 + shadowSpread.y * fac * 0.01f;
                     position.x += shadowDistance.x * fac;
                     position.y += shadowDistance.y * fac;
                     vt.position = position;

@@ -5,19 +5,6 @@ using UnityEngine;
 
 public class BookController : MonoBehaviour
 {
-    [Serializable]
-    public class PageItem
-    {
-        public enum PageSide
-        {
-            Left,
-            Right
-        }
-
-        public PageSide side;
-        public GameObject[] items;
-    }
-
     static readonly int Appear = Animator.StringToHash("Appear");
     static readonly int Disappear = Animator.StringToHash("Disappear");
 
@@ -25,13 +12,13 @@ public class BookController : MonoBehaviour
     public SerializedDictionary<string, PageItem[]> categories = new();
 
     public AppearAnimController leftAppearAnimController;
-    Animator leftPageAnimator;
 
     public AppearAnimController rightAppearAnimController;
-    Animator rightPageAnimator;
 
     string currentCategory;
+    Animator leftPageAnimator;
     string oldCategory;
+    Animator rightPageAnimator;
 
     void Awake()
     {
@@ -82,5 +69,18 @@ public class BookController : MonoBehaviour
                 }
             }
         }
+    }
+
+    [Serializable]
+    public class PageItem
+    {
+        public enum PageSide
+        {
+            Left,
+            Right
+        }
+
+        public PageSide side;
+        public GameObject[] items;
     }
 }

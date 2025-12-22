@@ -5,12 +5,12 @@ using UnityEngine;
 namespace PixelColoring
 {
     /// <summary>
-    /// Pixel art képek feldolgozásáért, rácsozásáért és számozásáért felelős osztály.
+    ///     Pixel art képek feldolgozásáért, rácsozásáért és számozásáért felelős osztály.
     /// </summary>
     public class PixelArtDrawer
     {
         /// <summary>
-        /// 3x5-ös bitmap font készlet a számok kirajzolásához (0-9).
+        ///     3x5-ös bitmap font készlet a számok kirajzolásához (0-9).
         /// </summary>
         static readonly byte[][] DigitFont = new byte[][]
         {
@@ -27,19 +27,19 @@ namespace PixelColoring
         };
 
         /// <summary>
-        /// Egy pixel blokk mérete világkoordinátákban/pixelben.
+        ///     Egy pixel blokk mérete világkoordinátákban/pixelben.
         /// </summary>
         public int cellSize;
 
         float lumMin, lumRange, maxGrayGlobal, minGrayGlobal;
 
         /// <summary>
-        /// A forrás textúra, amin a műveletek futnak.
+        ///     A forrás textúra, amin a műveletek futnak.
         /// </summary>
         public Texture2D pixelatedImage;
 
         /// <summary>
-        /// Intelligens rácshálót rajzol, amely csak a kitöltött és üres területek határán jelenik meg.
+        ///     Intelligens rácshálót rajzol, amely csak a kitöltött és üres területek határán jelenik meg.
         /// </summary>
         /// <param name="gridLineWidth">A rácsvonal vastagsága.</param>
         /// <param name="borderColor">A rács színe.</param>
@@ -62,12 +62,12 @@ namespace PixelColoring
             for (int y = 0; y < texHeight; y++)
             {
                 int cy = y / cellSize, rowOffset = y * texWidth;
-                bool horiz = (y % cellSize) < gridLineWidth;
+                bool horiz = y % cellSize < gridLineWidth;
 
                 for (int x = 0; x < texWidth; x++)
                 {
                     int cx = x / cellSize;
-                    bool vert = (x % cellSize) < gridLineWidth;
+                    bool vert = x % cellSize < gridLineWidth;
                     bool draw = false;
 
                     if (horiz && y > 0)
@@ -113,7 +113,7 @@ namespace PixelColoring
         }
 
         /// <summary>
-        /// Szürkeárnyalatossá konvertálja a képet a relatív luminancia tartomány alapján.
+        ///     Szürkeárnyalatossá konvertálja a képet a relatív luminancia tartomány alapján.
         /// </summary>
         public void ToGrayscale(float minGray, float maxGray)
         {
@@ -151,7 +151,7 @@ namespace PixelColoring
         }
 
         /// <summary>
-        /// Kiszámítja egy adott szín szürkeárnyalatos megfelelőjét a globális tartomány alapján.
+        ///     Kiszámítja egy adott szín szürkeárnyalatos megfelelőjét a globális tartomány alapján.
         /// </summary>
         Color ToGrayscaleColor(Color color)
         {
@@ -161,7 +161,7 @@ namespace PixelColoring
         }
 
         /// <summary>
-        /// Felnagyítja a pixel artot az új cellaméretnek megfelelően, éles szélek megtartásával.
+        ///     Felnagyítja a pixel artot az új cellaméretnek megfelelően, éles szélek megtartásával.
         /// </summary>
         public void UpscalePixelArt(int newCellSize)
         {
@@ -181,7 +181,7 @@ namespace PixelColoring
                 Color32 c = oldPixels[y * oldCell * oldW + x * oldCell];
                 for (int dy = 0; dy < newCellSize; dy++)
                 for (int dx = 0; dx < newCellSize; dx++)
-                    newPixels[(y * newCellSize + dy) * result.width + (x * newCellSize + dx)] = c;
+                    newPixels[(y * newCellSize + dy) * result.width + x * newCellSize + dx] = c;
             }
 
             result.SetPixels32(newPixels);
@@ -190,7 +190,7 @@ namespace PixelColoring
         }
 
         /// <summary>
-        /// Felrajzolja a paletta azonosító számokat minden egyes blokkra.
+        ///     Felrajzolja a paletta azonosító számokat minden egyes blokkra.
         /// </summary>
         public void DrawPaletteNumbers(Dictionary<Color32, List<Pixel>> palette, Color32 numberColor, bool apply = true)
         {
@@ -209,7 +209,7 @@ namespace PixelColoring
         }
 
         /// <summary>
-        /// Számok kirajzolása egy adott pixel listára (belső optimalizált metódus).
+        /// Számok kirajzolása egy adott pixel listára, kihagyva a már színezett blokkokat.
         /// </summary>
         void DrawNumberOnBlocksInternal(Color32[] pixels, int texW, int texH, List<Pixel> blocks, int number,
             Color32 color)
@@ -221,8 +221,11 @@ namespace PixelColoring
 
             foreach (var block in blocks)
             {
+                if (block.Colored) continue;
+
                 int startX = block.Position.x * cellSize + halfCell - startOffsetW;
                 int startY = block.Position.y * cellSize + halfCell - startOffsetH;
+
                 if (twoDigits)
                 {
                     DrawDigitFast(pixels, texW, texH, startX, startY, tens, color);
@@ -234,7 +237,7 @@ namespace PixelColoring
         }
 
         /// <summary>
-        /// Egyetlen számjegy kirajzolása közvetlenül a pixelbufferbe.
+        ///     Egyetlen számjegy kirajzolása közvetlenül a pixelbufferbe.
         /// </summary>
         void DrawDigitFast(Color32[] pixels, int texW, int texH, int startX, int startY, int digit, Color32 color)
         {
@@ -253,7 +256,7 @@ namespace PixelColoring
         }
 
         /// <summary>
-        /// Blokkok csoportos színezése a textúrán belül, opcionális margóval.
+        ///     Blokkok csoportos színezése a textúrán belül, opcionális margóval.
         /// </summary>
         public void SetPixelsColor(List<Vector2Int> pixels, Color32 color, int offset = 0, bool apply = true)
         {
@@ -286,28 +289,33 @@ namespace PixelColoring
                 if (!p.Colored)
                     emptyPositions.Add(p.Position);
 
+            // Szürkeárnyalat visszaállítása
             SetPixelsColor(emptyPositions, ToGrayscaleColor(originalColor), 0, false);
+
             var buffer = pixelatedImage.GetPixels32();
             DrawNumberOnBlocksInternal(buffer, pixelatedImage.width, pixelatedImage.height, pixels, number,
                 numberColor);
+
             pixelatedImage.SetPixels32(buffer);
             pixelatedImage.Apply();
         }
 
         /// <summary>
-        /// Egyetlen blokk színének beállítása.
+        ///     Egyetlen blokk színének beállítása.
         /// </summary>
-        public void SetPixelColor(Vector2Int position, Color32 color, bool apply = true) =>
+        public void SetPixelColor(Vector2Int position, Color32 color, bool apply = true)
+        {
             SetPixelsColor(new List<Vector2Int> { position }, color, 0, apply);
+        }
 
         /// <summary>
-        /// Képernyő/Pixel pozíció leképezése blokk koordinátára.
+        ///     Képernyő/Pixel pozíció leképezése blokk koordinátára.
         /// </summary>
         public Vector2Int MapPixelPositionToBlock(Vector2Int position) =>
             new Vector2Int(position.x / cellSize, position.y / cellSize);
 
         /// <summary>
-        /// Pixel objektumok listája alapján színezi ki a blokkokat.
+        ///     Pixel objektumok listája alapján színezi ki a blokkokat.
         /// </summary>
         public void SetPixelsColor(List<Pixel> pixels, Color32 color, int offset = 0, bool apply = true)
         {

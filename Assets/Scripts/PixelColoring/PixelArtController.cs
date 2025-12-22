@@ -23,9 +23,6 @@ namespace PixelColoring
         [HideInInspector]
         public Color32 selectedColor = Color.deepPink;
 
-        [MinMaxSlider(0, 1)]
-        public readonly Vector2 greyRange = new Vector2(0.6f, 1f);
-
         public int upscaledCellSize = 10;
 
         [ReadOnly]
@@ -36,16 +33,19 @@ namespace PixelColoring
 
         public CompletedUiController completedUiController;
 
-        public MapData MapData => mapData;
+        [MinMaxSlider(0, 1)]
+        public readonly Vector2 greyRange = new(0.6f, 1f);
 
         PixelArtDrawer drawer;
         Texture2D gridTexture = null;
+        Camera mainCamera;
         MapData mapData;
         Material mapMaterial;
         MeshRenderer pixelArtRenderer;
-        Camera mainCamera;
 
         SaveController<MapData> saveController;
+
+        public MapData MapData => mapData;
 
         void Start()
         {
@@ -140,7 +140,7 @@ namespace PixelColoring
             // {
             //     drawer.pixelatedImage.SetPixel(i, 0, i % 2 == 0 ? Color.mediumBlue : Color.violetRed);
             // }
-            
+
             MethodMeasure.MeasureExecutionTime(() => drawer.DrawPaletteNumbers(mapData.Pixels, gridColor, false),
                 "DrawPaletteNumbers", !measure);
 

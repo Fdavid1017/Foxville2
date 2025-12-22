@@ -1,9 +1,7 @@
-﻿using System;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using JetBrains.Annotations;
 using SaintsField;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace PixelColoring
 {
@@ -11,13 +9,13 @@ namespace PixelColoring
     {
         public int saveIntervalSecs = 30;
 
-        [CanBeNull]
-        MapData _mapData;
+        [ReadOnly]
+        public float timer;
 
         int _coloredPixelsCount = 0;
 
-        [ReadOnly]
-        public float timer;
+        [CanBeNull]
+        MapData _mapData;
 
         [CanBeNull]
         SaveController<MapData> _saveController;
@@ -31,7 +29,7 @@ namespace PixelColoring
             set
             {
                 _mapData = value;
-                _saveController = new SaveController<MapData>(_mapData!.SavePath, true);
+                _saveController = new SaveController<MapData>(_mapData!.SavePath);
                 _coloredPixelsCount = _mapData.GetAllColoredPixel().Count;
             }
         }
@@ -48,7 +46,7 @@ namespace PixelColoring
 
         void Start()
         {
-            PixelArtController.OnColorCompleted.AddListener((_) =>
+            PixelArtController.OnColorCompleted.AddListener(_ =>
             {
                 petStatsHelper.PetStatValues.Mood += config.PixelColoring.CompletedColorMood;
                 petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedColorReward;
@@ -76,7 +74,7 @@ namespace PixelColoring
             }
         }
 
-        async void TriggerAutoSave()
+        async Task TriggerAutoSave()
         {
             if (_saveController == null || _mapData == null) return;
 
@@ -86,7 +84,7 @@ namespace PixelColoring
 
             int newlyColoredPixels = coloredPixelsNow - _coloredPixelsCount;
 
-            petStatsHelper.PetStatValues.Money += (newlyColoredPixels * config.PixelColoring.SinglePixelReward);
+            petStatsHelper.PetStatValues.Money += newlyColoredPixels * config.PixelColoring.SinglePixelReward;
             petStatsHelper.Save();
 
             _coloredPixelsCount = coloredPixelsNow;

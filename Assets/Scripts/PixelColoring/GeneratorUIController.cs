@@ -10,6 +10,7 @@ namespace PixelColoring
 {
     public class GeneratorUIController : MonoBehaviour
     {
+        const int MaxImageSize = 1000;
         public RawImage defaultImagePreview;
         public PixelProgressBarController colorPaletteBar;
         public PixelProgressBarController pixelSizeBar;
@@ -22,15 +23,13 @@ namespace PixelColoring
 
         Debouncer _debouncer;
 
+        string _imagePath;
+
         [CanBeNull]
         Texture2D _originalImage = null;
 
-        string _imagePath;
-
         int BlockSize => pixelSizeBar.Value;
         int PaletteLimit => colorPaletteBar.Value;
-
-        const int MaxImageSize = 1000;
 
         void Awake()
         {

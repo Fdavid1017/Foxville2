@@ -8,12 +8,6 @@ namespace PixelColoring
     [Serializable]
     public class Pixel
     {
-        [JsonProperty]
-        public Vector2Int Position { get; set; }
-
-        [JsonProperty]
-        public bool Colored { get; set; }
-
         public Pixel(int x, int y, bool colored = false)
         {
             Position = new Vector2Int(x, y);
@@ -29,5 +23,11 @@ namespace PixelColoring
         public Pixel()
         {
         }
+
+        [JsonProperty]
+        public Vector2Int Position { get; set; }
+
+        [JsonProperty]
+        public bool Colored { get; set; }
     }
 }

@@ -8,7 +8,7 @@ public static class TransformExtensions
 
         for (int i = t.childCount - 1; i >= 0; i--)
         {
-            UnityEngine.Object.Destroy(t.GetChild(i).gameObject);
+            Object.Destroy(t.GetChild(i).gameObject);
         }
     }
 }
