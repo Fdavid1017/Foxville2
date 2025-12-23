@@ -26,5 +26,12 @@
     "GuessedMood": 30,
     "PerCorrectLetter": 10,
     "WordGuessedBonus": 100
+  },
+  "PixelColoring": {
+    "SinglePixelReward": 1,
+    "CompletedColorReward": 10,
+    "CompletedImageReward": 100,
+    "CompletedColorMood": 10,
+    "CompletedImageMood": 100
   }
 }

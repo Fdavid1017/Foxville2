@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Hangman
 {
     [CustomEditor(typeof(GameManager))]
-    public class GameManagerEditor : Editor
+    public class GameManagerEditor : UnityEditor.Editor
     {
         public override void OnInspectorGUI()
         {

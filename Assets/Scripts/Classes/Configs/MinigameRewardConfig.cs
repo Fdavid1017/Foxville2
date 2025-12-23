@@ -7,7 +7,9 @@ public class MinigameRewardConfig
     public float Cleanliness;
     public float Fatigue;
     public HangmanConfig Hangman;
+    public PixelColoringConfig PixelColoring;
     public TicTacToeConfig TicTacToe;
+
     public static string ConfigLocation => $"{Application.streamingAssetsPath}/MinigameRewards.json";
 
     public void Load()
@@ -17,5 +19,6 @@ public class MinigameRewardConfig
         Fatigue = config.Fatigue;
         TicTacToe = config.TicTacToe;
         Hangman = config.Hangman;
+        PixelColoring = config.PixelColoring;
     }
 }

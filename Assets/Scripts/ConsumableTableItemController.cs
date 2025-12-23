@@ -8,8 +8,6 @@ namespace MainGame
     {
         static bool isDraggingItem = false;
 
-        public static bool IsDraggingItem => isDraggingItem;
-
         public UnityEvent<ConsumableItem> ConsumableItemEatenEvent = new();
         public UnityEvent<ConsumableItem> ConsumabeleItemDragStarted = new();
         public UnityEvent ConsumabeleItemDragEnded = new();
@@ -27,6 +25,8 @@ namespace MainGame
 
         GameObject instatiatedIcon;
         Camera mainCamera;
+
+        public static bool IsDraggingItem => isDraggingItem;
 
         void Awake()
         {
