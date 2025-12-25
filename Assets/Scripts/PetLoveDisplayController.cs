@@ -9,12 +9,12 @@ namespace MainGame
 
         GameObject[] EyeBaseParts => new[]
         {
-            FoxEyeParts.leftEye,
+            //  FoxEyeParts.leftEye,
             FoxEyeParts.leftEyePupil,
-            FoxEyeParts.leftEyelash,
-            FoxEyeParts.rightEye,
+            //  FoxEyeParts.leftEyelash,
+            //  FoxEyeParts.rightEye,
             FoxEyeParts.rightEyePupil,
-            FoxEyeParts.rightEyelash
+            //   FoxEyeParts.rightEyelash
         };
 
         GameObject[] EyeLoveParts => new[]
