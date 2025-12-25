@@ -9910,10 +9910,11 @@ PrefabInstance:
       value: "\U0001F98AFox"
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7339404032123630931, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1718537209819097091, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
-      insertIndex: 2
+      insertIndex: -1
       addedObject: {fileID: 2083076349}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}

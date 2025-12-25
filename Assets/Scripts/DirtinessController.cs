@@ -15,9 +15,9 @@ namespace MainGame
         {
             var splashesNo = stats.Cleanliness switch
             {
-                >= 75f => (int)Math.Ceiling(mudSplatters.Length * 0.25),
-                >= 50f => (int)Math.Ceiling(mudSplatters.Length * 0.5),
-                >= 25f => (int)Math.Ceiling(mudSplatters.Length * 0.75),
+                >= 75f => 0,
+                >= 50f => (int)Math.Ceiling(mudSplatters.Length * 0.25),
+                >= 25f => (int)Math.Ceiling(mudSplatters.Length * 0.6),
                 _ => mudSplatters.Length
             };
 
