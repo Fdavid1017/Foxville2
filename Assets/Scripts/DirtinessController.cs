@@ -1,31 +1,24 @@
-using System.Collections.Generic;
+using System;
 using System.Linq;
-using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
 namespace MainGame
 {
     public class DirtinessController : MonoBehaviour
     {
-        public Sprite[] dirtSplatters;
+        public GameObject[] mudSplatters;
 
-        [SerializedDictionary("Transform parent", "Sorting Layer")]
-        public SerializedDictionary<Transform, int> parents = new();
-
-        public float spawnRange = 1.5f;
         public ParticleSystem smellCloud;
         public ParticleSystem flyParticles;
-
-        readonly List<GameObject> spawnedDirts = new();
 
         public void ManageSplatters(PetStatsBase stats)
         {
             var splashesNo = stats.Cleanliness switch
             {
-                >= 75f => 0,
-                >= 50f => 8,
-                >= 25f => 11,
-                _ => 15
+                >= 75f => (int)Math.Ceiling(mudSplatters.Length * 0.25),
+                >= 50f => (int)Math.Ceiling(mudSplatters.Length * 0.5),
+                >= 25f => (int)Math.Ceiling(mudSplatters.Length * 0.75),
+                _ => mudSplatters.Length
             };
 
             // Manage smell cloud
@@ -51,30 +44,14 @@ namespace MainGame
             else
                 flyParticles.Stop();
 
-            // Clear spawned effects if more than needed
-            while (spawnedDirts.Count > splashesNo)
-            {
-                var index = Random.Range(0, spawnedDirts.Count);
-                DestroyImmediate(spawnedDirts[index].gameObject);
-                spawnedDirts.RemoveAt(index);
-            }
+            GameObject[] randomMudSplatters = new GameObject[mudSplatters.Length];
+            Array.Copy(mudSplatters, 0, randomMudSplatters, 0, mudSplatters.Length);
 
-            // Spawn more object if needed
-            for (var i = spawnedDirts.Count; i < splashesNo; i++)
-            {
-                var parentKeys = parents.Keys.ToArray();
-                var parent = parentKeys[Random.Range(0, parentKeys.Length)];
+            randomMudSplatters = randomMudSplatters.OrderBy(x => Guid.NewGuid()).ToArray();
 
-                var newSplash = new GameObject("Splash");
-                var splashSprite = newSplash.AddComponent<SpriteRenderer>();
-                splashSprite.sprite = dirtSplatters[Random.Range(0, dirtSplatters.Length)];
-                splashSprite.sortingLayerName = "Fox";
-                splashSprite.sortingOrder = parents[parent];
-                splashSprite.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
-                newSplash.transform.localScale = new Vector3(0.15f, 0.15f, 0.15f);
-                newSplash.transform.parent = parent;
-                newSplash.transform.localPosition = Random.insideUnitCircle * spawnRange;
-                spawnedDirts.Add(newSplash);
+            for (int i = 0; i < randomMudSplatters.Length; i++)
+            {
+                randomMudSplatters[i].SetActive(i <= splashesNo);
             }
         }
     }
