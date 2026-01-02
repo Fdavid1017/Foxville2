@@ -105,7 +105,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteSkin
   m_RootBone: {fileID: 8280832553896119343}
   m_BoneTransforms:
-  - {fileID: 6704461637609145496}
+  - {fileID: 7562686438414672135}
   m_Bounds:
     m_Center: {x: 3.3547602, y: 12.185855, z: 0}
     m_Extent: {x: 0.58664, y: 0.62619495, z: 0}
@@ -216,7 +216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteSkin
   m_RootBone: {fileID: 8280832553896119343}
   m_BoneTransforms:
-  - {fileID: 9179717953510206808}
+  - {fileID: 8392603688064701498}
   m_Bounds:
     m_Center: {x: 6.4849043, y: 12.110233, z: 0}
     m_Extent: {x: 0.58968496, y: 0.62620497, z: 0}
@@ -266,6 +266,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FoxBase
       objectReference: {fileID: 0}
+    - target: {fileID: -8089108032486474258, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cf4836a42f5cd214f89726a6f4a76e73, type: 2}
     - target: {fileID: -7552582706839291426, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.47
@@ -322,6 +326,38 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7177796038800571695, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cf4836a42f5cd214f89726a6f4a76e73, type: 2}
+    - target: {fileID: -3511302065255805819, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cf4836a42f5cd214f89726a6f4a76e73, type: 2}
+    - target: {fileID: -1030487365597902792, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cf4836a42f5cd214f89726a6f4a76e73, type: 2}
+    - target: {fileID: 83447198426273775, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cf4836a42f5cd214f89726a6f4a76e73, type: 2}
+    - target: {fileID: 425070562573550366, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1642983809754291450, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+    - target: {fileID: 425070562573550366, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cf4836a42f5cd214f89726a6f4a76e73, type: 2}
+    - target: {fileID: 1300142661454288029, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cf4836a42f5cd214f89726a6f4a76e73, type: 2}
+    - target: {fileID: 5838552553471336640, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cf4836a42f5cd214f89726a6f4a76e73, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -331,20 +367,234 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -7552582706839291426, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
       insertIndex: 16
       addedObject: {fileID: 5061096078803212988}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6428016807312127159}
+    - targetCorrespondingSourceObject: {fileID: 1596357972171728719, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 564593667502206297}
+    - targetCorrespondingSourceObject: {fileID: 9081057575153246243, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3763580062208286520}
+    - targetCorrespondingSourceObject: {fileID: 6027750291686607945, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8854633152654007888}
+    - targetCorrespondingSourceObject: {fileID: 2947414824929455936, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2589114135454693836}
+    - targetCorrespondingSourceObject: {fileID: -8286969786277680935, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6044809892977548000}
+    - targetCorrespondingSourceObject: {fileID: -9112713358631721074, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8467802015371795508}
+    - targetCorrespondingSourceObject: {fileID: -8416016655425026799, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6515955628276622377}
+    - targetCorrespondingSourceObject: {fileID: 8328028354583737442, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1991000505095305237}
   m_SourcePrefab: {fileID: 4843985084834002234, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
---- !u!4 &6704461637609145496 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -5129684599542075031, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+--- !u!1 &1609934563737715091 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8328028354583737442, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
   m_PrefabInstance: {fileID: 7333192108308559345}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1991000505095305237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1609934563737715091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
+  m_CategoryHash: 4.4041405e-22
+  m_labelHash: 2.275433e-19
+  m_SpriteKey: 0
+  m_SpriteHash: 258979007
+--- !u!1 &2000405958358783442 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9081057575153246243, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+  m_PrefabInstance: {fileID: 7333192108308559345}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3763580062208286520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000405958358783442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
+  m_CategoryHash: 8.547736e-39
+  m_labelHash: 2.275433e-19
+  m_SpriteKey: 0
+  m_SpriteHash: 874395276
+--- !u!1 &3918806409534323128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6027750291686607945, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+  m_PrefabInstance: {fileID: 7333192108308559345}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8854633152654007888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3918806409534323128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
+  m_CategoryHash: 1.0095583e-38
+  m_labelHash: 1.2079726e-29
+  m_SpriteKey: 0
+  m_SpriteHash: 97919174
+--- !u!1 &5558543050886486705 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2947414824929455936, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+  m_PrefabInstance: {fileID: 7333192108308559345}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2589114135454693836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5558543050886486705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
+  m_CategoryHash: 1.2787314e-12
+  m_labelHash: 2.275433e-19
+  m_SpriteKey: 0
+  m_SpriteHash: 350359147
+--- !u!1 &7071623938776978508 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8653719598885068355, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+  m_PrefabInstance: {fileID: 7333192108308559345}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6428016807312127159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7071623938776978508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c29cff538c195c249b69c6f2236de67b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteLibrary
+  m_Library: []
+  m_SpriteLibraryAsset: {fileID: 7108339969198208228, guid: 5603ca0ddc2775e41b418e439d1d1d67, type: 3}
+--- !u!1 &7227600265365508735 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -9112713358631721074, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+  m_PrefabInstance: {fileID: 7333192108308559345}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8467802015371795508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7227600265365508735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
+  m_CategoryHash: 1.1003433e-15
+  m_labelHash: 2.275433e-19
+  m_SpriteKey: 0
+  m_SpriteHash: 561592252
+--- !u!4 &7562686438414672135 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8272914183952853770, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+  m_PrefabInstance: {fileID: 7333192108308559345}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7582513368698445096 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8286969786277680935, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+  m_PrefabInstance: {fileID: 7333192108308559345}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6044809892977548000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7582513368698445096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
+  m_CategoryHash: 9.311122e-13
+  m_labelHash: 2.275433e-19
+  m_SpriteKey: 0
+  m_SpriteHash: 262285606
+--- !u!1 &7994160022469947616 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8416016655425026799, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+  m_PrefabInstance: {fileID: 7333192108308559345}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6515955628276622377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7994160022469947616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
+  m_CategoryHash: 9.723703e-31
+  m_labelHash: 2.275433e-19
+  m_SpriteKey: 0
+  m_SpriteHash: 753828402
 --- !u!4 &8280832553896119343 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7552582706839291426, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
   m_PrefabInstance: {fileID: 7333192108308559345}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &9179717953510206808 stripped
+--- !u!1 &8350760304543879870 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1596357972171728719, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+  m_PrefabInstance: {fileID: 7333192108308559345}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &564593667502206297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8350760304543879870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
+  m_CategoryHash: 2.9092094e-34
+  m_labelHash: 2.275433e-19
+  m_SpriteKey: 0
+  m_SpriteHash: 510510890
+--- !u!4 &8392603688064701498 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -7304746746911024983, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+  m_CorrespondingSourceObject: {fileID: -7945405514314735157, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
   m_PrefabInstance: {fileID: 7333192108308559345}
   m_PrefabAsset: {fileID: 0}

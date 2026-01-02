@@ -19,9 +19,31 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: 2963184884519555183, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      m_Sprite: {fileID: 372184973758913828, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 2963184884519555183, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      m_SpriteOverride: {fileID: 372184973758913828, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 1
+  - m_Name: LeftEar
+    m_Hash: 7204449
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: New Label
+      m_Hash: 259326342
+      m_Sprite: {fileID: 4023678272373651651, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 4023678272373651651, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 1
+  - m_Name: RightEar
+    m_Hash: 6099868
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Base
+      m_Hash: 545673567
+      m_Sprite: {fileID: -1642983809754291450, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1642983809754291450, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   - m_Name: Torso
@@ -30,72 +52,42 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: 8779145235010408341, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      m_Sprite: {fileID: 6071269440154221304, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 8779145235010408341, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
-    - m_Name: Tshirt_White
-      m_Hash: 524168671
-      m_Sprite: {fileID: -53451476927257997, guid: ae7754667511bac4ebbea50f7f63e485, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: -53451476927257997, guid: ae7754667511bac4ebbea50f7f63e485, type: 3}
-    - m_Name: Tshirt_Pink
-      m_Hash: 714305222
-      m_Sprite: {fileID: -5740860509116299535, guid: ede4de9ecbc1d4f489cd17c303dca363, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: -5740860509116299535, guid: ede4de9ecbc1d4f489cd17c303dca363, type: 3}
+      m_SpriteOverride: {fileID: 6071269440154221304, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 3
+    m_EntryOverrideCount: 1
   - m_Name: LeftArm
     m_Hash: 730008282
     m_CategoryList: []
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: -412941207674840085, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      m_Sprite: {fileID: 7904477955932425728, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: -412941207674840085, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
-    - m_Name: Tshirt_White
-      m_Hash: 524168671
-      m_Sprite: {fileID: 8928025831250735656, guid: ae7754667511bac4ebbea50f7f63e485, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: 8928025831250735656, guid: ae7754667511bac4ebbea50f7f63e485, type: 3}
-    - m_Name: Tshirt_Pink
-      m_Hash: 714305222
-      m_Sprite: {fileID: -1147812452068929514, guid: ede4de9ecbc1d4f489cd17c303dca363, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: -1147812452068929514, guid: ede4de9ecbc1d4f489cd17c303dca363, type: 3}
+      m_SpriteOverride: {fileID: 7904477955932425728, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 3
+    m_EntryOverrideCount: 1
   - m_Name: RightArm
     m_Hash: 733214503
     m_CategoryList: []
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: -8037667456655438893, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      m_Sprite: {fileID: -8017757362682317195, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: -8037667456655438893, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
-    - m_Name: Tshirt_White
-      m_Hash: 524168671
-      m_Sprite: {fileID: -917559500236919499, guid: ae7754667511bac4ebbea50f7f63e485, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: -917559500236919499, guid: ae7754667511bac4ebbea50f7f63e485, type: 3}
-    - m_Name: Tshirt_Pink
-      m_Hash: 714305222
-      m_Sprite: {fileID: -1203978745243096301, guid: ede4de9ecbc1d4f489cd17c303dca363, type: 3}
-      m_FromMain: 0
-      m_SpriteOverride: {fileID: -1203978745243096301, guid: ede4de9ecbc1d4f489cd17c303dca363, type: 3}
+      m_SpriteOverride: {fileID: -8017757362682317195, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
     m_FromMain: 0
-    m_EntryOverrideCount: 3
+    m_EntryOverrideCount: 1
   - m_Name: Tail
     m_Hash: 470096739
     m_CategoryList: []
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: -1824529313093165398, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      m_Sprite: {fileID: 6592380107242542827, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: -1824529313093165398, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      m_SpriteOverride: {fileID: 6592380107242542827, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   - m_Name: Leg
@@ -104,11 +96,11 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: Base
       m_Hash: 545673567
-      m_Sprite: {fileID: 7029923878876413186, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      m_Sprite: {fileID: 672784718061468319, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
       m_FromMain: 0
-      m_SpriteOverride: {fileID: 7029923878876413186, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
+      m_SpriteOverride: {fileID: 672784718061468319, guid: da8cb841d12149442b91e0134c5f6c0d, type: 3}
     m_FromMain: 0
     m_EntryOverrideCount: 1
   m_PrimaryLibraryGUID: 
-  m_ModificationHash: 639022851770307388
+  m_ModificationHash: 639029648437531971
   m_Version: 1
