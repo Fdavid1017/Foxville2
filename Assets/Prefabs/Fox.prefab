@@ -64,7 +64,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 7061991814481482185}
           m_TargetAssemblyTypeName: DirtinessController, Assembly-CSharp
-          m_MethodName: ManageSplatters
+          m_MethodName: SetDirtiness
           m_Mode: 0
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
