@@ -37,6 +37,9 @@ namespace MainGame
 
         public void EnableLoveEffect()
         {
+            // Restore the normal eye pose before the heart eyes use it as their tracking reference.
+            if (TryGetComponent<FoxIdleBlinkController>(out var blink)) blink.CancelBlink();
+
             for (var i = 0; i < EyeBaseParts.Length; i++)
             {
                 EyeBaseParts[i].SetActive(false);

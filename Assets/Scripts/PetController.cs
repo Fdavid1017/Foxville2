@@ -1,17 +1,11 @@
 using System;
-using System.Collections;
 using System.IO;
 using Configs;
-using UnityEngine;
-using Random = UnityEngine.Random;
 
 public class PetController : SingletonBehaviour<PetController>
 {
-    static readonly int HiAnimation = Animator.StringToHash("HiAnimation");
-
     public PetStats PetStats;
 
-    Animator animator;
     SaveController<StatsConfig> statsConfigController;
     SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>> statsSaveController;
 
@@ -40,12 +34,6 @@ public class PetController : SingletonBehaviour<PetController>
         PetStats.onStatChanged.AddListener(_ => SaveStats());
     }
 
-    void Start()
-    {
-        animator = GetComponent<Animator>();
-        StartCoroutine(PlayRandomHiAnimation());
-    }
-
     void OnDisable()
     {
         SaveStats();
@@ -56,16 +44,6 @@ public class PetController : SingletonBehaviour<PetController>
         var saveData = new SaveData<PetStatsBase.PetStatsSaveWrapper>();
         saveData.data = (PetStatsBase.PetStatsSaveWrapper)PetStats;
         statsSaveController.Save(saveData);
-    }
-
-    IEnumerator PlayRandomHiAnimation()
-    {
-        while (true)
-        {
-            yield return new WaitForSeconds(Random.Range(0f, 180f));
-
-            animator.SetTrigger(HiAnimation);
-        }
     }
 
 #if DEBUG
