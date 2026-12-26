@@ -96,11 +96,6 @@ namespace MainGame
         public void SetBathing(bool active)
         {
             bathing = active;
-            if (active)
-            {
-                if (smellCloud != null) smellCloud.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
-                if (flyParticles != null) flyParticles.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
-            }
             if (isActiveAndEnabled) UpdateEffects();
         }
 
@@ -114,8 +109,8 @@ namespace MainGame
             var smell = Mathf.InverseLerp(50f, 0f, cleanliness);
             var flies = Mathf.InverseLerp(35f, 0f, cleanliness);
             var sparkle = Mathf.InverseLerp(90f, 100f, cleanliness);
-            SetEffect(smellCloud, !bathing && cleanliness < 50f, Mathf.Lerp(.65f, 6f, smell), 15);
-            SetEffect(flyParticles, !bathing && cleanliness < 35f, Mathf.Lerp(.35f, 1.6f, flies), 6);
+            SetEffect(smellCloud, cleanliness < 50f, 6f * smell, 15);
+            SetEffect(flyParticles, cleanliness < 35f, 1.6f * flies, 6);
             SetEffect(cleanSparkles, !bathing && cleanliness > 90f, Mathf.Lerp(.1f, .65f, sparkle), 2);
             if (flyParticles != null && flyResumeTime > Time.time && cleanliness < 35f)
             {

@@ -254,7 +254,11 @@ namespace MainGame
             {
                 transform.localPosition = Vector3.MoveTowards(transform.localPosition, bathHome, Mathf.Max(.1f, dragSpeed) * dt);
                 transform.localRotation = Quaternion.Slerp(transform.localRotation, homeRotation, 1f - Mathf.Exp(-10f * dt));
-                if (Vector3.Distance(transform.localPosition, bathHome) < .02f) ResetTool();
+                if (Vector3.Distance(transform.localPosition, bathHome) < .02f)
+                {
+                    if (Phase == BathPhase.Finish || Phase == BathPhase.Complete) SetTool(soap);
+                    ResetTool();
+                }
             }
             else if (Phase == BathPhase.Scrub || Phase == BathPhase.Rinse)
             {
@@ -268,9 +272,12 @@ namespace MainGame
                 if (elapsed >= finishDuration)
                 {
                     Phase = BathPhase.Complete;
-                    SetTool(soap);
                     blink?.ClearExpression();
-                    ResetTool();
+                    if (!returning)
+                    {
+                        SetTool(soap);
+                        ResetTool();
+                    }
                 }
             }
         }
@@ -481,6 +488,7 @@ namespace MainGame
             Phase = BathPhase.Finish;
             elapsed = 0f;
             Release();
+            if (!returning) SetTool(soap);
             foreach (var item in foam) item.amount = 0f;
             var center = head != null ? head.position : pet.transform.position;
             if (fur.Count > 0) center = fur[0].Key.bounds.center;
