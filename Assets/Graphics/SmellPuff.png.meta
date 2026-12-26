@@ -1,0 +1,2925 @@
+fileFormatVersion: 2
+guid: 368025cbda9107f4e8d36949c45503f0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3241672375200600079
+    second: SmellPuff_0
+  - first:
+      213: -2915245805585346785
+    second: SmellPuff_1
+  - first:
+      213: -7484304315659392234
+    second: SmellPuff_2
+  - first:
+      213: 2801656919478840867
+    second: SmellPuff_3
+  - first:
+      213: 5792881516354298041
+    second: SmellPuff_4
+  - first:
+      213: 5611139647595588044
+    second: SmellPuff_5
+  - first:
+      213: 6619744322816413906
+    second: SmellPuff_6
+  - first:
+      213: -7577848871400664469
+    second: SmellPuff_7
+  - first:
+      213: 7545851651857462370
+    second: SmellPuff_8
+  - first:
+      213: -7896202918210696719
+    second: SmellPuff_9
+  - first:
+      213: 6879571601724800289
+    second: SmellPuff_10
+  - first:
+      213: -57897055298163011
+    second: SmellPuff_11
+  - first:
+      213: -4965128417025658820
+    second: SmellPuff_12
+  - first:
+      213: 8126720939318322141
+    second: SmellPuff_13
+  - first:
+      213: -7031011141005800937
+    second: SmellPuff_14
+  - first:
+      213: 9760981743796285
+    second: SmellPuff_15
+  - first:
+      213: -5962165014810967648
+    second: SmellPuff_16
+  - first:
+      213: 7101047146902535664
+    second: SmellPuff_17
+  - first:
+      213: -6462913259957377670
+    second: SmellPuff_18
+  - first:
+      213: 8162174187185854952
+    second: SmellPuff_19
+  - first:
+      213: 250603793834790256
+    second: SmellPuff_20
+  - first:
+      213: -5728341439605503787
+    second: SmellPuff_21
+  - first:
+      213: 7287272346979038161
+    second: SmellPuff_22
+  - first:
+      213: -4355212231628708561
+    second: SmellPuff_23
+  - first:
+      213: 2899503931389576637
+    second: SmellPuff_24
+  - first:
+      213: -47675753547209570
+    second: SmellPuff_25
+  - first:
+      213: 3026835378098985377
+    second: SmellPuff_26
+  - first:
+      213: -3799499574947709936
+    second: SmellPuff_27
+  - first:
+      213: -7984033278946248521
+    second: SmellPuff_28
+  - first:
+      213: 2571340087106854324
+    second: SmellPuff_29
+  - first:
+      213: -4997180459858691562
+    second: SmellPuff_30
+  - first:
+      213: -568136923864793187
+    second: SmellPuff_31
+  - first:
+      213: 2537652349126718430
+    second: SmellPuff_32
+  - first:
+      213: 2959588754726549387
+    second: SmellPuff_33
+  - first:
+      213: -3703080439412435972
+    second: SmellPuff_34
+  - first:
+      213: 6806678711067008836
+    second: SmellPuff_35
+  - first:
+      213: -2396895345801256785
+    second: SmellPuff_36
+  - first:
+      213: -4748304259713243921
+    second: SmellPuff_37
+  - first:
+      213: 74769176821319866
+    second: SmellPuff_38
+  - first:
+      213: 5410289458812044319
+    second: SmellPuff_39
+  - first:
+      213: -5034301051334461956
+    second: SmellPuff_40
+  - first:
+      213: 2910256824747602243
+    second: SmellPuff_41
+  - first:
+      213: 4244723640156384417
+    second: SmellPuff_42
+  - first:
+      213: 6584938616862938474
+    second: SmellPuff_43
+  - first:
+      213: -560218921856620067
+    second: SmellPuff_44
+  - first:
+      213: 5888201876459866649
+    second: SmellPuff_45
+  - first:
+      213: 4061607195997330607
+    second: SmellPuff_46
+  - first:
+      213: 4444959530825982804
+    second: SmellPuff_47
+  - first:
+      213: 5346528829815182496
+    second: SmellPuff_48
+  - first:
+      213: -8207687102259138099
+    second: SmellPuff_49
+  - first:
+      213: -8011367502289702858
+    second: SmellPuff_50
+  - first:
+      213: -2734740520086329930
+    second: SmellPuff_51
+  - first:
+      213: 6133998196604980890
+    second: SmellPuff_52
+  - first:
+      213: -8972789903218819558
+    second: SmellPuff_53
+  - first:
+      213: -3198315737914370626
+    second: SmellPuff_54
+  - first:
+      213: 8728340346800987257
+    second: SmellPuff_55
+  - first:
+      213: 503016751963712602
+    second: SmellPuff_56
+  - first:
+      213: -347134257146602525
+    second: SmellPuff_57
+  - first:
+      213: -5163285273449534246
+    second: SmellPuff_58
+  - first:
+      213: -8998650703146846652
+    second: SmellPuff_59
+  - first:
+      213: 2671281614198952849
+    second: SmellPuff_60
+  - first:
+      213: -5414596559553844230
+    second: SmellPuff_61
+  - first:
+      213: 442905021076550177
+    second: SmellPuff_62
+  - first:
+      213: -8951929024856285792
+    second: SmellPuff_63
+  - first:
+      213: -2301990675889394162
+    second: SmellPuff_64
+  - first:
+      213: 9019376341785598489
+    second: SmellPuff_65
+  - first:
+      213: 1747015518095955643
+    second: SmellPuff_66
+  - first:
+      213: -2826945190056371334
+    second: SmellPuff_67
+  - first:
+      213: 1535785707449700859
+    second: SmellPuff_68
+  - first:
+      213: -2114600456247804204
+    second: SmellPuff_69
+  - first:
+      213: -1552096633881351648
+    second: SmellPuff_70
+  - first:
+      213: -1417673099240357579
+    second: SmellPuff_71
+  - first:
+      213: 734156807126097450
+    second: SmellPuff_72
+  - first:
+      213: -7361739666365077589
+    second: SmellPuff_73
+  - first:
+      213: -2292999794799874392
+    second: SmellPuff_74
+  - first:
+      213: -2618864524697713974
+    second: SmellPuff_75
+  - first:
+      213: -5671097266574698636
+    second: SmellPuff_76
+  - first:
+      213: -2469139996162623691
+    second: SmellPuff_77
+  - first:
+      213: 2199160042343698520
+    second: SmellPuff_78
+  - first:
+      213: -6205523602995719117
+    second: SmellPuff_79
+  - first:
+      213: -3600191654345479125
+    second: SmellPuff_80
+  - first:
+      213: -6285720655900480078
+    second: SmellPuff_81
+  - first:
+      213: 3169269067813206714
+    second: SmellPuff_82
+  - first:
+      213: 3120414925806170410
+    second: SmellPuff_83
+  - first:
+      213: -1364741009261050938
+    second: SmellPuff_84
+  - first:
+      213: -1091745826822936003
+    second: SmellPuff_85
+  - first:
+      213: 6925626485374993283
+    second: SmellPuff_86
+  - first:
+      213: -127639646442219050
+    second: SmellPuff_87
+  - first:
+      213: 4487782840468071415
+    second: SmellPuff_88
+  - first:
+      213: 3220724416538646925
+    second: SmellPuff_89
+  - first:
+      213: 6889049976387999248
+    second: SmellPuff_90
+  - first:
+      213: 7146252588327773968
+    second: SmellPuff_91
+  - first:
+      213: -6899259890075239149
+    second: SmellPuff_92
+  - first:
+      213: 906919112071290951
+    second: SmellPuff_93
+  - first:
+      213: 3833485956202455701
+    second: SmellPuff_94
+  - first:
+      213: 4015160776078590949
+    second: SmellPuff_95
+  - first:
+      213: -1411111949950167608
+    second: SmellPuff_96
+  - first:
+      213: 2243140000333348926
+    second: SmellPuff_97
+  - first:
+      213: -950939161848044063
+    second: SmellPuff_98
+  - first:
+      213: 8385823854013191333
+    second: SmellPuff_99
+  - first:
+      213: -8024693365730862553
+    second: SmellPuff_100
+  - first:
+      213: -3485900633489824853
+    second: SmellPuff_101
+  - first:
+      213: 80069021435661037
+    second: SmellPuff_102
+  - first:
+      213: -7181288691848919067
+    second: SmellPuff_103
+  - first:
+      213: -664054076812395104
+    second: SmellPuff_104
+  - first:
+      213: 7594441582092174141
+    second: SmellPuff_105
+  - first:
+      213: -5303458093561817922
+    second: SmellPuff_106
+  - first:
+      213: 4516269072902848278
+    second: SmellPuff_107
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SmellPuff_0
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 1160
+        width: 75
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ffa8fd56244303d0800000000000000
+      internalID: -3241672375200600079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_1
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1229
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1f432da267fa87d0800000000000000
+      internalID: -2915245805585346785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_2
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 1118
+        width: 70
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61be232e0e8622890800000000000000
+      internalID: -7484304315659392234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_3
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 1068
+        width: 347
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32e2d0cdf1c71e620800000000000000
+      internalID: 2801656919478840867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_4
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 1195
+        width: 58
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b069301c03746050800000000000000
+      internalID: 5792881516354298041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_5
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 1237
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc9ab08c7c5cedd40800000000000000
+      internalID: 5611139647595588044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_6
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 1154
+        width: 68
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d09161836e0edb50800000000000000
+      internalID: 6619744322816413906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_7
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 1160
+        width: 122
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b629192c99216d690800000000000000
+      internalID: -7577848871400664469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_8
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 1187
+        width: 40
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26432c4091048b860800000000000000
+      internalID: 7545851651857462370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_9
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 1219
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f906a1284d0b6290800000000000000
+      internalID: -7896202918210696719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_10
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 1205
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12dfba71ce5297f50800000000000000
+      internalID: 6879571601724800289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_11
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 1212
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbe69695fee423ff0800000000000000
+      internalID: -57897055298163011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_12
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 1173
+        width: 35
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c30fcf6d202581bb0800000000000000
+      internalID: -4965128417025658820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_13
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 1199
+        width: 30
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd32cc813a9e7c070800000000000000
+      internalID: 8126720939318322141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_14
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1213
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71a09808e94dc6e90800000000000000
+      internalID: -7031011141005800937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_15
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 1212
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d308f79af8da22000800000000000000
+      internalID: 9760981743796285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_16
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 1187
+        width: 41
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a14ee70282224da0800000000000000
+      internalID: -5962165014810967648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1147
+        width: 51
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd3d64d1ccfb8260800000000000000
+      internalID: 7101047146902535664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_18
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 1181
+        width: 21
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a75241ec1ae1f46a0800000000000000
+      internalID: -6462913259957377670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_19
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 1189
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e9531e9d2ed54170800000000000000
+      internalID: 8162174187185854952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_20
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 1183
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07d43ee92d25a7300800000000000000
+      internalID: 250603793834790256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_21
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 1156
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d80a2c8fc7d080b0800000000000000
+      internalID: -5728341439605503787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_22
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 1188
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d376370797912560800000000000000
+      internalID: 7287272346979038161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_23
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 1181
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f25a55cdc8d2f83c0800000000000000
+      internalID: -4355212231628708561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_24
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 1146
+        width: 14
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db5035f967b1d3820800000000000000
+      internalID: 2899503931389576637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_25
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 1189
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e946b6d972f965ff0800000000000000
+      internalID: -47675753547209570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_26
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 1173
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a9dc215dba710a20800000000000000
+      internalID: 3026835378098985377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_27
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 1181
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01c7ef66447754bc0800000000000000
+      internalID: -3799499574947709936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_28
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 1167
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b8f285b804033190800000000000000
+      internalID: -7984033278946248521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_29
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 1171
+        width: 25
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bdd9b88f2c3fa320800000000000000
+      internalID: 2571340087106854324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_30
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 1179
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61a799319d276aab0800000000000000
+      internalID: -4997180459858691562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_31
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 1129
+        width: 57
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f71455a729d18f0800000000000000
+      internalID: -568136923864793187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_32
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 1188
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed33221dd5d873320800000000000000
+      internalID: 2537652349126718430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_33
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 1064
+        width: 90
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8777b6ba42921920800000000000000
+      internalID: 2959588754726549387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_34
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 1162
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf3df1ac5f30c9cc0800000000000000
+      internalID: -3703080439412435972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_35
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1177
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44fdc51793e267e50800000000000000
+      internalID: 6806678711067008836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_36
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1148
+        width: 26
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa0aabdd1648cbed0800000000000000
+      internalID: -2396895345801256785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_37
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1254
+        height: 1152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe46152fe62aa1eb0800000000000000
+      internalID: -4748304259713243921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_38
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 1140
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab845909b22a90100800000000000000
+      internalID: 74769176821319866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_39
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1132
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f14488c0995351b40800000000000000
+      internalID: 5410289458812044319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_40
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 1078
+        width: 49
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf575deddd1922ab0800000000000000
+      internalID: -5034301051334461956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_41
+      rect:
+        serializedVersion: 2
+        x: 1179
+        y: 1146
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 341bc34b92f436820800000000000000
+      internalID: 2910256824747602243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_42
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 1143
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ac693549a948ea30800000000000000
+      internalID: 4244723640156384417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_43
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 1124
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a651ed598c6626b50800000000000000
+      internalID: 6584938616862938474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_44
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 1138
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd9a846dbd3b938f0800000000000000
+      internalID: -560218921856620067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_45
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 1128
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91acd2cd86817b150800000000000000
+      internalID: 5888201876459866649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_46
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1130
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fac5796b93abd5830800000000000000
+      internalID: 4061607195997330607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_47
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1079
+        width: 81
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 453aed3942bafad30800000000000000
+      internalID: 4444959530825982804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_48
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 1091
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4d482c4afa23a40800000000000000
+      internalID: 5346528829815182496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_49
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 1106
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc1f9421110781e80800000000000000
+      internalID: -8207687102259138099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_50
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 1038
+        width: 27
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 630f9e4e3b7e1d090800000000000000
+      internalID: -8011367502289702858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_51
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 1028
+        width: 22
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b5236b7cff3c0ad0800000000000000
+      internalID: -2734740520086329930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_52
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 1002
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ec6894cd6502550800000000000000
+      internalID: 6133998196604980890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_53
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 971
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1e3e667f1f3a7380800000000000000
+      internalID: -8972789903218819558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_54
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 923
+        width: 28
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb5921228cc4d93d0800000000000000
+      internalID: -3198315737914370626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_55
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 799
+        width: 41
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c58c9fc4b412970800000000000000
+      internalID: 8728340346800987257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_56
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 843
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c2ed022131bf600800000000000000
+      internalID: 503016751963712602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 762
+        width: 15
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eb58697b3bbe2bf0800000000000000
+      internalID: -347134257146602525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_58
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 763
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adce80a66635858b0800000000000000
+      internalID: -5163285273449534246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_59
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 781
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446fc15ccde5e1380800000000000000
+      internalID: -8998650703146846652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_60
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 757
+        width: 52
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1935c5d997c421520800000000000000
+      internalID: 2671281614198952849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_61
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 755
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afbadb9ed1d7bd4b0800000000000000
+      internalID: -5414596559553844230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_62
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 724
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 122318225c3852600800000000000000
+      internalID: 442905021076550177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_63
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 761
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad9ee23bfb54c380800000000000000
+      internalID: -8951929024856285792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_64
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 742
+        width: 52
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ee95f3dafad00e0800000000000000
+      internalID: -2301990675889394162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_65
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 660
+        width: 5
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a51b30ff24b2d70800000000000000
+      internalID: 9019376341785598489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_66
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 633
+        width: 63
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6543d8b55ae3810800000000000000
+      internalID: 1747015518095955643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_67
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 553
+        width: 227
+        height: 200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7bd033d35ca4c8d0800000000000000
+      internalID: -2826945190056371334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_68
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 593
+        width: 5
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf159a7c6f4305510800000000000000
+      internalID: 1535785707449700859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_69
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 537
+        width: 55
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de7873b61e67a2e0800000000000000
+      internalID: -2114600456247804204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_70
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 532
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a2c68b558d57ae0800000000000000
+      internalID: -1552096633881351648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_71
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 512
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 531c620d3d9635ce0800000000000000
+      internalID: -1417673099240357579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_72
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 517
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e9f22f9bf303a00800000000000000
+      internalID: 734156807126097450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_73
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 465
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba7286117c8d5d990800000000000000
+      internalID: -7361739666365077589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_74
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 471
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aee8e0e5d0ad20e0800000000000000
+      internalID: -2292999794799874392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_75
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 371
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac24582179ce7abd0800000000000000
+      internalID: -2618864524697713974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_76
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 383
+        width: 62
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477502335173c41b0800000000000000
+      internalID: -5671097266574698636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_77
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 379
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 537740c614adbbdd0800000000000000
+      internalID: -2469139996162623691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_78
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 286
+        width: 96
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8501128286cf48e10800000000000000
+      internalID: 2199160042343698520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_79
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 325
+        width: 49
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 334532e492d81e9a0800000000000000
+      internalID: -6205523602995719117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_80
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 286
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2c6967d3cc890ec0800000000000000
+      internalID: -3600191654345479125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_81
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 261
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bd67bbdd52a4c8a0800000000000000
+      internalID: -6285720655900480078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_82
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 231
+        width: 5
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abab3a8fc618bfb20800000000000000
+      internalID: 3169269067813206714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_83
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 220
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a21f084a7d0fd4b20800000000000000
+      internalID: 3120414925806170410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_84
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 230
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c3469468477f0de0800000000000000
+      internalID: -1364741009261050938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_85
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 200
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3a243f64f659d0f0800000000000000
+      internalID: -1091745826822936003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_86
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 184
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38340db4894cc1060800000000000000
+      internalID: 6925626485374993283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_87
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 81
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d91e86fa688a3ef0800000000000000
+      internalID: -127639646442219050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_88
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 61
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3613357bec74e30800000000000000
+      internalID: 4487782840468071415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_89
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 31
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d89963feacf42bc20800000000000000
+      internalID: 3220724416538646925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_90
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 31
+        width: 28
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 016158a2472da9f50800000000000000
+      internalID: 6889049976387999248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_91
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 25
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0172e7addd69c2360800000000000000
+      internalID: 7146252588327773968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_92
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 35
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31df6fe0fa7e040a0800000000000000
+      internalID: -6899259890075239149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_93
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 38
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 740a50b9026069c00800000000000000
+      internalID: 906919112071290951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_94
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 37
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59265ee9a27433530800000000000000
+      internalID: 3833485956202455701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_95
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 39
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e30f3ed377b8b730800000000000000
+      internalID: 4015160776078590949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_96
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 29
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c559ec6829ba6ce0800000000000000
+      internalID: -1411111949950167608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_97
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 39
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e30c65512fb312f10800000000000000
+      internalID: 2243140000333348926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_98
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 37
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e52a0fded59dc2f0800000000000000
+      internalID: -950939161848044063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_99
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 31
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4147f7d5e606470800000000000000
+      internalID: 8385823854013191333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_100
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 15
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72a9d2886ef82a090800000000000000
+      internalID: -8024693365730862553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_101
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 14
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3a78ac7d79f9fc0800000000000000
+      internalID: -3485900633489824853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_102
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 8
+        width: 15
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dea8f2cc9567c1100800000000000000
+      internalID: 80069021435661037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_103
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 23
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e7c0dc9bffe65c90800000000000000
+      internalID: -7181288691848919067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_104
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 22
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad72ffd55ec8c6f0800000000000000
+      internalID: -664054076812395104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_105
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 3
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d334f00c160e46960800000000000000
+      internalID: 7594441582092174141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_106
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 7
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4d31c76f45666b0800000000000000
+      internalID: -5303458093561817922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SmellPuff_107
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 9
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61ff4782bc20dae30800000000000000
+      internalID: 4516269072902848278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SmellPuff_0: -3241672375200600079
+      SmellPuff_1: -2915245805585346785
+      SmellPuff_10: 6879571601724800289
+      SmellPuff_100: -8024693365730862553
+      SmellPuff_101: -3485900633489824853
+      SmellPuff_102: 80069021435661037
+      SmellPuff_103: -7181288691848919067
+      SmellPuff_104: -664054076812395104
+      SmellPuff_105: 7594441582092174141
+      SmellPuff_106: -5303458093561817922
+      SmellPuff_107: 4516269072902848278
+      SmellPuff_11: -57897055298163011
+      SmellPuff_12: -4965128417025658820
+      SmellPuff_13: 8126720939318322141
+      SmellPuff_14: -7031011141005800937
+      SmellPuff_15: 9760981743796285
+      SmellPuff_16: -5962165014810967648
+      SmellPuff_17: 7101047146902535664
+      SmellPuff_18: -6462913259957377670
+      SmellPuff_19: 8162174187185854952
+      SmellPuff_2: -7484304315659392234
+      SmellPuff_20: 250603793834790256
+      SmellPuff_21: -5728341439605503787
+      SmellPuff_22: 7287272346979038161
+      SmellPuff_23: -4355212231628708561
+      SmellPuff_24: 2899503931389576637
+      SmellPuff_25: -47675753547209570
+      SmellPuff_26: 3026835378098985377
+      SmellPuff_27: -3799499574947709936
+      SmellPuff_28: -7984033278946248521
+      SmellPuff_29: 2571340087106854324
+      SmellPuff_3: 2801656919478840867
+      SmellPuff_30: -4997180459858691562
+      SmellPuff_31: -568136923864793187
+      SmellPuff_32: 2537652349126718430
+      SmellPuff_33: 2959588754726549387
+      SmellPuff_34: -3703080439412435972
+      SmellPuff_35: 6806678711067008836
+      SmellPuff_36: -2396895345801256785
+      SmellPuff_37: -4748304259713243921
+      SmellPuff_38: 74769176821319866
+      SmellPuff_39: 5410289458812044319
+      SmellPuff_4: 5792881516354298041
+      SmellPuff_40: -5034301051334461956
+      SmellPuff_41: 2910256824747602243
+      SmellPuff_42: 4244723640156384417
+      SmellPuff_43: 6584938616862938474
+      SmellPuff_44: -560218921856620067
+      SmellPuff_45: 5888201876459866649
+      SmellPuff_46: 4061607195997330607
+      SmellPuff_47: 4444959530825982804
+      SmellPuff_48: 5346528829815182496
+      SmellPuff_49: -8207687102259138099
+      SmellPuff_5: 5611139647595588044
+      SmellPuff_50: -8011367502289702858
+      SmellPuff_51: -2734740520086329930
+      SmellPuff_52: 6133998196604980890
+      SmellPuff_53: -8972789903218819558
+      SmellPuff_54: -3198315737914370626
+      SmellPuff_55: 8728340346800987257
+      SmellPuff_56: 503016751963712602
+      SmellPuff_57: -347134257146602525
+      SmellPuff_58: -5163285273449534246
+      SmellPuff_59: -8998650703146846652
+      SmellPuff_6: 6619744322816413906
+      SmellPuff_60: 2671281614198952849
+      SmellPuff_61: -5414596559553844230
+      SmellPuff_62: 442905021076550177
+      SmellPuff_63: -8951929024856285792
+      SmellPuff_64: -2301990675889394162
+      SmellPuff_65: 9019376341785598489
+      SmellPuff_66: 1747015518095955643
+      SmellPuff_67: -2826945190056371334
+      SmellPuff_68: 1535785707449700859
+      SmellPuff_69: -2114600456247804204
+      SmellPuff_7: -7577848871400664469
+      SmellPuff_70: -1552096633881351648
+      SmellPuff_71: -1417673099240357579
+      SmellPuff_72: 734156807126097450
+      SmellPuff_73: -7361739666365077589
+      SmellPuff_74: -2292999794799874392
+      SmellPuff_75: -2618864524697713974
+      SmellPuff_76: -5671097266574698636
+      SmellPuff_77: -2469139996162623691
+      SmellPuff_78: 2199160042343698520
+      SmellPuff_79: -6205523602995719117
+      SmellPuff_8: 7545851651857462370
+      SmellPuff_80: -3600191654345479125
+      SmellPuff_81: -6285720655900480078
+      SmellPuff_82: 3169269067813206714
+      SmellPuff_83: 3120414925806170410
+      SmellPuff_84: -1364741009261050938
+      SmellPuff_85: -1091745826822936003
+      SmellPuff_86: 6925626485374993283
+      SmellPuff_87: -127639646442219050
+      SmellPuff_88: 4487782840468071415
+      SmellPuff_89: 3220724416538646925
+      SmellPuff_9: -7896202918210696719
+      SmellPuff_90: 6889049976387999248
+      SmellPuff_91: 7146252588327773968
+      SmellPuff_92: -6899259890075239149
+      SmellPuff_93: 906919112071290951
+      SmellPuff_94: 3833485956202455701
+      SmellPuff_95: 4015160776078590949
+      SmellPuff_96: -1411111949950167608
+      SmellPuff_97: 2243140000333348926
+      SmellPuff_98: -950939161848044063
+      SmellPuff_99: 8385823854013191333
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
