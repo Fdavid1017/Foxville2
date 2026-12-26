@@ -1,0 +1,689 @@
+fileFormatVersion: 2
+guid: 7ea428064d5e741b78d45649671df4ae
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6216616937280536499
+    second: TableNew_0
+  - first:
+      213: -5660947510647128512
+    second: TableNew_1
+  - first:
+      213: -5360045744638280687
+    second: TableNew_2
+  - first:
+      213: 6000813007633357837
+    second: TableNew_3
+  - first:
+      213: 4225876154454642940
+    second: TableNew_4
+  - first:
+      213: -7129160036928106465
+    second: TableNew_5
+  - first:
+      213: -2340872899071325046
+    second: TableNew_6
+  - first:
+      213: -7999727492963793719
+    second: TableNew_7
+  - first:
+      213: -386049073226177968
+    second: TableNew_8
+  - first:
+      213: -902019910269270650
+    second: TableNew_9
+  - first:
+      213: 5167444861162482651
+    second: TableNew_10
+  - first:
+      213: -2182424774339994374
+    second: TableNew_11
+  - first:
+      213: -3053866077733428333
+    second: TableNew_12
+  - first:
+      213: 7918227777130726433
+    second: TableNew_13
+  - first:
+      213: 607653236634362332
+    second: TableNew_14
+  - first:
+      213: -7568658961170379020
+    second: TableNew_15
+  - first:
+      213: 1323335536470921139
+    second: TableNew_16
+  - first:
+      213: -9070796228012490537
+    second: TableNew_17
+  - first:
+      213: 3643726470916324276
+    second: TableNew_18
+  - first:
+      213: 951771866818897814
+    second: TableNew_19
+  - first:
+      213: -7498788793985629638
+    second: TableNew_20
+  - first:
+      213: -2691306779066612776
+    second: TableNew_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TableNew_0
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 15
+        width: 2062
+        height: 693
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4087b425d32ab9a0800000000000000
+      internalID: -6216616937280536499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_1
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 677
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04efeb76b364071b0800000000000000
+      internalID: -5660947510647128512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_2
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 683
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11cbdf24bca4d95b0800000000000000
+      internalID: -5360045744638280687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_3
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 675
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c978303ab274350800000000000000
+      internalID: 6000813007633357837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_4
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 667
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf0101b09f355aa30800000000000000
+      internalID: 4225876154454642940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_5
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 687
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f105df3e7b2201d90800000000000000
+      internalID: -7129160036928106465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_6
+      rect:
+        serializedVersion: 2
+        x: 1599
+        y: 691
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8cc382308c838fd0800000000000000
+      internalID: -2340872899071325046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_7
+      rect:
+        serializedVersion: 2
+        x: 1631
+        y: 690
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c487f1ca324bf090800000000000000
+      internalID: -7999727492963793719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_8
+      rect:
+        serializedVersion: 2
+        x: 1657
+        y: 668
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0522c7cc96a74aaf0800000000000000
+      internalID: -386049073226177968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_9
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 678
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6850214bba16b73f0800000000000000
+      internalID: -902019910269270650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_10
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 675
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdbe10219b376b740800000000000000
+      internalID: 5167444861162482651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_11
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 673
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afcd3701b3876b1e0800000000000000
+      internalID: -2182424774339994374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_12
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 679
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 393651d7bfc7e95d0800000000000000
+      internalID: -3053866077733428333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_13
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 675
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1240282f53233ed60800000000000000
+      internalID: 7918227777130726433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_14
+      rect:
+        serializedVersion: 2
+        x: 1617
+        y: 667
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd125343661de6800800000000000000
+      internalID: 607653236634362332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_15
+      rect:
+        serializedVersion: 2
+        x: 1699
+        y: 677
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fecc5976c8b6f690800000000000000
+      internalID: -7568658961170379020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_16
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 661
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf000ab8ae6d5210800000000000000
+      internalID: 1323335536470921139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_17
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 660
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d0cc57c3ee0e1280800000000000000
+      internalID: -9070796228012490537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_18
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 663
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bbb7a58bed119230800000000000000
+      internalID: 3643726470916324276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_19
+      rect:
+        serializedVersion: 2
+        x: 1770
+        y: 651
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69763fc587f553d00800000000000000
+      internalID: 951771866818897814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_20
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 651
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a328ec87253fee790800000000000000
+      internalID: -7498788793985629638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TableNew_21
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 642
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3422c5ebe86aad0800000000000000
+      internalID: -2691306779066612776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TableNew_0: -6216616937280536499
+      TableNew_1: -5660947510647128512
+      TableNew_10: 5167444861162482651
+      TableNew_11: -2182424774339994374
+      TableNew_12: -3053866077733428333
+      TableNew_13: 7918227777130726433
+      TableNew_14: 607653236634362332
+      TableNew_15: -7568658961170379020
+      TableNew_16: 1323335536470921139
+      TableNew_17: -9070796228012490537
+      TableNew_18: 3643726470916324276
+      TableNew_19: 951771866818897814
+      TableNew_2: -5360045744638280687
+      TableNew_20: -7498788793985629638
+      TableNew_21: -2691306779066612776
+      TableNew_3: 6000813007633357837
+      TableNew_4: 4225876154454642940
+      TableNew_5: -7129160036928106465
+      TableNew_6: -2340872899071325046
+      TableNew_7: -7999727492963793719
+      TableNew_8: -386049073226177968
+      TableNew_9: -902019910269270650
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

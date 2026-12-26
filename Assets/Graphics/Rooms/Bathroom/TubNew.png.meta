@@ -1,0 +1,1365 @@
+fileFormatVersion: 2
+guid: 50f0e8ad6cda64520b0f391f3392b287
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8710890861815956363
+    second: TubNew_0
+  - first:
+      213: 3518454036104674734
+    second: TubNew_1
+  - first:
+      213: 3106250464385969186
+    second: TubNew_2
+  - first:
+      213: 233688927954603942
+    second: TubNew_3
+  - first:
+      213: 6179030593005863007
+    second: TubNew_4
+  - first:
+      213: 7912315786664533623
+    second: TubNew_5
+  - first:
+      213: -8369622045037206767
+    second: TubNew_6
+  - first:
+      213: 1668416207190268532
+    second: TubNew_7
+  - first:
+      213: -3681947810295742483
+    second: TubNew_8
+  - first:
+      213: -2892167914745722812
+    second: TubNew_9
+  - first:
+      213: -4861851998575569836
+    second: TubNew_10
+  - first:
+      213: -3112045898055071001
+    second: TubNew_11
+  - first:
+      213: -4848000221975372672
+    second: TubNew_12
+  - first:
+      213: 5352457370030152953
+    second: TubNew_13
+  - first:
+      213: 3866956343876659573
+    second: TubNew_14
+  - first:
+      213: 2000509763643364145
+    second: TubNew_15
+  - first:
+      213: 5442214775698754920
+    second: TubNew_16
+  - first:
+      213: -3106287540764857132
+    second: TubNew_17
+  - first:
+      213: -7879453864030268772
+    second: TubNew_18
+  - first:
+      213: -5656582237008337885
+    second: TubNew_19
+  - first:
+      213: 3733209158287835250
+    second: TubNew_20
+  - first:
+      213: -5982808232037584229
+    second: TubNew_21
+  - first:
+      213: -1787789080321408379
+    second: TubNew_22
+  - first:
+      213: 7058558436713828659
+    second: TubNew_23
+  - first:
+      213: -3723751504734410701
+    second: TubNew_24
+  - first:
+      213: -8267152594318612807
+    second: TubNew_25
+  - first:
+      213: 8882837177733405359
+    second: TubNew_26
+  - first:
+      213: -1747078724920658871
+    second: TubNew_27
+  - first:
+      213: -7397769000397423767
+    second: TubNew_28
+  - first:
+      213: -4040808002669876948
+    second: TubNew_29
+  - first:
+      213: -9008403941555536920
+    second: TubNew_30
+  - first:
+      213: -7128931724331687872
+    second: TubNew_31
+  - first:
+      213: 5257149897560472900
+    second: TubNew_32
+  - first:
+      213: -2925954353249129511
+    second: TubNew_33
+  - first:
+      213: -2124597679351215266
+    second: TubNew_34
+  - first:
+      213: 4404824917213677039
+    second: TubNew_35
+  - first:
+      213: -3632835868425044863
+    second: TubNew_36
+  - first:
+      213: 4708142427126312788
+    second: TubNew_37
+  - first:
+      213: 6015971360871005754
+    second: TubNew_38
+  - first:
+      213: -7730852183989509407
+    second: TubNew_39
+  - first:
+      213: -1972195995365047979
+    second: TubNew_40
+  - first:
+      213: 7877020623811272313
+    second: TubNew_41
+  - first:
+      213: -1724466895234799546
+    second: TubNew_42
+  - first:
+      213: 246517135381818985
+    second: TubNew_43
+  - first:
+      213: 1467201606747141700
+    second: TubNew_44
+  - first:
+      213: -1829936139667444090
+    second: TubNew_45
+  - first:
+      213: -3016952563693837580
+    second: TubNew_46
+  - first:
+      213: 1221920053533617822
+    second: TubNew_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TubNew_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 565
+        width: 84
+        height: 302
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57c7348d9e2bc1780800000000000000
+      internalID: -8710890861815956363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1745
+        height: 866
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eadfe84ed4f04d030800000000000000
+      internalID: 3518454036104674734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_2
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 842
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22c2e19f65e9b1b20800000000000000
+      internalID: 3106250464385969186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_3
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 858
+        width: 32
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6af0da287da3e3300800000000000000
+      internalID: 233688927954603942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_4
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 795
+        width: 104
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50c260269350c550800000000000000
+      internalID: 6179030593005863007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_5
+      rect:
+        serializedVersion: 2
+        x: 1361
+        y: 852
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77edad669413ecd60800000000000000
+      internalID: 7912315786664533623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_6
+      rect:
+        serializedVersion: 2
+        x: 1657
+        y: 720
+        width: 98
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113674d181129db80800000000000000
+      internalID: -8369622045037206767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_7
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 840
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47a941763b7672710800000000000000
+      internalID: 1668416207190268532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_8
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 840
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def7bcd69f717ecc0800000000000000
+      internalID: -3681947810295742483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_9
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 835
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4488ccada94fcd7d0800000000000000
+      internalID: -2892167914745722812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_10
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 829
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4545162dd5b378cb0800000000000000
+      internalID: -4861851998575569836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_11
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 823
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea47b97ebacfc4d0800000000000000
+      internalID: -3112045898055071001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_12
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 765
+        width: 78
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08c9422eb7178bcb0800000000000000
+      internalID: -4848000221975372672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_13
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 813
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fc91189e9fb74a40800000000000000
+      internalID: 5352457370030152953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_14
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 796
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57926b68e403aa530800000000000000
+      internalID: 3866956343876659573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_15
+      rect:
+        serializedVersion: 2
+        x: 1597
+        y: 747
+        width: 55
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 133d9a7e70d33cb10800000000000000
+      internalID: 2000509763643364145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_16
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 733
+        width: 51
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d08e02181a68b40800000000000000
+      internalID: 5442214775698754920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_17
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 745
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dc2d7280ff34e4d0800000000000000
+      internalID: -3106287540764857132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_18
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 743
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c929562357e86a290800000000000000
+      internalID: -7879453864030268772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_19
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 727
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3246550ec68cf71b0800000000000000
+      internalID: -5656582237008337885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_20
+      rect:
+        serializedVersion: 2
+        x: 1625
+        y: 741
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2704bf733f50fc330800000000000000
+      internalID: 3733209158287835250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_21
+      rect:
+        serializedVersion: 2
+        x: 1695
+        y: 706
+        width: 32
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b92fd1a7c9bc8fca0800000000000000
+      internalID: -5982808232037584229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_22
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 694
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 582ce16bd4f7037e0800000000000000
+      internalID: -1787789080321408379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_23
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 698
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3311aa6108905f160800000000000000
+      internalID: 7058558436713828659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_24
+      rect:
+        serializedVersion: 2
+        x: 1613
+        y: 687
+        width: 19
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 338aa785cb3925cc0800000000000000
+      internalID: -3723751504734410701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_25
+      rect:
+        serializedVersion: 2
+        x: 1637
+        y: 698
+        width: 29
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b6a0b7448c254d80800000000000000
+      internalID: -8267152594318612807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_26
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 662
+        width: 24
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faade60995d264b70800000000000000
+      internalID: 8882837177733405359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_27
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 676
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9443676f72121c7e0800000000000000
+      internalID: -1747078724920658871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_28
+      rect:
+        serializedVersion: 2
+        x: 1611
+        y: 596
+        width: 75
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b3ae80a48d55990800000000000000
+      internalID: -7397769000397423767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_29
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 690
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c296e4bd78a2ce7c0800000000000000
+      internalID: -4040808002669876948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_30
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 675
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb7a5ef758bbf280800000000000000
+      internalID: -9008403941555536920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_31
+      rect:
+        serializedVersion: 2
+        x: 1724
+        y: 607
+        width: 39
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 040623f0e52f01d90800000000000000
+      internalID: -7128931724331687872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_32
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 656
+        width: 41
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44db21f6af525f840800000000000000
+      internalID: 5257149897560472900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_33
+      rect:
+        serializedVersion: 2
+        x: 1592
+        y: 636
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dbe391a40ce467d0800000000000000
+      internalID: -2925954353249129511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_34
+      rect:
+        serializedVersion: 2
+        x: 1619
+        y: 628
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5bc6afcaa9e382e0800000000000000
+      internalID: -2124597679351215266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_35
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 622
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe58f48ace4112d30800000000000000
+      internalID: 4404824917213677039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_36
+      rect:
+        serializedVersion: 2
+        x: 1742
+        y: 575
+        width: 19
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18c3a377603959dc0800000000000000
+      internalID: -3632835868425044863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_37
+      rect:
+        serializedVersion: 2
+        x: 1742
+        y: 533
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45f2fc8b79ea65140800000000000000
+      internalID: 4708142427126312788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_38
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 392
+        width: 29
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3eb3a724160d7350800000000000000
+      internalID: 6015971360871005754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_39
+      rect:
+        serializedVersion: 2
+        x: 1738
+        y: 442
+        width: 29
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2a04206ee76b490800000000000000
+      internalID: -7730852183989509407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_40
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 313
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55181dcf03a51a4e0800000000000000
+      internalID: -1972195995365047979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_41
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 315
+        width: 38
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97e52bae58cc05d60800000000000000
+      internalID: 7877020623811272313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_42
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 291
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 648eb92de767118e0800000000000000
+      internalID: -1724466895234799546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_43
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 235
+        width: 11
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96eea7d470ecb6300800000000000000
+      internalID: 246517135381818985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_44
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 198
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446bb08761c8c5410800000000000000
+      internalID: 1467201606747141700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_45
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 188
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ee871c6c2ca96e0800000000000000
+      internalID: -1829936139667444090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_46
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 17
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f223d8b0a1a126d0800000000000000
+      internalID: -3016952563693837580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TubNew_47
+      rect:
+        serializedVersion: 2
+        x: 1594
+        y: 23
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e2cce80d125f010800000000000000
+      internalID: 1221920053533617822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TubNew_0: -8710890861815956363
+      TubNew_1: 3518454036104674734
+      TubNew_10: -4861851998575569836
+      TubNew_11: -3112045898055071001
+      TubNew_12: -4848000221975372672
+      TubNew_13: 5352457370030152953
+      TubNew_14: 3866956343876659573
+      TubNew_15: 2000509763643364145
+      TubNew_16: 5442214775698754920
+      TubNew_17: -3106287540764857132
+      TubNew_18: -7879453864030268772
+      TubNew_19: -5656582237008337885
+      TubNew_2: 3106250464385969186
+      TubNew_20: 3733209158287835250
+      TubNew_21: -5982808232037584229
+      TubNew_22: -1787789080321408379
+      TubNew_23: 7058558436713828659
+      TubNew_24: -3723751504734410701
+      TubNew_25: -8267152594318612807
+      TubNew_26: 8882837177733405359
+      TubNew_27: -1747078724920658871
+      TubNew_28: -7397769000397423767
+      TubNew_29: -4040808002669876948
+      TubNew_3: 233688927954603942
+      TubNew_30: -9008403941555536920
+      TubNew_31: -7128931724331687872
+      TubNew_32: 5257149897560472900
+      TubNew_33: -2925954353249129511
+      TubNew_34: -2124597679351215266
+      TubNew_35: 4404824917213677039
+      TubNew_36: -3632835868425044863
+      TubNew_37: 4708142427126312788
+      TubNew_38: 6015971360871005754
+      TubNew_39: -7730852183989509407
+      TubNew_4: 6179030593005863007
+      TubNew_40: -1972195995365047979
+      TubNew_41: 7877020623811272313
+      TubNew_42: -1724466895234799546
+      TubNew_43: 246517135381818985
+      TubNew_44: 1467201606747141700
+      TubNew_45: -1829936139667444090
+      TubNew_46: -3016952563693837580
+      TubNew_47: 1221920053533617822
+      TubNew_5: 7912315786664533623
+      TubNew_6: -8369622045037206767
+      TubNew_7: 1668416207190268532
+      TubNew_8: -3681947810295742483
+      TubNew_9: -2892167914745722812
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
