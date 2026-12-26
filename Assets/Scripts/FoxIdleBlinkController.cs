@@ -22,6 +22,7 @@ namespace MainGame
         float elapsed;
         bool blinking;
         bool doubleBlink;
+        bool expressionActive;
 
         class Eye
         {
@@ -87,6 +88,7 @@ namespace MainGame
         public void CancelBlink()
         {
             if (left == null || right == null) return;
+            expressionActive = false;
             left.SetPose(1f, false);
             right.SetPose(1f, false);
             blinking = false;
@@ -95,15 +97,34 @@ namespace MainGame
             ScheduleBlink();
         }
 
+        public void SetExpression(float openness)
+        {
+            if (left == null || right == null || leftHeart.activeInHierarchy || rightHeart.activeInHierarchy ||
+                !left.Renderer.gameObject.activeInHierarchy || !right.Renderer.gameObject.activeInHierarchy) return;
+            expressionActive = true;
+            blinking = false;
+            doubleBlink = false;
+            openness = Mathf.Clamp01(openness);
+            var shut = openness <= .13f;
+            left.SetPose(Mathf.Max(.13f, openness), shut);
+            right.SetPose(Mathf.Max(.13f, openness), shut);
+        }
+
+        public void ClearExpression()
+        {
+            if (expressionActive) CancelBlink();
+        }
+
         internal void Tick(float deltaTime)
         {
             if (left == null || right == null) return;
             if (leftHeart.activeInHierarchy || rightHeart.activeInHierarchy ||
                 !left.Renderer.gameObject.activeInHierarchy || !right.Renderer.gameObject.activeInHierarchy)
             {
-                if (blinking) CancelBlink();
+                if (blinking || expressionActive) CancelBlink();
                 return;
             }
+            if (expressionActive) return;
 
             if (!blinking)
             {

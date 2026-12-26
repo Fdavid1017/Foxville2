@@ -6,6 +6,7 @@ namespace MainGame
     public class PetLoveDisplayController : SingletonBehaviour<PetLoveDisplayController>
     {
         public FoxEyeParts FoxEyeParts;
+        public bool IsLoveEffectActive => FoxEyeParts.leftHeartEye.activeSelf || FoxEyeParts.rightHeartEye.activeSelf;
 
         GameObject[] EyeBaseParts => new[]
         {
@@ -37,6 +38,7 @@ namespace MainGame
 
         public void EnableLoveEffect()
         {
+            if (TryGetComponent<FoxIdleActionController>(out var idle)) idle.InterruptForInteraction();
             // Restore the normal eye pose before the heart eyes use it as their tracking reference.
             if (TryGetComponent<FoxIdleBlinkController>(out var blink)) blink.CancelBlink();
 
