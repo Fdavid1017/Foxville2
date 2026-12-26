@@ -5,7 +5,6 @@ namespace MainGame.RoomControllers
     public class BathroomController : MonoBehaviour
     {
         public GameObject bathtubFront;
-        public GameObject bathtubShine;
         public Vector3 bathtubCameraPosition = new(48.5f, 0.5f, -10f);
         public float bathtubCameraZoomedSize = 3.7f;
         public SoapController soapController;
@@ -70,7 +69,6 @@ namespace MainGame.RoomControllers
             }
 
             bathtubFront.SetActive(isInTube);
-            bathtubShine.SetActive(!isInTube);
         }
     }
 }
