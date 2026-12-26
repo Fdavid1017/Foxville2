@@ -12,10 +12,8 @@ namespace MainGame
         {
             FoxEyeParts.leftEye,
             FoxEyeParts.leftEyePupil,
-            FoxEyeParts.leftEyelash,
             FoxEyeParts.rightEye,
-            FoxEyeParts.rightEyePupil,
-            FoxEyeParts.rightEyelash
+            FoxEyeParts.rightEyePupil
         };
 
         GameObject[] EyeLoveParts => new[]
