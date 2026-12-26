@@ -31,6 +31,7 @@ namespace MainGame
         float targetSplashes;
         float cleanliness = 100f;
         float flyResumeTime;
+        bool bathing;
 
         public static float SplatterCoverage(float cleanliness)
         {
@@ -92,14 +93,30 @@ namespace MainGame
                 effect.Stop(false, ParticleSystemStopBehavior.StopEmitting);
         }
 
+        public void SetBathing(bool active)
+        {
+            bathing = active;
+            if (active)
+            {
+                if (smellCloud != null) smellCloud.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+                if (flyParticles != null) flyParticles.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+            }
+            if (isActiveAndEnabled) UpdateEffects();
+        }
+
+        public void PlayBathSparkles()
+        {
+            if (cleanSparkles != null) cleanSparkles.Emit(6);
+        }
+
         void UpdateEffects()
         {
             var smell = Mathf.InverseLerp(50f, 0f, cleanliness);
             var flies = Mathf.InverseLerp(35f, 0f, cleanliness);
             var sparkle = Mathf.InverseLerp(90f, 100f, cleanliness);
-            SetEffect(smellCloud, cleanliness < 50f, Mathf.Lerp(.65f, 6f, smell), 15);
-            SetEffect(flyParticles, cleanliness < 35f, Mathf.Lerp(.35f, 1.6f, flies), 6);
-            SetEffect(cleanSparkles, cleanliness > 90f, Mathf.Lerp(.1f, .65f, sparkle), 2);
+            SetEffect(smellCloud, !bathing && cleanliness < 50f, Mathf.Lerp(.65f, 6f, smell), 15);
+            SetEffect(flyParticles, !bathing && cleanliness < 35f, Mathf.Lerp(.35f, 1.6f, flies), 6);
+            SetEffect(cleanSparkles, !bathing && cleanliness > 90f, Mathf.Lerp(.1f, .65f, sparkle), 2);
             if (flyParticles != null && flyResumeTime > Time.time && cleanliness < 35f)
             {
                 var emission = flyParticles.emission;

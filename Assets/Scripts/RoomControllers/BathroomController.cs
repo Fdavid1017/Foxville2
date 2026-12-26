@@ -13,52 +13,64 @@ namespace MainGame.RoomControllers
         Camera mainCamera;
         Vector3 ogCameraPosition;
         float ogCameraSize;
+        bool subscribed;
 
         public bool InBathtub { get; private set; }
 
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
             mainCamera = Camera.main;
-            ogCameraPosition = mainCamera.transform.position;
-            ogCameraSize = mainCamera.orthographicSize;
-            GameState.Instance.onStateChanged.AddListener(() =>
-            {
-                if (InBathtub)
-                    OnBathtubClick(false);
-            });
+            GameState.Instance.onStateChanged.AddListener(OnRoomChanged);
+            subscribed = true;
+            if (soapController != null) soapController.enabled = false;
+        }
+
+        void OnRoomChanged()
+        {
+            if (InBathtub) OnBathtubClick(false);
+        }
+
+        void OnDestroy()
+        {
+            if (subscribed) GameState.Instance.onStateChanged.RemoveListener(OnRoomChanged);
+        }
+
+        void OnDisable()
+        {
+            if (InBathtub) OnBathtubClick(false);
         }
 
         void Update()
         {
-            if (GameState.Instance.CurrentRoom == Room.Bathroom && Input.GetKeyDown(KeyCode.Escape))
-                OnBathtubClick(false);
+            if (InBathtub && Input.GetKeyDown(KeyCode.Escape)) OnBathtubClick(false);
         }
 
         public void OnBathtubClick(bool isInTube)
         {
+            if (InBathtub == isInTube || mainCamera == null || soapController == null) return;
+            if (isInTube && (GameState.Instance.CurrentRoom != Room.Bathroom || PetController.Instance == null ||
+                             PetController.Instance.PetStats == null || PetController.Instance.PetStats.IsSleeping)) return;
             InBathtub = isInTube;
             if (isInTube)
-                EnterBathtub();
+            {
+                if (LeanTween.isTweening(mainCamera.gameObject)) LeanTween.cancel(mainCamera.gameObject);
+                ogCameraPosition = mainCamera.transform.position;
+                ogCameraSize = mainCamera.orthographicSize;
+                mainCamera.transform.position = bathtubCameraPosition;
+                mainCamera.orthographicSize = bathtubCameraZoomedSize;
+                soapController.enabled = true;
+                soapController.BeginBath();
+            }
             else
-                LeaveBathtub();
+            {
+                soapController.EndBath();
+                soapController.enabled = false;
+                mainCamera.transform.position = ogCameraPosition;
+                mainCamera.orthographicSize = ogCameraSize;
+            }
 
             bathtubFront.SetActive(isInTube);
             bathtubShine.SetActive(!isInTube);
-            soapController.enabled = isInTube;
-        }
-
-        void EnterBathtub()
-        {
-            ogCameraPosition = mainCamera.transform.position;
-            mainCamera.transform.position = bathtubCameraPosition;
-            mainCamera.orthographicSize = bathtubCameraZoomedSize;
-        }
-
-        void LeaveBathtub()
-        {
-            mainCamera.transform.position = ogCameraPosition;
-            mainCamera.orthographicSize = ogCameraSize;
         }
     }
 }

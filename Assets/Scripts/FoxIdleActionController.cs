@@ -71,7 +71,7 @@ namespace MainGame
             return action == Curious || action == Sniff;
         }
 
-        bool InteractionActive => ConsumableTableItemController.IsDraggingItem ||
+        bool InteractionActive => SoapController.BathActive || ConsumableTableItemController.IsDraggingItem ||
                                   (mouth != null && mouth.IsFeeding) ||
                                   (love != null && love.IsLoveEffectActive) ||
                                   (pet.PetStats != null && pet.PetStats.IsSleeping);
