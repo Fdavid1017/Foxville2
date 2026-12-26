@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TicTacToe
   m_EditorClassIdentifier: 
   scene:
-    m_SceneAsset: {fileID: 102900000, guid: 70fba288d0df1a84fafee7162b2f119d, type: 3}
-    m_SceneName: Hangman
+    m_SceneAsset: {fileID: 102900000, guid: 91fac3ccb2f1d44e382010cb70144230, type: 3}
+    m_SceneName: TicTacToe
   gameName: Tic Tac Toe
   cover: {fileID: -6261491735925642282, guid: 0aa84b61f49ffb54cab2d31d053c33b7, type: 3}
