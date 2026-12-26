@@ -214,10 +214,10 @@ TextureImporter:
       name: DirtSplatters_4
       rect:
         serializedVersion: 2
-        x: 1630
-        y: 1878
-        width: 391
-        height: 448
+        x: 1246
+        y: 457
+        width: 254
+        height: 250
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -236,10 +236,10 @@ TextureImporter:
       name: DirtSplatters_14
       rect:
         serializedVersion: 2
-        x: 989
-        y: 1352
-        width: 845
-        height: 447
+        x: 1593
+        y: 452
+        width: 327
+        height: 261
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -258,10 +258,10 @@ TextureImporter:
       name: DirtSplatters_16
       rect:
         serializedVersion: 2
-        x: 24
-        y: 1413
-        width: 497
-        height: 328
+        x: 144
+        y: 106
+        width: 128
+        height: 180
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -280,10 +280,10 @@ TextureImporter:
       name: DirtSplatters_19
       rect:
         serializedVersion: 2
-        x: 642
-        y: 1449
-        width: 225
-        height: 356
+        x: 498
+        y: 129
+        width: 178
+        height: 138
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -302,22 +302,15 @@ TextureImporter:
       name: DirtSplatters_30
       rect:
         serializedVersion: 2
-        x: 68
-        y: 767
-        width: 1369
-        height: 518
+        x: 903
+        y: 78
+        width: 142
+        height: 246
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
-      outline:
-      - - {x: -207.5, y: -259}
-        - {x: 298.5, y: -173}
-        - {x: 658.5, y: -138}
-        - {x: 684.5, y: -28}
-        - {x: 684.5, y: 259}
-        - {x: -684.5, y: 259}
-        - {x: -684.5, y: -259}
+      outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
@@ -331,21 +324,15 @@ TextureImporter:
       name: DirtSplatters_31
       rect:
         serializedVersion: 2
-        x: 1181
-        y: 61
-        width: 888
-        height: 968
+        x: 1203
+        y: 116
+        width: 319
+        height: 154
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
-      outline:
-      - - {x: -444, y: -484}
-        - {x: 444, y: -484}
-        - {x: 444, y: 484}
-        - {x: -40, y: 484}
-        - {x: -148, y: 316}
-        - {x: -444, y: 283}
+      outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
@@ -359,10 +346,10 @@ TextureImporter:
       name: DirtSplatters_36
       rect:
         serializedVersion: 2
-        x: 106
-        y: 135
-        width: 1006
-        height: 572
+        x: 1587
+        y: 62
+        width: 345
+        height: 274
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -381,10 +368,10 @@ TextureImporter:
       name: DirtSplatters_0
       rect:
         serializedVersion: 2
-        x: 23
-        y: 1849
-        width: 471
-        height: 516
+        x: 126
+        y: 509
+        width: 160
+        height: 136
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -403,10 +390,10 @@ TextureImporter:
       name: DirtSplatters_1
       rect:
         serializedVersion: 2
-        x: 554
-        y: 1867
-        width: 399
-        height: 480
+        x: 441
+        y: 459
+        width: 282
+        height: 236
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -425,10 +412,10 @@ TextureImporter:
       name: DirtSplatters_2
       rect:
         serializedVersion: 2
-        x: 1011
-        y: 1872
-        width: 553
-        height: 477
+        x: 798
+        y: 525
+        width: 353
+        height: 106
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
