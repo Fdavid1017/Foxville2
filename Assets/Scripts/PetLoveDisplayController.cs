@@ -25,11 +25,13 @@ namespace MainGame
 
         public void SetLoveEffectBasedOnConsumable(ConsumableItem consumable)
         {
-            if (consumable == null) return;
-
-            if (consumable.Loved)
+            if (consumable != null && consumable.Loved)
             {
                 EnableLoveEffect();
+            }
+            else
+            {
+                DisableLoveEffect();
             }
         }
 

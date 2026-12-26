@@ -55,17 +55,19 @@ namespace MainGame
         void OnItemEaten(ConsumableItem item)
         {
             var indexOfItem = spawnedItems.IndexOf(item);
-            if (indexOfItem == -1) spawnedItems.RemoveAt(indexOfItem);
+            if (indexOfItem != -1) spawnedItems.RemoveAt(indexOfItem);
         }
 
         void OnItemDragStarted(ConsumableItem item)
         {
             PetLoveDisplayController.Instance.SetLoveEffectBasedOnConsumable(item);
+            if (MouthController.Instance != null) MouthController.Instance.SetFeedingPose(true);
         }
 
         void OnItemDragEnded()
         {
-            PetLoveDisplayController.Instance.DisableLoveEffect();
+            if (PetLoveDisplayController.Instance != null) PetLoveDisplayController.Instance.DisableLoveEffect();
+            if (MouthController.Instance != null) MouthController.Instance.SetFeedingPose(false);
         }
     }
 }

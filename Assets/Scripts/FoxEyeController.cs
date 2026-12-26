@@ -10,9 +10,11 @@ namespace MainGame
         [SerializeField] float followSpeed = 14f;
 
         Vector3 center;
+        Vector2 currentOffset;
+        bool initialized;
         Camera mainCamera;
 
-        void Start()
+        void OnEnable()
         {
             if (reference == null)
             {
@@ -20,25 +22,35 @@ namespace MainGame
                 return;
             }
 
-            center = reference.InverseTransformPoint(transform.position);
+            if (!initialized)
+            {
+                center = reference.InverseTransformPoint(transform.position);
+                initialized = true;
+            }
+            currentOffset = Vector2.zero;
+            transform.position = reference.TransformPoint(center);
             mainCamera = Camera.main;
         }
 
         void LateUpdate()
         {
+            UpdateLook(Input.mousePosition, Time.deltaTime);
+        }
+
+        internal void UpdateLook(Vector3 screenPosition, float deltaTime)
+        {
             if (mainCamera == null) mainCamera = Camera.main;
             if (mainCamera == null || reference == null) return;
 
-            var ray = mainCamera.ScreenPointToRay(Input.mousePosition);
+            var ray = mainCamera.ScreenPointToRay(screenPosition);
             var plane = new Plane(reference.forward, reference.position);
             if (!plane.Raycast(ray, out var distance)) return;
 
             var target = reference.InverseTransformPoint(ray.GetPoint(distance));
             var direction = new Vector2(target.x - center.x, target.y - center.y) * factor;
             var offset = Vector2.ClampMagnitude(direction, limit);
-            var desired = reference.TransformPoint(center + new Vector3(offset.x, offset.y, 0f));
-            transform.position = Vector3.Lerp(transform.position, desired,
-                1f - Mathf.Exp(-followSpeed * Time.deltaTime));
+            currentOffset = Vector2.Lerp(currentOffset, offset, 1f - Mathf.Exp(-followSpeed * deltaTime));
+            transform.position = reference.TransformPoint(center + new Vector3(currentOffset.x, currentOffset.y, 0f));
         }
     }
 }

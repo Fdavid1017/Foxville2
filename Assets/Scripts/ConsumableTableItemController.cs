@@ -25,6 +25,7 @@ namespace MainGame
 
         GameObject instatiatedIcon;
         Camera mainCamera;
+        bool ownsDrag;
 
         public static bool IsDraggingItem => isDraggingItem;
 
@@ -41,12 +42,14 @@ namespace MainGame
 
         void OnMouseDown()
         {
+            if (isDraggingItem) return;
             if (instatiatedIcon != null) Destroy(instatiatedIcon);
 
             scrollController.horizontal = false;
             icon.gameObject.SetActive(false);
             SpawnDragItem();
             isDraggingItem = true;
+            ownsDrag = true;
             ConsumabeleItemDragStarted?.Invoke(consumable);
         }
 
@@ -59,13 +62,12 @@ namespace MainGame
 
         void OnMouseUp()
         {
-            scrollController.horizontal = true;
-            icon.gameObject.SetActive(true);
-            Destroy(instatiatedIcon);
-            isDraggingItem = false;
-            ConsumabeleItemDragEnded?.Invoke();
+            if (!ownsDrag) return;
+            var mouth = MouthController.Instance;
+            var isOverMouth = mouth != null && mouth.ContainsPointer(mainCamera, Input.mousePosition);
+            EndDrag();
 
-            if (!MouthController.Instance.IsMouseOver) return;
+            if (!isOverMouth) return;
 
             PetController.Instance.PetStats.UpdateByConsumable(consumable);
 
@@ -74,6 +76,22 @@ namespace MainGame
 
             Destroy(gameObject);
             ConsumableItemEatenEvent?.Invoke(consumable);
+        }
+
+        void OnDisable()
+        {
+            if (ownsDrag) EndDrag();
+        }
+
+        void EndDrag()
+        {
+            ownsDrag = false;
+            isDraggingItem = false;
+            if (scrollController != null) scrollController.horizontal = true;
+            if (icon != null) icon.gameObject.SetActive(true);
+            if (instatiatedIcon != null) Destroy(instatiatedIcon);
+            instatiatedIcon = null;
+            ConsumabeleItemDragEnded?.Invoke();
         }
 
         void SpawnDragItem()
