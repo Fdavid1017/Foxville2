@@ -36,3 +36,16 @@
 - Ha a Pipeline elérhető, célozd a projektet a --project-path paraméterrel: `unity status --project-path "D:\Projects\Foxville2"`, illetve `unity command editor status --project-path "D:\Projects\Foxville2"`. A telepített CLI teljes útvonala szükség esetén `C:\Users\sonic\AppData\Local\Unity\bin\unity.exe`. Más környezetben az elérési út eltérhet. MCP-vel az editor status és console status is lekérdezhető.
 - A tesztfuttatás vagy Play Mode megváltoztathat állapotot és mentéseket; indítás előtt mérlegeld a hatást. Ne állítsd, hogy egy teszt sikerült, ha nem futott le. Jelezd a meglévő hibákat, a nem ellenőrzött területeket és a tényleges mellékhatásokat.
 - Munkakezdéskor nézd meg a Git állapotát, ha elérhető; ne állítsd vissza más módosításait. Ha a Git biztonsági vagy hozzáférési korlátba ütközik, jelezd, ne változtasd meg globálisan a konfigurációt kéretlenül.
+
+## Art Direction
+
+Before generating, editing, or importing any visual assets,
+read and follow `art-direction.md` in the project root.
+
+The approved fox character and its associated animation
+sprites are the authoritative visual references.
+
+Existing room, UI, and other legacy assets must not be
+treated as authoritative art-style references.
+
+All new visual assets must follow the approved art direction.
