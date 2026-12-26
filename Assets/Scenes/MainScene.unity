@@ -9439,6 +9439,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4533599770025496759, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 23.999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 4693010429905982060, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 10.999999
+      objectReference: {fileID: 0}
+    - target: {fileID: 6764241729934959131, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6835841612869743141, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -16.999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 7061991814481482185, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: flyAvoidRadius
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7200489116356167741, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: field
       value: 44
@@ -9462,6 +9482,14 @@ PrefabInstance:
     - target: {fileID: 7200489116356167741, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: PetStats._cleanliness
       value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7394126907636080907, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -9.999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 8046239255993798531, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8836165194683835254, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
       propertyPath: m_IsActive

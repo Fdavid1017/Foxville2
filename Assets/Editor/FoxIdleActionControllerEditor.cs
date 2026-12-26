@@ -27,6 +27,16 @@ namespace MainGame
             {
                 if (GUILayout.Button("Play FoxSniff")) controller.TryPlaySniff();
             }
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Dirtiness Reactions", EditorStyles.boldLabel);
+            using (new EditorGUI.DisabledScope(!playing || !controller.CanPlayDirtySniff))
+                if (GUILayout.Button("Play FoxDirtySniff")) controller.TryPlayDirtySniff();
+            using (new EditorGUI.DisabledScope(!playing || !controller.CanPlayGrimace))
+                if (GUILayout.Button("Play FoxGrimace")) controller.TryPlayGrimace();
+            using (new EditorGUI.DisabledScope(!playing || !controller.CanPlaySwat))
+                if (GUILayout.Button("Play FoxSwatFly")) controller.TryPlaySwat();
+            using (new EditorGUI.DisabledScope(!playing || !controller.CanPlaySneeze))
+                if (GUILayout.Button("Play FoxSneeze")) controller.TryPlaySneeze();
 
             if (!playing)
                 EditorGUILayout.HelpBox("Enter Play Mode and select the Fox scene instance to test the actions.", MessageType.Info);

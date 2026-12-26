@@ -8,23 +8,34 @@ namespace MainGame
         [SerializeField, Range(0f, 100f)] float yawnFatigueThreshold = 50f;
         [SerializeField] Vector2 actionInterval = new Vector2(12f, 28f);
         [SerializeField, Min(.01f)] float transitionDuration = .22f;
+        [SerializeField, Range(0f, 100f)] float selfSniffThreshold = 75f;
+        [SerializeField, Range(0f, 100f)] float discomfortThreshold = 50f;
+        [SerializeField, Range(0f, 100f)] float flySwatThreshold = 35f;
+        [SerializeField, Range(0f, 100f)] float sneezeThreshold = 15f;
+        [SerializeField] Vector2 dirtyActionInterval = new Vector2(6f, 14f);
 
         static readonly int Idle = Animator.StringToHash("Base Layer.FoxIdle");
         static readonly int Curious = Animator.StringToHash("Base Layer.FoxCurious");
         static readonly int Yawn = Animator.StringToHash("Base Layer.FoxYawn");
         static readonly int Sniff = Animator.StringToHash("Base Layer.FoxSniff");
+        static readonly int DirtySniff = Animator.StringToHash("Base Layer.FoxDirtySniff");
+        static readonly int Grimace = Animator.StringToHash("Base Layer.FoxGrimace");
+        static readonly int Sneeze = Animator.StringToHash("Base Layer.FoxSneeze");
+        static readonly int Swat = Animator.StringToHash("Base Layer.FoxSwatFly");
 
         Animator animator;
         PetController pet;
         MouthController mouth;
         PetLoveDisplayController love;
         FoxIdleBlinkController blink;
+        DirtinessController dirtiness;
         int activeAction;
         int lastAction;
         float wait;
         bool wasBlocked;
         bool actionEntered;
         float pendingActionWait;
+        bool swatTriggered;
 
         void Awake()
         {
@@ -33,6 +44,7 @@ namespace MainGame
             blink = GetComponent<FoxIdleBlinkController>();
             love = GetComponent<PetLoveDisplayController>();
             mouth = GetComponentInChildren<MouthController>(true);
+            dirtiness = GetComponent<DirtinessController>();
         }
 
         void OnEnable()
@@ -47,6 +59,17 @@ namespace MainGame
         }
 
         bool YawnAllowed => pet.PetStats != null && pet.PetStats.Fatigue < yawnFatigueThreshold;
+        float Cleanliness => pet != null && pet.PetStats != null ? pet.PetStats.Cleanliness : 100f;
+
+        bool ActionAllowed(int action)
+        {
+            if (action == Yawn) return YawnAllowed;
+            if (action == DirtySniff) return Cleanliness < selfSniffThreshold;
+            if (action == Grimace) return Cleanliness < discomfortThreshold;
+            if (action == Swat) return Cleanliness < flySwatThreshold;
+            if (action == Sneeze) return Cleanliness < sneezeThreshold;
+            return action == Curious || action == Sniff;
+        }
 
         bool InteractionActive => ConsumableTableItemController.IsDraggingItem ||
                                   (mouth != null && mouth.IsFeeding) ||
@@ -55,8 +78,10 @@ namespace MainGame
 
         void Schedule()
         {
-            var minimum = Mathf.Max(.1f, actionInterval.x);
-            wait = Random.Range(minimum, Mathf.Max(minimum, actionInterval.y));
+            var severity = Mathf.InverseLerp(selfSniffThreshold, 0f, Cleanliness);
+            var interval = Vector2.Lerp(actionInterval, dirtyActionInterval, severity);
+            var minimum = Mathf.Max(.1f, interval.x);
+            wait = Random.Range(minimum, Mathf.Max(minimum, interval.y));
         }
 
         void Update()
@@ -79,7 +104,7 @@ namespace MainGame
 
             if (activeAction != 0)
             {
-                if (activeAction == Yawn && !YawnAllowed)
+                if (!ActionAllowed(activeAction))
                 {
                     InterruptForInteraction();
                     return;
@@ -116,22 +141,29 @@ namespace MainGame
                 }
 
                 if (activeAction == Yawn) UpdateYawnFace(state.normalizedTime);
+                else UpdateDirtyFace(state.normalizedTime);
                 return;
             }
 
             if (animator.IsInTransition(0) || animator.GetCurrentAnimatorStateInfo(0).fullPathHash != Idle) return;
 
             wait -= deltaTime;
-            if (wait <= 0f && !TryStartAction(ChooseAction(YawnAllowed))) Schedule();
+            if (wait <= 0f && !TryStartAction(ChooseAction())) Schedule();
         }
 
-        int ChooseAction(bool allowYawn)
+        int ChooseAction()
         {
-            // Reroll a repeat once, rather than forcing a predictable alternating sequence.
+            // Dirty reactions become more frequent, without suppressing ordinary idle actions.
+            var choices = new System.Collections.Generic.List<int> { Curious, Sniff };
+            foreach (var candidate in new[] { Yawn, DirtySniff, Grimace, Swat, Sneeze })
+                if (ActionAllowed(candidate))
+                {
+                    choices.Add(candidate);
+                    if (candidate != Yawn && Cleanliness < discomfortThreshold) choices.Add(candidate);
+                }
             int Pick()
             {
-                var choice = Random.Range(0, allowYawn ? 3 : 2);
-                return choice == 0 ? Curious : choice == 1 ? Sniff : Yawn;
+                return choices[Random.Range(0, choices.Count)];
             }
             var action = Pick();
             return action == lastAction ? Pick() : action;
@@ -140,18 +172,25 @@ namespace MainGame
         public bool CanPlayCurious => CanStartAction(Curious);
         public bool CanPlayYawn => CanStartAction(Yawn);
         public bool CanPlaySniff => CanStartAction(Sniff);
+        public bool CanPlayDirtySniff => CanStartAction(DirtySniff);
+        public bool CanPlayGrimace => CanStartAction(Grimace);
+        public bool CanPlaySneeze => CanStartAction(Sneeze);
+        public bool CanPlaySwat => CanStartAction(Swat);
 
         public bool TryPlayCurious() => TryStartAction(Curious);
         public bool TryPlayYawn() => TryStartAction(Yawn);
         public bool TryPlaySniff() => TryStartAction(Sniff);
+        public bool TryPlayDirtySniff() => TryStartAction(DirtySniff);
+        public bool TryPlayGrimace() => TryStartAction(Grimace);
+        public bool TryPlaySneeze() => TryStartAction(Sneeze);
+        public bool TryPlaySwat() => TryStartAction(Swat);
 
         bool CanStartAction(int action)
         {
             if (!isActiveAndEnabled || animator == null || !animator.isActiveAndEnabled || !animator.isInitialized ||
                 activeAction != 0 || InteractionActive || !animator.HasState(0, action) ||
                 animator.IsInTransition(0) || animator.GetCurrentAnimatorStateInfo(0).fullPathHash != Idle ||
-                (action != Curious && action != Sniff && action != Yawn) ||
-                (action == Yawn && !YawnAllowed)) return false;
+                !ActionAllowed(action)) return false;
 
             return true;
         }
@@ -162,6 +201,7 @@ namespace MainGame
             activeAction = lastAction = action;
             actionEntered = false;
             pendingActionWait = 0f;
+            swatTriggered = false;
             animator.CrossFadeInFixedTime(action, transitionDuration, 0, 0f);
             return true;
         }
@@ -176,6 +216,44 @@ namespace MainGame
                            (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.68f, .9f, progress)));
             if (mouth != null) mouth.SetYawnPose(mouthAmount);
             if (blink != null) blink.SetExpression(1f - eyeClose);
+        }
+
+        static float Envelope(float progress, float start, float peak, float hold, float end)
+        {
+            return Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(start, peak, progress)) *
+                   (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(hold, end, progress)));
+        }
+
+        void UpdateDirtyFace(float progress)
+        {
+            if (activeAction == DirtySniff)
+            {
+                var squint = Envelope(progress, .1f, .25f, .72f, .9f);
+                if (blink != null) blink.SetExpression(1f - .5f * squint);
+            }
+            else if (activeAction == Grimace)
+            {
+                var pose = Envelope(progress, .08f, .27f, .71f, .91f);
+                if (blink != null) blink.SetExpression(1f - .74f * pose);
+                if (mouth != null) mouth.SetYawnPose(.19f * pose);
+            }
+            else if (activeAction == Sneeze)
+            {
+                var anticipation = Envelope(progress, .05f, .32f, .47f, .61f);
+                var sneeze = Envelope(progress, .42f, .52f, .61f, .82f);
+                if (blink != null) blink.SetExpression(1f - Mathf.Max(.6f * anticipation, sneeze));
+                if (mouth != null) mouth.SetYawnPose(Mathf.Max(.45f * anticipation, .9f * sneeze));
+            }
+            else if (activeAction == Swat)
+            {
+                var squint = Envelope(progress, .08f, .24f, .7f, .92f);
+                if (blink != null) blink.SetExpression(1f - .64f * squint);
+                if (!swatTriggered && progress >= .42f)
+                {
+                    swatTriggered = true;
+                    if (dirtiness != null) dirtiness.ScareFlies();
+                }
+            }
         }
 
         public void InterruptForInteraction()
