@@ -867,7 +867,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bathtubFront: {fileID: 1018369051}
   bathtubCameraOffset: {x: 0, y: 2.85}
-  bathtubSeatOffset: {x: -0.2, y: -0.47}
+  bathtubSeatOffset: {x: -1, y: -0.47}
   bathtubCameraZoomedSize: 3.5
   soapController: {fileID: 504573157}
 --- !u!1 &464096790
