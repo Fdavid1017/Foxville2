@@ -29,13 +29,15 @@ namespace UI.RoomControllers
 
         UIDocument document;
         VisualElement overlay, stage, detail, detailIcon;
-        ScrollView categories, foodCategories, productList;
-        Button closeButton, buyButton, selectedCategory, selectedFoodCategory;
+        ScrollView categories, productList;
+        Button closeButton, buyButton, selectedCategory;
         Label balance, detailName, buyPrice, feedback;
+        VisualElement hungerIcon, moodIcon, energyIcon;
         PetStatsBase petStats;
         GameState gameState;
         Transform pet;
         Camera roomCamera;
+        SpriteRenderer backgroundBlur;
         Vector3 petRestPosition;
         ConsumableItem selection;
         IVisualElementScheduledItem feedbackTimer;
@@ -52,7 +54,6 @@ namespace UI.RoomControllers
             stage.style.width = StageWidth;
             stage.style.height = StageHeight;
             categories = root.Q<ScrollView>("CategoryList");
-            foodCategories = root.Q<ScrollView>("FoodCategoryList");
             productList = root.Q<ScrollView>("ProductList");
             detail = root.Q("Detail");
             detailIcon = root.Q("DetailIcon");
@@ -62,6 +63,9 @@ namespace UI.RoomControllers
             buyPrice = root.Q<Label>("BuyPrice");
             balance = root.Q<Label>("Balance");
             feedback = root.Q<Label>("Feedback");
+            hungerIcon = root.Q("ShopHunger");
+            moodIcon = root.Q("ShopMood");
+            energyIcon = root.Q("ShopEnergy");
 
             var statsContainer = root.Q("DetailStats");
             detailEffects.Add(CreateDetailEffect(statsContainer, "Hunger"));
@@ -81,6 +85,7 @@ namespace UI.RoomControllers
             pet = petController.transform;
             petRestPosition = pet.localPosition;
             roomCamera = Camera.main;
+            CreateBackgroundBlur();
             gameState = GameState.Instance;
             gameState.onStateChanged.AddListener(CloseWhenLeavingKitchen);
             foreach (var hudDocument in roomHud)
@@ -99,21 +104,8 @@ namespace UI.RoomControllers
             var food = CreateCategory(categories, ShopTable, "Shop.Food");
             var drinks = CreateCategory(categories, ConsumablesTable, nameof(ConsumableCategory.Drink));
             all.clicked += () => SelectCategory(all, _ => true);
-            food.clicked += () => SelectCategory(food, item => item.Category != ConsumableCategory.Drink, true);
+            food.clicked += () => SelectCategory(food, item => item.Category != ConsumableCategory.Drink);
             drinks.clicked += () => SelectCategory(drinks, item => item.Category == ConsumableCategory.Drink);
-            foreach (var category in products.Select(row => row.item.Category).Distinct())
-            {
-                if (category == ConsumableCategory.Drink) continue;
-
-                var button = CreateCategory(foodCategories, ConsumablesTable, category.ToString());
-                button.clicked += () =>
-                {
-                    selectedFoodCategory?.RemoveFromClassList(SelectedClass);
-                    selectedFoodCategory = button;
-                    button.AddToClassList(SelectedClass);
-                    Filter(item => item.Category == category);
-                };
-            }
 
             closeButton.clicked += CloseShop;
             buyButton.clicked += BuySelection;
@@ -140,6 +132,14 @@ namespace UI.RoomControllers
             if (buyButton != null) buyButton.clicked -= BuySelection;
             feedbackTimer?.Pause();
 
+            if (backgroundBlur != null)
+            {
+                backgroundBlur.enabled = false;
+                Destroy(backgroundBlur.sprite);
+                Destroy(backgroundBlur.sharedMaterial);
+                Destroy(backgroundBlur.gameObject);
+                backgroundBlur = null;
+            }
             if (pet != null) pet.localPosition = petRestPosition;
             foreach (var (element, display) in hiddenHud) element.style.display = display;
             hiddenHud.Clear();
@@ -150,7 +150,6 @@ namespace UI.RoomControllers
             roomCamera = null;
             petStats = null;
             selectedCategory = null;
-            selectedFoodCategory = null;
             selection = null;
             purchaseConfirmed = false;
             emptyText = unaffordableText = purchasedText = null;
@@ -168,12 +167,32 @@ namespace UI.RoomControllers
 
         void Resize(GeometryChangedEvent evt) => SetFraming(evt.newRect.size);
 
+        void CreateBackgroundBlur()
+        {
+            if (roomCamera == null) return;
+            var shader = Resources.Load<Shader>("ShopBackgroundBlur");
+            if (shader == null || !shader.isSupported) return;
+
+            var texture = Texture2D.whiteTexture;
+            backgroundBlur = new GameObject("Shop Background Blur").AddComponent<SpriteRenderer>();
+            backgroundBlur.sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
+                new Vector2(0.5f, 0.5f), texture.width, 0, SpriteMeshType.FullRect);
+            backgroundBlur.sharedMaterial = new Material(shader);
+            backgroundBlur.sortingOrder = short.MinValue;
+            backgroundBlur.transform.SetParent(roomCamera.transform, false);
+            backgroundBlur.transform.localPosition = Vector3.forward * (roomCamera.nearClipPlane + 0.1f);
+        }
+
         void SetFraming(Vector2 area)
         {
             var scale = Mathf.Min(area.x / StageWidth, area.y / StageHeight);
             if (scale > 0 && !float.IsInfinity(scale))
                 stage.style.scale = new Scale(new Vector3(scale, scale, 1));
             if (roomCamera == null) return;
+
+            var height = 2f * roomCamera.orthographicSize;
+            if (backgroundBlur != null)
+                backgroundBlur.transform.localScale = new Vector3(height * roomCamera.aspect, height, 1);
 
             const float viewportOffset = 0.315f;
             var worldOffset = roomCamera.transform.right *
@@ -272,22 +291,11 @@ namespace UI.RoomControllers
             return (row, value);
         }
 
-        void SelectCategory(Button category, Predicate<ConsumableItem> matches, bool showFoodCategories = false,
-            string preferred = null)
+        void SelectCategory(Button category, Predicate<ConsumableItem> matches, string preferred = null)
         {
             selectedCategory?.RemoveFromClassList(SelectedClass);
             selectedCategory = category;
             category.AddToClassList(SelectedClass);
-            selectedFoodCategory?.RemoveFromClassList(SelectedClass);
-            selectedFoodCategory = null;
-            foodCategories.style.display = showFoodCategories ? DisplayStyle.Flex : DisplayStyle.None;
-            stage.EnableInClassList("has-food-categories", showFoodCategories);
-            if (showFoodCategories) foodCategories.scrollOffset = Vector2.zero;
-            Filter(matches, preferred);
-        }
-
-        void Filter(Predicate<ConsumableItem> matches, string preferred = null)
-        {
             ConsumableItem first = null;
             ConsumableItem preferredItem = null;
             foreach (var row in products)
@@ -368,6 +376,9 @@ namespace UI.RoomControllers
 
         void RefreshStats(PetStatsBase stats)
         {
+            StatsUIController.SetStatIconState(hungerIcon, stats.Hunger);
+            StatsUIController.SetStatIconState(moodIcon, stats.Mood);
+            StatsUIController.SetStatIconState(energyIcon, stats.Fatigue);
             balance.text = stats.Money.ToString("N0", numberCulture);
             if (selection != null)
             {

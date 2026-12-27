@@ -123,9 +123,14 @@ namespace UI
         static void SetStat(Button button, VisualElement fill, float value)
         {
             fill.style.width = Length.Percent(Mathf.Clamp(value, 0, 100));
-            button.EnableInClassList("low", value < 33);
-            button.EnableInClassList("middle", value >= 33 && value < 66);
-            button.EnableInClassList("high", value >= 66);
+            SetStatIconState(button, value);
+        }
+
+        internal static void SetStatIconState(VisualElement element, float value)
+        {
+            element.EnableInClassList("low", value < 33);
+            element.EnableInClassList("middle", value >= 33 && value < 66);
+            element.EnableInClassList("high", value >= 66);
         }
     }
 }

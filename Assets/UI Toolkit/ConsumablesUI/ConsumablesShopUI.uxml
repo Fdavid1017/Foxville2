@@ -1,13 +1,19 @@
 <engine:UXML xmlns:engine="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../../Styles/StatStyles.uss" />
     <Style src="project://database/Assets/Styles/ConsumablesShopStyle.uss?fileID=7433441132597879392&amp;guid=99f15019a8ae8684d80e6e064e512005&amp;type=3#ConsumablesShopStyle" />
     <engine:VisualElement name="ShopOverlay" class="shop-overlay">
         <engine:VisualElement name="ShopStage" class="shop-stage" picking-mode="Ignore">
             <engine:VisualElement class="shop-booth" picking-mode="Ignore" />
             <engine:VisualElement class="shop-hud shop-pill" picking-mode="Ignore">
-                <engine:VisualElement class="shop-coin" picking-mode="Ignore" />
-                <engine:VisualElement class="shop-icon-hunger" picking-mode="Ignore" />
-                <engine:VisualElement class="shop-icon-mood" picking-mode="Ignore" />
-                <engine:VisualElement class="shop-icon-fatigue" picking-mode="Ignore" />
+                <engine:VisualElement name="ShopHunger" class="hunger" picking-mode="Ignore">
+                    <engine:VisualElement class="stat-icon" picking-mode="Ignore" />
+                </engine:VisualElement>
+                <engine:VisualElement name="ShopMood" class="mood" picking-mode="Ignore">
+                    <engine:VisualElement class="stat-icon" picking-mode="Ignore" />
+                </engine:VisualElement>
+                <engine:VisualElement name="ShopEnergy" class="energy" picking-mode="Ignore">
+                    <engine:VisualElement class="stat-icon" picking-mode="Ignore" />
+                </engine:VisualElement>
             </engine:VisualElement>
             <engine:Label name="ShopTitle" class="shop-title" picking-mode="Ignore" />
             <engine:VisualElement class="shop-wallet shop-pill" picking-mode="Ignore">
@@ -18,7 +24,6 @@
             <engine:VisualElement class="shop-leaf shop-leaf-tabs-left" picking-mode="Ignore" />
             <engine:VisualElement class="shop-leaf shop-leaf-tabs-right" picking-mode="Ignore" />
             <engine:ScrollView name="CategoryList" class="shop-categories" mode="Horizontal" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" />
-            <engine:ScrollView name="FoodCategoryList" class="shop-food-categories" mode="Horizontal" horizontal-scroller-visibility="Auto" vertical-scroller-visibility="Hidden" />
             <engine:ScrollView name="ProductList" class="shop-products" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" />
             <engine:VisualElement name="Detail" class="shop-detail" picking-mode="Ignore">
                 <engine:Label name="DetailName" class="shop-detail-name" picking-mode="Ignore" />
