@@ -4907,7 +4907,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 2.9
+  swayMaterial: {fileID: 2100000, guid: 98de71faa47d456186e41c8fdb695d29, type: 2}
+  idleAngle: 1.45
   idleSpeed: 1.6
   impulseScale: 0.9
   maxImpulse: 52
@@ -5036,7 +5037,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 2.9
+  swayMaterial: {fileID: 2100000, guid: 98de71faa47d456186e41c8fdb695d29, type: 2}
+  idleAngle: 1.45
   idleSpeed: 1.6
   impulseScale: 0.9
   maxImpulse: 52
@@ -5165,7 +5167,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 2.9
+  swayMaterial: {fileID: 2100000, guid: 98de71faa47d456186e41c8fdb695d29, type: 2}
+  idleAngle: 1.45
   idleSpeed: 1.6
   impulseScale: 0.9
   maxImpulse: 52
@@ -5294,7 +5297,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 2.9
+  swayMaterial: {fileID: 2100000, guid: 98de71faa47d456186e41c8fdb695d29, type: 2}
+  idleAngle: 1.45
   idleSpeed: 1.6
   impulseScale: 0.9
   maxImpulse: 52
@@ -5423,7 +5427,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 2.9
+  swayMaterial: {fileID: 2100000, guid: 98de71faa47d456186e41c8fdb695d29, type: 2}
+  idleAngle: 1.45
   idleSpeed: 1.6
   impulseScale: 0.9
   maxImpulse: 52
@@ -5732,7 +5737,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 2.9
+  swayMaterial: {fileID: 2100000, guid: 98de71faa47d456186e41c8fdb695d29, type: 2}
+  idleAngle: 1.45
   idleSpeed: 1.6
   impulseScale: 0.9
   maxImpulse: 52
@@ -5861,7 +5867,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 2.9
+  swayMaterial: {fileID: 2100000, guid: 98de71faa47d456186e41c8fdb695d29, type: 2}
+  idleAngle: 1.45
   idleSpeed: 1.6
   impulseScale: 0.9
   maxImpulse: 52
