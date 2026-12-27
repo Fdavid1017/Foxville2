@@ -25,6 +25,25 @@ namespace MainGame.RoomControllers
             flicker = StartCoroutine(Flicker());
         }
 
+        public void Flash()
+        {
+            if (!isActiveAndEnabled) return;
+            if (flicker != null) StopCoroutine(flicker);
+            flicker = StartCoroutine(FlashThenFlicker());
+        }
+
+        IEnumerator FlashThenFlicker()
+        {
+            SetBrightness(1.7f);
+            yield return new WaitForSecondsRealtime(.14f);
+            SetBrightness(dimFactor);
+            yield return new WaitForSecondsRealtime(.12f);
+            SetBrightness(1.7f);
+            yield return new WaitForSecondsRealtime(.14f);
+            SetBrightness(1f);
+            yield return Flicker();
+        }
+
         IEnumerator Flicker()
         {
             while (true)
