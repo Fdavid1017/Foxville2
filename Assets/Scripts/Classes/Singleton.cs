@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Singleton<T> where T : new()
 {
-    static T instance = new();
+    static T instance;
 
     public static T Instance
     {

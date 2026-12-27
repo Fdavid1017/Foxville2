@@ -1,78 +1,129 @@
-.stat-col {
-    width: 33.3333%;
-    padding-left: 30px;
-    padding-right: 30px;
+.hud-root {
+    flex-grow: 1;
+    color: #67351f;
+    -unity-font-definition: url("../Fonts/LilitaOne-Regular.ttf");
 }
 
-
-.stat-bar {
-    /*background-image: url('project://database/Assets/Graphics/UI/Stats/OrangeGradientDark.png');*/
-    width: 100%;
-    height: 100%;
-    padding: 3px;
-    margin-left: 30px;
-    display: flex;
-}
-
-.stat-bar .unity-progress-bar {
-    margin: 0;
-}
-
-.stat-bar .unity-progress-bar__container {
-    background-image: url('project://database/Assets/Graphics/UI/woodenUIAssets.png#ProgressBar');
-    min-height: 50px;
-    height: 50px;
-    padding: 5px;
-}
-
-.stat-bar .unity-progress-bar__progress {
-    background-image: url('project://database/Assets/Graphics/UI/woodenUIAssets.png#FillBarSingle');
-    -unity-background-scale-mode: scale-and-crop;
-    background-size: 100% 38px;
+.hud-pill {
+    flex-direction: row;
+    align-items: center;
     background-color: transparent;
-    height: 100%;
-    padding: 0;
-    margin: 0;
+    border-width: 0;
+    background-image: url("../Graphics/UI/FoxHud/Panel.png");
+    -unity-slice-left: 77;
+    -unity-slice-right: 77;
+    -unity-slice-top: 65;
+    -unity-slice-bottom: 76;
 }
 
-.stat-bar .unity-progress-bar__background {
-    background-color: transparent;
+.money-row {
+    position: absolute;
+    top: 21px;
+    right: 1%;
 }
 
-.icon {
-    height: 70px;
+.money-pill {
+    -unity-slice-scale: 0.64px;
+    padding-bottom: 12px;
+    height: 102px;
+    padding-left: 27px;
+    padding-right: 39px;
+}
+
+.money-icon {
     width: 70px;
+    height: 70px;
+    background-image: url("../Graphics/UI/FoxHud/Coin.png");
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: translate;
+    transition-duration: 150ms;
+}
+
+.money-icon.pop {
+    translate: 0 -7px;
+}
+
+.money-value {
+    min-width: 150px;
+    -unity-text-align: middle-right;
+    font-size: 49px;
+}
+
+.money-gain {
     position: absolute;
-    -unity-background-scale-mode: stretch-to-fill;
-    background-image: url('project://database/Assets/Graphics/UI/woodenUIAssets.png#RoundedButtonEmpty');
+    right: 18px;
+    top: 90px;
+    padding: 3px 12px;
+    border-radius: 16px;
+    background-color: #ffecd4;
+    color: #743b1c;
+    font-size: 22px;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 150ms;
 }
 
-.icon > .icon-image {
-    height: 100%;
-    width: 100%;
-    -unity-background-scale-mode: stretch-to-fill;
+.money-gain.pop {
+    opacity: 1;
 }
 
-/*   MONEY LABEL   */
-
-#MoneyLabel {
-    width: 155px;
-    height: 40px;
-    min-height: 25px;
-    display: flex;
-}
-
-#MoneyLabel > #Background {
-    background-image: url('project://database/Assets/Graphics/UI/woodenUIAssets.png#Label_3');
-    width: 185px;
-    height: 55px;
-    padding: 3px;
-    margin-left: 30px;
-    display: flex;
+.stat-row {
     position: absolute;
+    left: 12.5%;
+    right: 12.5%;
+    bottom: 9px;
+    flex-direction: row;
+    justify-content: center;
 }
 
-#MoneyLabel #Text {
-    padding: 0 30px 5px 25px;
-    color: #FCFCFC;
+.stat-pill {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    max-width: 462px;
+    height: 151px;
+    margin: 0 3px;
+    padding: 4px 50px 20px 34px;
+    color: #67351f;
+    transition-property: -unity-background-image-tint-color, translate;
+    transition-duration: 120ms;
 }
+
+.stat-pill:hover, .stat-pill:focus {
+    -unity-background-image-tint-color: #fff5e7;
+}
+
+.stat-pill:active {
+    translate: 0 3px;
+}
+
+.stat-icon {
+    width: 103px;
+    height: 103px;
+    flex-shrink: 0;
+    margin-right: 7px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.stat-track {
+    flex-grow: 1;
+    min-width: 0;
+    height: 94px;
+}
+
+.stat-fill {
+    height: 1px;
+    opacity: 0;
+    transition-property: width;
+    transition-duration: 220ms;
+    transition-timing-function: ease-out;
+}
+.mood.low .stat-icon { background-image: url("../Graphics/UI/FoxHud/mood-low.png"); }
+.mood.middle .stat-icon { background-image: url("../Graphics/UI/FoxHud/mood-middle.png"); }
+.mood.high .stat-icon { background-image: url("../Graphics/UI/FoxHud/mood-high.png"); }
+.hunger.low .stat-icon { background-image: url("../Graphics/UI/FoxHud/hunger-low.png"); }
+.hunger.middle .stat-icon { background-image: url("../Graphics/UI/FoxHud/hunger-middle.png"); }
+.hunger.high .stat-icon { background-image: url("../Graphics/UI/FoxHud/hunger-high.png"); }
+.energy.low .stat-icon { background-image: url("../Graphics/UI/FoxHud/energy-low.png"); }
+.energy.middle .stat-icon { background-image: url("../Graphics/UI/FoxHud/energy-middle.png"); }
+.energy.high .stat-icon { background-image: url("../Graphics/UI/FoxHud/energy-high.png"); }

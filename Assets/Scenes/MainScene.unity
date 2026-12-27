@@ -2518,8 +2518,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cameraController: {fileID: 519420033}
-  selectedIconSprite: {fileID: 3408588274769218696, guid: 71585b6de92cdbb48abe0123c8dd5be7, type: 3}
-  unSelectedIconSprite: {fileID: -860642589995434665, guid: 71585b6de92cdbb48abe0123c8dd5be7, type: 3}
 --- !u!1 &1491392162
 GameObject:
   m_ObjectHideFlags: 0
