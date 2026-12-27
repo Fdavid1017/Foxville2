@@ -880,6 +880,8 @@ GameObject:
   - component: {fileID: 464096791}
   - component: {fileID: 464096793}
   - component: {fileID: 464096792}
+  - component: {fileID: 1900061070}
+  - component: {fileID: 1900061071}
   m_Layer: 0
   m_Name: NeonSign
   m_TagString: Untagged
@@ -3098,9 +3100,9 @@ Transform:
   m_GameObject: {fileID: 1888057583}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.14, y: -0.43, z: 0}
-  m_LocalScale: {x: 0.17, y: 0.17, z: 0.17}
-  m_ConstrainProportionsScale: 1
+  m_LocalPosition: {x: -6.14, y: -0.21, z: 0}
+  m_LocalScale: {x: 0.17, y: 0.23, z: 0.17}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1048200788}
   m_Father: {fileID: 18095221}
@@ -3152,7 +3154,7 @@ SpriteRenderer:
   m_SortingLayerID: 1303778561
   m_SortingLayer: -1
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: dd878f7f1b9ba4726936873612dfd671, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a194deb8f8b94fd6b9a1f3a5be05c31a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4467,6 +4469,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1900061041}
   - component: {fileID: 1900061042}
+  - component: {fileID: 1900061072}
+  - component: {fileID: 1900061073}
+  - component: {fileID: 1900061074}
   m_Layer: 0
   m_Name: ShelfFox
   m_TagString: Untagged
@@ -4621,9 +4626,6 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::MainGame.RoomControllers.RoomCarInteraction
   headlights: {fileID: 1900061022}
-  figure: {fileID: 1900061042}
-  wallBehindFigure: {fileID: 1900061032}
-  neon: {fileID: 464096792}
 --- !u!114 &1900061054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4663,7 +4665,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   cloudShader: {fileID: 4800000, guid: fc151a0dae3a4b9f82b4e56ac56f4c20, type: 3}
-  windowRegion: {x: 0.322, y: 0.64, z: 0.511, w: 0.922}
+  windowRegion: {x: 0.322, y: 0.748, z: 0.511, w: 0.922}
 --- !u!114 &2010983211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4905,12 +4907,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 0.85
-  idleSpeed: 1.1
-  impulseScale: 0.055
-  maxImpulse: 9
-  spring: 14
-  damping: 5
+  idleAngle: 2.9
+  idleSpeed: 1.6
+  impulseScale: 0.9
+  maxImpulse: 52
+  spring: 17
+  damping: 4.5
 --- !u!1 &2010983312
 GameObject:
   m_ObjectHideFlags: 0
@@ -5034,12 +5036,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 0.85
-  idleSpeed: 1.1
-  impulseScale: 0.055
-  maxImpulse: 9
-  spring: 14
-  damping: 5
+  idleAngle: 2.9
+  idleSpeed: 1.6
+  impulseScale: 0.9
+  maxImpulse: 52
+  spring: 17
+  damping: 4.5
 --- !u!1 &2010983318
 GameObject:
   m_ObjectHideFlags: 0
@@ -5163,12 +5165,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 0.85
-  idleSpeed: 1.1
-  impulseScale: 0.055
-  maxImpulse: 9
-  spring: 14
-  damping: 5
+  idleAngle: 2.9
+  idleSpeed: 1.6
+  impulseScale: 0.9
+  maxImpulse: 52
+  spring: 17
+  damping: 4.5
 --- !u!1 &2010983324
 GameObject:
   m_ObjectHideFlags: 0
@@ -5292,12 +5294,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 0.85
-  idleSpeed: 1.1
-  impulseScale: 0.055
-  maxImpulse: 9
-  spring: 14
-  damping: 5
+  idleAngle: 2.9
+  idleSpeed: 1.6
+  impulseScale: 0.9
+  maxImpulse: 52
+  spring: 17
+  damping: 4.5
 --- !u!1 &2010983330
 GameObject:
   m_ObjectHideFlags: 0
@@ -5421,12 +5423,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 0.85
-  idleSpeed: 1.1
-  impulseScale: 0.055
-  maxImpulse: 9
-  spring: 14
-  damping: 5
+  idleAngle: 2.9
+  idleSpeed: 1.6
+  impulseScale: 0.9
+  maxImpulse: 52
+  spring: 17
+  damping: 4.5
 --- !u!1 &2010983336
 GameObject:
   m_ObjectHideFlags: 0
@@ -5730,12 +5732,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 0.85
-  idleSpeed: 1.1
-  impulseScale: 0.055
-  maxImpulse: 9
-  spring: 14
-  damping: 5
+  idleAngle: 2.9
+  idleSpeed: 1.6
+  impulseScale: 0.9
+  maxImpulse: 52
+  spring: 17
+  damping: 4.5
 --- !u!1 &2010983354
 GameObject:
   m_ObjectHideFlags: 0
@@ -5859,12 +5861,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e4c145ef58744f482ffd0ba5e6bc405, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  idleAngle: 0.85
-  idleSpeed: 1.1
-  impulseScale: 0.055
-  maxImpulse: 9
-  spring: 14
-  damping: 5
+  idleAngle: 2.9
+  idleSpeed: 1.6
+  impulseScale: 0.9
+  maxImpulse: 52
+  spring: 17
+  damping: 4.5
 --- !u!1 &2010983390
 GameObject:
   m_ObjectHideFlags: 0
@@ -5876,8 +5878,9 @@ GameObject:
   - component: {fileID: 2010983391}
   - component: {fileID: 2010983392}
   - component: {fileID: 2010983393}
+  - component: {fileID: 2010983394}
   m_Layer: 0
-  m_Name: Sink Tap
+  m_Name: Sink Tap and Basin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5946,3 +5949,87 @@ MonoBehaviour:
             m_StringArgument:
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!61 &1900061070
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464096790}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 10.1, y: 7}
+  m_EdgeRadius: 0
+--- !u!114 &1900061071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464096790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f53cdbc2d4c43e6b8fde0daaf9e94ec, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  type: 1
+--- !u!61 &1900061072
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900061040}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 1.04, y: 1.07}
+  m_EdgeRadius: 0
+--- !u!114 &1900061074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900061040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f53cdbc2d4c43e6b8fde0daaf9e94ec, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  type: 1
+--- !u!61 &2010983394
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010983390}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Offset: {x: -0.02, y: -0.79}
+  m_Size: {x: 2.55, y: 0.96}
+  m_EdgeRadius: 0
+--- !u!114 &1900061073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900061040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9b8499da85542d1b3d3cc77961f88fa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::MainGame.RoomControllers.RoomShelfFigure
+  wallBehindFigure: {fileID: 1900061032}

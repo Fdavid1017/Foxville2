@@ -5,12 +5,12 @@ namespace MainGame.RoomControllers
 {
     public class RoomPlantSway : MonoBehaviour, IPointerMoveHandler
     {
-        [SerializeField] float idleAngle = 1.2f;
-        [SerializeField] float idleSpeed = 1.1f;
-        [SerializeField] float impulseScale = 0.035f;
-        [SerializeField] float maxImpulse = 9f;
-        [SerializeField] float spring = 14f;
-        [SerializeField] float damping = 5f;
+        [SerializeField] float idleAngle = 2.9f;
+        [SerializeField] float idleSpeed = 1.6f;
+        [SerializeField] float impulseScale = 0.9f;
+        [SerializeField] float maxImpulse = 52f;
+        [SerializeField] float spring = 17f;
+        [SerializeField] float damping = 4.5f;
 
         Quaternion restRotation;
         float angle;

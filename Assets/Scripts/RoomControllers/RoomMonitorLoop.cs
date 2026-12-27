@@ -42,7 +42,10 @@ namespace MainGame.RoomControllers
         {
             if (!hovering) return;
 
-            float panelAspect = display.rectTransform.rect.width / display.rectTransform.rect.height;
+            RectTransform panel = display.rectTransform;
+            Rect panelRect = panel.rect;
+            Vector3 panelScale = panel.lossyScale;
+            float panelAspect = Mathf.Abs(panelRect.width * panelScale.x / (panelRect.height * panelScale.y));
             float clipAspect = (float)source.width / source.height;
             float width = Mathf.Min(1f, panelAspect / clipAspect);
             float height = Mathf.Min(1f, clipAspect / panelAspect);

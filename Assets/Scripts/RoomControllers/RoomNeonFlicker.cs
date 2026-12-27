@@ -1,11 +1,12 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.EventSystems;
 
 namespace MainGame.RoomControllers
 {
     [RequireComponent(typeof(SpriteRenderer))]
-    public class RoomNeonFlicker : MonoBehaviour
+    public class RoomNeonFlicker : MonoBehaviour, IPointerClickHandler
     {
         [SerializeField] Light2D[] lights;
         [SerializeField] Vector2 interval = new(7f, 18f);
@@ -23,6 +24,11 @@ namespace MainGame.RoomControllers
             for (int i = 0; i < lights.Length; i++)
                 if (lights[i] != null) originalIntensities[i] = lights[i].intensity;
             flicker = StartCoroutine(Flicker());
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.button == PointerEventData.InputButton.Left) Flash();
         }
 
         public void Flash()
