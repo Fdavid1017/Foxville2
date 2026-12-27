@@ -47,6 +47,154 @@ MonoBehaviour:
     m_Key: Fruit
     m_Metadata:
       m_Items: []
+  - m_Id: 4647779069747201
+    m_Key: Item.salad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747202
+    m_Key: Item.cucumber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747203
+    m_Key: Item.carrot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747204
+    m_Key: Item.chili
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747205
+    m_Key: Item.broccoli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747206
+    m_Key: Item.chocolate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747207
+    m_Key: Item.lollipop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747208
+    m_Key: Item.pretzel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747209
+    m_Key: Item.popcorn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747210
+    m_Key: Item.pancake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747211
+    m_Key: Item.french_fries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747212
+    m_Key: Item.hotdog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747213
+    m_Key: Item.hamburger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747214
+    m_Key: Item.pizza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747215
+    m_Key: Item.chicken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747216
+    m_Key: Item.strawberry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747217
+    m_Key: Item.cherry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747218
+    m_Key: Item.kiwi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747219
+    m_Key: Item.orange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747220
+    m_Key: Item.banana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747221
+    m_Key: Item.watermelon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747222
+    m_Key: Item.apple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747223
+    m_Key: Item.avocado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747224
+    m_Key: Item.ice_cream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747225
+    m_Key: Item.doughnut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747226
+    m_Key: Item.cake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747227
+    m_Key: Item.steak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747228
+    m_Key: Item.bacon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747229
+    m_Key: Item.sushi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747230
+    m_Key: Item.fish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747231
+    m_Key: Item.energy_drink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747232
+    m_Key: Item.whiskey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747233
+    m_Key: Item.water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747234
+    m_Key: Item.champagne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747235
+    m_Key: Item.wine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747236
+    m_Key: Item.cocktail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747237
+    m_Key: Item.coffee
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

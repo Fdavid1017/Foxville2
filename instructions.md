@@ -22,7 +22,7 @@
 - A MonoBehaviour-ek mezői, UnityEventjei, prefab- és scene-hivatkozásai szerializáltak lehetnek. Átnevezés, hozzáférés vagy típus módosítása előtt ellenőrizd a használatot és a migrációt; szükség esetén használj FormerlySerializedAs attribútumot. Ne feltételezd, hogy minden hivatkozás kódból látható.
 - Már léteznek singletonok, UnityEventek, coroutine-ok, async kód és feature-specifikus konfigurációk; vizsgáld meg az érintett útvonalat, mielőtt új mintát vagy függőséget vezetnél be. A Unity API-kat a Unity által megkövetelt szálon használd.
 - Mentési változtatás előtt vizsgáld meg a SaveController<T>, SaveData, az érintett config és mentési útvonal működését. Őrizd meg a meglévő mentések olvashatóságát, és kezeld tudatosan a hiányzó vagy régi adatokat.
-- Új felhasználói szövegeknél nézd meg a meglévő Localization rendszert. A konfigurációt és asseteket a projekt meglévő mintái szerint kezeld, ne feltételezz mindenütt azonos megoldást.
+- Minden játékosnak megjelenített szöveget a meglévő Unity Localization rendszerből tölts be. Ez a feliratokra, gombokra, elemnevekre, hibaüzenetekre, súgószövegekre és az akadálymentesítési címkékre is vonatkozik. A dinamikus mondatokhoz lokalizációs sablont használj. Az új kulcsokat a megfelelő string táblába vedd fel, és add meg az értéküket minden támogatott nyelvhez.
 
 ## Assetek és biztonságos módosítás
 

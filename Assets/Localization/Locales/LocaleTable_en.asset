@@ -54,6 +54,54 @@ MonoBehaviour:
     m_Localized: Mini Games
     m_Metadata:
       m_Items: []
+  - m_Id: 855493538066433
+    m_Localized: Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066434
+    m_Localized: All
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066436
+    m_Localized: Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066437
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066438
+    m_Localized: Wallet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066439
+    m_Localized: Hunger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066440
+    m_Localized: Mood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066441
+    m_Localized: Energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066442
+    m_Localized: Not enough money
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066443
+    m_Localized: Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066444
+    m_Localized: No items available
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066445
+    m_Localized: Added to inventory
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

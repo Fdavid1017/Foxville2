@@ -1,185 +1,408 @@
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
-using AYellowpaper.SerializedCollections;
 using MainGame;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 
 namespace UI.RoomControllers
 {
+    [RequireComponent(typeof(UIDocument))]
     public class ConsumablesShopUIController : MonoBehaviour
     {
-        const string ConsumablesTabTable = "Consumables";
-
-        public ScrollViewController categoryScrollController;
-        public VisualTreeAsset categoryTabAsset;
-        public VisualTreeAsset consumableItemAsset;
-        public VisualTreeAsset itemStatAsset;
-
-        public Sprite hungerIconSprite;
-        public Sprite moodIconSprite;
-        public Sprite fatigueIconSprite;
-
-        public Color positiveColor;
-        public Color negativeColor;
-
-        [Min(0)]
-        public int itemsPerPage = 6;
-
-        [SerializedDictionary("Category", "Background")]
-        public SerializedDictionary<ConsumableCategory, Sprite> categorySprites = new();
+        const string ShopTable = "LocaleTable";
+        const string ConsumablesTable = "Consumables";
+        const string SelectedClass = "is-selected";
+        const float StageWidth = 1672f;
+        const float StageHeight = 941f;
 
         public ConsumablesInventoryManager InventoryManager;
+        [SerializeField] UIDocument[] roomHud = Array.Empty<UIDocument>();
 
+        readonly List<(LocalizedString reference, LocalizedString.ChangeHandler callback)> localizations = new();
+        readonly List<(ConsumableItem item, Button button, Label name, Label price, Label[] effects)> products = new();
+        readonly List<(VisualElement row, Label value)> detailEffects = new();
+        readonly List<(VisualElement element, StyleEnum<DisplayStyle> display)> hiddenHud = new();
 
-        Dictionary<ConsumableCategory, List<ConsumableItem>> consumableItemsByCategory;
-        UIDocument uiDocument;
+        UIDocument document;
+        VisualElement overlay, stage, detail, detailIcon;
+        ScrollView categories, foodCategories, productList;
+        Button closeButton, buyButton, selectedCategory, selectedFoodCategory;
+        Label balance, detailName, buyPrice, feedback;
+        PetStatsBase petStats;
+        GameState gameState;
+        Transform pet;
+        Camera roomCamera;
+        Vector3 petRestPosition;
+        ConsumableItem selection;
+        IVisualElementScheduledItem feedbackTimer;
+        string emptyText, unaffordableText, purchasedText;
+        bool purchaseConfirmed;
+        CultureInfo numberCulture = CultureInfo.InvariantCulture;
 
         void OnEnable()
         {
-            uiDocument = GetComponent<UIDocument>();
-            var inventoryItemManager = new InventoryItemManager<ConsumableItem>(ConsumableItem.ConsumableItemJsonPath);
+            document = GetComponent<UIDocument>();
+            var root = document.rootVisualElement;
+            overlay = root.Q("ShopOverlay");
+            stage = root.Q("ShopStage");
+            stage.style.width = StageWidth;
+            stage.style.height = StageHeight;
+            categories = root.Q<ScrollView>("CategoryList");
+            foodCategories = root.Q<ScrollView>("FoodCategoryList");
+            productList = root.Q<ScrollView>("ProductList");
+            detail = root.Q("Detail");
+            detailIcon = root.Q("DetailIcon");
+            detailName = root.Q<Label>("DetailName");
+            closeButton = Interactive(root.Q<Button>("CloseButton"));
+            buyButton = Interactive(root.Q<Button>("BuyButton"));
+            buyPrice = root.Q<Label>("BuyPrice");
+            balance = root.Q<Label>("Balance");
+            feedback = root.Q<Label>("Feedback");
 
-            consumableItemsByCategory = inventoryItemManager.Items
-                .Values
-                .GroupBy(item => item.Category)
-                .ToDictionary(group => group.Key, group => group.ToList());
+            var statsContainer = root.Q("DetailStats");
+            detailEffects.Add(CreateDetailEffect(statsContainer, "Hunger"));
+            detailEffects.Add(CreateDetailEffect(statsContainer, "Mood"));
+            detailEffects.Add(CreateDetailEffect(statsContainer, "Fatigue"));
 
-            CreateGuid();
+            Bind(ShopTable, "Shop.Title", text => root.Q<Label>("ShopTitle").text = text);
+            Bind(ShopTable, "Shop.Buy", text => root.Q<Label>("BuyLabel").text = text);
+            Bind(ShopTable, "Shop.Close", text => closeButton.tooltip = text);
+            Bind(ShopTable, "Shop.Wallet", text => balance.parent.tooltip = text);
+            Bind(ShopTable, "Shop.Empty", text => { emptyText = text; RefreshFeedback(); });
+            Bind(ShopTable, "Shop.NotEnoughMoney", text => { unaffordableText = text; RefreshFeedback(); });
+            Bind(ShopTable, "Shop.Purchased", text => { purchasedText = text; RefreshFeedback(); });
 
-            categoryScrollController.SetupScrollView();
-
-            CursorController.Instance.SetupUIElements(uiDocument);
-        }
-
-        void CreateGuid()
-        {
-            var root = uiDocument.rootVisualElement;
-            VisualElement tabContainer = root.Query("unity-content-container");
-
-            foreach (var category in consumableItemsByCategory)
+            var petController = PetController.Instance;
+            petStats = petController.PetStats;
+            pet = petController.transform;
+            petRestPosition = pet.localPosition;
+            roomCamera = Camera.main;
+            gameState = GameState.Instance;
+            gameState.onStateChanged.AddListener(CloseWhenLeavingKitchen);
+            foreach (var hudDocument in roomHud)
             {
-                var pages = SplitConsumablesToPages(category.Value);
+                var hud = hudDocument != null ? hudDocument.rootVisualElement : null;
+                if (hud == null) continue;
+                hiddenHud.Add((hud, hud.style.display));
+                hud.style.display = DisplayStyle.None;
+            }
 
-                foreach (var page in pages)
+            var manager = new InventoryItemManager<ConsumableItem>(ConsumableItem.ConsumableItemJsonPath);
+            foreach (var item in manager.Items.Values.OrderBy(InitialOrder))
+                CreateProduct(item);
+
+            var all = CreateCategory(categories, ShopTable, "Shop.All");
+            var food = CreateCategory(categories, ShopTable, "Shop.Food");
+            var drinks = CreateCategory(categories, ConsumablesTable, nameof(ConsumableCategory.Drink));
+            all.clicked += () => SelectCategory(all, _ => true);
+            food.clicked += () => SelectCategory(food, item => item.Category != ConsumableCategory.Drink, true);
+            drinks.clicked += () => SelectCategory(drinks, item => item.Category == ConsumableCategory.Drink);
+            foreach (var category in products.Select(row => row.item.Category).Distinct())
+            {
+                if (category == ConsumableCategory.Drink) continue;
+
+                var button = CreateCategory(foodCategories, ConsumablesTable, category.ToString());
+                button.clicked += () =>
                 {
-                    var tab = CreateConsumableTab(category.Key, page.ToList());
-                    tabContainer.Add(tab);
-                }
+                    selectedFoodCategory?.RemoveFromClassList(SelectedClass);
+                    selectedFoodCategory = button;
+                    button.AddToClassList(SelectedClass);
+                    Filter(item => item.Category == category);
+                };
             }
+
+            closeButton.clicked += CloseShop;
+            buyButton.clicked += BuySelection;
+            overlay.RegisterCallback<GeometryChangedEvent>(Resize);
+            petStats.onStatChanged.AddListener(RefreshStats);
+            LocalizationSettings.SelectedLocaleChanged += SetNumberCulture;
+            SetNumberCulture(LocalizationSettings.SelectedLocale);
+            SelectCategory(all, _ => true, preferred: "coffee");
+            SetFraming(overlay.layout.size);
+            CursorController.Instance.SetupUIElements(document);
         }
 
-        VisualElement CreateConsumableTab(ConsumableCategory itemCategory,
-            List<ConsumableItem> consumableItems)
+        void OnDisable()
         {
-            VisualElement newCategoryTab = categoryTabAsset.Instantiate();
-            newCategoryTab.name = $"{itemCategory}_tab";
+            LocalizationSettings.SelectedLocaleChanged -= SetNumberCulture;
+            foreach (var (reference, callback) in localizations)
+                reference.StringChanged -= callback;
+            localizations.Clear();
 
-            var fullSize = new StyleLength(new Length(100, LengthUnit.Percent));
-            newCategoryTab.style.width = fullSize;
-            newCategoryTab.style.height = fullSize;
+            gameState?.onStateChanged.RemoveListener(CloseWhenLeavingKitchen);
+            petStats?.onStatChanged.RemoveListener(RefreshStats);
+            if (overlay != null) overlay.UnregisterCallback<GeometryChangedEvent>(Resize);
+            if (closeButton != null) closeButton.clicked -= CloseShop;
+            if (buyButton != null) buyButton.clicked -= BuySelection;
+            feedbackTimer?.Pause();
 
-            var tabBackground = newCategoryTab.Query<VisualElement>("TabBackground").First();
-            tabBackground.style.backgroundImage = new StyleBackground(categorySprites[itemCategory]);
+            if (pet != null) pet.localPosition = petRestPosition;
+            foreach (var (element, display) in hiddenHud) element.style.display = display;
+            hiddenHud.Clear();
+            if (CursorController.Instance != null) CursorController.Instance.ResetCursor();
 
-            var tabCategoryLabel = newCategoryTab.Query<Label>("CategoryLabel").First();
-            tabCategoryLabel.text =
-                LocalizationHelper.GetLocalizedString(ConsumablesTabTable, itemCategory.ToString());
-
-            if (consumableItems.Count > itemsPerPage / 2)
-            {
-                var middleIndex = (int)Mathf.Ceil(consumableItems.Count / 2f);
-
-                // Row 1
-                AddItemsToContainer(consumableItems.Take(middleIndex), "ItemsContainer_Row1", newCategoryTab);
-
-                // Row 2
-                AddItemsToContainer(consumableItems.Skip(middleIndex), "ItemsContainer_Row2", newCategoryTab);
-            }
-            else
-            {
-                // Minden elem egy sorban jelenik meg
-                AddItemsToContainer(consumableItems, "ItemsContainer_Row1", newCategoryTab);
-            }
-
-            return newCategoryTab;
-
-
-            /* ===== LOCAL METHODS ===== */
-            void AddItemsToContainer(IEnumerable<ConsumableItem> items, string containerName, VisualElement parent)
-            {
-                var container = parent.Query(containerName).First();
-                foreach (var item in items) container.Add(GetConsumableItem(item));
-            }
+            gameState = null;
+            pet = null;
+            roomCamera = null;
+            petStats = null;
+            selectedCategory = null;
+            selectedFoodCategory = null;
+            selection = null;
+            purchaseConfirmed = false;
+            emptyText = unaffordableText = purchasedText = null;
+            products.Clear();
+            detailEffects.Clear();
         }
 
-        VisualElement GetConsumableItem(ConsumableItem item)
+        static int InitialOrder(ConsumableItem item) => item.ID switch
         {
-            VisualElement newConsumableItem = consumableItemAsset.Instantiate();
-            newConsumableItem.name = item._id;
+            "pizza" => 0,
+            "coffee" => 1,
+            "pretzel" => 2,
+            _ => 3
+        };
 
-            var icon = newConsumableItem.Query("ItemIcon").First();
+        void Resize(GeometryChangedEvent evt) => SetFraming(evt.newRect.size);
+
+        void SetFraming(Vector2 area)
+        {
+            var scale = Mathf.Min(area.x / StageWidth, area.y / StageHeight);
+            if (scale > 0 && !float.IsInfinity(scale))
+                stage.style.scale = new Scale(new Vector3(scale, scale, 1));
+            if (roomCamera == null) return;
+
+            const float viewportOffset = 0.315f;
+            var worldOffset = roomCamera.transform.right *
+                (viewportOffset * 2f * roomCamera.orthographicSize * roomCamera.aspect);
+            var localOffset = pet.parent != null ? pet.parent.InverseTransformVector(worldOffset) : worldOffset;
+            pet.localPosition = petRestPosition + localOffset;
+        }
+
+        void Bind(string table, string key, LocalizedString.ChangeHandler callback)
+        {
+            var reference = new LocalizedString(table, key);
+            localizations.Add((reference, callback));
+            reference.StringChanged += callback;
+        }
+
+        static T Styled<T>(T element, string className) where T : VisualElement
+        {
+            element.AddToClassList(className);
+            return element;
+        }
+
+        static Button Interactive(Button button)
+        {
+            return Styled(button, CursorController.InteractableUssClassName);
+        }
+
+        Button CreateCategory(ScrollView container, string table, string key)
+        {
+            var button = Styled(Interactive(new Button()), "shop-category");
+            container.Add(button);
+            Bind(table, key, text => button.text = text);
+            return button;
+        }
+
+        void CreateProduct(ConsumableItem item)
+        {
+            var button = Styled(Interactive(new Button(() => Select(item))), "shop-product");
+            button.name = item.ID;
+            var icon = Styled(new VisualElement(), "shop-product-icon");
             icon.style.backgroundImage = new StyleBackground(item.Icon);
-            icon.style.height = new Length(225, LengthUnit.Pixel);
-            icon.style.width = new Length(225, LengthUnit.Pixel);
-
-            var priceLabelText = newConsumableItem.Query<Label>("PriceLabel").First();
-            priceLabelText.text = item.Price.ToPrintFormat();
-
-            #region Stats
-
-            var statsContainer = newConsumableItem.Query("ItemStats").First();
-
-            if (item.HungerModifier != 0)
-                statsContainer.Add(GetStatAsset(hungerIconSprite, item.HungerModifier));
-
-            if (item.MoodModifier != 0)
-                statsContainer.Add(GetStatAsset(moodIconSprite, item.MoodModifier));
-
-            if (item.FatigueModifier != 0)
-                statsContainer.Add(GetStatAsset(fatigueIconSprite, item.FatigueModifier));
-
-            #endregion
-
-            newConsumableItem.RegisterCallback((ClickEvent _) => BuyItem(item));
-
-            return newConsumableItem;
-        }
-
-        void BuyItem(ConsumableItem item)
-        {
-            if (PetController.Instance.PetStats.Money >= item.Price)
+            var info = Styled(new VisualElement(), "shop-product-info");
+            var name = Styled(new Label(), "shop-product-name");
+            var effects = Styled(new VisualElement(), "shop-product-effects");
+            var values = new[]
             {
-                InventoryManager.AddItem(item._id);
-                PetController.Instance.PetStats.Money -= item.Price;
-            }
-            else
+                CreateEffect(effects, "Hunger", item.HungerModifier),
+                CreateEffect(effects, "Mood", item.MoodModifier),
+                CreateEffect(effects, "Fatigue", item.FatigueModifier)
+            };
+            info.Add(name);
+            info.Add(effects);
+
+            var price = Styled(new VisualElement(), "shop-product-price");
+            price.Add(Styled(new VisualElement(), "shop-coin"));
+            var value = new Label();
+            price.Add(value);
+            button.Add(icon);
+            button.Add(info);
+            button.Add(price);
+            productList.Add(button);
+            products.Add((item, button, name, value, values));
+            Bind(ConsumablesTable, $"Item.{item.ID}", text =>
             {
-                // Todo: Nincs eleg penz figyelmeztetes
-                Debug.LogWarning("Not enough money");
+                name.text = text;
+                if (selection == item) detailName.text = text;
+            });
+        }
+
+        Label CreateEffect(VisualElement parent, string stat, int change)
+        {
+            if (change == 0) return null;
+
+            var effect = Styled(new VisualElement(), "shop-effect");
+            var icon = Styled(new VisualElement(), $"shop-icon-{stat.ToLowerInvariant()}");
+            var value = Styled(new Label(), "shop-effect-value");
+            value.EnableInClassList("is-negative", change < 0);
+            effect.Add(icon);
+            effect.Add(value);
+            parent.Add(effect);
+            Bind(ShopTable, $"Shop.{stat}", text => effect.tooltip = text);
+            return value;
+        }
+
+        (VisualElement row, Label value) CreateDetailEffect(VisualElement parent, string stat)
+        {
+            var row = Styled(new VisualElement(), "shop-detail-effect");
+            var icon = Styled(new VisualElement(), "shop-detail-effect-icon");
+            icon.AddToClassList($"shop-icon-{stat.ToLowerInvariant()}");
+            var name = Styled(new Label(), "shop-detail-effect-name");
+            var value = Styled(new Label(), "shop-detail-effect-value");
+            row.Add(icon);
+            row.Add(name);
+            row.Add(value);
+            parent.Add(row);
+            Bind(ShopTable, $"Shop.{stat}", text => name.text = text);
+            return (row, value);
+        }
+
+        void SelectCategory(Button category, Predicate<ConsumableItem> matches, bool showFoodCategories = false,
+            string preferred = null)
+        {
+            selectedCategory?.RemoveFromClassList(SelectedClass);
+            selectedCategory = category;
+            category.AddToClassList(SelectedClass);
+            selectedFoodCategory?.RemoveFromClassList(SelectedClass);
+            selectedFoodCategory = null;
+            foodCategories.style.display = showFoodCategories ? DisplayStyle.Flex : DisplayStyle.None;
+            stage.EnableInClassList("has-food-categories", showFoodCategories);
+            if (showFoodCategories) foodCategories.scrollOffset = Vector2.zero;
+            Filter(matches, preferred);
+        }
+
+        void Filter(Predicate<ConsumableItem> matches, string preferred = null)
+        {
+            ConsumableItem first = null;
+            ConsumableItem preferredItem = null;
+            foreach (var row in products)
+            {
+                var visible = matches(row.item);
+                row.button.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+                if (!visible) continue;
+
+                first ??= row.item;
+                if (row.item.ID == preferred) preferredItem = row.item;
             }
+
+            productList.scrollOffset = Vector2.zero;
+            Select(preferredItem ?? first);
         }
 
-        VisualElement GetStatAsset(Sprite sprite, float value)
+        void Select(ConsumableItem item)
         {
-            var stat = itemStatAsset.Instantiate();
-            var icon = stat.Query("StatIcon").First();
-            icon.style.backgroundImage = new StyleBackground(sprite);
+            selection = item;
+            purchaseConfirmed = false;
+            feedbackTimer?.Pause();
+            foreach (var row in products)
+            {
+                row.button.EnableInClassList(SelectedClass, row.item == item);
+                if (row.item == item) detailName.text = row.name.text;
+            }
 
-            var valueLabel = stat.Query<Label>("StatValue").First();
-            valueLabel.text = value.ToString();
-            valueLabel.style.color = new StyleColor(value > 0 ? positiveColor : negativeColor);
-
-            return stat;
+            detail.style.display = item != null ? DisplayStyle.Flex : DisplayStyle.None;
+            if (item != null) detailIcon.style.backgroundImage = new StyleBackground(item.Icon);
+            RefreshDetail();
+            RefreshStats(petStats);
         }
 
-        ConsumableItem[][] SplitConsumablesToPages(List<ConsumableItem> originalList)
+        void BuySelection()
         {
-            return originalList
-                .Select((value, index) => new { Index = index, Value = value })
-                .GroupBy(x => x.Index / itemsPerPage)
-                .Select(group => group.Select(x => x.Value).ToArray())
-                .ToArray();
+            var item = selection;
+            if (item == null || petStats.Money < item.Price) return;
+
+            InventoryManager.AddItem(item.ID);
+            petStats.Money -= item.Price;
+            purchaseConfirmed = true;
+            RefreshFeedback();
+            feedbackTimer?.Pause();
+            feedbackTimer = feedback.schedule.Execute(() =>
+            {
+                purchaseConfirmed = false;
+                RefreshFeedback();
+            }).StartingIn(2000);
+        }
+
+        void CloseShop() => gameObject.SetActive(false);
+
+        void CloseWhenLeavingKitchen()
+        {
+            if (gameState.CurrentRoom != Room.Kitchen) CloseShop();
+        }
+
+        void SetNumberCulture(Locale locale)
+        {
+            numberCulture = locale?.Identifier.CultureInfo ?? CultureInfo.InvariantCulture;
+            foreach (var row in products)
+            {
+                row.price.text = row.item.Price.ToString("N0", numberCulture);
+                SetEffect(row.effects[0], row.item.HungerModifier);
+                SetEffect(row.effects[1], row.item.MoodModifier);
+                SetEffect(row.effects[2], row.item.FatigueModifier);
+            }
+            RefreshDetail();
+            RefreshStats(petStats);
+        }
+
+        void SetEffect(Label label, int value)
+        {
+            if (label == null) return;
+            var sign = value > 0 ? numberCulture.NumberFormat.PositiveSign : numberCulture.NumberFormat.NegativeSign;
+            label.text = sign + Math.Abs(value).ToString(numberCulture);
+        }
+
+        void RefreshStats(PetStatsBase stats)
+        {
+            balance.text = stats.Money.ToString("N0", numberCulture);
+            if (selection != null)
+            {
+                buyPrice.text = selection.Price.ToString("N0", numberCulture);
+                buyButton.SetEnabled(stats.Money >= selection.Price);
+            }
+            RefreshFeedback();
+        }
+
+        void RefreshDetail()
+        {
+            if (selection == null) return;
+
+            UpdateDetailEffect(detailEffects[0], selection.HungerModifier);
+            UpdateDetailEffect(detailEffects[1], selection.MoodModifier);
+            UpdateDetailEffect(detailEffects[2], selection.FatigueModifier);
+        }
+
+        void UpdateDetailEffect((VisualElement row, Label value) effect, int modifier)
+        {
+            effect.row.style.display = modifier == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            if (modifier == 0) return;
+
+            effect.value.EnableInClassList("is-negative", modifier < 0);
+            SetEffect(effect.value, modifier);
+        }
+
+        void RefreshFeedback()
+        {
+            var unaffordable = selection != null && petStats != null && petStats.Money < selection.Price;
+            feedback.text = selection == null ? emptyText : purchaseConfirmed ? purchasedText :
+                unaffordable ? unaffordableText : string.Empty;
+            feedback.style.display = string.IsNullOrEmpty(feedback.text) ? DisplayStyle.None : DisplayStyle.Flex;
+            feedback.EnableInClassList("is-error", unaffordable && !purchaseConfirmed);
+            feedback.EnableInClassList("is-success", purchaseConfirmed);
         }
     }
 }

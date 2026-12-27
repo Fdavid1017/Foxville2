@@ -2345,7 +2345,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1353839892}
   - component: {fileID: 1353839893}
-  - component: {fileID: 1353839894}
   - component: {fileID: 1353839895}
   m_Layer: 0
   m_Name: ConsumableShopUi
@@ -2392,23 +2391,6 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
---- !u!114 &1353839894
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1353839891}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 035a28a8021cd1f4baddeebf204447d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  scrollViewName: ShopScrollView
-  scrollTime: 0.1
-  itemWidth: 1920
-  itemGapLeft: 0
-  itemGapRight: 0
 --- !u!114 &1353839895
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2421,35 +2403,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 790f9099f1df87a458ff7fcf54161e57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  categoryScrollController: {fileID: 1353839894}
-  categoryTabAsset: {fileID: 9197481963319205126, guid: b5b37cd5df6aa4a0babf62c3b63ed47c, type: 3}
-  consumableItemAsset: {fileID: 9197481963319205126, guid: 85aa9c472c63145bc8711f25754c374f, type: 3}
-  itemStatAsset: {fileID: 9197481963319205126, guid: 3f835742f79f62342a936a947b176528, type: 3}
-  hungerIconSprite: {fileID: -8726573824125903919, guid: df94d7f0d52a41e4385fa53384fe6712, type: 3}
-  moodIconSprite: {fileID: -8499366904903173949, guid: 1eba69bc89638b448a17edd8f0b11821, type: 3}
-  fatigueIconSprite: {fileID: -8495506653360166795, guid: 6000e099b857fc5458ab4b00c419e618, type: 3}
-  positiveColor: {r: 0.23529412, g: 0.5568628, b: 0.46666667, a: 1}
-  negativeColor: {r: 0.96862745, g: 0.3372549, b: 0.4862745, a: 1}
-  itemsPerPage: 6
-  categorySprites:
-    _serializedList:
-    - Key: 0
-      Value: {fileID: -327953793095166580, guid: 56ba6fa0e3a6aae469e60eb003996682, type: 3}
-    - Key: 1
-      Value: {fileID: -7707170417389061960, guid: 28f79adaaa7380d449e2c1996cb82470, type: 3}
-    - Key: 2
-      Value: {fileID: -6088381572690755444, guid: d16bb2e9cd50ffa46bc196164d5d2aa7, type: 3}
-    - Key: 3
-      Value: {fileID: 1563590695698225402, guid: c3073500169bfd347bf7f7792607e265, type: 3}
-    - Key: 4
-      Value: {fileID: 4479056642160993186, guid: 6b232c45863447544ae3c90a20ccd477, type: 3}
-    - Key: 5
-      Value: {fileID: -327953793095166580, guid: 56ba6fa0e3a6aae469e60eb003996682, type: 3}
-    - Key: 6
-      Value: {fileID: -8149690574491023600, guid: 9e938a20ed9af69408f2d8546e123ff9, type: 3}
-    - Key: 7
-      Value: {fileID: 4119959892187872557, guid: cc131c19b943c8e44a3f085f2b325035, type: 3}
   InventoryManager: {fileID: 1889371704}
+  roomHud:
+  - {fileID: 1443921921}
+  - {fileID: 2011073276}
 --- !u!1 &1443921920
 GameObject:
   m_ObjectHideFlags: 0

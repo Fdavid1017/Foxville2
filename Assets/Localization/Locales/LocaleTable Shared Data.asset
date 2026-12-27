@@ -55,6 +55,54 @@ MonoBehaviour:
     m_Key: Minigames.Title
     m_Metadata:
       m_Items: []
+  - m_Id: 855493538066433
+    m_Key: Shop.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066434
+    m_Key: Shop.All
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066436
+    m_Key: Shop.Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066437
+    m_Key: Shop.Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066438
+    m_Key: Shop.Wallet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066439
+    m_Key: Shop.Hunger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066440
+    m_Key: Shop.Mood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066441
+    m_Key: Shop.Fatigue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066442
+    m_Key: Shop.NotEnoughMoney
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066443
+    m_Key: Shop.Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066444
+    m_Key: Shop.Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066445
+    m_Key: Shop.Purchased
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
