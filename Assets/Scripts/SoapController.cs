@@ -140,8 +140,8 @@ namespace MainGame
             previewRinsing = false;
 #endif
             ResetPose();
-            blink?.ClearExpression();
-            dirtiness?.SetBathing(false);
+            if (blink != null) blink.ClearExpression();
+            if (dirtiness != null) dirtiness.SetBathing(false);
             ClearEffects();
             SetTool(soap);
             ResetTool();

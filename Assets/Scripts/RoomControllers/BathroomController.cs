@@ -5,12 +5,15 @@ namespace MainGame.RoomControllers
     public class BathroomController : MonoBehaviour
     {
         public GameObject bathtubFront;
-        public Vector3 bathtubCameraPosition = new(48.5f, 0.5f, -10f);
+        [SerializeField] Vector2 bathtubCameraOffset = new(0f, 2.85f);
+        [SerializeField] Vector2 bathtubSeatOffset = new(-.2f, -.47f);
         public float bathtubCameraZoomedSize = 3.7f;
         public SoapController soapController;
 
         Camera mainCamera;
         Vector3 ogCameraPosition;
+        Transform bathingPet;
+        Vector3 ogPetPosition;
         float ogCameraSize;
         bool subscribed;
         SpriteRenderer background;
@@ -120,7 +123,7 @@ namespace MainGame.RoomControllers
         public void OnBathtubClick(bool isInTube)
         {
             if (InBathtub == isInTube || mainCamera == null || soapController == null) return;
-            if (isInTube && (GameState.Instance.CurrentRoom != Room.Bathroom || PetController.Instance == null ||
+            if (isInTube && (bathtubFront == null || GameState.Instance.CurrentRoom != Room.Bathroom || PetController.Instance == null ||
                              PetController.Instance.PetStats == null || PetController.Instance.PetStats.IsSleeping)) return;
             InBathtub = isInTube;
             if (isInTube)
@@ -128,8 +131,20 @@ namespace MainGame.RoomControllers
                 if (LeanTween.isTweening(mainCamera.gameObject)) LeanTween.cancel(mainCamera.gameObject);
                 ogCameraPosition = mainCamera.transform.position;
                 ogCameraSize = mainCamera.orthographicSize;
-                mainCamera.transform.position = bathtubCameraPosition;
+                var tubPosition = bathtubFront.transform.position;
+                bathingPet = PetController.Instance.transform;
+                ogPetPosition = bathingPet.position;
                 mainCamera.orthographicSize = bathtubCameraZoomedSize;
+                float cameraX = tubPosition.x + bathtubCameraOffset.x;
+                if (background != null)
+                {
+                    var bounds = background.bounds;
+                    float halfWidth = Mathf.Min(bounds.extents.x, mainCamera.orthographicSize * mainCamera.aspect);
+                    cameraX = Mathf.Clamp(cameraX, bounds.min.x + halfWidth, bounds.max.x - halfWidth);
+                }
+                mainCamera.transform.position = new Vector3(cameraX, tubPosition.y + bathtubCameraOffset.y, ogCameraPosition.z);
+                bathingPet.position = new Vector3(tubPosition.x + bathtubSeatOffset.x,
+                    tubPosition.y + bathtubSeatOffset.y, ogPetPosition.z);
                 soapController.enabled = true;
                 soapController.BeginBath();
             }
@@ -139,6 +154,9 @@ namespace MainGame.RoomControllers
                 soapController.enabled = false;
                 mainCamera.transform.position = ogCameraPosition;
                 mainCamera.orthographicSize = ogCameraSize;
+                if (bathingPet != null && GameState.Instance.CurrentRoom == Room.Bathroom)
+                    bathingPet.position = ogPetPosition;
+                bathingPet = null;
             }
 
             bathtubFront.SetActive(isInTube);
