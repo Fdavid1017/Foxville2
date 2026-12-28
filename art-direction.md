@@ -23,6 +23,8 @@ Az aktuális főróka a jóváhagyott, polírozott, játékos 3D cartoon megjele
 
 ## 3. Fő art style — polished 3D cartoon / casual pet game
 
+A minijátékok vizuális stílusa alapértelmezés szerint pixel art, kivéve, ha a felhasználó külön más stílust kér. Ez a minijátékok esetében felülírja az alábbi 3D cartoon stílusra és anti-aliasingra vonatkozó alapértelmezéseket.
+
 **Vizuális cél:** barátságos, kifejező, élénk, minőségi mobil-/casual játékhangulat; jól olvasható, organikus, lekerekített formák, 3D-s térhatás 2D képen.
 
 - Formanyelv: nagy, lekerekített, enyhén eltúlzott fő tömegek, letisztult sziluett, puha ívek és kevés, tudatosan elhelyezett formakiemelés. A fő formákat kis kijelzőn is azonnal fel lehessen ismerni.

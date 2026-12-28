@@ -9,6 +9,7 @@ namespace MainGame.RoomControllers
     {
         [SerializeField] RawImage display;
         [SerializeField] VideoPlayer player;
+        Canvas videoCanvas;
         bool hovering;
 
         void Awake()
@@ -17,6 +18,8 @@ namespace MainGame.RoomControllers
             player.isLooping = true;
             player.audioOutputMode = VideoAudioOutputMode.None;
             player.renderMode = VideoRenderMode.APIOnly;
+            videoCanvas = display.GetComponentInParent<Canvas>();
+            videoCanvas.enabled = false;
             display.enabled = false;
         }
 
@@ -58,6 +61,7 @@ namespace MainGame.RoomControllers
             if (!hovering || display.enabled || player.frame < 0 || player.texture == null) return;
             display.texture = player.texture;
             display.enabled = true;
+            videoCanvas.enabled = true;
         }
 
         void OnVideoError(VideoPlayer source, string message)
@@ -76,6 +80,7 @@ namespace MainGame.RoomControllers
         void SwitchOff()
         {
             hovering = false;
+            videoCanvas.enabled = false;
             display.enabled = false;
             display.texture = null;
             player.Stop();

@@ -26,6 +26,7 @@
 
 ## Assetek és biztonságos módosítás
 
+- A minijátékok vizuális stílusa alapértelmezés szerint pixel art; ettől csak külön kérésre térj el. A részleteket az art-direction.md tartalmazza.
 - Az assetek .meta fájljai és GUID-jai szükségesek a Unity-hivatkozásokhoz. Áthelyezéshez és átnevezéshez lehetőség szerint Unity eszközt használj; ha fájlszinten dolgozol, a megfelelő .meta fájlt is kezeld. Ne generálj új GUID-ot meglévő assethez.
 - Ne törölj generált, felhasználói vagy projektfájlokat és ne módosíts package-verziókat a feladat szükséglete nélkül. Library, Temp, obj, Logs, UserSettings és generált .csproj/.sln tartalom nem a játékkód elsődleges forrása.
 - Scene- és prefab-szerkesztésnél ellenőrizd a kapcsolódó komponenseket és Inspector értékeket, kerüld a szükségtelen szerializált változásokat. Ne ments felül felhasználói munkát.
