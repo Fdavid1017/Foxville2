@@ -103,6 +103,18 @@ MonoBehaviour:
     m_Key: Shop.Purchased
     m_Metadata:
       m_Items: []
+  - m_Id: 855493538066446
+    m_Key: Minigames.Hangman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066447
+    m_Key: Minigames.TicTacToe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066448
+    m_Key: Minigames.PixelColoring
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

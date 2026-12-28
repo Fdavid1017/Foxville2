@@ -2662,7 +2662,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1540602232}
   - component: {fileID: 1540602236}
-  - component: {fileID: 1540602235}
   - component: {fileID: 1540602233}
   m_Layer: 0
   m_Name: MinigameUI
@@ -2698,31 +2697,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2511420a27f9734e917a32270d20c4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  categoryScrollController: {fileID: 1540602235}
   uiDocument: {fileID: 1540602236}
-  gamePanel: {fileID: 9197481963319205126, guid: e04129a4d9a63364abe50f4e19073621, type: 3}
   miniGames:
   - {fileID: 11400000, guid: ba0d98c3d93ec1b4fa86ccd744f9a1d1, type: 2}
   - {fileID: 11400000, guid: 2be04d3844c5e3e4a8c55eb9271fe019, type: 2}
   - {fileID: 11400000, guid: 61ca1563f32f37746b1c88528edd40ed, type: 2}
   roomController: {fileID: 18095222}
---- !u!114 &1540602235
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1540602231}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 035a28a8021cd1f4baddeebf204447d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  scrollViewName: GamePanel
-  scrollTime: 0.025
-  itemWidth: 500
-  itemGapLeft: 50
-  itemGapRight: 50
 --- !u!114 &1540602236
 MonoBehaviour:
   m_ObjectHideFlags: 0

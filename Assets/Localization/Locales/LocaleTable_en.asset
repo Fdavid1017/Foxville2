@@ -102,6 +102,18 @@ MonoBehaviour:
     m_Localized: Added to inventory
     m_Metadata:
       m_Items: []
+  - m_Id: 855493538066446
+    m_Localized: Hangman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066447
+    m_Localized: Tic Tac Toe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066448
+    m_Localized: Pixel Coloring
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
