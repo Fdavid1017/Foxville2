@@ -119,7 +119,8 @@ public class GamingRoomUIController : MonoBehaviour
     {
         var cartridge = new Button();
         cartridge.AddToClassList("cartridge");
-        var sticker = new Image { sprite = game.cover, scaleMode = ScaleMode.ScaleToFit };
+        var icon = game.cartridgeIcon ? game.cartridgeIcon : game.cover;
+        var sticker = new Image { sprite = icon, scaleMode = ScaleMode.ScaleToFit };
         sticker.AddToClassList("sticker");
         cartridge.Add(sticker);
         var grip = new VisualElement();

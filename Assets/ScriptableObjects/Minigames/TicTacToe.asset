@@ -16,4 +16,5 @@ MonoBehaviour:
     m_SceneAsset: {fileID: 102900000, guid: 91fac3ccb2f1d44e382010cb70144230, type: 3}
     m_SceneName: TicTacToe
   gameName: Tic Tac Toe
-  cover: {fileID: -6261491735925642282, guid: 0aa84b61f49ffb54cab2d31d053c33b7, type: 3}
+  cover: {fileID: 21300000, guid: 78c9eb881c334b4981967632e326fe59, type: 3}
+  cartridgeIcon: {fileID: 21300000, guid: 545e7d4b84b9455e9a5c6e4d0b64322a, type: 3}
