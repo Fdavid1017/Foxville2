@@ -16,9 +16,25 @@ namespace MainGame
         float yawnAmount;
         Vector3 yawnScale;
         bool yawnScaleInitialized;
+        Vector3 feedingPosition;
+        Vector3 feedingScale;
+        bool feedingPoseInitialized;
+
+        public Vector3 FeedingAnchor
+        {
+            get
+            {
+                if (feedingMouth == null) return transform.position;
+                var mouth = feedingMouth.transform;
+                return feedingPoseInitialized && mouth.parent != null
+                    ? mouth.parent.TransformPoint(feedingPosition)
+                    : mouth.position;
+            }
+        }
 
         public void SetFeedingPose(bool feeding)
         {
+            if (IsFeeding == feeding) return;
             IsFeeding = feeding;
             if (feeding)
             {
@@ -26,7 +42,27 @@ namespace MainGame
                 var idle = GetComponentInParent<FoxIdleActionController>();
                 if (idle != null) idle.InterruptForInteraction();
             }
+            else
+            {
+                SetFeedingMotion(Vector3.zero, 1f);
+            }
             RefreshPose();
+        }
+
+        public void SetFeedingMotion(Vector3 worldOffset, float height, float width = 1f)
+        {
+            if (feedingMouth == null) return;
+            var mouth = feedingMouth.transform;
+            if (!feedingPoseInitialized)
+            {
+                feedingPosition = mouth.localPosition;
+                feedingScale = mouth.localScale;
+                feedingPoseInitialized = true;
+            }
+
+            var localOffset = mouth.parent != null ? mouth.parent.InverseTransformVector(worldOffset) : worldOffset;
+            mouth.localPosition = feedingPosition + localOffset;
+            mouth.localScale = Vector3.Scale(feedingScale, new Vector3(width, height, 1f));
         }
 
         public void SetYawnPose(float amount)
@@ -72,6 +108,7 @@ namespace MainGame
             IsMouseOver = false;
             yawnAmount = 0f;
             SetFeedingPose(false);
+            RefreshPose();
         }
 
         void OnMouseEnter()

@@ -34,7 +34,9 @@ namespace MainGame
 
         void LateUpdate()
         {
-            UpdateLook(Input.mousePosition, Time.deltaTime);
+            var kitchen = KitchenConsumablesController.Instance;
+            var target = kitchen != null ? kitchen.LookTarget : null;
+            UpdateLook(target.HasValue ? (Vector3)target.Value : Input.mousePosition, Time.deltaTime);
         }
 
         internal void UpdateLook(Vector3 screenPosition, float deltaTime)
