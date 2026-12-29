@@ -23,6 +23,7 @@
 - Már léteznek singletonok, UnityEventek, coroutine-ok, async kód és feature-specifikus konfigurációk; vizsgáld meg az érintett útvonalat, mielőtt új mintát vagy függőséget vezetnél be. A Unity API-kat a Unity által megkövetelt szálon használd.
 - Mentési változtatás előtt vizsgáld meg a SaveController<T>, SaveData, az érintett config és mentési útvonal működését. Őrizd meg a meglévő mentések olvashatóságát, és kezeld tudatosan a hiányzó vagy régi adatokat.
 - Minden játékosnak megjelenített szöveget a meglévő Unity Localization rendszerből tölts be. Ez a feliratokra, gombokra, elemnevekre, hibaüzenetekre, súgószövegekre és az akadálymentesítési címkékre is vonatkozik. A dinamikus mondatokhoz lokalizációs sablont használj. Az új kulcsokat a megfelelő string táblába vedd fel, és add meg az értéküket minden támogatott nyelvhez.
+- Játék közbeni jelenetváltáskor, beleértve a minijátékok megnyitását és a főjátékba való visszalépést, jelenjen meg a rókás töltőképernyő véletlenszerű rókainformációkkal. Használd a meglévő `AsyncLoader.LoadLevel` folyamatot és az `Assets/Prefabs/ASyncManager.prefab` prefabot. Ellenőrizd, hogy a betöltő elérhető a kiinduló jelenetben, és a töltőképernyő ténylegesen látható a váltás során.
 
 ## Assetek és biztonságos módosítás
 

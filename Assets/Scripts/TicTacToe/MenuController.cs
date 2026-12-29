@@ -1,6 +1,5 @@
 using MainGame;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 namespace TicTacToe
@@ -21,7 +20,7 @@ namespace TicTacToe
                 float scale = Mathf.Min(size.x / 1700f, size.y / 1010f);
                 stage.style.scale = new Scale(new Vector3(scale, scale, 1));
             });
-            main.Q<Button>("Quit").clicked += () => SceneManager.LoadSceneAsync(SceneNames.MainScene);
+            main.Q<Button>("Quit").clicked += () => AsyncLoader.Instance.LoadLevel(SceneNames.MainScene);
             return main;
         }
 
