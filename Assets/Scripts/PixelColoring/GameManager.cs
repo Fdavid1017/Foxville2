@@ -12,12 +12,16 @@ namespace PixelColoring
     public class GameManager : SingletonBehaviour<GameManager>
     {
         public GameState gameState = GameState.Menu;
-        public Animator fullscreenTransition;
-        public AppearAnimController fullscreenTransitionController;
-        public GameObject menuUI;
-        public GameObject gameplayUI;
         public PaletteController paletteUI;
         [SerializeField] TMP_FontAsset workshopFont;
+        [SerializeField] string[] baseMapNames =
+        {
+            "4918b6b6-e617-449d-9575-a2ca24cd19ce",
+            "795f77ad-3108-4f1c-9a60-2b508dd55b65",
+            "cda947d8-a179-4aa1-9bda-060ebc009d46",
+            "9ceee083-1028-4c72-b5b2-b24ab465be85"
+        };
+        public string[] BaseMapNames => baseMapNames;
         [SerializeField] Sprite ivy;
         [SerializeField] Vector2 leftPlant = new(0, -8);
         [SerializeField] Vector2 rightPlant = new(1390, -16);
@@ -41,9 +45,7 @@ namespace PixelColoring
         new void Awake()
         {
             base.Awake();
-            menuUI.SetActive(false);
-            gameplayUI.SetActive(false);
-            fullscreenTransition.gameObject.SetActive(false);
+            paletteUI.gameObject.SetActive(false);
         }
 
         void Start()
@@ -122,7 +124,7 @@ namespace PixelColoring
             var image = rect.gameObject.AddComponent<Image>();
             image.sprite = Resources.Load<Sprite>("Workshop/" + key);
             image.preserveAspect = true;
-            image.raycastTarget = key == "Left" || key == "Right" || key == "ColorLeft" || key == "ColorRight";
+            image.raycastTarget = key == "ColorLeft" || key == "ColorRight";
             return image;
         }
 
@@ -235,6 +237,7 @@ namespace PixelColoring
                 pages.gameObject.SetActive(false);
                 board.gameObject.SetActive(true);
                 paletteUI.transform.SetParent(board, false);
+                paletteUI.gameObject.SetActive(true);
                 foreach (Transform child in paletteUI.transform) child.gameObject.SetActive(false);
                 paletteUI.Setup(prepared.Map);
                 SetTitle("coloring");

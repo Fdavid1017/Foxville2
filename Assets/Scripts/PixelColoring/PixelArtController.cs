@@ -31,8 +31,6 @@ namespace PixelColoring
         [HideInInspector]
         public Bounds mapBounds;
 
-        public CompletedUiController completedUiController;
-
         [MinMaxSlider(0, 1)]
         public readonly Vector2 greyRange = new(0.6f, 1f);
 
@@ -43,7 +41,6 @@ namespace PixelColoring
         Material mapMaterial;
         MeshRenderer pixelArtRenderer;
 
-        SaveController<MapData> saveController;
 
         public MapData MapData => mapData;
 

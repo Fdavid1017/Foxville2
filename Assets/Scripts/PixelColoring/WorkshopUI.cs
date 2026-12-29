@@ -77,7 +77,7 @@ namespace PixelColoring
             image.sprite = Resources.Load<Sprite>("Workshop/icon-" + key);
             image.preserveAspect = true;
             image.raycastTarget = false;
-            if (key == "previous" || key == "next" || key == "back")
+            if (key == "previous" || key == "next")
                 image.color = new Color32(76, 34, 18, 255);
             return image;
         }

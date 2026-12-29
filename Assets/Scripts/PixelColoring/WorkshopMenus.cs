@@ -68,8 +68,7 @@ namespace PixelColoring
         public async Task ShowGallery()
         {
             generatorVisible = false;
-            var legacy = FindFirstObjectByType<MapLoadController>(FindObjectsInactive.Include);
-            var defaults = legacy?.baseMapNames ?? System.Array.Empty<string>();
+            var defaults = manager.BaseMapNames ?? System.Array.Empty<string>();
             string directory = MapData.MapsBaseLocation;
             string baseDirectory = Path.Combine(Application.streamingAssetsPath, "PixelColoringMaps");
             var loaded = await Task.Run(() => ReadMaps(directory, baseDirectory, defaults));
