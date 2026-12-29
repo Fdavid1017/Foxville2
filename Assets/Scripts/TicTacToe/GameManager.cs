@@ -60,6 +60,7 @@ namespace TicTacToe
                 return;
             }
 
+            if (boardController.Board[x, y] != CellValue.Empty) return;
             boardController.Board[x, y] = CurrentPlayer;
             onCellChange?.Invoke((x, y, CurrentPlayer));
             CurrentPlayer = CurrentPlayer == CellValue.X ? CellValue.O : CellValue.X;
@@ -118,12 +119,10 @@ namespace TicTacToe
         {
             var nextMove = Difficulty switch
             {
-                Difficulties.Easy => new EasyTicTacToeAI().GetNextMove(boardController.Board, CellValue.O, CellValue.X),
-                Difficulties.Medium => new MediumTicTacToeAI().GetNextMove(boardController.Board, CellValue.O,
-                    CellValue.X),
-                Difficulties.Hard => new HardTicTacToeAI().GetNextMove(boardController.Board, CellValue.O, CellValue.X),
-                Difficulties.Impossible => new ImpossibleTicTacToeAI().GetNextMove(boardController.Board, CellValue.O,
-                    CellValue.X),
+                Difficulties.Easy => new EasyTicTacToeAI().GetNextMove(boardController.Board, aiValue, PlayerValue),
+                Difficulties.Medium => new MediumTicTacToeAI().GetNextMove(boardController.Board, aiValue, PlayerValue),
+                Difficulties.Hard => new HardTicTacToeAI().GetNextMove(boardController.Board, aiValue, PlayerValue),
+                Difficulties.Impossible => new ImpossibleTicTacToeAI().GetNextMove(boardController.Board, aiValue, PlayerValue),
                 _ => Vector2.zero
             };
 

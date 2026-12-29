@@ -1,7 +1,6 @@
-using System;
-using System.Collections.Generic;
 using MainGame;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 namespace TicTacToe
@@ -10,45 +9,32 @@ namespace TicTacToe
     {
         public GameManager gameManager;
         public GameObject gameUI;
-        Dictionary<Difficulties, VisualElement> difficultyButtons = new();
-        VisualElement oMark;
+        VisualElement root;
 
-        VisualElement xMark;
+        internal static VisualElement Setup(UIDocument document)
+        {
+            var main = document.rootVisualElement.Q("Main");
+            var stage = main.Q("Stage");
+            main.RegisterCallback<GeometryChangedEvent>(evt =>
+            {
+                var size = evt.newRect.size;
+                float scale = Mathf.Min(size.x / 1700f, size.y / 1010f);
+                stage.style.scale = new Scale(new Vector3(scale, scale, 1));
+            });
+            main.Q<Button>("Quit").clicked += () => SceneManager.LoadSceneAsync(SceneNames.MainScene);
+            return main;
+        }
 
         void OnEnable()
         {
             gameUI.SetActive(false);
+            root = Setup(GetComponent<UIDocument>());
+            root.Q<Button>("X").clicked += () => SetMark(CellValue.X);
+            root.Q<Button>("O").clicked += () => SetMark(CellValue.O);
+            foreach (Difficulties level in System.Enum.GetValues(typeof(Difficulties)))
+                root.Q<Button>(level.ToString()).clicked += () => SetDifficulty(level);
 
-            #region UI Setup
-
-            var root = gameObject.GetComponent<UIDocument>().rootVisualElement.Q<VisualElement>("Main");
-
-            xMark = root.Q<VisualElement>("MarkSelect").Q<VisualElement>("xMark");
-            oMark = root.Q<VisualElement>("MarkSelect").Q<VisualElement>("OMark");
-
-            var difficultyContainer = root.Q<VisualElement>("DifficultyContainer");
-            difficultyButtons = new Dictionary<Difficulties, VisualElement>
-            {
-                { Difficulties.Easy, difficultyContainer.Q<VisualElement>("Easy") },
-                { Difficulties.Medium, difficultyContainer.Q<VisualElement>("Medium") },
-                { Difficulties.Hard, difficultyContainer.Q<VisualElement>("Hard") },
-                { Difficulties.Impossible, difficultyContainer.Q<VisualElement>("Impossible") }
-            };
-
-            xMark.RegisterCallback((ClickEvent _) => { SetMark(CellValue.X); });
-            oMark.RegisterCallback((ClickEvent _) => { SetMark(CellValue.O); });
-
-            foreach (var button in difficultyButtons)
-                button.Value.RegisterCallback((ClickEvent _) => { SetDifficulty(button.Key); });
-
-            var controlButtons = root.Q<VisualElement>("ControlButtons");
-            controlButtons.Q<VisualElement>("PlayBtn")
-                .RegisterCallback((ClickEvent _) => { StartGame(); });
-            controlButtons.Q<VisualElement>("ExitBtn")
-                .RegisterCallback((ClickEvent _) => { QuitGame(); });
-
-            #endregion
-
+            root.Q<Button>("Play").clicked += StartGame;
             SetMark(gameManager.PlayerValue);
             SetDifficulty(gameManager.Difficulty);
         }
@@ -56,26 +42,15 @@ namespace TicTacToe
         void SetMark(CellValue mark)
         {
             gameManager.PlayerValue = mark;
-
-            if (mark == CellValue.X)
-            {
-                xMark.AddToClassList("mark-selected");
-                oMark.RemoveFromClassList("mark-selected");
-            }
-            else
-            {
-                oMark.AddToClassList("mark-selected");
-                xMark.RemoveFromClassList("mark-selected");
-            }
+            root.Q("X").EnableInClassList("selected", mark == CellValue.X);
+            root.Q("O").EnableInClassList("selected", mark == CellValue.O);
         }
 
         void SetDifficulty(Difficulties difficulty)
         {
             gameManager.Difficulty = difficulty;
-
-            foreach (var element in difficultyButtons.Values) element.RemoveFromClassList("button-selected");
-
-            difficultyButtons[difficulty].AddToClassList("button-selected");
+            foreach (var choice in root.Query<Button>(className: "choice").ToList())
+                choice.EnableInClassList("selected", choice.name == difficulty.ToString());
         }
 
         void StartGame()
@@ -83,14 +58,7 @@ namespace TicTacToe
             gameManager.StartGame();
             gameUI.SetActive(true);
             gameObject.SetActive(false);
-
-            CursorController.Instance.SetupUIElements();
-        }
-
-        void QuitGame()
-        {
-            // TODO
-            throw new NotImplementedException();
+            CursorController.Instance?.SetupUIElements();
         }
     }
 }

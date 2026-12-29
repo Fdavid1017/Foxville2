@@ -1,72 +1,84 @@
-<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/Styles/TicTacToeStyle.uss?fileID=7433441132597879392&amp;guid=9d379f5a77f454143940fcd4d6811aa4&amp;type=3#TicTacToeStyle" />
-    <Style src="project://database/Assets/Styles/TicTacToeMenu.uss?fileID=7433441132597879392&amp;guid=eddda1126ec62e4408f01247c6fd79c4&amp;type=3#TicTacToeMenu" />
-    <engine:VisualElement name="Main" style="flex-grow: 1; top: auto; right: auto; bottom: auto; align-items: center; justify-content: center; width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0); background-position-x: center 0; -unity-background-scale-mode: scale-and-crop;">
-        <engine:VisualElement name="BoardBg" enabled="true" class="board-bg" style="flex-grow: 1; background-image: none; align-items: flex-start; justify-content: flex-start; align-self: auto; align-content: auto; flex-direction: row; flex-wrap: wrap; width: 50%;">
-            <engine:VisualElement focusable="true" enabled="true" class="board-panel">
-                <engine:VisualElement name="CellInside" class="cell-inside interactable" />
-            </engine:VisualElement>
-            <engine:VisualElement focusable="true" enabled="true" class="board-panel">
-                <engine:VisualElement name="CellInside" class="cell-inside interactable" />
-            </engine:VisualElement>
-            <engine:VisualElement focusable="true" enabled="true" class="board-panel">
-                <engine:VisualElement name="CellInside" class="cell-inside interactable" />
-            </engine:VisualElement>
-            <engine:VisualElement focusable="true" enabled="true" class="board-panel">
-                <engine:VisualElement name="CellInside" class="cell-inside interactable" />
-            </engine:VisualElement>
-            <engine:VisualElement focusable="true" enabled="true" class="board-panel">
-                <engine:VisualElement name="CellInside" class="cell-inside interactable" />
-            </engine:VisualElement>
-            <engine:VisualElement focusable="true" enabled="true" class="board-panel">
-                <engine:VisualElement name="CellInside" class="cell-inside interactable" />
-            </engine:VisualElement>
-            <engine:VisualElement focusable="true" enabled="true" class="board-panel">
-                <engine:VisualElement name="CellInside" class="cell-inside interactable" />
-            </engine:VisualElement>
-            <engine:VisualElement focusable="true" enabled="true" class="board-panel">
-                <engine:VisualElement name="CellInside" class="cell-inside interactable" />
-            </engine:VisualElement>
-            <engine:VisualElement focusable="true" enabled="true" class="board-panel">
-                <engine:VisualElement name="CellInside" class="cell-inside interactable" />
-            </engine:VisualElement>
-        </engine:VisualElement>
-        <engine:VisualElement name="WinLinesContainer" picking-mode="Ignore" enabled="true" class="board-bg" style="flex-grow: 1;">
-            <engine:VisualElement name="Horizontal1" class="horizontal-line" style="left: 6%; top: 12%;" />
-            <engine:VisualElement name="Horizontal2" class="horizontal-line" style="left: 6%; top: 45%;" />
-            <engine:VisualElement name="Horizontal3" class="horizontal-line" style="left: 6%; top: 80%;" />
-            <engine:VisualElement name="Vertical1" class="vertical-line" style="top: 5%; left: 10%;" />
-            <engine:VisualElement name="Vertical2" class="vertical-line" style="top: 5%; left: 46%;" />
-            <engine:VisualElement name="Vertical3" class="vertical-line" style="top: 5%; left: 84%;" />
-            <engine:VisualElement name="DiagonalTL_BR" class="win-line-diagonal" />
-            <engine:VisualElement name="DiagonalBL_TR" class="win-line-diagonal" style="scale: -1 1;" />
-        </engine:VisualElement>
-        <engine:VisualElement name="Results" style="flex-grow: 1; position: absolute; top: 50px;">
-            <engine:VisualElement name="Won" class="game-result-text" style="background-image: url(&quot;project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=1269540525142108225&amp;guid=8515cee0649cb4c4a880e406c62862ca&amp;type=3#WonText&quot;); display: none;" />
-            <engine:VisualElement name="Lost" class="game-result-text" style="background-image: url(&quot;project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=-1370661682523340017&amp;guid=8515cee0649cb4c4a880e406c62862ca&amp;type=3#LostText&quot;); display: none;" />
-            <engine:VisualElement name="Tie" class="game-result-text" style="background-image: url(&quot;project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=5777552420452043588&amp;guid=8515cee0649cb4c4a880e406c62862ca&amp;type=3#TieText&quot;); display: none; height: 300px; width: 785px;" />
-        </engine:VisualElement>
-        <engine:VisualElement name="ControlButtons" picking-mode="Ignore" style="flex-grow: 1; width: 100%; height: 100px; align-items: center; justify-content: space-between; flex-direction: row; align-self: auto; padding-top: 50px; padding-right: 50px; padding-bottom: 50px; padding-left: 50px;">
-            <engine:VisualElement name="Left" picking-mode="Ignore" style="flex-grow: 1; width: 50%; height: 100%; align-items: flex-start; justify-content: center;">
-                <engine:VisualElement name="PlayerIcon" picking-mode="Ignore" class="player-icon" />
-                <engine:VisualElement name="MenuBtn" class="button interactable">
-                    <engine:Label text="Menu" name="Label" class="button-text" style="color: rgb(30, 30, 30);">
-                        <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5520747507712)" />
-                        </Bindings>
-                    </engine:Label>
-                </engine:VisualElement>
-            </engine:VisualElement>
-            <engine:VisualElement name="Right" picking-mode="Ignore" style="flex-grow: 1; width: 50%; height: 100%; align-items: flex-end; justify-content: center;">
-                <engine:VisualElement name="BotIcon" picking-mode="Ignore" class="player-icon" />
-                <engine:VisualElement name="ExitBtn" class="button interactable" style="-unity-background-image-tint-color: rgb(164, 36, 59);">
-                    <engine:Label text="Quit" name="Label" class="button-text" style="color: rgb(219, 219, 219);">
-                        <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5340899946496)" />
-                        </Bindings>
-                    </engine:Label>
-                </engine:VisualElement>
-            </engine:VisualElement>
-        </engine:VisualElement>
-    </engine:VisualElement>
-</engine:UXML>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../Styles/TicTacToeStyle.uss" />
+    <ui:VisualElement name="Main">
+        <ui:VisualElement class="leaf" />
+        <ui:VisualElement class="leaf opposite" />
+        <ui:VisualElement name="Stage">
+            <ui:VisualElement name="Board">
+                <ui:VisualElement name="Grid">
+                    <ui:Button name="Cell0" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell1" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell2" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell3" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell4" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell5" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell6" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell7" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell8" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="Controls">
+                <ui:Label name="Title" class="">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(855493538066447)" />
+                    </Bindings>
+                </ui:Label>
+                <ui:VisualElement class="acorn" />
+                <ui:VisualElement class="row">
+                    <ui:VisualElement class="player" name="YouPanel"><ui:VisualElement class="token" /><ui:Label name="You" class="">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701508)" />
+                    </Bindings>
+                </ui:Label></ui:VisualElement>
+                    <ui:VisualElement class="player" name="CPUPanel"><ui:VisualElement class="token" /><ui:Label name="CPU" class="">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701509)" />
+                    </Bindings>
+                </ui:Label></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="Status">
+                    <ui:Label name="Turn" class="status">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054533369856)" />
+                    </Bindings>
+                </ui:Label>
+                    <ui:Label name="Thinking" class="status">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701504)" />
+                    </Bindings>
+                </ui:Label>
+                    <ui:Label name="Won" class="status">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701505)" />
+                    </Bindings>
+                </ui:Label>
+                    <ui:Label name="Lost" class="status">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701506)" />
+                    </Bindings>
+                </ui:Label>
+                    <ui:Label name="Draw" class="status">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701507)" />
+                    </Bindings>
+                </ui:Label>
+                </ui:VisualElement>
+                <ui:Button name="Again" class="primary interactable">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701510)" />
+                    </Bindings>
+                </ui:Button>
+                <ui:Button name="Menu" class="wood interactable">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5520747507712)" />
+                    </Bindings>
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button name="Quit" class="wood interactable">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5340899946496)" />
+                    </Bindings>
+                </ui:Button>
+    </ui:VisualElement>
+</ui:UXML>

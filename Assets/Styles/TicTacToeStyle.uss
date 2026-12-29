@@ -1,86 +1,145 @@
-.board-panel {
-    width: 33%;
-    height: 33%;
-    max-width: none;
-    max-height: none;
-    background-color: rgba(0, 0, 0, 0);
-    transition-duration: 0.15s;
-    transition-timing-function: ease-out;
-    background-image: url("project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=-6251682230944352461&guid=8515cee0649cb4c4a880e406c62862ca&type=3#Cell");
+#Main {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: #222b16;
+    color: #ffe8b5;
+    -unity-font-definition: url("../Fonts/Jersey15-Regular.ttf");
+    font-size: 46px;
+}
+.leaf {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 310px;
+    height: 288px;
+    background-image: url("../Graphics/TicTacToe/Leaf.png");
+}
+.opposite {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 0;
+    rotate: 180deg;
+}
+#Stage {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 1500px;
+    height: 900px;
+    flex-shrink: 0;
+}
+#Board {
+    width: 783px;
+    height: 824px;
+    background-image: url("../Graphics/TicTacToe/Oak.png");
+}
+#Grid {
+    position: absolute;
+    left: 86px;
+    top: 92px;
+    width: 615px;
+    height: 621px;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+#Controls, .player, #Status {
+    align-items: center;
+    justify-content: center;
+}
+#Controls { width: 610px; }
+#Title {
+    font-size: 118px;
+    text-shadow: 0 6px 0 #100e08;
+}
+.acorn {
+    width: 310px;
+    height: 77px;
+    background-image: url("../Graphics/TicTacToe/Acorn.png");
+    margin-bottom: 22px;
+}
+.row {
+    flex-direction: row;
+    justify-content: center;
+}
+#Main Button {
     margin: 0;
+    padding: 0;
+    background-color: transparent;
+    border-width: 0;
+    color: #ffebc1;
+    -unity-font-definition: url("../Fonts/Jersey15-Regular.ttf");
+    font-size: 48px;
+    transition-property: scale, translate;
+    transition-duration: 100ms;
 }
-
-.cell-inside {
-    flex-grow: 1;
-    width: 100%;
-    height: 100%;
+#Main Button:hover, #Main Button:focus {
+    scale: 1.045 1.045;
+    color: white;
+}
+#Main Button:active { scale: 0.96 0.96; }
+#Main .wood {
+    background-image: url("../Graphics/TicTacToe/Wood.png");
+    -unity-slice-left: 21;
+    -unity-slice-right: 21;
+    -unity-slice-top: 21;
+    -unity-slice-bottom: 23;
+    width: 440px;
+    height: 100px;
+    padding-bottom: 6px;
+}
+#Main #Quit {
+    position: absolute;
+    top: 20px;
+    left: 28px;
+    width: 190px;
+    height: 82px;
+    font-size: 40px;
+}
+#Main .primary {
+    background-image: url("../Graphics/TicTacToe/Lime.png");
+    -unity-slice-left: 46;
+    -unity-slice-right: 46;
+    -unity-slice-top: 42;
+    -unity-slice-bottom: 49;
+    font-size: 64px;
+    width: 530px;
+    height: 124px;
+    margin-top: 20px;
+    padding-bottom: 14px;
+    text-shadow: 0 3px 0 #35400d;
+}
+#Main .cell {
+    width: 205px;
+    height: 207px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+}
+.piece, .token {
+    width: 158px;
+    height: 166px;
     -unity-background-scale-mode: scale-to-fit;
-    background-size: 70% 70%;
-    background-position-x: center 0;
-    transition-duration: 0.2s;
-    transition-timing-function: ease-out;
+    transition-property: scale, opacity;
+    transition-duration: 145ms;
 }
-
-.cell-inside:disabled {
-    opacity: 1;
+.X { background-image: url("../Graphics/TicTacToe/Cross.png"); }
+.O { background-image: url("../Graphics/TicTacToe/Ring.png"); }
+.piece { opacity: 0; scale: 0.72 0.72; }
+#Main .cell:disabled { opacity: 1; }
+.playable .cell:hover .piece, .playable .cell:focus .piece { opacity: 0.42; }
+#Main .cell.filled .piece { opacity: 1; scale: 1 1; }
+#Main .cell:disabled:hover { scale: 1 1; }
+#Main .cell.winner {
+    border-width: 8px;
+    border-color: #ffb620;
+    background-color: rgba(255,214,44,0.28);
 }
-
-.cell-inside:hover:enabled {
-    background-color: rgba(0, 0, 0, 0.5);
-}
-
-.board-bg {
-    position: absolute;
-    width: 45%;
-    height: 75%;
-}
-
-.horizontal-line {
-    flex-grow: 1;
-    position: absolute;
-    background-image: url("project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=226702753830753226&guid=8515cee0649cb4c4a880e406c62862ca&type=3#HorizontalLine");
-    width: 90%;
-    height: 60px;
-}
-
-.vertical-line {
-    flex-grow: 1;
-    position: absolute;
-    width: 60px;
-    height: 90%;
-    background-image: url("project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=-7921052967969465774&guid=8515cee0649cb4c4a880e406c62862ca&type=3#VerticalLine");
-}
-
-.win-line-diagonal {
-    flex-grow: 1;
-    background-image: url("project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=-5962389079421231736&guid=8515cee0649cb4c4a880e406c62862ca&type=3#DiagonalLine");
-    width: 90%;
-    height: 90%;
-    max-height: 90%;
-    max-width: 90%;
-    position: absolute;
-    top: 5%;
-    left: 5%;
-}
-
-.game-result-text {
-    flex-grow: 1;
-    width: 800px;
-    height: 265px;
-    transition-duration: 0.5s;
-    transition-timing-function: ease-out-elastic;
-    scale: 0;
-}
-
-.game-result-text-revealed {
-    scale: 1;
-}
-
-.player-icon {
-    flex-grow: 1;
-    background-image: url("project://database/Assets/Graphics/TicTacToe/X_BW.png?fileID=2800000&guid=386d430be4b01c747a13287c9ae3f962&type=3#X_BW");
-    width: 200px;
-    height: auto;
-    max-height: 200px;
-    margin-bottom: 115px;
-}
+#Main .cell.dim { background-color: rgba(52,21,6,0.24); }
+.player { width: 246px; opacity: 0.55; }
+.player.current { opacity: 1; color: #ffca48; }
+#Status { height: 135px; }
+.status { font-size: 78px; color: #ffd067; }
+#Won { color: #c8ef75; }
+#Lost { color: #ff9564; }

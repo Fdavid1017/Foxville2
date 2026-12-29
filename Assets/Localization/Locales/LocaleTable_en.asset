@@ -110,6 +110,46 @@ MonoBehaviour:
     m_Localized: Pixel Coloring
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054533369856
+    m_Localized: Your turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701504
+    m_Localized: Thinking...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701505
+    m_Localized: You win!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701506
+    m_Localized: You lose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701507
+    m_Localized: Draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701508
+    m_Localized: You
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701509
+    m_Localized: CPU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701510
+    m_Localized: Play again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701511
+    m_Localized: Difficulty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701512
+    m_Localized: Your mark
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

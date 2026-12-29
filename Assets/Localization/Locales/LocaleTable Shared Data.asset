@@ -111,6 +111,46 @@ MonoBehaviour:
     m_Key: Minigames.PixelColoring
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054533369856
+    m_Key: TicTacToe.Yourturn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701504
+    m_Key: TicTacToe.Thinking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701505
+    m_Key: TicTacToe.Youwin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701506
+    m_Key: TicTacToe.Youlose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701507
+    m_Key: TicTacToe.Draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701508
+    m_Key: TicTacToe.You
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701509
+    m_Key: TicTacToe.CPU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701510
+    m_Key: TicTacToe.Playagain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701511
+    m_Key: TicTacToe.Difficulty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701512
+    m_Key: TicTacToe.Yourmark
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
