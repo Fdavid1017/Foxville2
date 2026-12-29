@@ -67,6 +67,21 @@ namespace PixelColoring
             return label;
         }
 
+        public static Image Icon(Transform parent, string key, float x, float y, float size)
+        {
+            var rect = Group(parent, "Icon");
+            Place(rect, x, y, size, size);
+            rect.pivot = Vector2.one * .5f;
+            rect.anchoredPosition += new Vector2(size, -size) * .5f;
+            var image = rect.gameObject.AddComponent<Image>();
+            image.sprite = Resources.Load<Sprite>("Workshop/icon-" + key);
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            if (key == "previous" || key == "next" || key == "back")
+                image.color = new Color32(76, 34, 18, 255);
+            return image;
+        }
+
         public static Button Button(Transform parent, string text, float x, float y, float w, float h, UnityAction click, string style = "brown", string icon = null)
         {
             string faceStyle = "action" + char.ToUpperInvariant(style[0]) + style.Substring(1);
@@ -75,28 +90,30 @@ namespace PixelColoring
             var button = face.gameObject.AddComponent<Button>();
             button.targetGraphic = face;
             var colors = button.colors;
-            colors.normalColor = new Color(.95f,.95f,.95f);
+            colors.normalColor = Color.white;
+            colors.disabledColor = new Color(.9f, .9f, .9f, 1);
             colors.highlightedColor = new Color(1.2f,1.15f,1.05f);
             colors.pressedColor = new Color(.75f,.7f,.65f);
             button.colors = colors;
             button.onClick.AddListener(click);
             bool light = style == "brown" || style == "green";
-            float iconSize = Mathf.Min(42, h * .48f);
-            float left = 10;
-            if (icon != null)
-            {
-                var rect = Group(face.transform, "Icon");
-                left = string.IsNullOrEmpty(text) ? (w - iconSize) * .5f : 20;
-                Place(rect, left, (h - iconSize) * .5f, iconSize, iconSize);
-                var graphic = rect.gameObject.AddComponent<Image>();
-                graphic.sprite = Resources.Load<Sprite>("Workshop/icon-" + icon);
-                graphic.preserveAspect = true;
-                graphic.raycastTarget = false;
-                graphic.color = light ? new Color32(255,244,215,255) : new Color32(76,34,18,255);
-                left += iconSize + 6;
-            }
+            float iconSize = Mathf.Min(58, h * .56f);
+            float gap = icon == null ? 0 : 16;
+            float iconWidth = icon == null ? 0 : iconSize;
+            float left = (w - iconWidth) * .5f;
             if (!string.IsNullOrEmpty(text))
-                Label(face.transform, text, left, 3, w - left - 12, h - 8, 41, light);
+            {
+                float fontSize = Mathf.Min(48, h * .54f);
+                var label = Label(face.transform, text, 0, 0, w, h, fontSize, light);
+                label.fontSize = fontSize;
+                float available = w - iconWidth - gap - 40;
+                float width = Mathf.Min(available, label.GetPreferredValues(text).x + 4);
+                left = (w - iconWidth - gap - width) * .5f;
+                Place(label.rectTransform, left + iconWidth + gap, 0, width, h);
+                label.textWrappingMode = TextWrappingModes.NoWrap;
+            }
+            if (icon != null)
+                Icon(face.transform, icon, left, (h - iconSize) * .5f, iconSize);
             return button;
         }
     }

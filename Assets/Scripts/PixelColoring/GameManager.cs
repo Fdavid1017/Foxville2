@@ -33,7 +33,9 @@ namespace PixelColoring
         CanvasGroup loading;
         CanvasGroup controls;
         RectTransform roomFurniture;
-        RectTransform galleryFurniture;
+        Image titleLeft;
+        Image titleRight;
+        TMP_Text loadingText;
         bool busy;
 
         new void Awake()
@@ -65,32 +67,42 @@ namespace PixelColoring
             Wall(root, 1450, 160, 150, 605);
             Wall(root, 0, 765, 1600, 135);
             pages = Group(root, "Pages");
-            Panel(pages, "Paper", 135, 136, 1330, 740);
+            Art(pages, "GalleryRoom", 0, 0, 1600, 900).preserveAspect = false;
+            Panel(pages, "Oak frame", 130, 131, 1340, 751, "brown");
+            Panel(pages, "Paper", 150, 151, 1300, 711);
+            var trim = Panel(pages, "Inner trim", 163, 165, 1274, 578, "cream");
+            trim.pixelsPerUnitMultiplier = 2.4f;
             board = Group(root, "Painting tools");
+            var frame = Panel(board, "Canvas frame", 116, 121, 1368, 683, "brown");
+            frame.fillCenter = false;
+            frame.pixelsPerUnitMultiplier = .82f;
             WorkshopBoard.Install(this, board);
             Button(board, T("gallery"), 1215, 770, 190, 95, () => Leave(false), "cream", "gallery");
             Button(board, T("quit"), 1408, 770, 155, 95, () => Leave(true), "brown", "quit");
-            Button(pages, T("quit"), 1300, 772, 258, 90, () => Leave(true), "brown", "quit");
+            Button(pages, T("quit"), 1110, 752, 446, 104, () => Leave(true), "brown", "quit");
 
             var decor = Group(root, "Foreground");
-            galleryFurniture = Group(decor, "Gallery furniture");
-            Art(galleryFurniture, "Left", 0, 285, 158, 490);
-            Art(galleryFurniture, "Right", 1422, 382, 185, 385);
-            roomFurniture = Group(root, "Coloring furniture");
-            roomFurniture.SetSiblingIndex(board.GetSiblingIndex());
+            roomFurniture = Group(board, "Coloring furniture");
+            roomFurniture.SetSiblingIndex(1);
             Art(roomFurniture, "ColorLeft", 0, 513, 190, 387);
             Art(roomFurniture, "ColorRight", 1356, 396, 244, 504);
             roomFurniture.gameObject.SetActive(false);
-            left = Plant(decor, leftPlant, 142, 378);
-            right = Plant(decor, rightPlant, 96, 253);
-            lamp = Art(decor, "Lamp", 1490, 0, 106, 250);
+            left = Plant(decor, leftPlant, 105, 271);
+            right = Plant(decor, rightPlant, 68, 173);
+            lamp = Art(decor, "Lamp", 1488, -8, 88, 198);
+            lamp.rectTransform.pivot = new Vector2(.5f, 1);
+            lamp.rectTransform.anchoredPosition += Vector2.right * 44;
             mascot = Art(decor, "gallery", 185, -2, 265, 172);
             Panel(decor, "Title plaque", 510, 15, 565, 123);
-            title = Label(decor, "", 534, 18, 517, 110, 66);
+            titleLeft = Icon(decor, "paw", 550, 52, 48);
+            titleRight = Icon(decor, "paw", 987, 52, 48);
+            title = Label(decor, "", 605, 18, 375, 110, 76);
+            title.textWrappingMode = TextWrappingModes.NoWrap;
+            title.overflowMode = TextOverflowModes.Ellipsis;
             board.gameObject.SetActive(false);
             CreateLoadingScreen(root);
             menus = WorkshopMenus.Install(this, pages);
-            menus.ShowGallery();
+            ReturnToGallery();
         }
 
         static void Wall(Transform parent, float x, float y, float w, float h)
@@ -130,6 +142,8 @@ namespace PixelColoring
             Sway(left, t);
             Sway(right, t + 3);
             float light = .76f + .24f * Mathf.PerlinNoise(t * 6, 2) + .035f * Mathf.Sin(t * 21);
+            float angle = 2.2f * Mathf.Sin(t * 1.65f) + .6f * Mathf.Sin(t * 2.8f);
+            lamp.rectTransform.localRotation = Quaternion.Euler(0, 0, angle);
             lamp.color = new Color(1, light, light * light);
         }
 
@@ -143,11 +157,21 @@ namespace PixelColoring
 
         public void SetTitle(string key)
         {
-            title.text = T(key);
+            string icon = key switch
+            {
+                "generator" => "gear",
+                "completed" => "star",
+                "coloring" => "brush",
+                _ => "paw"
+            };
+            titleLeft.sprite = titleRight.sprite = Resources.Load<Sprite>("Workshop/icon-" + icon);
+            title.text = key == "coloring" ? PixelArtController.Instance.MapData.MapName : T(key).ToUpperInvariant();
+            title.fontSizeMax = key == "completed" ? 51 : 76;
             mascot.sprite = Resources.Load<Sprite>("Workshop/" + key);
             bool coloring = key == "coloring";
             roomFurniture.gameObject.SetActive(coloring);
-            galleryFurniture.gameObject.SetActive(!coloring);
+            right.gameObject.SetActive(!coloring);
+            left.sizeDelta = coloring ? new Vector2(158, 418) : new Vector2(105, 271);
         }
 
         void CreateLoadingScreen(RectTransform root)
@@ -156,7 +180,7 @@ namespace PixelColoring
             Wall(cover, 0, 0, 1600, 900);
             Panel(cover, "Loading plaque", 485, 405, 630, 156);
             Art(cover, "coloring", 650, 200, 300, 225);
-            Label(cover, T("loading"), 510, 420, 580, 116, 52);
+            loadingText = Label(cover, T("loading"), 510, 420, 580, 116, 52);
             loading = cover.gameObject.AddComponent<CanvasGroup>();
             loading.alpha = 0;
             cover.gameObject.SetActive(false);
@@ -171,14 +195,29 @@ namespace PixelColoring
             }
         }
 
-        public async void StartGame(MapData selectedMap)
+        void BeginLoading(string key)
         {
-            if (busy) return;
+            loadingText.text = T(key);
             busy = true;
             controls.interactable = false;
             controls.blocksRaycasts = false;
             UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(null);
             loading.gameObject.SetActive(true);
+        }
+
+        void EndLoading()
+        {
+            loading.alpha = 0;
+            loading.gameObject.SetActive(false);
+            controls.interactable = true;
+            controls.blocksRaycasts = true;
+            busy = false;
+        }
+
+        public async void StartGame(MapData selectedMap)
+        {
+            if (busy) return;
+            BeginLoading("loading");
             var pixelArt = PixelArtController.Instance;
             try
             {
@@ -207,18 +246,14 @@ namespace PixelColoring
                 if (!this) return;
                 Debug.LogException(exception);
                 ShowMenu();
-                menus.ShowGallery();
+                await menus.ShowGallery();
             }
             finally
             {
                 if (this)
                 {
                     pixelArt.isLoading = false;
-                    loading.alpha = 0;
-                    loading.gameObject.SetActive(false);
-                    controls.interactable = true;
-                    controls.blocksRaycasts = true;
-                    busy = false;
+                    EndLoading();
                 }
             }
         }
@@ -243,17 +278,33 @@ namespace PixelColoring
         async void Leave(bool quit)
         {
             if (busy) return;
-            busy = true;
+            BeginLoading("loading_gallery");
             gameState = GameState.Menu;
             CursorController.ResetPencil();
-            await PixelColoringSaveManager.Instance.Flush();
-            if (!this) return;
-            if (quit) AsyncLoader.Instance.LoadLevel("MainScene");
-            else
+            try
             {
+                if (!quit) await FadeLoading(1);
+                await PixelColoringSaveManager.Instance.Flush();
+                if (!this) return;
+                if (quit)
+                {
+                    AsyncLoader.Instance.LoadLevel("MainScene");
+                    return;
+                }
+                await menus.ShowGallery();
+                if (!this) return;
                 ShowMenu();
-                menus.ShowGallery();
-                busy = false;
+                await FadeLoading(0);
+            }
+            catch (System.Exception exception)
+            {
+                Debug.LogException(exception);
+                if (board && board.gameObject.activeSelf) gameState = GameState.Game;
+                quit = false;
+            }
+            finally
+            {
+                if (this && !quit) EndLoading();
             }
         }
     }
