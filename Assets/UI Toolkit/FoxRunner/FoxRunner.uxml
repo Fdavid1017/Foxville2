@@ -1,23 +1,25 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="Main" style="flex-grow: 1; height: 100%; width: 100%;">
-        <ui:VisualElement name="GameOverPanel" style="flex-grow: 1; justify-content: flex-start; align-items: center; padding-top: 200px; position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%;">
-            <ui:Label text="GAME OVER" name="Text" style="-unity-text-align: middle-center; font-size: 150px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Jersey15-Regular.ttf?fileID=12800000&amp;guid=810a8391df9b8fd47b96bb5b91c9b50a&amp;type=3#Jersey15-Regular&quot;); -unity-font-style: normal; letter-spacing: 25px; color: rgb(231, 231, 231); margin-bottom: 50px;" />
-            <ui:Button name="RestartBtn" style="background-color: rgba(255, 255, 255, 0); background-image: url(&quot;project://database/Assets/Graphics/UI/Retry.png?fileID=2800000&amp;guid=afb58c2f87b010f4088459c658a58890&amp;type=3#Retry&quot;); width: 125px; height: 125px; cursor: url(&quot;project://database/Assets/Graphics/UI/Cursors/BlackHand.png?fileID=2800000&amp;guid=4fb33067ba1daba4891a4c5c59840d7e&amp;type=3#BlackHand&quot;); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; border-left-color: rgba(149, 149, 149, 0); border-right-color: rgba(149, 149, 149, 0); border-top-color: rgba(149, 149, 149, 0); border-bottom-color: rgba(149, 149, 149, 0);" />
+    <ui:VisualElement name="Main" style="flex-grow: 1; width: 100%; height: 100%;">
+        <ui:VisualElement name="Hud" picking-mode="Ignore" style="position: absolute; top: 0; left: 0; right: 0; height: 150px; align-items: flex-start; padding-left: 32px; padding-right: 32px; padding-top: 26px; flex-direction: row; justify-content: flex-end;">
+            <ui:VisualElement name="ScoreCard" picking-mode="Ignore" style="background-color: rgba(99, 52, 29, 0.92); border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; border-left-width: 3px; border-right-width: 3px; border-top-width: 3px; border-bottom-width: 3px; border-left-color: rgb(255, 198, 102); border-right-color: rgb(255, 198, 102); border-top-color: rgb(255, 198, 102); border-bottom-color: rgb(255, 198, 102); padding-left: 18px; padding-right: 18px; padding-top: 8px; padding-bottom: 8px; min-width: 188px; align-items: flex-end;">
+                <ui:Label name="HighScore" text="HIGH SCORE 0" picking-mode="Ignore" style="font-size: 24px; color: rgb(255, 231, 173); -unity-font-style: bold;" />
+                <ui:Label name="Current" text="0" picking-mode="Ignore" style="font-size: 40px; color: rgb(255, 246, 212); -unity-font-style: bold;" />
+            </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="GameStartPanel" picking-mode="Ignore" style="flex-grow: 1; position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; justify-content: flex-end; align-items: center;">
-            <ui:Label text="Press W/Space to start" name="Text" picking-mode="Ignore" style="-unity-text-align: middle-center; font-size: 80px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Jersey15-Regular.ttf?fileID=12800000&amp;guid=810a8391df9b8fd47b96bb5b91c9b50a&amp;type=3#Jersey15-Regular&quot;); -unity-font-style: normal; color: rgb(231, 231, 231); margin-bottom: 150px; bottom: 0;" />
+        <ui:VisualElement name="GameStartPanel" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; align-items: center; justify-content: flex-end; padding-bottom: 1%;">
+            <ui:VisualElement name="Logo" picking-mode="Ignore" style="position: absolute; top: 2%; width: 42%; height: 32%; -unity-background-scale-mode: scale-to-fit;" />
+            <ui:VisualElement name="StartCard" style="align-items: center;">
+                <ui:Button name="StartBtn" text="START" style="width: 350px; height: 76px; background-color: transparent; color: rgb(113, 32, 18); font-size: 30px; -unity-font-style: bold; border-width: 0;" />
+                <ui:Label name="Controls" text="SPACE / W   •   JUMP" picking-mode="Ignore" style="background-color: rgb(85, 43, 26); padding: 4px 20px; border-radius: 9px; font-size: 22px; color: rgb(255, 239, 191); -unity-font-style: bold;" />
+            </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="PointsPanel" picking-mode="Ignore" style="flex-grow: 1; position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; justify-content: flex-start; align-items: flex-end; padding-top: 15px; padding-right: 15px; padding-bottom: 15px; padding-left: 15px; flex-direction: column; align-self: flex-start;">
-            <ui:Label text="HI 10000" name="HS" picking-mode="Ignore" style="-unity-text-align: middle-center; font-size: 50px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Jersey15-Regular.ttf?fileID=12800000&amp;guid=810a8391df9b8fd47b96bb5b91c9b50a&amp;type=3#Jersey15-Regular&quot;); -unity-font-style: normal; color: rgb(231, 231, 231); bottom: 0;">
-                <Bindings>
-                    <ui:DataBinding property="text" data-source-path="HighScoreText" data-source-type="FoxRunner.GameManager, Assembly-CSharp" binding-mode="ToTarget" />
-                </Bindings>
-            </ui:Label>
-            <ui:Label text="100 000 000" name="Current" picking-mode="Ignore" style="-unity-text-align: middle-center; font-size: 60px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Jersey15-Regular.ttf?fileID=12800000&amp;guid=810a8391df9b8fd47b96bb5b91c9b50a&amp;type=3#Jersey15-Regular&quot;); -unity-font-style: normal; color: rgb(231, 231, 231); bottom: 0;">
-                <Bindings>
-                    <ui:DataBinding property="text" data-source-path="ScoreText" data-source-type="FoxRunner.GameManager, Assembly-CSharp" binding-mode="ToTarget" />
-                </Bindings>
-            </ui:Label>
+        <ui:VisualElement name="GameOverPanel" style="position: absolute; top: 122px; left: 0; right: 0; bottom: 0; align-items: center; justify-content: center;">
+            <ui:VisualElement name="GameOverCard" style="align-items: center; min-width: 420px; padding-left: 34px; padding-right: 34px; padding-top: 22px; padding-bottom: 24px; background-color: rgba(99, 52, 29, 0.95); border-top-left-radius: 18px; border-top-right-radius: 18px; border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; border-left-width: 3px; border-right-width: 3px; border-top-width: 3px; border-bottom-width: 3px; border-left-color: rgb(255, 197, 100); border-right-color: rgb(255, 197, 100); border-top-color: rgb(255, 197, 100); border-bottom-color: rgb(255, 197, 100);">
+                <ui:Label name="GameOverHeading" text="GREAT RUN!" picking-mode="Ignore" style="font-size: 38px; color: rgb(255, 249, 224); -unity-font-style: bold; margin-bottom: 6px;" />
+                <ui:Label name="Result" text="0 POINTS" picking-mode="Ignore" style="font-size: 23px; color: rgb(255, 234, 178); margin-bottom: 13px;" />
+                <ui:Button name="RestartBtn" text="RETRY" style="width: 350px; height: 76px; background-color: transparent; color: rgb(113, 32, 18); font-size: 30px; -unity-font-style: bold; border-width: 0;" />
+                <ui:Button name="BackBtn" text="BACK TO TOWN" style="min-width: 250px; height: 54px; font-size: 22px; background-color: rgba(255, 241, 190, 0.16); color: rgb(255, 241, 190); border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; border-left-color: rgba(255, 241, 190, 0.8); border-right-color: rgba(255, 241, 190, 0.8); border-top-color: rgba(255, 241, 190, 0.8); border-bottom-color: rgba(255, 241, 190, 0.8); font-size: 16px;" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

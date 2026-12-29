@@ -107,6 +107,38 @@ MonoBehaviour:
     m_Key: Minigames.PixelColoring
     m_Metadata:
       m_Items: []
+  - m_Id: 855493538066449
+    m_Key: Minigames.FoxRunner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000003
+    m_Key: FoxRunner.Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000004
+    m_Key: FoxRunner.Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000005
+    m_Key: FoxRunner.GreatRun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000006
+    m_Key: FoxRunner.Retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000007
+    m_Key: FoxRunner.Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000008
+    m_Key: FoxRunner.HighScore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000009
+    m_Key: FoxRunner.Points
+    m_Metadata:
+      m_Items: []
   - m_Id: 188808054533369856
     m_Key: TicTacToe.Yourturn
     m_Metadata:

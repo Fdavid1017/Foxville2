@@ -1,5 +1,4 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace FoxRunner
 {
@@ -9,11 +8,15 @@ namespace FoxRunner
 
         void Start()
         {
-            _leftEdge = Camera.main!.ScreenToWorldPoint(Vector3.zero).x - 2f;
+            var camera = Camera.main;
+            _leftEdge = camera != null ? camera.ScreenToWorldPoint(Vector3.zero).x - 2f : -10f;
         }
 
         void Update()
         {
+            if (GameManager.Instance == null)
+                return;
+
             transform.position += Vector3.left * (GameManager.Instance.GameSpeed * Time.deltaTime);
 
             if (transform.position.x < _leftEdge)

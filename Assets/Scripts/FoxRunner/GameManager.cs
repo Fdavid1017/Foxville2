@@ -1,6 +1,3 @@
-using System;
-using Unity.Properties;
-using UnityEditor.Localization.Plugins.XLIFF.V20;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -21,25 +18,20 @@ namespace FoxRunner
         float score = 0;
         float highScore = 0;
 
-        [CreateProperty]
-        public string ScoreText =>
-            string.Format(new System.Globalization.CultureInfo("hu-HU"), "{0:N0}", Mathf.RoundToInt(score));
-
-        [CreateProperty]
-        public string HighScoreText =>
-            $"HS {string.Format(new System.Globalization.CultureInfo("hu-HU"), "{0:N0}", Mathf.RoundToInt(highScore))}";
+        public int Score => Mathf.RoundToInt(score);
+        public int Record => Mathf.RoundToInt(highScore);
 
         void Start()
         {
-            NewGame();
             highScore = PlayerPrefs.GetFloat("HighScore", 0);
+            NewGame();
         }
 
         void Update()
         {
             if (GameSpeed != 0)
             {
-                GameSpeed += Time.deltaTime * gameSpeedIncreaseRate;
+                GameSpeed = Mathf.Min(12f, GameSpeed + Time.deltaTime * gameSpeedIncreaseRate);
                 score += GameSpeed * Time.deltaTime;
                 if (score > highScore)
                 {
@@ -50,29 +42,30 @@ namespace FoxRunner
 
         public void NewGame()
         {
+            score = 0f;
             GameSpeed = 0;
             enabled = true;
             player.gameObject.SetActive(true);
             spawner.gameObject.SetActive(false);
 
-            int backup = 0;
-            for (int i = spawner.obstaclesParent.childCount - 1; i >= 0; i--)
-            {
-                Destroy(spawner.obstaclesParent.GetChild(i).gameObject);
-
-                backup++;
-                if (backup > 1000)
-                {
-                    Debug.LogError("MAX LOOP SIZE EXCEEDED");
-                    break;
-                }
-            }
+            ClearObstacles();
+            spawner.Preview();
 
             OnNewGame?.Invoke();
         }
 
+        void ClearObstacles()
+        {
+            foreach (Transform obstacle in spawner.obstaclesParent)
+            {
+                obstacle.gameObject.SetActive(false);
+                Destroy(obstacle.gameObject);
+            }
+        }
+
         public void StartGame()
         {
+            ClearObstacles();
             GameSpeed = initialGameSpeed;
             spawner.gameObject.SetActive(true);
             OnGameStarted?.Invoke();
@@ -84,6 +77,7 @@ namespace FoxRunner
             player.gameObject.SetActive(false);
             spawner.gameObject.SetActive(false);
             PlayerPrefs.SetFloat("HighScore", highScore);
+            PlayerPrefs.Save();
             OnGameOver?.Invoke();
         }
     }

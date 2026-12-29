@@ -8,6 +8,8 @@ namespace FoxRunner
         public Sprite[] sprites;
         private SpriteRenderer spriteRenderer;
         private int frame;
+        private float frameTimer;
+        public float framesPerSecond = 8f;
 
         private void Awake()
         {
@@ -16,29 +18,29 @@ namespace FoxRunner
 
         private void OnEnable()
         {
-            Invoke(nameof(Animate), 0f);
+            frame = 0;
+            frameTimer = 0f;
+            ApplyFrame();
         }
 
-        private void OnDisable()
+        private void Update()
         {
-            CancelInvoke();
-        }
+            if (sprites == null || sprites.Length < 2)
+                return;
 
-        private void Animate()
-        {
-            frame++;
-
-            if (frame >= sprites.Length)
+            frameTimer += Time.deltaTime * Mathf.Max(1f, framesPerSecond);
+            while (frameTimer >= 1f)
             {
-                frame = 0;
+                frameTimer -= 1f;
+                frame = (frame + 1) % sprites.Length;
+                ApplyFrame();
             }
+        }
 
-            if (frame >= 0 && frame < sprites.Length)
-            {
+        private void ApplyFrame()
+        {
+            if (spriteRenderer != null && sprites != null && frame < sprites.Length && sprites[frame] != null)
                 spriteRenderer.sprite = sprites[frame];
-            }
-
-            Invoke(nameof(Animate), 1f / GameManager.Instance.GameSpeed);
         }
     }
 }
