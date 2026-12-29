@@ -1,209 +1,218 @@
-using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using JetBrains.Annotations;
+using MainGame;
 using UnityEngine;
-using UnityEngine.Events;
+using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
 
 namespace Hangman
 {
     public class GameManager : MonoBehaviour
     {
-        const byte MaxWrongLettersCount = 9;
+        enum State { Loading, Playing, ConfirmQuit, Finished, Leaving }
 
-        public VisualTreeAsset letterAsset;
-        public Color32 goodColor = new(66, 143, 66, 255);
-        public Color32 wrongColor = new(148, 36, 26, 255);
-        public Color32 deafultColor = new(27, 27, 27, 255);
-        public UnityEvent<byte> onWrongLetterChosen = new();
-        public UnityEvent onGameRestarted = new();
-        readonly List<KeyCodeOption> keyCodeOptions = new();
-        readonly char[] letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
-        readonly WordController wordController = new();
-        readonly List<KeyCodeResult> wordLetterPanels = new();
-        MinigameRewardConfig config;
+        readonly VisualElement[] lights = new VisualElement[6];
+        readonly Dictionary<char, Button> keys = new();
+        readonly List<Label> tiles = new();
+        readonly MinigameRewardConfig config = new();
+        WordController words;
+        PetStatsHelper stats;
+        StringTable table;
+        VisualElement stage;
+        VisualElement overlay;
+        Button primary;
+        State state;
+        int remaining;
 
-        VisualElement lettersContainer;
-        PetStatsHelper petStatsHelper;
-        VisualElement wordToGuessContainer;
-        byte wrongLettersCount;
-
-        void Awake()
+        IEnumerator Start()
         {
-            config = new MinigameRewardConfig();
             config.Load();
-            petStatsHelper = new PetStatsHelper();
-        }
+            stats = new PetStatsHelper();
+            words = new WordController();
+            var main = GetComponent<UIDocument>().rootVisualElement.Q("Main");
+            stage = main.Q("Stage");
+            main.RegisterCallback<GeometryChangedEvent>(evt =>
+            {
+                var size = evt.newRect.size;
+                float scale = Mathf.Min(size.x / 1672f, size.y / 941f);
+                stage.style.scale = new Scale(new Vector3(scale, scale, 1));
+            });
 
-        void Start()
-        {
-            var root = gameObject.GetComponent<UIDocument>().rootVisualElement;
-            var mainElement = root.Q<VisualElement>("Main");
-            var rightSide = mainElement.Q<VisualElement>("RightSide");
+            var request = LocalizationSettings.StringDatabase.GetTableAsync("LocaleTable");
+            yield return request;
+            table = request.Result;
+            overlay = stage.Q("Overlay");
+            primary = stage.Q<Button>("Primary");
+            primary.clicked += () =>
+            {
+                if (state == State.ConfirmQuit) Resume();
+                else if (state == State.Finished) NewRound();
+            };
+            stage.Q<Label>("Title").text = table.GetEntry("Minigames.Hangman").Value;
+            stage.Q<Label>("Hint").text = Caption("Hint");
+            var quit = stage.Q<Button>("Quit");
+            var exit = stage.Q<Button>("Exit");
+            quit.text = exit.text = table.GetEntry("Quit").Value;
+            quit.clicked += ConfirmQuit;
+            exit.clicked += Leave;
 
-            lettersContainer = rightSide.Q<VisualElement>("LettersContainer");
-            wordToGuessContainer = mainElement
-                .Q<VisualElement>("LeftSide")
-                .Q<VisualElement>("WordToGuess");
+            for (int i = 0; i < lights.Length; i++)
+            {
+                lights[i] = new VisualElement();
+                lights[i].AddToClassList("lantern");
+                stage.Q("Lights").Add(lights[i]);
+            }
 
-            rightSide.Q<VisualElement>("Footer")
-                .Q<VisualElement>("RestartText")
-                .RegisterCallback((ClickEvent _) =>
+            foreach (var letters in new[] { "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM" })
+            {
+                var row = new VisualElement();
+                row.AddToClassList("row");
+                stage.Q("Keyboard").Add(row);
+                foreach (char letter in letters)
                 {
-                    InitGame();
-                    onGameRestarted?.Invoke();
-                });
-
-            FillLetterOptions();
-
-            CursorController.Instance.SetupUIElements();
-
-            FillWordToGuess();
+                    var key = new Button(() => Guess(letter)) { text = letter.ToString() };
+                    key.AddToClassList("key");
+                    key.AddToClassList(CursorController.InteractableUssClassName);
+                    var mark = new Label { pickingMode = PickingMode.Ignore };
+                    mark.AddToClassList("mark");
+                    key.Add(mark);
+                    keys.Add(letter, key);
+                    row.Add(key);
+                }
+            }
+            NewRound();
         }
+
+        string Caption(string key) => table.GetEntry("Hangman." + key).Value;
 
         void Update()
         {
-            for (var c = 'A'; c <= 'Z'; c++)
+            if (Input.GetKeyDown(KeyCode.Escape))
             {
-                var keyCode = (KeyCode)Enum.Parse(typeof(KeyCode), c.ToString());
-                if (Input.GetKeyDown(keyCode)) LetterClicked(keyCode);
+                if (state == State.Playing) ConfirmQuit();
+                else if (state == State.ConfirmQuit) Resume();
+                else if (state == State.Finished) Leave();
+                return;
             }
+            if (state != State.Playing) return;
+            foreach (char c in Input.inputString)
+                Guess(char.ToUpperInvariant(c));
         }
 
-        void InitGame()
+        void NewRound()
         {
-            wordController.SetRandomWord();
-            wrongLettersCount = 0;
-
-            // Reset letters
-            foreach (var keyCodeOption in keyCodeOptions)
+            if (state == State.Finished) words.SetRandomWord();
+            remaining = lights.Length;
+            RefreshLights();
+            foreach (var key in keys.Values)
             {
-                keyCodeOption.SetColor(new StyleColor(deafultColor));
-                keyCodeOption.Panel.SetEnabled(true);
-                keyCodeOption.IsPressed = false;
+                key.SetEnabled(true);
+                key.RemoveFromClassList("hit");
+                key.RemoveFromClassList("miss");
+                key.Q<Label>().text = "";
             }
 
-            FillWordToGuess();
-        }
-
-        void FillLetterOptions()
-        {
-            foreach (var letter in letters)
+            var word = stage.Q("Word");
+            word.Clear();
+            tiles.Clear();
+            int size = Mathf.Min(110, 750 / words.CurrentWord.Length - 8);
+            foreach (char letter in words.CurrentWord)
             {
-                var letterValue = letter.ToString();
-                var letterPanel = GenerateLetterOptionPanel(letterValue);
-                keyCodeOptions.Add(letterPanel);
-                lettersContainer.Add(letterPanel.Panel);
+                var tile = new Label("_");
+                tile.AddToClassList("tile");
+                tile.style.width = tile.style.height = size;
+                tile.style.fontSize = size * 0.8f;
+                word.Add(tile);
+                tiles.Add(tile);
             }
+            Resume();
+            CursorController.Instance.SetupUIElements();
         }
 
-        void FillWordToGuess()
+        void RefreshLights()
         {
-            wordToGuessContainer.Clear();
-            wordLetterPanels.Clear();
-            foreach (var letter in wordController.CurrentWord)
+            for (int i = 0; i < lights.Length; i++)
+                lights[i].EnableInClassList("out", i >= remaining);
+            stage.Q<Label>("Remaining").text = remaining == 1
+                ? Caption("Last") : string.Format(Caption("Remaining"), remaining);
+        }
+
+        void Guess(char letter)
+        {
+            if (state != State.Playing || !keys.TryGetValue(letter, out var key) || !key.enabledSelf)
+                return;
+
+            bool hit = words.LetterInWord(letter);
+            key.AddToClassList(hit ? "hit" : "miss");
+            key.Q<Label>().text = hit ? "+" : "x";
+            key.SetEnabled(false);
+            if (hit)
             {
-                var letterPanel = GenerateLetterResultPanel(letter.ToString());
-                wordLetterPanels.Add(letterPanel);
-                wordToGuessContainer.Add(letterPanel.Panel);
-            }
-        }
-
-        KeyCodeOption GenerateLetterOptionPanel(string letterValue)
-        {
-            var (newLetterPanel, letterLabel) = GenerateLetterPanel(letterValue);
-            var keycodePanel = new KeyCodeOption
-            {
-                Panel = newLetterPanel,
-                Label = letterLabel,
-                KeyCode = letterValue.ToKeyCode(),
-                IsPressed = false
-            };
-
-            newLetterPanel.AddToClassList(CursorController.InteractableUssClassName);
-            newLetterPanel.RegisterCallback((ClickEvent _) => LetterClicked(keycodePanel.KeyCode));
-            return keycodePanel;
-        }
-
-        KeyCodeResult GenerateLetterResultPanel(string letterValue)
-        {
-            var (newLetterPanel, letterLabel) = GenerateLetterPanel(letterValue, "_" /* Initially show underscores */);
-            var keycodePanel = new KeyCodeResult
-            {
-                Panel = newLetterPanel,
-                Label = letterLabel,
-                KeyCode = letterValue.ToKeyCode(),
-                IsRevealed = false
-            };
-
-            return keycodePanel;
-        }
-
-        (VisualElement newLetterPanel, Label letterLabel) GenerateLetterPanel(string letterValue,
-            [CanBeNull] string initialText = null)
-        {
-            VisualElement newLetterPanel = letterAsset.Instantiate();
-            newLetterPanel.name = letterValue;
-
-            var letterContainer = newLetterPanel.Q<VisualElement>("LetterContainer");
-            var letterLabel = letterContainer.Q<Label>("Letter");
-            letterLabel.text = initialText ?? letterValue;
-            return (newLetterPanel, letterLabel);
-        }
-
-        void LetterClicked(KeyCode keyCode)
-        {
-            var completed = wordLetterPanels.All(x => x.IsRevealed);
-            if (wrongLettersCount >= MaxWrongLettersCount || completed) return;
-
-            var keyCodePanel = keyCodeOptions.First(x => x.KeyCode == keyCode);
-
-            if (keyCodePanel.IsPressed) return;
-
-            var isCorrect = wordController.LetterInWord(keyCodePanel.Letter);
-
-            keyCodePanel.SetColor(new StyleColor(isCorrect ? goodColor : wrongColor));
-            keyCodePanel.Panel.SetEnabled(false);
-            keyCodePanel.IsPressed = true;
-
-            if (isCorrect)
-            {
-                var lettersInWord = wordLetterPanels.Where(x => x.KeyCode == keyCode);
-                foreach (var letterInWord in lettersInWord)
+                for (int i = 0; i < tiles.Count; i++)
                 {
-                    letterInWord.IsRevealed = true;
-                    letterInWord.Label.text = letterInWord.Letter.ToString();
+                    if (words.CurrentWord[i] != letter) continue;
+                    tiles[i].text = letter.ToString();
+                    tiles[i].AddToClassList("revealed");
                 }
             }
             else
             {
-                onWrongLetterChosen?.Invoke(++wrongLettersCount);
+                remaining--;
+                RefreshLights();
             }
 
+            int revealed = tiles.Count(tile => tile.text != "_");
+            bool won = revealed == tiles.Count;
+            if (!won && remaining > 0) return;
 
-            completed = wordLetterPanels.All(x => x.IsRevealed);
-            if (wrongLettersCount >= MaxWrongLettersCount || completed) GameEnded(completed);
+            state = State.Finished;
+            if (won)
+                foreach (var light in lights) light.RemoveFromClassList("out");
+            ShowDialog(won ? "Win" : "Loss", string.Format(Caption("Answer"), words.CurrentWord), "Again");
+            var values = stats.PetStatValues;
+            values.Money += config.Hangman.PerCorrectLetter * revealed;
+            values.Cleanliness -= config.Cleanliness;
+            values.Fatigue -= config.Fatigue;
+            values.Mood += won ? config.Hangman.GuessedMood : config.Hangman.Mood;
+            if (won) values.Money += config.Hangman.WordGuessedBonus;
+            stats.Save();
         }
 
-        void GameEnded(bool wordGuessed)
+        void ConfirmQuit()
         {
-            petStatsHelper.PetStatValues.Money +=
-                config.Hangman.PerCorrectLetter * wordLetterPanels.Count(x => x.IsRevealed);
-            petStatsHelper.PetStatValues.Cleanliness -= config.Cleanliness;
-            petStatsHelper.PetStatValues.Fatigue -= config.Fatigue;
+            if (state != State.Playing) return;
+            state = State.ConfirmQuit;
+            ShowDialog("Leave", Caption("Warning"), "Resume");
+        }
 
-            if (wordGuessed)
-            {
-                petStatsHelper.PetStatValues.Mood += config.Hangman.GuessedMood;
-                petStatsHelper.PetStatValues.Money += config.Hangman.WordGuessedBonus;
-            }
-            else
-            {
-                petStatsHelper.PetStatValues.Mood += config.Hangman.Mood;
-            }
+        void ShowDialog(string title, string detail, string action)
+        {
+            stage.Q<Button>("Quit").SetEnabled(false);
+            stage.Q("Keyboard").SetEnabled(false);
+            stage.Q<Label>("Headline").text = Caption(title);
+            stage.Q<Label>("Detail").text = detail;
+            primary.text = Caption(action);
+            overlay.style.display = DisplayStyle.Flex;
+            primary.Focus();
+        }
 
-            petStatsHelper.Save();
+        void Resume()
+        {
+            overlay.style.display = DisplayStyle.None;
+            stage.Q<Button>("Quit").SetEnabled(true);
+            stage.Q("Keyboard").SetEnabled(true);
+            state = State.Playing;
+        }
+
+        void Leave()
+        {
+            if (state == State.Leaving) return;
+            state = State.Leaving;
+            CursorController.Instance.ResetCursor();
+            stage.parent.style.display = DisplayStyle.None;
+            AsyncLoader.Instance.LoadLevel(SceneNames.MainScene);
         }
     }
 }

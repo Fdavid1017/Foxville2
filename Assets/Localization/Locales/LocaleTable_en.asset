@@ -150,6 +150,46 @@ MonoBehaviour:
     m_Localized: Your mark
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054583702001
+    m_Localized: '{0} Mistakes Left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702002
+    m_Localized: '1 Mistake Left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702003
+    m_Localized: 'Type a letter or click a key'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702004
+    m_Localized: 'You won!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702005
+    m_Localized: 'You lost!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702006
+    m_Localized: 'The word was {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702007
+    m_Localized: 'New Word'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702008
+    m_Localized: 'Quit this round?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702009
+    m_Localized: 'Your progress this round will be lost.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702010
+    m_Localized: 'Keep Playing'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

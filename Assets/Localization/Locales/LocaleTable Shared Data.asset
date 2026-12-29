@@ -151,6 +151,46 @@ MonoBehaviour:
     m_Key: TicTacToe.Yourmark
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054583702001
+    m_Key: Hangman.Remaining
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702002
+    m_Key: Hangman.Last
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702003
+    m_Key: Hangman.Hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702004
+    m_Key: Hangman.Win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702005
+    m_Key: Hangman.Loss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702006
+    m_Key: Hangman.Answer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702007
+    m_Key: Hangman.Again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702008
+    m_Key: Hangman.Leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702009
+    m_Key: Hangman.Warning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702010
+    m_Key: Hangman.Resume
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
