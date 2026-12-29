@@ -3,9 +3,33 @@
     align-items: center;
     justify-content: center;
     background-color: #222b16;
+    overflow: hidden;
     color: #ffe8b5;
     -unity-font-definition: url("../Fonts/Jersey15-Regular.ttf");
     font-size: 46px;
+}
+.forest-pattern {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-image: url("../Graphics/TicTacToe/ForestPattern.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.forest-beetle {
+    position: absolute;
+    width: 44px;
+    height: 34px;
+    top: 0;
+    left: 0;
+    opacity: 0.63;
+    background-image: url("../Graphics/TicTacToe/BeetleStepA.png");
+}
+.forest-beetle-alt {
+    background-image: url("../Graphics/TicTacToe/BeetleStepB.png");
 }
 .leaf {
     position: absolute;
@@ -13,6 +37,7 @@
     right: 0;
     width: 310px;
     height: 288px;
+    transform-origin: right top;
     background-image: url("../Graphics/TicTacToe/Leaf.png");
 }
 .opposite {
@@ -20,6 +45,7 @@
     right: auto;
     bottom: 0;
     left: 0;
+    transform-origin: left bottom;
     rotate: 180deg;
 }
 #Stage {

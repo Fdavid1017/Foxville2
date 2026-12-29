@@ -14,6 +14,7 @@ namespace TicTacToe
         {
             var main = document.rootVisualElement.Q("Main");
             var stage = main.Q("Stage");
+            BackgroundMotion.Attach(main);
             main.RegisterCallback<GeometryChangedEvent>(evt =>
             {
                 var size = evt.newRect.size;
