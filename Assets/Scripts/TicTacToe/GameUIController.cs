@@ -19,7 +19,6 @@ namespace TicTacToe
             root.Q<Button>("Menu").clicked += () =>
             {
                 menuController.gameObject.SetActive(true);
-                CursorController.Instance?.SetupUIElements();
             };
             for (int i = 0; i < cells.Length; i++)
             {
@@ -97,7 +96,6 @@ namespace TicTacToe
             SetPiece(cell[0], move.state);
             cell.AddToClassList("filled");
             cell.SetEnabled(false);
-            CursorController.Instance?.ResetCursor();
         }
 
         void Finish(GameState result)

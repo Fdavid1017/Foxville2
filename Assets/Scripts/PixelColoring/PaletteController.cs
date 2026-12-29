@@ -22,7 +22,7 @@ namespace PixelColoring
         void OnDisable()
         {
             PixelArtController.OnColorCompleted.RemoveListener(MarkColorCompleted);
-            CursorController.ResetPencil();
+            PawCursor.ResetPencil();
             pencilVisible = false;
         }
 
@@ -32,7 +32,7 @@ namespace PixelColoring
                 if (item != null) Destroy(item.gameObject);
             palette.Clear();
             selectedColor = null;
-            CursorController.ResetPencil();
+            PawCursor.ResetPencil();
 
             Color32[] keys = mapData.Pixels.Keys.ToArray();
             for (int i = 0; i < keys.Length; i++)
@@ -89,8 +89,8 @@ namespace PixelColoring
                 && (UnityEngine.EventSystems.EventSystem.current == null || !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject());
             if (show == pencilVisible) return;
             pencilVisible = show;
-            if (show) CursorController.SetPencil(selectedColor.Value);
-            else CursorController.ResetPencil();
+            if (show) PawCursor.SetPencil(selectedColor.Value);
+            else PawCursor.ResetPencil();
         }
 
         void MarkColorCompleted(Color32 color)
@@ -99,7 +99,7 @@ namespace PixelColoring
             item.Disable();
             if (!selectedColor.Equals(color)) return;
             selectedColor = null;
-            CursorController.ResetPencil();
+            PawCursor.ResetPencil();
             pencilVisible = false;
             foreach (var entry in palette)
             {

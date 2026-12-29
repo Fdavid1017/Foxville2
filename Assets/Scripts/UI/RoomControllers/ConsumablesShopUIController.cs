@@ -115,7 +115,6 @@ namespace UI.RoomControllers
             SetNumberCulture(LocalizationSettings.SelectedLocale);
             SelectCategory(all, _ => true, preferred: "coffee");
             SetFraming(overlay.layout.size);
-            CursorController.Instance.SetupUIElements(document);
         }
 
         void OnDisable()
@@ -143,7 +142,6 @@ namespace UI.RoomControllers
             if (pet != null) pet.localPosition = petRestPosition;
             foreach (var (element, display) in hiddenHud) element.style.display = display;
             hiddenHud.Clear();
-            if (CursorController.Instance != null) CursorController.Instance.ResetCursor();
 
             gameState = null;
             pet = null;
@@ -216,7 +214,7 @@ namespace UI.RoomControllers
 
         static Button Interactive(Button button)
         {
-            return Styled(button, CursorController.InteractableUssClassName);
+            return Styled(button, PawCursor.InteractableUssClassName);
         }
 
         Button CreateCategory(ScrollView container, string table, string key)

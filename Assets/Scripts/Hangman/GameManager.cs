@@ -79,7 +79,7 @@ namespace Hangman
                 {
                     var key = new Button(() => Guess(letter)) { text = letter.ToString() };
                     key.AddToClassList("key");
-                    key.AddToClassList(CursorController.InteractableUssClassName);
+                    key.AddToClassList(PawCursor.InteractableUssClassName);
                     var mark = new Label { pickingMode = PickingMode.Ignore };
                     mark.AddToClassList("mark");
                     key.Add(mark);
@@ -136,7 +136,6 @@ namespace Hangman
                 tiles.Add(tile);
             }
             Resume();
-            CursorController.Instance.SetupUIElements();
         }
 
         void RefreshLights()
@@ -218,7 +217,6 @@ namespace Hangman
         {
             if (state == State.Leaving) return;
             state = State.Leaving;
-            CursorController.Instance.ResetCursor();
             stage.parent.style.display = DisplayStyle.None;
             AsyncLoader.Instance.LoadLevel(SceneNames.MainScene);
         }

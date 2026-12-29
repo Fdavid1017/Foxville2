@@ -64,7 +64,6 @@ public class GamingRoomUIController : MonoBehaviour
         next.clicked -= NextPage;
         play.clicked -= Launch;
         shelf.Clear();
-        if (CursorController.Instance) CursorController.Instance.ResetCursor();
     }
 
     void Resize(GeometryChangedEvent evt)
@@ -112,7 +111,6 @@ public class GamingRoomUIController : MonoBehaviour
             cartridge.clicked += () => Select(index, cartridge);
             shelf.Add(cartridge);
         }
-        CursorController.Instance.SetupUIElements(uiDocument);
     }
 
     static Button Cartridge(MiniGame game)
@@ -195,7 +193,6 @@ public class GamingRoomUIController : MonoBehaviour
         }
         launching = true;
         PlayerPrefs.SetString(LastGame, scene);
-        CursorController.Instance.ResetCursor();
         AsyncLoader.Instance.LoadLevel(scene);
     }
 }

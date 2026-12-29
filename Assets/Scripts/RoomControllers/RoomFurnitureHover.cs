@@ -29,13 +29,11 @@ namespace MainGame.RoomControllers
         public void OnPointerEnter(PointerEventData eventData)
         {
             SetOpen(true);
-            CursorController.Instance?.SetToMode(CursorType.Interact);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
             SetOpen(false);
-            CursorController.Instance?.ResetCursor();
         }
 
         void OnDisable()

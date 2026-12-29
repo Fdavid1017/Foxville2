@@ -679,7 +679,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f53cdbc2d4c43e6b8fde0daaf9e94ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
 --- !u!114 &326727606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1393,7 +1392,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f53cdbc2d4c43e6b8fde0daaf9e94ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1752,57 +1750,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1 &743834728
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 743834730}
-  - component: {fileID: 743834729}
-  m_Layer: 0
-  m_Name: CursorController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &743834729
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 743834728}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 739f39cc9b9075447a33602a1554829c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  defaultCursor: {fileID: 2800000, guid: b19c2662682f97d43921bab19c800935, type: 3}
-  interactCursor: {fileID: 2800000, guid: f0cf4cb9f7e5fcf4eb684089537b0f2b, type: 3}
-  hotspot: {x: 0, y: 0}
-  uiDocuments:
-  - {fileID: 2011073276}
-  - {fileID: 1443921921}
-  - {fileID: 1353839893}
---- !u!4 &743834730
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 743834728}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &806076880
 GameObject:
   m_ObjectHideFlags: 0
@@ -1926,7 +1873,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f53cdbc2d4c43e6b8fde0daaf9e94ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
 --- !u!1 &900359616
 GameObject:
   m_ObjectHideFlags: 0
@@ -3208,7 +3154,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f53cdbc2d4c43e6b8fde0daaf9e94ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
 --- !u!114 &1888057589
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3881,7 +3826,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f53cdbc2d4c43e6b8fde0daaf9e94ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
 --- !u!61 &1900061070
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3940,7 +3884,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f53cdbc2d4c43e6b8fde0daaf9e94ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
 --- !u!61 &1900061072
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4012,7 +3955,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f53cdbc2d4c43e6b8fde0daaf9e94ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
 --- !u!114 &2010983210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6536,7 +6478,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 366750365}
   - {fileID: 218340850}
-  - {fileID: 743834730}
   - {fileID: 98190136}
   - {fileID: 347627195}
   - {fileID: 519420032}

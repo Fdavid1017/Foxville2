@@ -284,7 +284,7 @@ namespace PixelColoring
             if (busy) return;
             BeginLoading("loading_gallery");
             gameState = GameState.Menu;
-            CursorController.ResetPencil();
+            PawCursor.ResetPencil();
             try
             {
                 if (!quit) await FadeLoading(1);
