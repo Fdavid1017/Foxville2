@@ -232,6 +232,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be76f894a800fd64a84c30a7e5cbdaf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  blinkFrame: {fileID: 2800000, guid: d279029c3ec248e79a2211dfb8d277fa, type: 3}
+  forestShader: {fileID: 4800000, guid: 364d7923a5bd432f924765bb1b214ac8, type: 3}
 --- !u!1 &1907429886
 GameObject:
   m_ObjectHideFlags: 0

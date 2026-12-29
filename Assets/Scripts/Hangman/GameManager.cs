@@ -25,6 +25,9 @@ namespace Hangman
         Button primary;
         State state;
         int remaining;
+        [SerializeField] Shader forestShader;
+        [SerializeField] Texture2D blinkFrame;
+        ForestAnimation forest;
 
         IEnumerator Start()
         {
@@ -34,6 +37,7 @@ namespace Hangman
             words = new WordController();
             var main = GetComponent<UIDocument>().rootVisualElement.Q("Main");
             stage = main.Q("Stage");
+            forest = new ForestAnimation(stage, lights, forestShader, blinkFrame);
             main.RegisterCallback<GeometryChangedEvent>(evt =>
             {
                 var size = evt.newRect.size;
@@ -90,6 +94,7 @@ namespace Hangman
 
         void Update()
         {
+            forest?.Tick(Time.unscaledTime);
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 if (state == State.Playing) ConfirmQuit();
@@ -101,6 +106,8 @@ namespace Hangman
             foreach (char c in Input.inputString)
                 Guess(char.ToUpperInvariant(c));
         }
+
+        void OnDestroy() => forest?.Dispose();
 
         void NewRound()
         {

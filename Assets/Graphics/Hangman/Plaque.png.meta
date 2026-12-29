@@ -1,0 +1,1729 @@
+fileFormatVersion: 2
+guid: e38dc291eeb5d48468352c5ce1a79fed
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6709061427766638439
+    second: Plaque_0
+  - first:
+      213: 570196398373483556
+    second: Plaque_1
+  - first:
+      213: -3085907419610156044
+    second: Plaque_2
+  - first:
+      213: 7946971649020135831
+    second: Plaque_3
+  - first:
+      213: 2511017091560800298
+    second: Plaque_4
+  - first:
+      213: 6740216879636112990
+    second: Plaque_5
+  - first:
+      213: -9142432086205850084
+    second: Plaque_6
+  - first:
+      213: -7329275634480008260
+    second: Plaque_7
+  - first:
+      213: 6657551432677787353
+    second: Plaque_8
+  - first:
+      213: 8690377745355044954
+    second: Plaque_9
+  - first:
+      213: 7222579092649939479
+    second: Plaque_10
+  - first:
+      213: 3946950948975224585
+    second: Plaque_11
+  - first:
+      213: 4716761073868490222
+    second: Plaque_12
+  - first:
+      213: 2758809329371298355
+    second: Plaque_13
+  - first:
+      213: -3676252030488067604
+    second: Plaque_14
+  - first:
+      213: 1510255357362253960
+    second: Plaque_15
+  - first:
+      213: -1944167524088714826
+    second: Plaque_16
+  - first:
+      213: 7493228652580233114
+    second: Plaque_17
+  - first:
+      213: 1968277094366881880
+    second: Plaque_18
+  - first:
+      213: -2119599965672510261
+    second: Plaque_19
+  - first:
+      213: -3810239863617406557
+    second: Plaque_20
+  - first:
+      213: -5773147831921686131
+    second: Plaque_21
+  - first:
+      213: 2136874907678518624
+    second: Plaque_22
+  - first:
+      213: -4131112446550333311
+    second: Plaque_23
+  - first:
+      213: -1308303230403191426
+    second: Plaque_24
+  - first:
+      213: -7946324354695300595
+    second: Plaque_25
+  - first:
+      213: 4894322494307096371
+    second: Plaque_26
+  - first:
+      213: 4441583187352709661
+    second: Plaque_27
+  - first:
+      213: 5212255922900941809
+    second: Plaque_28
+  - first:
+      213: -9108054144667892646
+    second: Plaque_29
+  - first:
+      213: 6045217312896689539
+    second: Plaque_30
+  - first:
+      213: -308873965641459401
+    second: Plaque_31
+  - first:
+      213: 8340320143664857486
+    second: Plaque_32
+  - first:
+      213: 1962761306374827624
+    second: Plaque_33
+  - first:
+      213: 639253103467243278
+    second: Plaque_34
+  - first:
+      213: -3471941217423484268
+    second: Plaque_35
+  - first:
+      213: -8564503731325399467
+    second: Plaque_36
+  - first:
+      213: -5328610685626255613
+    second: Plaque_37
+  - first:
+      213: 3316281980903545101
+    second: Plaque_38
+  - first:
+      213: -4201953041176341580
+    second: Plaque_39
+  - first:
+      213: -6493953750420688128
+    second: Plaque_40
+  - first:
+      213: -3921827027808659936
+    second: Plaque_41
+  - first:
+      213: 23296118028533950
+    second: Plaque_42
+  - first:
+      213: -2980299020272165204
+    second: Plaque_43
+  - first:
+      213: 3679643993718197584
+    second: Plaque_44
+  - first:
+      213: 3942054010316311629
+    second: Plaque_45
+  - first:
+      213: 3101294047503629253
+    second: Plaque_46
+  - first:
+      213: -5853393428651601765
+    second: Plaque_47
+  - first:
+      213: 8644563641555782566
+    second: Plaque_48
+  - first:
+      213: -3261213850352232677
+    second: Plaque_49
+  - first:
+      213: -3315622968351010323
+    second: Plaque_50
+  - first:
+      213: 5042497573708425002
+    second: Plaque_51
+  - first:
+      213: 8957805909125495747
+    second: Plaque_52
+  - first:
+      213: 2549045139295423069
+    second: Plaque_53
+  - first:
+      213: 6260406780706801281
+    second: Plaque_54
+  - first:
+      213: -5002067162863188561
+    second: Plaque_55
+  - first:
+      213: 1847325750640325471
+    second: Plaque_56
+  - first:
+      213: 4732541908067877368
+    second: Plaque_57
+  - first:
+      213: -4197279306113486193
+    second: Plaque_58
+  - first:
+      213: -2010856203792007626
+    second: Plaque_59
+  - first:
+      213: 7760713740288187760
+    second: Plaque_60
+  - first:
+      213: -3170902780888915811
+    second: Plaque_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Plaque_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 0
+        width: 2133
+        height: 690
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7673e4a82df5b1d50800000000000000
+      internalID: 6709061427766638439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_1
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 640
+        width: 18
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42432417a9eb9e700800000000000000
+      internalID: 570196398373483556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_2
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 635
+        width: 15
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f3f46c3d87ac25d0800000000000000
+      internalID: -3085907419610156044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_3
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 659
+        width: 51
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79902f32c90594e60800000000000000
+      internalID: 7946971649020135831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_4
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 677
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a208a67adbce8d220800000000000000
+      internalID: 2511017091560800298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_5
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 635
+        width: 14
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e566dc37a8f0a8d50800000000000000
+      internalID: 6740216879636112990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_6
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 618
+        width: 60
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e119ec47e8f1180800000000000000
+      internalID: -9142432086205850084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_7
+      rect:
+        serializedVersion: 2
+        x: 1786
+        y: 628
+        width: 33
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb3b4e184ae294a90800000000000000
+      internalID: -7329275634480008260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_8
+      rect:
+        serializedVersion: 2
+        x: 1850
+        y: 685
+        width: 52
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d607aa31cf546c50800000000000000
+      internalID: 6657551432677787353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_9
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 648
+        width: 42
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a58f8db048c6a9870800000000000000
+      internalID: 8690377745355044954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_10
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 659
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712109bfa61cb3460800000000000000
+      internalID: 7222579092649939479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_11
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 641
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9072f8be9f266c630800000000000000
+      internalID: 3946950948975224585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_12
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 642
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee5425ac43d457140800000000000000
+      internalID: 4716761073868490222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_13
+      rect:
+        serializedVersion: 2
+        x: 1725
+        y: 649
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ab530e772494620800000000000000
+      internalID: 2758809329371298355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_14
+      rect:
+        serializedVersion: 2
+        x: 1884
+        y: 638
+        width: 20
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce143f181445bfcc0800000000000000
+      internalID: -3676252030488067604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_15
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 640
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88035bfee3185f410800000000000000
+      internalID: 1510255357362253960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_16
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 648
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b967deffede405e0800000000000000
+      internalID: -1944167524088714826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_17
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 644
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9fd2d932cb4df760800000000000000
+      internalID: 7493228652580233114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_18
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 638
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858a645c699b05b10800000000000000
+      internalID: 1968277094366881880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_19
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 640
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcce824bf0ba592e0800000000000000
+      internalID: -2119599965672510261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_20
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 635
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a93d04180f4f1bc0800000000000000
+      internalID: -3810239863617406557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_21
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 637
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d89cd7262a8a1efa0800000000000000
+      internalID: -5773147831921686131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_22
+      rect:
+        serializedVersion: 2
+        x: 1693
+        y: 641
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06daf992864b7ad10800000000000000
+      internalID: 2136874907678518624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_23
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 643
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1882c201e175ba6c0800000000000000
+      internalID: -4131112446550333311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_24
+      rect:
+        serializedVersion: 2
+        x: 1726
+        y: 626
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7d5255c429f7dde0800000000000000
+      internalID: -1308303230403191426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_25
+      rect:
+        serializedVersion: 2
+        x: 1928
+        y: 649
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0af950d91cf8b190800000000000000
+      internalID: -7946324354695300595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_26
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 649
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337d06990602ce340800000000000000
+      internalID: 4894322494307096371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_27
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 634
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1a618a506ca3ad30800000000000000
+      internalID: 4441583187352709661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_28
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 639
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fbbfea6527a55840800000000000000
+      internalID: 5212255922900941809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_29
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 635
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54cb001301b99180800000000000000
+      internalID: -9108054144667892646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_30
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 634
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385af3dfd1de4e350800000000000000
+      internalID: 6045217312896689539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_31
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 637
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7391395c3c8a6bbf0800000000000000
+      internalID: -308873965641459401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_32
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 632
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81cd245bf4ceb370800000000000000
+      internalID: 8340320143664857486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_33
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 626
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e6a5d42012d3b10800000000000000
+      internalID: 1962761306374827624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_34
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 636
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e072bb98f451fd800800000000000000
+      internalID: 639253103467243278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_35
+      rect:
+        serializedVersion: 2
+        x: 1858
+        y: 630
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49a9f6e9bdf21dfc0800000000000000
+      internalID: -3471941217423484268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_36
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 632
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55e87d8ab35c42980800000000000000
+      internalID: -8564503731325399467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_37
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 627
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30775e840d8fc06b0800000000000000
+      internalID: -5328610685626255613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_38
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 626
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d09d8c624ecc50e20800000000000000
+      internalID: 3316281980903545101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_39
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 626
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b3dfc1d8f9afa5c0800000000000000
+      internalID: -4201953041176341580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_40
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 612
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 003fb5e6877d0e5a0800000000000000
+      internalID: -6493953750420688128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_41
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 618
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02650f0d81fd299c0800000000000000
+      internalID: -3921827027808659936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_42
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 614
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb08cb722b3c25000800000000000000
+      internalID: 23296118028533950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_43
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 622
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae9b34d4d9d3a6d0800000000000000
+      internalID: -2980299020272165204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_44
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 612
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d097977b8b01330800000000000000
+      internalID: 3679643993718197584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_45
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 257
+        width: 9
+        height: 214
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4cce4a8c3df4b630800000000000000
+      internalID: 3942054010316311629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_46
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 61
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cbbc7d31820a0b20800000000000000
+      internalID: 3101294047503629253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_47
+      rect:
+        serializedVersion: 2
+        x: 1365
+        y: 77
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b909d9270b194cea0800000000000000
+      internalID: -5853393428651601765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_48
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 64
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab8035c4d8a7f770800000000000000
+      internalID: 8644563641555782566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_49
+      rect:
+        serializedVersion: 2
+        x: 1923
+        y: 65
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b17db212847ddb2d0800000000000000
+      internalID: -3261213850352232677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_50
+      rect:
+        serializedVersion: 2
+        x: 1933
+        y: 63
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de1df4a2a7a8cf1d0800000000000000
+      internalID: -3315622968351010323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_51
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 33
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27e8a5b3dc8af540800000000000000
+      internalID: 5042497573708425002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_52
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 39
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cbf15c8305805c70800000000000000
+      internalID: 8957805909125495747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_53
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 31
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5ac32c7c07006320800000000000000
+      internalID: 2549045139295423069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_54
+      rect:
+        serializedVersion: 2
+        x: 1261
+        y: 37
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 186c9794cce61e650800000000000000
+      internalID: 6260406780706801281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_55
+      rect:
+        serializedVersion: 2
+        x: 1575
+        y: 47
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa5c4eeda66159ab0800000000000000
+      internalID: -5002067162863188561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_56
+      rect:
+        serializedVersion: 2
+        x: 1842
+        y: 45
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f53395f8bf403a910800000000000000
+      internalID: 1847325750640325471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_57
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 33
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f109039acd5da140800000000000000
+      internalID: 4732541908067877368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_58
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 31
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f82f10095b440c5c0800000000000000
+      internalID: -4197279306113486193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_59
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 27
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e3696cfe00814e0800000000000000
+      internalID: -2010856203792007626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_60
+      rect:
+        serializedVersion: 2
+        x: 1577
+        y: 33
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07dde5d570893bb60800000000000000
+      internalID: 7760713740288187760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Plaque_61
+      rect:
+        serializedVersion: 2
+        x: 1742
+        y: 29
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9061df88b0bef3d0800000000000000
+      internalID: -3170902780888915811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Plaque_0: 6709061427766638439
+      Plaque_1: 570196398373483556
+      Plaque_10: 7222579092649939479
+      Plaque_11: 3946950948975224585
+      Plaque_12: 4716761073868490222
+      Plaque_13: 2758809329371298355
+      Plaque_14: -3676252030488067604
+      Plaque_15: 1510255357362253960
+      Plaque_16: -1944167524088714826
+      Plaque_17: 7493228652580233114
+      Plaque_18: 1968277094366881880
+      Plaque_19: -2119599965672510261
+      Plaque_2: -3085907419610156044
+      Plaque_20: -3810239863617406557
+      Plaque_21: -5773147831921686131
+      Plaque_22: 2136874907678518624
+      Plaque_23: -4131112446550333311
+      Plaque_24: -1308303230403191426
+      Plaque_25: -7946324354695300595
+      Plaque_26: 4894322494307096371
+      Plaque_27: 4441583187352709661
+      Plaque_28: 5212255922900941809
+      Plaque_29: -9108054144667892646
+      Plaque_3: 7946971649020135831
+      Plaque_30: 6045217312896689539
+      Plaque_31: -308873965641459401
+      Plaque_32: 8340320143664857486
+      Plaque_33: 1962761306374827624
+      Plaque_34: 639253103467243278
+      Plaque_35: -3471941217423484268
+      Plaque_36: -8564503731325399467
+      Plaque_37: -5328610685626255613
+      Plaque_38: 3316281980903545101
+      Plaque_39: -4201953041176341580
+      Plaque_4: 2511017091560800298
+      Plaque_40: -6493953750420688128
+      Plaque_41: -3921827027808659936
+      Plaque_42: 23296118028533950
+      Plaque_43: -2980299020272165204
+      Plaque_44: 3679643993718197584
+      Plaque_45: 3942054010316311629
+      Plaque_46: 3101294047503629253
+      Plaque_47: -5853393428651601765
+      Plaque_48: 8644563641555782566
+      Plaque_49: -3261213850352232677
+      Plaque_5: 6740216879636112990
+      Plaque_50: -3315622968351010323
+      Plaque_51: 5042497573708425002
+      Plaque_52: 8957805909125495747
+      Plaque_53: 2549045139295423069
+      Plaque_54: 6260406780706801281
+      Plaque_55: -5002067162863188561
+      Plaque_56: 1847325750640325471
+      Plaque_57: 4732541908067877368
+      Plaque_58: -4197279306113486193
+      Plaque_59: -2010856203792007626
+      Plaque_6: -9142432086205850084
+      Plaque_60: 7760713740288187760
+      Plaque_61: -3170902780888915811
+      Plaque_7: -7329275634480008260
+      Plaque_8: 6657551432677787353
+      Plaque_9: 8690377745355044954
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

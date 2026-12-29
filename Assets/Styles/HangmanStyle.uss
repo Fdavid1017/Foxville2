@@ -29,16 +29,27 @@
     border-bottom-width: 8px;
     border-radius: 12px;
 }
-#Stage .plaque, #Card {
+#Card {
     position: absolute;
     top: 24px;
     height: 76px;
     background-color: #50291c;
     border-color: #ffd581 #b56b30 #72391d #e19243;
 }
-#Quit { left: 30px; width: 170px; }
-#Stage #Title { left: 636px; width: 400px; font-size: 64px; }
-#Remaining { right: 30px; width: 340px; }
+#Stage .plaque, #Stage #Quit:hover, #Stage #Quit:focus {
+    position: absolute;
+    top: 20px;
+    height: 82px;
+    background-image: url("../Graphics/Hangman/Plaque.png");
+    background-size: 100% 175%;
+    background-position: center;
+    background-color: transparent;
+    border-width: 0;
+    border-radius: 0;
+}
+#Stage #Quit { left: 20px; width: 186px; }
+#Stage #Title { left: 580px; top: 10px; height: 104px; width: 512px; font-size: 64px; background-image: url("../Graphics/Hangman/Title.png"); background-size: 100% 165%; }
+#Remaining { right: 18px; width: 365px; }
 #Cord {
     position: absolute;
     left: 85px;
@@ -57,8 +68,8 @@
     margin: 0 -12px;
     flex-shrink: 0;
     background-image: url("../Graphics/Hangman/Lantern.png");
-    transition-property: -unity-background-image-tint-color, scale;
-    transition-duration: 0.25s;
+    transform-origin: 50% 10%;
+    transition-property: scale; transition-duration: 0.25s;
 }
 .out { -unity-background-image-tint-color: #394767; scale: 0.9 0.9; }
 #Board { position: absolute; left: 800px; top: 225px; width: 780px; height: 580px; }
@@ -105,3 +116,12 @@
 #Stage #Headline { font-size: 78px; color: #ffcd72; }
 #Stage #Detail { height: 92px; font-size: 42px; }
 #Stage #Card Button { width: 270px; height: 82px; margin: 14px; }
+
+#Fox {
+    position: absolute;
+    left: 158px;
+    top: 342px;
+    width: 550px;
+    height: 550px;
+    background-image: url("../Graphics/Hangman/Fox.png");
+}
