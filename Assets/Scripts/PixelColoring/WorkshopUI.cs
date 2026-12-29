@@ -82,7 +82,13 @@ namespace PixelColoring
             return image;
         }
 
-        public static Button Button(Transform parent, string text, float x, float y, float w, float h, UnityAction click, string style = "brown", string icon = null)
+        public const float FooterHeight = 72;
+        public const float FooterY = 770;
+
+        public static Button GalleryButton(Transform parent, float x, UnityAction click) =>
+            Button(parent, T("gallery"), x, FooterY, 190, FooterHeight, click, "cream", "gallery");
+
+        public static Button Button(Transform parent, string text, float x, float y, float w, float h, UnityAction click, string style = "brown", string icon = null, float iconScale = 1)
         {
             string faceStyle = "action" + char.ToUpperInvariant(style[0]) + style.Substring(1);
             var face = Panel(parent, text, x, y, w, h, faceStyle);
@@ -97,23 +103,30 @@ namespace PixelColoring
             button.colors = colors;
             button.onClick.AddListener(click);
             bool light = style == "brown" || style == "green";
-            float iconSize = Mathf.Min(58, h * .56f);
-            float gap = icon == null ? 0 : 16;
+            float iconSize = Mathf.Min(48, h * .56f) * iconScale;
+            float gap = icon == null ? 0 : 18;
             float iconWidth = icon == null ? 0 : iconSize;
             float left = (w - iconWidth) * .5f;
             if (!string.IsNullOrEmpty(text))
             {
                 float fontSize = Mathf.Min(48, h * .54f);
                 var label = Label(face.transform, text, 0, 0, w, h, fontSize, light);
+                label.textWrappingMode = TextWrappingModes.NoWrap;
+                label.enableAutoSizing = false;
                 label.fontSize = fontSize;
+                label.alignment = TextAlignmentOptions.MidlineLeft;
                 float available = w - iconWidth - gap - 40;
                 float width = Mathf.Min(available, label.GetPreferredValues(text).x + 4);
                 left = (w - iconWidth - gap - width) * .5f;
                 Place(label.rectTransform, left + iconWidth + gap, 0, width, h);
-                label.textWrappingMode = TextWrappingModes.NoWrap;
+                label.fontSizeMin = fontSize * .55f;
+                label.enableAutoSizing = true;
             }
             if (icon != null)
-                Icon(face.transform, icon, left, (h - iconSize) * .5f, iconSize);
+            {
+                float opticalOffset = icon == "previous" ? -iconSize * .07f : icon == "next" ? iconSize * .07f : 0;
+                Icon(face.transform, icon, left + opticalOffset, (h - iconSize) * .5f, iconSize);
+            }
             return button;
         }
     }

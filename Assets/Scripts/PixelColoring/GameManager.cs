@@ -77,9 +77,9 @@ namespace PixelColoring
             frame.fillCenter = false;
             frame.pixelsPerUnitMultiplier = .82f;
             WorkshopBoard.Install(this, board);
-            Button(board, T("gallery"), 1215, 770, 190, 95, () => Leave(false), "cream", "gallery");
-            Button(board, T("quit"), 1408, 770, 155, 95, () => Leave(true), "brown", "quit");
-            Button(pages, T("quit"), 1110, 752, 446, 104, () => Leave(true), "brown", "quit");
+            GalleryButton(board, 1215, ReturnToGallery);
+            Button(board, T("quit"), 1408, FooterY, 155, FooterHeight, () => Leave(true), "brown", "quit");
+            Button(pages, T("quit"), 1280, FooterY, 276, FooterHeight, () => Leave(true), "brown", "quit");
 
             var decor = Group(root, "Foreground");
             roomFurniture = Group(board, "Coloring furniture");

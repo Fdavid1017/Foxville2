@@ -131,12 +131,12 @@ namespace PixelColoring
                 }
             }
             if (maps.Count == 0) WorkshopUI.Label(page.transform, WorkshopUI.T("empty_gallery"), 350, 370, 900, 100, 30);
-            WorkshopUI.Button(page.transform, WorkshopUI.T("own_image"), 46, 754, 378, 102, ShowGenerator, "cream", "image");
-            var pager = WorkshopUI.Panel(page.transform, "Pager", 622, 764, 356, 80, "actionCream");
-            WorkshopUI.Button(pager.transform, "", -4, -4, 88, 88, () => { pageIndex--; DrawGallery(); }, "gold", "previous")
+            WorkshopUI.Button(page.transform, WorkshopUI.T("own_image"), 46, WorkshopUI.FooterY, 270, WorkshopUI.FooterHeight, ShowGenerator, "cream", "image");
+            var pager = WorkshopUI.Panel(page.transform, "Pager", 655, 775, 290, 62, "actionCream");
+            WorkshopUI.Button(pager.transform, "", -4, -5, 72, 72, () => { pageIndex--; DrawGallery(); }, "gold", "previous")
                 .interactable = pageIndex > 0;
-            WorkshopUI.Label(pager.transform, (pageIndex + 1) + " / " + pages, 83, 0, 190, 80, 51);
-            WorkshopUI.Button(pager.transform, "", 272, -4, 88, 88, () => { pageIndex++; DrawGallery(); }, "gold", "next")
+            WorkshopUI.Label(pager.transform, (pageIndex + 1) + " / " + pages, 68, 0, 154, 62, 42);
+            WorkshopUI.Button(pager.transform, "", 222, -5, 72, 72, () => { pageIndex++; DrawGallery(); }, "gold", "next")
                 .interactable = pageIndex + 1 < pages;
         }
 
@@ -178,17 +178,17 @@ namespace PixelColoring
                 button.targetGraphic = panel;
                 button.onClick.AddListener(() => { if (index < variants.Count) { selected = index; ShowGenerator(); } });
             }
-            WorkshopUI.Button(page.transform, WorkshopUI.T("back"), 160, 760, 316, 90, manager.ReturnToGallery, "cream", "back");
-            WorkshopUI.Button(page.transform, WorkshopUI.T("start"), 510, 760, 490, 90, StartSelected, "green", "play").interactable = !dirty && selected < variants.Count;
+            WorkshopUI.GalleryButton(page.transform, 160, manager.ReturnToGallery);
+            WorkshopUI.Button(page.transform, WorkshopUI.T("start"), 595, WorkshopUI.FooterY, 410, WorkshopUI.FooterHeight, StartSelected, "green", "play").interactable = !dirty && selected < variants.Count;
         }
 
         void Setting(int index, string key, string value, float y)
         {
             WorkshopUI.Label(page.transform, WorkshopUI.T(key), 198, y, 195, 59, 36);
             WorkshopUI.Panel(page.transform, key, 391, y, 234, 59, "actionCream");
-            WorkshopUI.Button(page.transform, "", 390, y, 55, 59, () => Change(index, -1), "gold", "previous");
+            WorkshopUI.Button(page.transform, "", 390, y, 55, 59, () => Change(index, -1), "gold", "previous", .67f);
             WorkshopUI.Label(page.transform, value, 446, y, 124, 59, 35);
-            WorkshopUI.Button(page.transform, "", 570, y, 55, 59, () => Change(index, 1), "gold", "next");
+            WorkshopUI.Button(page.transform, "", 570, y, 55, 59, () => Change(index, 1), "gold", "next", .67f);
         }
 
         void SelectImage()
@@ -268,11 +268,11 @@ namespace PixelColoring
                 map.PixelatedImage = map.ReconstructTexture();
             }
             Picture(page.transform, map.PixelatedImage, 340, 185, 920, 550);
-            WorkshopUI.Button(page.transform, WorkshopUI.T("export"), 142, 752, 380, 104, () => {
+            WorkshopUI.Button(page.transform, WorkshopUI.T("export"), 142, WorkshopUI.FooterY, 270, WorkshopUI.FooterHeight, () => {
                 string path = StandaloneFileBrowser.SaveFilePanel(WorkshopUI.T("export"), "", map.MapName + "_pixelart", "png");
                 if (!string.IsNullOrEmpty(path)) Texture2dHelper.ExportTextureAsPng(map.PixelatedImage, path);
             }, "green", "export");
-            WorkshopUI.Button(page.transform, WorkshopUI.T("back"), 573, 752, 415, 104, manager.ReturnToGallery, "cream", "gallery");
+            WorkshopUI.GalleryButton(page.transform, 442, manager.ReturnToGallery);
         }
     }
 }
