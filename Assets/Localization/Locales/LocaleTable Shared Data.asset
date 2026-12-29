@@ -51,10 +51,6 @@ MonoBehaviour:
     m_Key: New Entry
     m_Metadata:
       m_Items: []
-  - m_Id: 855493538066432
-    m_Key: Minigames.Title
-    m_Metadata:
-      m_Items: []
   - m_Id: 855493538066433
     m_Key: Shop.Title
     m_Metadata:

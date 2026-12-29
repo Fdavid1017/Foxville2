@@ -50,10 +50,6 @@ MonoBehaviour:
     m_Localized: Menu
     m_Metadata:
       m_Items: []
-  - m_Id: 855493538066432
-    m_Localized: Mini Games
-    m_Metadata:
-      m_Items: []
   - m_Id: 855493538066433
     m_Localized: Shop
     m_Metadata:
