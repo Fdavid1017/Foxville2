@@ -55,7 +55,10 @@ namespace PixelColoring
 
         void Update()
         {
-            if (PaletteController.Instance.SelectedColor.HasValue && Input.GetMouseButtonDown(0))
+            if (GameManager.Instance != null && GameManager.Instance.gameState == GameState.Game
+                && Camera.main != null && Camera.main.pixelRect.Contains(Input.mousePosition)
+                && (UnityEngine.EventSystems.EventSystem.current == null || !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())
+                && PaletteController.Instance != null && PaletteController.Instance.SelectedColor.HasValue && Input.GetMouseButtonDown(0))
             {
                 ColorClickedPixel();
             }
@@ -93,11 +96,9 @@ namespace PixelColoring
             {
                 Debug.Log("Map completed!");
                 mapData.Completed = true;
-                _ = new SaveController<MapData>(mapData.SavePath).SaveAsync(mapData);
 
-                GameManager.Instance.gameState = GameState.Menu;
-                completedUiController.gameObject.SetActive(true);
-                completedUiController.Setup(mapData.PixelatedImage, mapData.MapName);
+
+                GameManager.Instance.Complete(mapData);
                 OnImageCompleted?.Invoke();
             }
             else if (mapData[pixelColor].All(x => x.Colored))
@@ -110,6 +111,9 @@ namespace PixelColoring
 
         public void SetupImage(MapData data)
         {
+            if (gridTexture) Destroy(gridTexture);
+            if (drawer?.pixelatedImage) Destroy(drawer.pixelatedImage);
+            if (mapData?.PixelatedImage && mapData.PixelatedImage != drawer?.pixelatedImage) Destroy(mapData.PixelatedImage);
             isLoading = true;
             mapData = data;
             mapMaterial = pixelArtMap.material;
@@ -186,6 +190,8 @@ namespace PixelColoring
             gridMap.transform.localScale = new Vector3(scaledWidth, scaledHeight, 1f);
 
             mapBounds = pixelArtMap.bounds;
+            if (mainCamera != null && mainCamera.TryGetComponent(out CameraController cameraController))
+                cameraController.FitMap(mapBounds);
         }
 
         public void HighlightColor(Color32 color)

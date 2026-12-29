@@ -1479,6 +1479,10 @@ MonoBehaviour:
   menuUI: {fileID: 263462411}
   gameplayUI: {fileID: 169265772}
   paletteUI: {fileID: 144691682}
+  workshopFont: {fileID: 11400000, guid: fbce554e6419b5e4091901277ca92804, type: 2}
+  ivy: {fileID: 21300000, guid: b8e1ac43f3184eb2857db6cf761b06a5, type: 3}
+  leftPlant: {x: 0, y: -8}
+  rightPlant: {x: 1380, y: -16}
 --- !u!1001 &248317395
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9627,6 +9631,24 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b85d643dfd133dd41a37ec948e7d29a7, type: 3}
+--- !u!1001 &802174001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+--- !u!4 &802174002 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 165527935387685147, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+  m_PrefabInstance: {fileID: 802174001}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -9640,3 +9662,4 @@ SceneRoots:
   - {fileID: 782727821}
   - {fileID: 2145622360}
   - {fileID: 60672050}
+  - {fileID: 802174002}

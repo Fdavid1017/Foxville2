@@ -46,22 +46,31 @@ namespace PixelColoring
 
         void Start()
         {
-            PixelArtController.OnColorCompleted.AddListener(_ =>
-            {
-                petStatsHelper.PetStatValues.Mood += config.PixelColoring.CompletedColorMood;
-                petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedColorReward;
-                TriggerAutoSave();
-            });
+            PixelArtController.OnColorCompleted.AddListener(ColorCompleted);
+            PixelArtController.OnImageCompleted.AddListener(ImageCompleted);
+        }
 
-            PixelArtController.OnImageCompleted.AddListener(() =>
-            {
-                petStatsHelper.PetStatValues.Mood += config.PixelColoring.CompletedColorMood;
-                petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedColorReward;
+        void OnDestroy()
+        {
+            PixelArtController.OnColorCompleted.RemoveListener(ColorCompleted);
+            PixelArtController.OnImageCompleted.RemoveListener(ImageCompleted);
+        }
 
-                petStatsHelper.PetStatValues.Mood += config.PixelColoring.CompletedImageMood;
-                petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedImageReward;
-                TriggerAutoSave();
-            });
+        void ColorCompleted(Color32 color)
+        {
+            petStatsHelper.PetStatValues.Mood += config.PixelColoring.CompletedColorMood;
+            petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedColorReward;
+            TriggerAutoSave();
+        }
+
+        void ImageCompleted()
+        {
+            petStatsHelper.PetStatValues.Mood += config.PixelColoring.CompletedColorMood;
+            petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedColorReward;
+
+            petStatsHelper.PetStatValues.Mood += config.PixelColoring.CompletedImageMood;
+            petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedImageReward;
+            TriggerAutoSave();
         }
 
         void Update()
@@ -74,8 +83,19 @@ namespace PixelColoring
             }
         }
 
-        async Task TriggerAutoSave()
+        Task pending = Task.CompletedTask;
+
+        public Task Flush() => TriggerAutoSave();
+
+        Task TriggerAutoSave()
         {
+            pending = SaveAfter(pending);
+            return pending;
+        }
+
+        async Task SaveAfter(Task previous)
+        {
+            await previous;
             if (_saveController == null || _mapData == null) return;
 
             int coloredPixelsNow = _mapData.GetAllColoredPixel().Count;

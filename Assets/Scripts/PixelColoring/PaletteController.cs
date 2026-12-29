@@ -1,9 +1,7 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using PixelColoring;
-using SaintsField;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace PixelColoring
 {
@@ -11,60 +9,104 @@ namespace PixelColoring
     {
         public Transform content;
         public GameObject colorItemPrefab;
-
-        Dictionary<Color32, ColorItem> palette = new();
-
-        Color32? selectedColor = null;
-
+        readonly Dictionary<Color32, ColorItem> palette = new();
+        Color32? selectedColor;
+        bool pencilVisible;
         public Color32? SelectedColor => selectedColor;
 
-        void Start()
+        void OnEnable()
         {
             PixelArtController.OnColorCompleted.AddListener(MarkColorCompleted);
         }
 
+        void OnDisable()
+        {
+            PixelArtController.OnColorCompleted.RemoveListener(MarkColorCompleted);
+            CursorController.ResetPencil();
+            pencilVisible = false;
+        }
+
         public void Setup(MapData mapData)
         {
+            foreach (var item in palette.Values)
+                if (item != null) Destroy(item.gameObject);
             palette.Clear();
-            Dictionary<Color32, List<Pixel>> colorPalette = mapData.Pixels;
-            Color32[] keys = colorPalette.Keys.ToArray();
-            for (var i = 0; i < keys.Length; i++)
+            selectedColor = null;
+            CursorController.ResetPencil();
+
+            Color32[] keys = mapData.Pixels.Keys.ToArray();
+            for (int i = 0; i < keys.Length; i++)
             {
                 Color32 color = keys[i];
-                GameObject newColorItem = Instantiate(colorItemPrefab, Vector3.zero, Quaternion.identity, content);
-                ColorItem colorItem = newColorItem.GetComponent<ColorItem>();
+                GameObject item = colorItemPrefab != null
+                    ? Instantiate(colorItemPrefab, content, false)
+                    : ColorItem.Create(content);
+                ColorItem colorItem = item.GetComponent<ColorItem>();
                 colorItem.Setup(i + 1, color);
                 colorItem.OnSelect.AddListener(SelectColor);
                 palette.Add(color, colorItem);
+                if (mapData[color].All(x => x.Colored)) colorItem.Disable();
+            }
 
-                if (mapData[color].All(x => x.Colored))
-                {
-                    colorItem.Disable();
-                }
+            // Select the first unfinished color for immediate painting.
+            foreach (Color32 color in keys)
+            {
+                if (mapData[color].All(x => x.Colored)) continue;
+                SelectColor(color);
+                break;
             }
         }
 
         void SelectColor(Color32 color)
         {
-            if (selectedColor.HasValue)
+            if (selectedColor.Equals(color)) return;
+            if (selectedColor.HasValue && palette.TryGetValue(selectedColor.Value, out ColorItem previous))
             {
-                palette[selectedColor.Value].Deselect();
-
-                int colorIndex = palette.Keys.ToList().IndexOf(selectedColor.Value);
-
+                previous.Deselect();
+                int index = palette.Keys.ToList().IndexOf(selectedColor.Value);
                 PixelArtController.Instance.DehighlightColor(
                     PixelArtController.Instance.MapData[selectedColor.Value], selectedColor.Value,
-                    (byte)(colorIndex + 1),
-                    PixelArtController.Instance.gridColor);
+                    (byte)(index + 1), PixelArtController.Instance.gridColor);
             }
 
             selectedColor = color;
-            PixelArtController.Instance.HighlightColor(selectedColor.Value);
+            palette[color].Select();
+            PixelArtController.Instance.HighlightColor(color);
+            pencilVisible = false;
+            UpdatePencil();
+        }
+
+        void Update()
+        {
+            UpdatePencil();
+        }
+
+        void UpdatePencil()
+        {
+            CameraController cameraController = Camera.main != null ? Camera.main.GetComponent<CameraController>() : null;
+            bool show = selectedColor.HasValue && cameraController != null && cameraController.IsPointerInViewport
+                && GameManager.Instance != null && GameManager.Instance.gameState == GameState.Game
+                && (UnityEngine.EventSystems.EventSystem.current == null || !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject());
+            if (show == pencilVisible) return;
+            pencilVisible = show;
+            if (show) CursorController.SetPencil(selectedColor.Value);
+            else CursorController.ResetPencil();
         }
 
         void MarkColorCompleted(Color32 color)
         {
-            palette[color].Disable();
+            if (!palette.TryGetValue(color, out ColorItem item)) return;
+            item.Disable();
+            if (!selectedColor.Equals(color)) return;
+            selectedColor = null;
+            CursorController.ResetPencil();
+            pencilVisible = false;
+            foreach (var entry in palette)
+            {
+                if (entry.Value.IsDisabled) continue;
+                SelectColor(entry.Key);
+                break;
+            }
         }
     }
 }
