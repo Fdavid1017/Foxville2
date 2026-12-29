@@ -79,8 +79,8 @@ namespace PixelColoring
             frame.fillCenter = false;
             frame.pixelsPerUnitMultiplier = .82f;
             WorkshopBoard.Install(this, board);
-            GalleryButton(board, 1215, ReturnToGallery);
-            Button(board, T("quit"), 1408, FooterY, 155, FooterHeight, () => Leave(true), "brown", "quit");
+            GalleryButton(board, 1215, ReturnToGallery, WorkshopBoard.FooterY);
+            Button(board, T("quit"), 1408, WorkshopBoard.FooterY, 155, FooterHeight, () => Leave(true), "brown", "quit");
             Button(pages, T("quit"), 1280, FooterY, 276, FooterHeight, () => Leave(true), "brown", "quit");
 
             var decor = Group(root, "Foreground");
@@ -124,7 +124,7 @@ namespace PixelColoring
             var image = rect.gameObject.AddComponent<Image>();
             image.sprite = Resources.Load<Sprite>("Workshop/" + key);
             image.preserveAspect = true;
-            image.raycastTarget = key == "ColorLeft" || key == "ColorRight";
+            image.raycastTarget = false;
             return image;
         }
 
@@ -171,6 +171,7 @@ namespace PixelColoring
             title.fontSizeMax = key == "completed" ? 51 : 76;
             mascot.sprite = Resources.Load<Sprite>("Workshop/" + key);
             bool coloring = key == "coloring";
+            titleRight.rectTransform.localScale = new Vector3(coloring ? -1 : 1, 1, 1);
             roomFurniture.gameObject.SetActive(coloring);
             right.gameObject.SetActive(!coloring);
             left.sizeDelta = coloring ? new Vector2(158, 418) : new Vector2(105, 271);
@@ -294,9 +295,9 @@ namespace PixelColoring
                     AsyncLoader.Instance.LoadLevel("MainScene");
                     return;
                 }
+                ShowMenu();
                 await menus.ShowGallery();
                 if (!this) return;
-                ShowMenu();
                 await FadeLoading(0);
             }
             catch (System.Exception exception)

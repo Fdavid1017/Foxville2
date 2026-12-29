@@ -11,6 +11,8 @@ namespace PixelColoring
         public float minZoom = 1f;
         public float maxZoom = 5f;
 
+        const float PanPadding = .12f;
+
         Camera viewCamera;
         Vector3 homePosition;
         Vector3 dragOrigin;
@@ -89,13 +91,11 @@ namespace PixelColoring
             Bounds bounds = PixelArtController.Instance.mapBounds;
             float halfHeight = viewCamera.orthographicSize;
             float halfWidth = halfHeight * viewCamera.aspect;
+            float travelX = Mathf.Max(0, bounds.extents.x - halfWidth) + 2 * halfWidth * PanPadding;
+            float travelY = Mathf.Max(0, bounds.extents.y - halfHeight) + 2 * halfHeight * PanPadding;
             Vector3 position = transform.position;
-            position.x = bounds.size.x <= 2f * halfWidth
-                ? bounds.center.x
-                : Mathf.Clamp(position.x, bounds.min.x + halfWidth, bounds.max.x - halfWidth);
-            position.y = bounds.size.y <= 2f * halfHeight
-                ? bounds.center.y
-                : Mathf.Clamp(position.y, bounds.min.y + halfHeight, bounds.max.y - halfHeight);
+            position.x = Mathf.Clamp(position.x, bounds.center.x - travelX, bounds.center.x + travelX);
+            position.y = Mathf.Clamp(position.y, bounds.center.y - travelY, bounds.center.y + travelY);
             transform.position = position;
         }
     }

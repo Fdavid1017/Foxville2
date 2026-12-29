@@ -6,6 +6,10 @@ namespace PixelColoring
 {
     public class WorkshopBoard : MonoBehaviour
     {
+        const float PaletteY = 765;
+        const float PaletteHeight = 110;
+        public const float FooterY = PaletteY + (PaletteHeight - WorkshopUI.FooterHeight) * .5f;
+
         TMP_Text progressText;
         Image progressFill;
         float nextUpdate;
@@ -20,7 +24,7 @@ namespace PixelColoring
 
         void Build(GameManager manager, RectTransform root)
         {
-            Image tray = WorkshopUI.Panel(root, "Palette", 45, 765, 1160, 110, "brown");
+            Image tray = WorkshopUI.Panel(root, "Palette", 45, PaletteY, 1160, PaletteHeight, "brown");
             RectTransform trayRect = tray.rectTransform;
             GameObject scrollObject = new GameObject("Palette Scroll", typeof(RectTransform), typeof(ScrollRect));
             scrollObject.transform.SetParent(trayRect, false);
@@ -45,7 +49,8 @@ namespace PixelColoring
             HorizontalLayoutGroup layout = contentObject.GetComponent<HorizontalLayoutGroup>();
             layout.spacing = 12;
             layout.padding = new RectOffset(8, 8, 8, 8);
-            layout.childAlignment = TextAnchor.MiddleLeft;
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            contentObject.AddComponent<LayoutElement>().minWidth = 1136;
             layout.childControlWidth = false;
             layout.childControlHeight = false;
             layout.childForceExpandWidth = false;

@@ -100,7 +100,7 @@ namespace PixelColoring
                 int x = 232 + i % 4 * 288;
                 int y = 193 + i / 4 * 272;
                 var card = WorkshopUI.Panel(page.transform, "Artwork", x, y, 262, 245, map.Completed ? "gold" : "cream");
-                Picture(card.transform, map.PixelatedImage, 12, 12, 238, map.Completed ? 172 : 135);
+                Picture(card.transform, map.PixelatedImage, 12, 12, 238, 172);
                 card.raycastTarget = true;
                 var button = card.gameObject.AddComponent<Button>();
                 button.targetGraphic = card;
@@ -117,16 +117,13 @@ namespace PixelColoring
                 }
                 else
                 {
-                    WorkshopUI.Label(card.transform, Mathf.RoundToInt(progress * 100) + "%", 20, 144, 222, 36, 34);
-                    var track = WorkshopUI.Panel(card.transform, "Progress", 28, 180, 206, 12, "meter");
+                    WorkshopUI.Label(card.transform, Mathf.RoundToInt(progress * 100) + "%", 20, 181, 222, 36, 34);
+                    var track = WorkshopUI.Panel(card.transform, "Progress", 28, 221, 206, 12, "meter");
                     var fill = WorkshopUI.Group(track.transform, "Fill");
                     WorkshopUI.Place(fill, 4, 3, 198 * progress, 6);
                     var bar = fill.gameObject.AddComponent<Image>();
                     bar.color = new Color32(92, 146, 57, 255);
                     bar.raycastTarget = false;
-                    var resume = WorkshopUI.Panel(card.transform, "Continue", 38, 196, 186, 40, "actionBrown");
-                    resume.pixelsPerUnitMultiplier = 2;
-                    WorkshopUI.Label(resume.transform, WorkshopUI.T("continue"), 6, 0, 174, 40, 30, true);
                 }
             }
             if (maps.Count == 0) WorkshopUI.Label(page.transform, WorkshopUI.T("empty_gallery"), 350, 370, 900, 100, 30);

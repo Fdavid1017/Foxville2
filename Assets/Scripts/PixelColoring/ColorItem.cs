@@ -13,6 +13,7 @@ namespace PixelColoring
         public GameObject selectedDisplay;
         [SerializeField] TextMeshProUGUI text;
         [SerializeField] Image image;
+        RectTransform checkmark;
         public bool IsDisabled { get; private set; }
 
         public static GameObject Create(Transform parent)
@@ -38,7 +39,22 @@ namespace PixelColoring
             component.text.fontSize = 30;
             if (WorkshopUI.Font) component.text.font = WorkshopUI.Font;
             component.text.raycastTarget = false;
+            component.checkmark = WorkshopUI.Group(item.transform, "Checkmark");
+            WorkshopUI.Place(component.checkmark, 0, 0, 62, 62);
+            component.checkmark.anchoredPosition = new Vector2(3, -6);
+            CheckStroke(component.checkmark, 21, 28, 13, -45);
+            CheckStroke(component.checkmark, 33, 24, 23, 45);
+            component.checkmark.gameObject.SetActive(false);
             return item;
+        }
+
+        static void CheckStroke(RectTransform parent, float x, float y, float width, float angle)
+        {
+            var stroke = WorkshopUI.Group(parent, "Stroke");
+            WorkshopUI.Place(stroke, x, y, width, 5);
+            stroke.pivot = new Vector2(.5f, .5f);
+            stroke.localRotation = Quaternion.Euler(0, 0, angle);
+            stroke.gameObject.AddComponent<Image>().raycastTarget = false;
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -54,6 +70,8 @@ namespace PixelColoring
             text.text = index.ToString();
             text.color = (color.r * .299f + color.g * .587f + color.b * .114f) > 145f
                 ? new Color(.15f, .10f, .08f) : Color.white;
+            checkmark.gameObject.SetActive(false);
+            foreach (Image stroke in checkmark.GetComponentsInChildren<Image>(true)) stroke.color = text.color;
             image.color = color;
             Deselect();
         }
@@ -72,7 +90,8 @@ namespace PixelColoring
         {
             IsDisabled = true;
             Deselect();
-            text.text = "X";
+            text.gameObject.SetActive(false);
+            checkmark.gameObject.SetActive(true);
         }
     }
 }

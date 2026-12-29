@@ -85,8 +85,8 @@ namespace PixelColoring
         public const float FooterHeight = 72;
         public const float FooterY = 770;
 
-        public static Button GalleryButton(Transform parent, float x, UnityAction click) =>
-            Button(parent, T("gallery"), x, FooterY, 190, FooterHeight, click, "cream", "gallery");
+        public static Button GalleryButton(Transform parent, float x, UnityAction click, float y = FooterY) =>
+            Button(parent, T("gallery"), x, y, 190, FooterHeight, click, "cream", "gallery");
 
         public static Button Button(Transform parent, string text, float x, float y, float w, float h, UnityAction click, string style = "brown", string icon = null, float iconScale = 1)
         {
