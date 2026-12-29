@@ -2,7 +2,7 @@
     <Style src="../../Styles/HangmanStyle.uss" />
     <ui:VisualElement name="Main">
         <ui:VisualElement name="Stage">
-            <ui:VisualElement name="Fox" picking-mode="Ignore" />
+            <ui:Image name="Fox" picking-mode="Ignore" />
             <ui:Button name="Quit" class="plaque interactable" />
             <ui:Label name="Title" class="plaque" />
             <ui:Label name="Remaining" class="plaque" />

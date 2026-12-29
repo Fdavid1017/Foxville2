@@ -26,7 +26,7 @@ namespace Hangman
         State state;
         int remaining;
         [SerializeField] Shader forestShader;
-        [SerializeField] Texture2D blinkFrame;
+        [SerializeField] Texture2D foxSheet;
         ForestAnimation forest;
 
         IEnumerator Start()
@@ -37,7 +37,7 @@ namespace Hangman
             words = new WordController();
             var main = GetComponent<UIDocument>().rootVisualElement.Q("Main");
             stage = main.Q("Stage");
-            forest = new ForestAnimation(stage, lights, forestShader, blinkFrame);
+            forest = new ForestAnimation(stage, lights, forestShader, foxSheet);
             main.RegisterCallback<GeometryChangedEvent>(evt =>
             {
                 var size = evt.newRect.size;

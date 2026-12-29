@@ -119,9 +119,8 @@
 
 #Fox {
     position: absolute;
-    left: 158px;
-    top: 342px;
-    width: 550px;
-    height: 550px;
-    background-image: url("../Graphics/Hangman/Fox.png");
+    left: 178px;
+    top: 333px;
+    width: 532px;
+    height: 532px;
 }

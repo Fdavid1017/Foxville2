@@ -14,21 +14,35 @@ namespace Hangman
             new(100, 484), new(200, 530), new(182, 650), new(590, 434),
             new(699, 521), new(714, 715), new(265, 842), new(547, 856)
         };
-        readonly VisualElement fox;
-        Texture foxSource;
-        RenderTexture foxFrame;
+        // Paw-aligned frame origins in the 1254 x 1254 sheet, measured from the top left.
+        static readonly Vector2[] FrameOrigins =
+        {
+            new(40, 4), new(443, 4), new(846, 4),
+            new(40, 416), new(443, 416), new(846, 416),
+            new(40, 837), new(443, 837), new(846, 837)
+        };
+        static readonly int[] IdleFrames =
+        {
+            0, 0, 0, 0, 1, 2, 3, 4, 5, 5, 5, 5, 4, 3, 2, 1,
+            0, 0, 0, 0, 6, 7, 7, 8, 0, 0, 0, 0, 1, 2, 2, 1
+        };
+        readonly Image fox;
+        int currentFrame = -1;
+        float nextPose;
         Texture source;
         RenderTexture frame;
         float time;
         float nextFrame;
 
-        public ForestAnimation(VisualElement stage, VisualElement[] lights, Shader shader, Texture2D blink)
+        public ForestAnimation(VisualElement stage, VisualElement[] lights, Shader shader, Texture2D foxSheet)
         {
             this.stage = stage;
-            fox = stage.Q("Fox");
+            fox = stage.Q<Image>("Fox");
+            fox.image = foxSheet;
+            AdvancePose(0);
             this.lights = lights;
             material = new Material(shader);
-            material.SetTexture("_Blink", blink);
+
             fireflies.style.position = Position.Absolute;
             fireflies.style.width = 750;
             fireflies.style.height = 941;
@@ -43,25 +57,18 @@ namespace Hangman
             {
                 var background = stage.resolvedStyle.backgroundImage;
                 source = background.sprite != null ? background.sprite.texture : background.texture;
-                var sprite = fox.resolvedStyle.backgroundImage;
-                foxSource = sprite.sprite != null ? sprite.sprite.texture : sprite.texture;
-                if (source == null || foxSource == null) return;
-                foxFrame = new RenderTexture(550, 550, 0);
-                foxFrame.Create();
-                fox.style.backgroundImage = Background.FromRenderTexture(foxFrame);
+                if (source == null) return;
                 frame = new RenderTexture(source.width, source.height, 0);
                 frame.Create();
                 stage.style.backgroundImage = Background.FromRenderTexture(frame);
             }
 
+            if (seconds >= nextPose) AdvancePose(seconds);
             time = seconds;
             nextFrame = seconds + 1f / 30;
             material.SetFloat("_Seconds", time);
             var previous = RenderTexture.active;
-            material.SetFloat("_Fox", 0);
             Graphics.Blit(source, frame, material);
-            material.SetFloat("_Fox", 1);
-            Graphics.Blit(foxSource, foxFrame, material);
             RenderTexture.active = previous;
             fireflies.MarkDirtyRepaint();
 
@@ -78,6 +85,15 @@ namespace Hangman
                 float dip = Mathf.Pow(Mathf.PerlinNoise(time * 4, i + 0.37f), 4);
                 light.style.unityBackgroundImageTintColor = new Color(1, 1 - dip * 0.55f, 1 - dip);
             }
+        }
+
+        void AdvancePose(float seconds)
+        {
+            currentFrame = (currentFrame + 1) % IdleFrames.Length;
+            int pose = IdleFrames[currentFrame];
+            fox.sourceRect = new Rect(FrameOrigins[pose], new Vector2(380, 380));
+            fox.MarkDirtyRepaint();
+            nextPose = seconds + (pose >= 6 ? 0.06f : 0.13f);
         }
 
         void DrawFireflies(MeshGenerationContext context)
@@ -101,7 +117,7 @@ namespace Hangman
         public void Dispose()
         {
             fireflies.generateVisualContent -= DrawFireflies;
-            Object.Destroy(foxFrame);
+
             Object.Destroy(frame);
             Object.Destroy(material);
         }
