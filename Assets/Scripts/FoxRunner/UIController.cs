@@ -81,15 +81,19 @@ namespace FoxRunner
 
         void ApplyThemeArtwork()
         {
-            var logo = Resources.Load<Texture2D>("Orchard/logo");
-            var button = Resources.Load<Texture2D>("Orchard/button");
-            if (logo != null)
-                _root.Q<VisualElement>("Logo").style.backgroundImage = new StyleBackground(logo);
-            if (button != null)
-            {
-                _root.Q<Button>("StartBtn").style.backgroundImage = new StyleBackground(button);
-                _root.Q<Button>("RestartBtn").style.backgroundImage = new StyleBackground(button);
-            }
+            SetArtwork("Logo", "logo");
+            SetArtwork("StartBtn", "button");
+            SetArtwork("RestartBtn", "button");
+            SetArtwork("ScoreCard", "record_panel");
+            SetArtwork("ControlsBar", "controls_panel");
+            SetArtwork("GameOverCard", "results_panel");
+            SetArtwork("BackBtn", "quit_button");
+        }
+
+        void SetArtwork(string element, string textureName)
+        {
+            var texture = Resources.Load<Texture2D>("Orchard/" + textureName);
+            _root.Q(element).style.backgroundImage = new StyleBackground(texture);
         }
 
         void Update()

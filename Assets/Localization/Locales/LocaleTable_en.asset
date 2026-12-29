@@ -115,7 +115,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 985000000000004
-    m_Localized: SPACE / W   •   JUMP
+    m_Localized: JUMP
     m_Metadata:
       m_Items: []
   - m_Id: 985000000000005
@@ -127,7 +127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 985000000000007
-    m_Localized: BACK TO TOWN
+    m_Localized: QUIT
     m_Metadata:
       m_Items: []
   - m_Id: 985000000000008
