@@ -20,11 +20,11 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="GameOverPanel" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(15, 8, 8, 0.65); align-items: center; justify-content: center;">
-            <ui:VisualElement name="GameOverCard" style="width: 850px; height: 267px; align-items: center; justify-content: center; -unity-background-scale-mode: scale-to-fit;">
-                <ui:Label name="GameOverHeading" text="GREAT RUN!" picking-mode="Ignore" style="font-size: 38px; color: rgb(255, 249, 224); margin: 0;" />
-                <ui:Label name="Result" text="0 POINTS" picking-mode="Ignore" style="font-size: 23px; color: rgb(255, 234, 178); margin: 0;" />
-                <ui:Button name="RestartBtn" text="RETRY" style="width: 350px; height: 76px; background-color: transparent; color: rgb(113, 32, 18); font-size: 38px; border-width: 0;" />
-                <ui:Button name="BackBtn" text="QUIT" style="width: 220px; height: 60px; padding: 0; margin: 0; -unity-text-align: middle-center; font-size: 28px; background-color: transparent; color: rgb(255, 231, 173); border-width: 0;" />
+            <ui:VisualElement name="GameOverCard" style="width: 1300px; height: 408px; padding-top: 75px; padding-bottom: 65px; padding-left: 100px; padding-right: 100px; align-items: center; justify-content: center; -unity-background-scale-mode: scale-to-fit;">
+                <ui:Label name="GameOverHeading" text="GREAT RUN!" picking-mode="Ignore" style="font-size: 60px; color: rgb(255, 249, 224); margin: 0;" />
+                <ui:Label name="Result" text="0 POINTS" picking-mode="Ignore" style="font-size: 42px; color: rgb(255, 234, 178); margin: 0;" />
+                <ui:Button name="RestartBtn" text="RETRY" style="width: 410px; height: 90px; padding: 0; margin: 0; -unity-text-align: middle-center; background-color: transparent; color: rgb(113, 32, 18); font-size: 50px; border-width: 0;" />
+                <ui:Button name="BackBtn" text="QUIT" style="width: 270px; height: 70px; padding: 10px 12px 0 0; margin: 0; -unity-text-align: middle-center; font-size: 42px; background-color: transparent; color: rgb(255, 231, 173); border-width: 0;" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
