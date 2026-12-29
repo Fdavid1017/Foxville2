@@ -292,7 +292,7 @@ namespace PixelColoring
                 if (!this) return;
                 if (quit)
                 {
-                    AsyncLoader.Instance.LoadLevel("MainScene");
+                    AsyncLoader.Instance.LoadLevel(SceneNames.MainScene);
                     return;
                 }
                 ShowMenu();

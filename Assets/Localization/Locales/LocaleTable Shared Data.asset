@@ -187,6 +187,10 @@ MonoBehaviour:
     m_Key: Hangman.Resume
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054583702011
+    m_Key: Loading.Status
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -186,6 +186,10 @@ MonoBehaviour:
     m_Localized: 'Keep Playing'
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054583702011
+    m_Localized: 'Loading…'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

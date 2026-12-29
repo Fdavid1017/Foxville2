@@ -809,9 +809,57 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3724977711488709312, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4780888533957486422, guid: b143af4d656123f4ba76f30003541c86, type: 3}
       propertyPath: m_Name
       value: ASyncManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 4780888533957486422, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5709432330395073734, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5709432330395073734, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+      propertyPath: m_fontSize
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 5709432330395073734, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8672c2921048d80408a34daa1f892292, type: 2}
+    - target: {fileID: 5709432330395073734, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5709432330395073734, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 1804078132249628362, guid: 8672c2921048d80408a34daa1f892292, type: 2}
+    - target: {fileID: 5709432330395073734, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280035414
+      objectReference: {fileID: 0}
+    - target: {fileID: 5709432330395073734, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8536245937569413907, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8536245937569413907, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8536245937569413907, guid: b143af4d656123f4ba76f30003541c86, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
