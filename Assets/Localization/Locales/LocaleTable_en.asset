@@ -18,10 +18,6 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
-  - m_Id: 102440742912
-    m_Localized: Restart Game
-    m_Metadata:
-      m_Items: []
   - m_Id: 721801031680
     m_Localized: Easy
     m_Metadata:

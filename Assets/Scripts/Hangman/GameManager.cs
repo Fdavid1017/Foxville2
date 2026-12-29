@@ -16,7 +16,7 @@ namespace Hangman
         readonly VisualElement[] lights = new VisualElement[6];
         readonly Dictionary<char, Button> keys = new();
         readonly List<Label> tiles = new();
-        readonly MinigameRewardConfig config = new();
+        MinigameRewardConfig config;
         WordController words;
         PetStatsHelper stats;
         StringTable table;
@@ -28,6 +28,7 @@ namespace Hangman
 
         IEnumerator Start()
         {
+            config = new MinigameRewardConfig();
             config.Load();
             stats = new PetStatsHelper();
             words = new WordController();

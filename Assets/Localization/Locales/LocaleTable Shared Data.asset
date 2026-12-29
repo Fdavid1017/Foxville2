@@ -15,10 +15,6 @@ MonoBehaviour:
   m_TableCollectionName: LocaleTable
   m_TableCollectionNameGuidString: 2aaedac77b2caee4aa359e10fa82b77a
   m_Entries:
-  - m_Id: 102440742912
-    m_Key: RestartGame
-    m_Metadata:
-      m_Items: []
   - m_Id: 721801031680
     m_Key: Difficulity.Easy
     m_Metadata:
