@@ -20,12 +20,12 @@ namespace PixelColoring
 
         void Build(GameManager manager, RectTransform root)
         {
-            Image tray = WorkshopUI.Panel(root, "Palette", 45, 765, 1190, 110, "brown");
+            Image tray = WorkshopUI.Panel(root, "Palette", 45, 765, 1160, 110, "brown");
             RectTransform trayRect = tray.rectTransform;
             GameObject scrollObject = new GameObject("Palette Scroll", typeof(RectTransform), typeof(ScrollRect));
             scrollObject.transform.SetParent(trayRect, false);
             RectTransform scrollRect = scrollObject.GetComponent<RectTransform>();
-            WorkshopUI.Place(scrollRect, 12, 12, 1166, 86);
+            WorkshopUI.Place(scrollRect, 12, 12, 1136, 86);
             GameObject viewportObject = new GameObject("Viewport", typeof(RectTransform), typeof(Image), typeof(Mask));
             viewportObject.transform.SetParent(scrollRect, false);
             RectTransform viewport = viewportObject.GetComponent<RectTransform>();
@@ -62,16 +62,16 @@ namespace PixelColoring
             manager.paletteUI.content = content;
             manager.paletteUI.colorItemPrefab = null;
 
-            Image progress = WorkshopUI.Panel(root, "Progress", 1090, 24, 280, 106, "cream");
+            Image progress = WorkshopUI.Panel(root, "Progress", 1090, 24, 280, 106, "actionCream");
             progressText = WorkshopUI.Label(progress.transform, WorkshopUI.T("progress") + "  0%", 12, 4, 256, 48, 32);
-            Image track = WorkshopUI.Panel(progress.transform, "Track", 22, 62, 236, 20, "brown");
+            Image track = WorkshopUI.Panel(progress.transform, "Track", 26, 59, 228, 26, "meter");
             GameObject fillObject = new GameObject("Fill", typeof(RectTransform), typeof(Image));
             fillObject.transform.SetParent(track.transform, false);
             RectTransform fillRect = fillObject.GetComponent<RectTransform>();
             fillRect.anchorMin = Vector2.zero;
             fillRect.anchorMax = Vector2.one;
-            fillRect.offsetMin = Vector2.zero;
-            fillRect.offsetMax = Vector2.zero;
+            fillRect.offsetMin = new Vector2(8, 6);
+            fillRect.offsetMax = new Vector2(-8, -6);
             progressFill = fillObject.GetComponent<Image>();
             progressFill.color = new Color(.32f, .66f, .25f);
             progressFill.rectTransform.anchorMax = Vector2.up;
@@ -121,6 +121,7 @@ namespace PixelColoring
             }
             float fraction = total == 0 ? 0 : (float)colored / total;
             progressText.text = WorkshopUI.T("progress") + "  " + Mathf.FloorToInt(fraction * 100) + "%";
+            progressFill.enabled = fraction > 0;
             progressFill.rectTransform.anchorMax = new Vector2(fraction, 1);
         }
     }

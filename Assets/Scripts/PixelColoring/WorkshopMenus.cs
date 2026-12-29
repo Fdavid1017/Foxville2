@@ -112,10 +112,13 @@ namespace PixelColoring
                     Mathf.RoundToInt(progress * 100) + "%  ·  " + WorkshopUI.T("continue"), 12, 212, 376, 30, 26);
             }
             if (maps.Count == 0) WorkshopUI.Label(page.transform, WorkshopUI.T("empty_gallery"), 350, 370, 900, 100, 30);
-            WorkshopUI.Button(page.transform, WorkshopUI.T("own_image"), 165, 772, 250, 90, ShowGenerator);
-            WorkshopUI.Button(page.transform, "<", 520, 772, 90, 90, () => { pageIndex--; DrawGallery(); });
-            WorkshopUI.Label(page.transform, (pageIndex + 1) + " / " + pages, 620, 772, 150, 90, 26);
-            WorkshopUI.Button(page.transform, ">", 780, 772, 90, 90, () => { pageIndex++; DrawGallery(); });
+            WorkshopUI.Button(page.transform, WorkshopUI.T("own_image"), 165, 772, 250, 90, ShowGenerator, "cream", "image");
+            var pager = WorkshopUI.Panel(page.transform, "Pager", 562, 776, 350, 78, "actionCream");
+            WorkshopUI.Button(pager.transform, "", 3, 0, 76, 78, () => { pageIndex--; DrawGallery(); }, "gold", "previous")
+                .interactable = pageIndex > 0;
+            WorkshopUI.Label(pager.transform, (pageIndex + 1) + " / " + pages, 80, 3, 190, 70, 42);
+            WorkshopUI.Button(pager.transform, "", 271, 0, 76, 78, () => { pageIndex++; DrawGallery(); }, "gold", "next")
+                .interactable = pageIndex + 1 < pages;
         }
 
         RawImage Picture(Transform parent, Texture texture, float x, float y, float w, float h)
@@ -140,13 +143,13 @@ namespace PixelColoring
             Clear("generator");
             WorkshopUI.Panel(page.transform, "Settings", 165, 185, 390, 550);
             if (source != null) Picture(page.transform, source, 185, 205, 350, 205);
-            WorkshopUI.Button(page.transform, WorkshopUI.T("select_image"), 185, 420, 350, 65, SelectImage);
+            WorkshopUI.Button(page.transform, WorkshopUI.T("select_image"), 185, 420, 350, 65, SelectImage, "brown", "image");
             WorkshopUI.Label(page.transform, WorkshopUI.T("colors") + "  " + colors, 185, 495, 350, 40, 32);
-            WorkshopUI.Button(page.transform, "−", 185, 540, 155, 55, () => Change(0, -1));
-            WorkshopUI.Button(page.transform, "+", 380, 540, 155, 55, () => Change(0, 1));
+            WorkshopUI.Button(page.transform, "", 185, 540, 155, 55, () => Change(0, -1), "gold", "previous");
+            WorkshopUI.Button(page.transform, "", 380, 540, 155, 55, () => Change(0, 1), "gold", "next");
             WorkshopUI.Label(page.transform, WorkshopUI.T("pixel_size") + "  " + blockSize, 185, 600, 350, 40, 32);
-            WorkshopUI.Button(page.transform, "−", 185, 650, 155, 55, () => Change(1, -1));
-            WorkshopUI.Button(page.transform, "+", 380, 650, 155, 55, () => Change(1, 1));
+            WorkshopUI.Button(page.transform, "", 185, 650, 155, 55, () => Change(1, -1), "gold", "previous");
+            WorkshopUI.Button(page.transform, "", 380, 650, 155, 55, () => Change(1, 1), "gold", "next");
             for (int i = 0; i < 4; i++)
             {
                 int index = i;
@@ -160,8 +163,8 @@ namespace PixelColoring
                 button.targetGraphic = panel;
                 button.onClick.AddListener(() => { if (index < variants.Count) { selected = index; ShowGenerator(); } });
             }
-            WorkshopUI.Button(page.transform, WorkshopUI.T("back"), 165, 772, 230, 90, ShowGallery);
-            WorkshopUI.Button(page.transform, WorkshopUI.T("start"), 865, 772, 400, 90, StartSelected, "green").interactable = !dirty && selected < variants.Count;
+            WorkshopUI.Button(page.transform, WorkshopUI.T("back"), 165, 772, 230, 90, ShowGallery, "cream", "back");
+            WorkshopUI.Button(page.transform, WorkshopUI.T("start"), 865, 772, 400, 90, StartSelected, "green", "play").interactable = !dirty && selected < variants.Count;
         }
 
         void SelectImage()
@@ -221,11 +224,7 @@ namespace PixelColoring
 
         void StartMap(MapData original)
         {
-            var copy = JsonConvert.DeserializeObject<MapData>(JsonConvert.SerializeObject(original));
-            copy.PixelatedImage = copy.ReconstructTexture();
-            generatorVisible = false;
-            page.SetActive(false);
-            manager.StartGame(copy);
+            manager.StartGame(original);
         }
 
         void OnDestroy()
@@ -244,8 +243,8 @@ namespace PixelColoring
             WorkshopUI.Button(page.transform, WorkshopUI.T("export"), 165, 772, 275, 90, () => {
                 string path = StandaloneFileBrowser.SaveFilePanel(WorkshopUI.T("export"), "", map.MapName + "_pixelart", "png");
                 if (!string.IsNullOrEmpty(path)) Texture2dHelper.ExportTextureAsPng(map.PixelatedImage, path);
-            }, "green");
-            WorkshopUI.Button(page.transform, WorkshopUI.T("back"), 470, 772, 310, 90, manager.ReturnToGallery);
+            }, "green", "export");
+            WorkshopUI.Button(page.transform, WorkshopUI.T("back"), 470, 772, 310, 90, manager.ReturnToGallery, "cream", "gallery");
         }
     }
 }

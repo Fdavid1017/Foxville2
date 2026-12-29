@@ -1,4 +1,5 @@
-using System.Collections;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -29,7 +30,10 @@ namespace PixelColoring
         Image lamp;
         Image mascot;
         TMP_Text title;
-        bool hidden;
+        CanvasGroup loading;
+        CanvasGroup controls;
+        RectTransform roomFurniture;
+        RectTransform galleryFurniture;
         bool busy;
 
         new void Awake()
@@ -37,7 +41,7 @@ namespace PixelColoring
             base.Awake();
             menuUI.SetActive(false);
             gameplayUI.SetActive(false);
-            fullscreenTransitionController.onDisappear.AddListener(() => hidden = true);
+            fullscreenTransition.gameObject.SetActive(false);
         }
 
         void Start()
@@ -51,6 +55,7 @@ namespace PixelColoring
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1600, 900);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            controls = canvas.AddComponent<CanvasGroup>();
             var root = Group(canvas.transform, "Workshop frame");
             root.anchorMin = root.anchorMax = root.pivot = Vector2.one * .5f;
             root.anchoredPosition = Vector2.zero;
@@ -63,13 +68,19 @@ namespace PixelColoring
             Panel(pages, "Paper", 135, 136, 1330, 740);
             board = Group(root, "Painting tools");
             WorkshopBoard.Install(this, board);
-            Button(board, T("gallery"), 1245, 770, 185, 95, () => Leave(false));
-            Button(board, T("quit"), 1436, 770, 145, 95, () => Leave(true));
-            Button(pages, T("quit"), 1300, 772, 258, 90, () => Leave(true));
+            Button(board, T("gallery"), 1215, 770, 190, 95, () => Leave(false), "cream", "gallery");
+            Button(board, T("quit"), 1408, 770, 155, 95, () => Leave(true), "brown", "quit");
+            Button(pages, T("quit"), 1300, 772, 258, 90, () => Leave(true), "brown", "quit");
 
             var decor = Group(root, "Foreground");
-            Art(decor, "Left", 0, 285, 158, 490);
-            Art(decor, "Right", 1422, 382, 185, 385);
+            galleryFurniture = Group(decor, "Gallery furniture");
+            Art(galleryFurniture, "Left", 0, 285, 158, 490);
+            Art(galleryFurniture, "Right", 1422, 382, 185, 385);
+            roomFurniture = Group(root, "Coloring furniture");
+            roomFurniture.SetSiblingIndex(board.GetSiblingIndex());
+            Art(roomFurniture, "ColorLeft", 0, 513, 190, 387);
+            Art(roomFurniture, "ColorRight", 1356, 396, 244, 504);
+            roomFurniture.gameObject.SetActive(false);
             left = Plant(decor, leftPlant, 142, 378);
             right = Plant(decor, rightPlant, 96, 253);
             lamp = Art(decor, "Lamp", 1490, 0, 106, 250);
@@ -77,6 +88,7 @@ namespace PixelColoring
             Panel(decor, "Title plaque", 510, 15, 565, 123);
             title = Label(decor, "", 534, 18, 517, 110, 66);
             board.gameObject.SetActive(false);
+            CreateLoadingScreen(root);
             menus = WorkshopMenus.Install(this, pages);
             menus.ShowGallery();
         }
@@ -98,7 +110,7 @@ namespace PixelColoring
             var image = rect.gameObject.AddComponent<Image>();
             image.sprite = Resources.Load<Sprite>("Workshop/" + key);
             image.preserveAspect = true;
-            image.raycastTarget = key == "Left" || key == "Right";
+            image.raycastTarget = key == "Left" || key == "Right" || key == "ColorLeft" || key == "ColorRight";
             return image;
         }
 
@@ -133,30 +145,82 @@ namespace PixelColoring
         {
             title.text = T(key);
             mascot.sprite = Resources.Load<Sprite>("Workshop/" + key);
+            bool coloring = key == "coloring";
+            roomFurniture.gameObject.SetActive(coloring);
+            galleryFurniture.gameObject.SetActive(!coloring);
         }
 
-        public void StartGame(MapData selectedMap)
+        void CreateLoadingScreen(RectTransform root)
+        {
+            var cover = Group(root, "Workshop loading");
+            Wall(cover, 0, 0, 1600, 900);
+            Panel(cover, "Loading plaque", 485, 405, 630, 156);
+            Art(cover, "coloring", 650, 200, 300, 225);
+            Label(cover, T("loading"), 510, 420, 580, 116, 52);
+            loading = cover.gameObject.AddComponent<CanvasGroup>();
+            loading.alpha = 0;
+            cover.gameObject.SetActive(false);
+        }
+
+        async Awaitable FadeLoading(float target)
+        {
+            while (loading && loading.alpha != target)
+            {
+                loading.alpha = Mathf.MoveTowards(loading.alpha, target, 6 * Time.unscaledDeltaTime);
+                await Awaitable.NextFrameAsync();
+            }
+        }
+
+        public async void StartGame(MapData selectedMap)
         {
             if (busy) return;
             busy = true;
-            PixelArtController.Instance.SetupImage(selectedMap);
-            hidden = false;
-            fullscreenTransition.SetTrigger("Disappear");
-            StartCoroutine(EnterBoard());
-        }
-
-        IEnumerator EnterBoard()
-        {
-            while (!hidden || PixelArtController.Instance.isLoading) yield return null;
-            pages.gameObject.SetActive(false);
-            board.gameObject.SetActive(true);
-            paletteUI.transform.SetParent(board, false);
-            foreach (Transform child in paletteUI.transform) child.gameObject.SetActive(false);
-            paletteUI.Setup(PixelArtController.Instance.MapData);
-            gameState = GameState.Game;
-            SetTitle("coloring");
-            fullscreenTransition.SetTrigger("Appear");
-            busy = false;
+            controls.interactable = false;
+            controls.blocksRaycasts = false;
+            UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(null);
+            loading.gameObject.SetActive(true);
+            var pixelArt = PixelArtController.Instance;
+            try
+            {
+                await FadeLoading(1);
+                int cellSize = pixelArt.upscaledCellSize;
+                var prepared = await Task.Run(() =>
+                {
+                    var copy = JsonConvert.DeserializeObject<MapData>(JsonConvert.SerializeObject(selectedMap));
+                    copy.CellSize = cellSize;
+                    return (Map: copy, Pixels: copy.ReconstructPixels());
+                });
+                if (!this) return;
+                prepared.Map.PixelatedImage = prepared.Map.CreateTexture(prepared.Pixels);
+                await pixelArt.SetupImage(prepared.Map);
+                pages.gameObject.SetActive(false);
+                board.gameObject.SetActive(true);
+                paletteUI.transform.SetParent(board, false);
+                foreach (Transform child in paletteUI.transform) child.gameObject.SetActive(false);
+                paletteUI.Setup(prepared.Map);
+                SetTitle("coloring");
+                await FadeLoading(0);
+                if (this) gameState = GameState.Game;
+            }
+            catch (System.Exception exception)
+            {
+                if (!this) return;
+                Debug.LogException(exception);
+                ShowMenu();
+                menus.ShowGallery();
+            }
+            finally
+            {
+                if (this)
+                {
+                    pixelArt.isLoading = false;
+                    loading.alpha = 0;
+                    loading.gameObject.SetActive(false);
+                    controls.interactable = true;
+                    controls.blocksRaycasts = true;
+                    busy = false;
+                }
+            }
         }
 
         void ShowMenu()

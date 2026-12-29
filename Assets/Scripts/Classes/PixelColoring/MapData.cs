@@ -52,10 +52,22 @@ namespace PixelColoring
 
         public Texture2D ReconstructTexture()
         {
+            return CreateTexture(ReconstructPixels());
+        }
+
+        internal Texture2D CreateTexture(Color32[] pixels)
+        {
+            var texture = new Texture2D(Width * CellSize, Height * CellSize);
+            texture.filterMode = FilterMode.Point;
+            texture.SetPixels32(pixels);
+            texture.Apply();
+            return texture;
+        }
+
+        internal Color32[] ReconstructPixels()
+        {
             int texWidth = Width * CellSize;
             int texHeight = Height * CellSize;
-            Texture2D texture = new Texture2D(texWidth, texHeight);
-            texture.filterMode = FilterMode.Point;
 
             Color32[] flatColors = FlatPixels();
 
@@ -77,10 +89,7 @@ namespace PixelColoring
                 }
             }
 
-            texture.SetPixels32(upscaledColors);
-            texture.Apply();
-
-            return texture;
+            return upscaledColors;
         }
 
         public Color32[] FlatPixels()

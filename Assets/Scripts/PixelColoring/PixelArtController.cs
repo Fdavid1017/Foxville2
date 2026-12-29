@@ -109,7 +109,7 @@ namespace PixelColoring
         }
 
 
-        public void SetupImage(MapData data)
+        public async Awaitable SetupImage(MapData data)
         {
             if (gridTexture) Destroy(gridTexture);
             if (drawer?.pixelatedImage) Destroy(drawer.pixelatedImage);
@@ -126,6 +126,7 @@ namespace PixelColoring
 
             PixelColoringSaveManager.Instance.MapData = mapData;
 
+            await Awaitable.NextFrameAsync();
             MethodMeasure.MeasureExecutionTime(() => drawer.ToGrayscale(greyRange.x, greyRange.y), "ToGrayscale",
                 !measure);
 
@@ -139,11 +140,7 @@ namespace PixelColoring
                 mapData.CellSize = upscaledCellSize;
             }
 
-            // Draws visible pixels to the bottom of the texture
-            // for (int i = 0; i < drawer.pixelatedImage.width; i++)
-            // {
-            //     drawer.pixelatedImage.SetPixel(i, 0, i % 2 == 0 ? Color.mediumBlue : Color.violetRed);
-            // }
+            await Awaitable.NextFrameAsync();
 
             MethodMeasure.MeasureExecutionTime(() => drawer.DrawPaletteNumbers(mapData.Pixels, gridColor, false),
                 "DrawPaletteNumbers", !measure);
@@ -159,6 +156,7 @@ namespace PixelColoring
 
             drawer.pixelatedImage.Apply();
 
+            await Awaitable.NextFrameAsync();
             List<Vector2Int> coloredPixels = mapData.GetAllColoredPixel();
             gridTexture =
                 MethodMeasure.MeasureExecutionTime<Texture2D>(
