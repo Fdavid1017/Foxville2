@@ -55,19 +55,19 @@
     "_layers": [
       {
         "Path": "ClothesArt/boots",
-        "Anchor": "Leg_L",
-        "X": 0.23,
-        "Y": -1.34,
-        "Width": 3.22,
-        "Order": 17
+        "Anchor": "Arm_L",
+        "X": 0,
+        "Y": -2.14,
+        "Width": 2.1,
+        "Order": 23
       },
       {
         "Path": "ClothesArt/boots",
-        "Anchor": "Leg_R",
-        "X": -0.23,
-        "Y": -1.34,
-        "Width": 3.22,
-        "Order": 17
+        "Anchor": "Arm_R",
+        "X": 0,
+        "Y": -2.14,
+        "Width": 2.1,
+        "Order": 23
       }
     ]
   },
@@ -81,9 +81,9 @@
         "Path": "ClothesArt/vest",
         "Anchor": "Body_1",
         "X": 0,
-        "Y": 0.22,
-        "Width": 4.35,
-        "Order": 13
+        "Y": 0.38,
+        "Width": 3.65,
+        "Order": 24
       }
     ]
   }
