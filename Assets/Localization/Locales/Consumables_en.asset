@@ -39,7 +39,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 395899416576
-    m_Localized: Drink
+    m_Localized: Drinks
     m_Metadata:
       m_Items: []
   - m_Id: 413213503488
@@ -48,6 +48,154 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4647779069747200
     m_Localized: Fruit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747201
+    m_Localized: Salad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747202
+    m_Localized: Cucumber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747203
+    m_Localized: Carrot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747204
+    m_Localized: Chili Pepper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747205
+    m_Localized: Broccoli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747206
+    m_Localized: Chocolate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747207
+    m_Localized: Lollipop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747208
+    m_Localized: Pretzel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747209
+    m_Localized: Popcorn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747210
+    m_Localized: Pancake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747211
+    m_Localized: French Fries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747212
+    m_Localized: Hot Dog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747213
+    m_Localized: Hamburger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747214
+    m_Localized: Pizza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747215
+    m_Localized: Chicken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747216
+    m_Localized: Strawberry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747217
+    m_Localized: Cherry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747218
+    m_Localized: Kiwi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747219
+    m_Localized: Orange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747220
+    m_Localized: Banana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747221
+    m_Localized: Watermelon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747222
+    m_Localized: Apple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747223
+    m_Localized: Avocado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747224
+    m_Localized: Ice Cream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747225
+    m_Localized: Doughnut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747226
+    m_Localized: Cake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747227
+    m_Localized: Steak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747228
+    m_Localized: Bacon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747229
+    m_Localized: Sushi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747230
+    m_Localized: Fish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747231
+    m_Localized: Energy Drink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747232
+    m_Localized: Whiskey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747233
+    m_Localized: Water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747234
+    m_Localized: Champagne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747235
+    m_Localized: Wine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747236
+    m_Localized: Cocktail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747237
+    m_Localized: Coffee
     m_Metadata:
       m_Items: []
   references:

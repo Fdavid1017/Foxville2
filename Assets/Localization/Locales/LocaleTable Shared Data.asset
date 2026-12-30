@@ -15,10 +15,6 @@ MonoBehaviour:
   m_TableCollectionName: LocaleTable
   m_TableCollectionNameGuidString: 2aaedac77b2caee4aa359e10fa82b77a
   m_Entries:
-  - m_Id: 102440742912
-    m_Key: RestartGame
-    m_Metadata:
-      m_Items: []
   - m_Id: 721801031680
     m_Key: Difficulity.Easy
     m_Metadata:
@@ -51,8 +47,180 @@ MonoBehaviour:
     m_Key: New Entry
     m_Metadata:
       m_Items: []
-  - m_Id: 855493538066432
-    m_Key: Minigames.Title
+  - m_Id: 855493538066433
+    m_Key: Shop.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066434
+    m_Key: Shop.All
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066436
+    m_Key: Shop.Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066437
+    m_Key: Shop.Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066438
+    m_Key: Shop.Wallet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066439
+    m_Key: Shop.Hunger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066440
+    m_Key: Shop.Mood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066441
+    m_Key: Shop.Fatigue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066442
+    m_Key: Shop.NotEnoughMoney
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066443
+    m_Key: Shop.Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066444
+    m_Key: Shop.Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066445
+    m_Key: Shop.Purchased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066446
+    m_Key: Minigames.Hangman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066447
+    m_Key: Minigames.TicTacToe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066448
+    m_Key: Minigames.PixelColoring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066449
+    m_Key: Minigames.FoxRunner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000003
+    m_Key: FoxRunner.Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000004
+    m_Key: FoxRunner.Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000005
+    m_Key: FoxRunner.GreatRun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000006
+    m_Key: FoxRunner.Retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000007
+    m_Key: FoxRunner.Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000008
+    m_Key: FoxRunner.HighScore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985000000000009
+    m_Key: FoxRunner.Points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054533369856
+    m_Key: TicTacToe.Yourturn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701504
+    m_Key: TicTacToe.Thinking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701505
+    m_Key: TicTacToe.Youwin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701506
+    m_Key: TicTacToe.Youlose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701507
+    m_Key: TicTacToe.Draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701508
+    m_Key: TicTacToe.You
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701509
+    m_Key: TicTacToe.CPU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701510
+    m_Key: TicTacToe.Playagain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701511
+    m_Key: TicTacToe.Difficulty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701512
+    m_Key: TicTacToe.Yourmark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702001
+    m_Key: Hangman.Remaining
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702002
+    m_Key: Hangman.Last
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702003
+    m_Key: Hangman.Hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702004
+    m_Key: Hangman.Win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702005
+    m_Key: Hangman.Loss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702006
+    m_Key: Hangman.Answer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702007
+    m_Key: Hangman.Again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702008
+    m_Key: Hangman.Leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702009
+    m_Key: Hangman.Warning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702010
+    m_Key: Hangman.Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702011
+    m_Key: Loading.Status
     m_Metadata:
       m_Items: []
   m_Metadata:

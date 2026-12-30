@@ -1,4 +1,3 @@
-using System.Linq;
 using MainGame;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -9,61 +8,129 @@ namespace UI
     {
         public CameraController cameraController;
 
-        public Sprite selectedIconSprite;
-        public Sprite unSelectedIconSprite;
-        VisualElement bedroomIconBg;
-
-        VisualElement gamingRoomIconBg;
-        VisualElement kitchenIconBg;
-
-        void Awake()
-        {
-            GameState.Instance.onStateChanged.AddListener(OnCurrentRoomChanged);
-        }
+        PetStatsBase stats;
+        Button mood;
+        Button hunger;
+        Button energy;
+        VisualElement moodFill;
+        VisualElement hungerFill;
+        VisualElement energyFill;
+        Label money;
+        Label moneyGain;
+        VisualElement moneyIcon;
+        IVisualElementScheduledItem moneyAnimation;
+        IVisualElementScheduledItem hideGain;
+        int targetMoney;
+        int displayedMoney;
+        bool started;
 
         void Start()
         {
-            var root = gameObject.GetComponent<UIDocument>().rootVisualElement;
-            root.Q<ProgressBar>("MoodPB").dataSource = PetController.Instance.PetStats;
-            root.Q<ProgressBar>("HungerPB").dataSource = PetController.Instance.PetStats;
-            root.Q<ProgressBar>("FatiguePB").dataSource = PetController.Instance.PetStats;
-            root.Q<Label>("Text").dataSource = PetController.Instance.PetStats;
-
-            root.Q<VisualElement>("MoodIcon")
-                .RegisterCallback((ClickEvent _) => { cameraController.MoveToRoom(Room.GamingRoom); });
-            root.Q<VisualElement>("HungerIcon")
-                .RegisterCallback((ClickEvent _) => { cameraController.MoveToRoom(Room.Kitchen); });
-            root.Q<VisualElement>("FatigueIcon")
-                .RegisterCallback((ClickEvent _) => { cameraController.MoveToRoom(Room.Bedroom); });
-
-
-            gamingRoomIconBg = root.Q<VisualElement>("MoodIcon");
-            kitchenIconBg = root.Q<VisualElement>("HungerIcon");
-            bedroomIconBg = root.Q<VisualElement>("FatigueIcon");
-
-            OnCurrentRoomChanged();
+            started = true;
+            Bind();
         }
 
-        void OnCurrentRoomChanged()
+        void OnEnable()
         {
-            var roomIcons = new[] { gamingRoomIconBg, kitchenIconBg, bedroomIconBg };
+            if (started) Bind();
+        }
 
-            if (roomIcons.Any(x => x == null)) return;
+        void Bind()
+        {
+            var root = GetComponent<UIDocument>().rootVisualElement;
+            mood = root.Q<Button>("Mood");
+            hunger = root.Q<Button>("Hunger");
+            energy = root.Q<Button>("Energy");
+            moodFill = mood.Q("Fill");
+            hungerFill = hunger.Q("Fill");
+            energyFill = energy.Q("Fill");
+            money = root.Q<Label>("Money");
+            moneyGain = root.Q<Label>("MoneyGain");
+            moneyIcon = root.Q("MoneyIcon");
 
-            foreach (var icon in roomIcons) icon.style.backgroundImage = new StyleBackground(unSelectedIconSprite);
+            mood.clicked += GoToGamingRoom;
+            hunger.clicked += GoToKitchen;
+            energy.clicked += GoToBedroom;
 
-            switch (GameState.Instance.CurrentRoom)
+            stats = PetController.Instance.PetStats;
+            targetMoney = displayedMoney = stats.Money;
+            money.text = displayedMoney.ToPrintFormat();
+            Refresh(stats);
+            stats.onStatChanged.AddListener(Refresh);
+        }
+
+        void OnDisable()
+        {
+            if (stats == null) return;
+
+            stats.onStatChanged.RemoveListener(Refresh);
+            stats = null;
+            mood.clicked -= GoToGamingRoom;
+            hunger.clicked -= GoToKitchen;
+            energy.clicked -= GoToBedroom;
+            moneyAnimation?.Pause();
+            hideGain?.Pause();
+            ClearGain();
+        }
+
+        void GoToGamingRoom() => cameraController.MoveToRoom(Room.GamingRoom);
+        void GoToKitchen() => cameraController.MoveToRoom(Room.Kitchen);
+        void GoToBedroom() => cameraController.MoveToRoom(Room.Bedroom);
+
+        void Refresh(PetStatsBase values)
+        {
+            SetStat(mood, moodFill, values.Mood);
+            SetStat(hunger, hungerFill, values.Hunger);
+            SetStat(energy, energyFill, values.Fatigue);
+
+            if (targetMoney == values.Money) return;
+
+            var gain = (long)values.Money - targetMoney;
+            targetMoney = values.Money;
+            var startingMoney = displayedMoney;
+            var startedAt = Time.unscaledTime;
+            moneyAnimation?.Pause();
+            moneyAnimation = money.schedule.Execute(() =>
             {
-                case Room.GamingRoom:
-                    gamingRoomIconBg.style.backgroundImage = new StyleBackground(selectedIconSprite);
-                    break;
-                case Room.Kitchen:
-                    kitchenIconBg.style.backgroundImage = new StyleBackground(selectedIconSprite);
-                    break;
-                case Room.Bedroom:
-                    bedroomIconBg.style.backgroundImage = new StyleBackground(selectedIconSprite);
-                    break;
+                var progress = Mathf.Clamp01((Time.unscaledTime - startedAt) / 0.25f);
+                displayedMoney = progress >= 1f
+                    ? targetMoney
+                    : (int)(startingMoney + ((double)targetMoney - startingMoney) * progress);
+                money.text = displayedMoney.ToPrintFormat();
+                if (progress >= 1f) moneyAnimation.Pause();
+            }).Every(16);
+
+            hideGain?.Pause();
+            if (gain > 0)
+            {
+                moneyGain.text = $"+{gain:N0}";
+                moneyGain.AddToClassList("pop");
+                moneyIcon.AddToClassList("pop");
+                hideGain = moneyGain.schedule.Execute(ClearGain).StartingIn(800);
             }
+            else
+            {
+                ClearGain();
+            }
+        }
+
+        void ClearGain()
+        {
+            moneyGain.RemoveFromClassList("pop");
+            moneyIcon.RemoveFromClassList("pop");
+        }
+
+        static void SetStat(Button button, VisualElement fill, float value)
+        {
+            fill.style.width = Length.Percent(Mathf.Clamp(value, 0, 100));
+            SetStatIconState(button, value);
+        }
+
+        internal static void SetStatIconState(VisualElement element, float value)
+        {
+            element.EnableInClassList("low", value < 33);
+            element.EnableInClassList("middle", value >= 33 && value < 66);
+            element.EnableInClassList("high", value >= 66);
         }
     }
 }

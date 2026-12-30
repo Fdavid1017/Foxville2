@@ -1,20 +1,45 @@
-.room-control {
-    width: 100px;
-    height: 130px;
-    max-width: 100px;
-    transition: 0.15s ease-in;
-    opacity: 0.5;
+.room-row {
+    align-items: center;
+    padding-top: 16px;
 }
 
-.room-control-left {
-    translate: 15px 0;
+.room-pill {
+    height: 103px;
+    -unity-slice-scale: 0.64px;
+    padding: 4px 20px 13px;
 }
 
-.room-control-right {
-    translate: -15px 0;
+.room-name {
+    width: 335px;
+    -unity-text-align: middle-center;
+    font-size: 42px;
 }
 
-.room-control:hover {
-    opacity: 1;
-    translate: 0;
+.room-arrow {
+    width: 108px;
+    height: 72px;
+    padding: 0;
+    margin: 0;
+    border-width: 0;
+    background-color: transparent;
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: -unity-background-image-tint-color, translate;
+    transition-duration: 120ms;
+}
+
+.room-arrow-previous {
+    background-image: url("../Graphics/UI/FoxHud/RoomPrevious.png");
+}
+
+.room-arrow-next {
+    background-image: url("../Graphics/UI/FoxHud/RoomNext.png");
+}
+
+.room-arrow:hover, .room-arrow:focus {
+    -unity-background-image-tint-color: #ffeece;
+}
+
+.room-arrow:active {
+    translate: 0 3px;
+    -unity-background-image-tint-color: #f5d0ba;
 }

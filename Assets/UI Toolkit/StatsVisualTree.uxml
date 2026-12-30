@@ -1,57 +1,26 @@
-<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/Styles/StatStyles.uss?fileID=7433441132597879392&amp;guid=b9f64ceb8992f3948a93ef013250e6ce&amp;type=3#StatStyles" />
-    <engine:VisualElement name="Container" picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
-        <engine:VisualElement name="TopContainer" picking-mode="Ignore" style="flex-grow: 1; align-items: flex-start; padding-right: 150px; padding-bottom: 0; padding-left: 150px; padding-top: 50px; height: 50px;">
-            <engine:VisualElement name="MoneyLabel" style="flex-grow: 1;">
-                <engine:VisualElement name="Background" style="flex-grow: 1; width: initial; height: initial;">
-                    <engine:Label text="9 999 999" name="Text" double-click-selects-word="false" triple-click-selects-line="false" display-tooltip-when-elided="false" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/Nunito-VariableFont_wght.ttf?fileID=12800000&amp;guid=ddf379908ef614c4db976167c81cbb3a&amp;type=3#Nunito-VariableFont_wght&quot;); -unity-font-style: bold; font-size: 20px; -unity-text-align: middle-left;">
-                        <Bindings>
-                            <engine:DataBinding property="text" data-source-path="_formatedMoney" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
-                        </Bindings>
-                    </engine:Label>
-                </engine:VisualElement>
-                <engine:VisualElement name="MoneyIcon" class="icon" style="flex-grow: 1; translate: -18px -10px;">
-                    <engine:VisualElement name="IconImage" class="icon-image" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Diamond.png?fileID=2800000&amp;guid=113c2b96ee286644a830834449e5e98a&amp;type=3#Icon_Diamond&quot;); background-size: 62% 56%; background-position-x: center 50%;" />
-                </engine:VisualElement>
+<engine:UXML xmlns:engine="UnityEngine.UIElements" xmlns:hud="UI" editor-extension-mode="False">
+    <Style src="../Styles/StatStyles.uss" />
+    <engine:VisualElement class="hud-root" picking-mode="Ignore">
+        <engine:VisualElement class="money-row" picking-mode="Ignore">
+            <engine:VisualElement class="hud-pill money-pill" picking-mode="Ignore">
+                <engine:VisualElement name="MoneyIcon" class="money-icon" picking-mode="Ignore" />
+                <engine:Label name="Money" class="money-value" picking-mode="Ignore" />
+                <engine:Label name="MoneyGain" class="money-gain" picking-mode="Ignore" />
             </engine:VisualElement>
         </engine:VisualElement>
-        <engine:VisualElement name="StatsContainer" picking-mode="Ignore" style="flex-grow: 1; position: absolute; bottom: 0; left: 0; right: 0; flex-direction: row; align-items: flex-end; justify-content: space-between; width: 100%; height: 250px; max-height: none; padding-right: 150px; padding-left: 150px; padding-bottom: 50px; padding-top: 0;">
-            <engine:VisualElement name="Col-1" class="stat-col" style="flex-grow: 1;">
-                <engine:VisualElement name="MoodPbContainer" class="stat-bar" style="flex-grow: 1;">
-                    <engine:ProgressBar value="100" name="MoodPB">
-                        <Bindings>
-                            <engine:DataBinding property="value" data-source-path="_mood" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
-                        </Bindings>
-                    </engine:ProgressBar>
-                    <engine:VisualElement name="MoodIcon" class="icon interactable" style="flex-grow: 1; translate: -35px -10px;">
-                        <engine:VisualElement name="IconImage" class="icon-image" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Heart.png?fileID=2800000&amp;guid=1eba69bc89638b448a17edd8f0b11821&amp;type=3#Icon_Heart&quot;); background-size: 62% 56%; background-position-x: center 50%;" />
-                    </engine:VisualElement>
-                </engine:VisualElement>
-            </engine:VisualElement>
-            <engine:VisualElement name="Col-2" class="stat-col" style="flex-grow: 1;">
-                <engine:VisualElement name="HungerPbContainer" class="stat-bar" style="flex-grow: 1;">
-                    <engine:ProgressBar value="50" name="HungerPB">
-                        <Bindings>
-                            <engine:DataBinding property="value" data-source-path="_hunger" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
-                        </Bindings>
-                    </engine:ProgressBar>
-                    <engine:VisualElement name="HungerIcon" class="icon interactable" style="flex-grow: 1; translate: -35px -10px;">
-                        <engine:VisualElement name="IconImage" class="icon-image" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Food.png?fileID=2800000&amp;guid=df94d7f0d52a41e4385fa53384fe6712&amp;type=3#Icon_Food&quot;); background-size: 62% 56%; background-position-x: center 50%;" />
-                    </engine:VisualElement>
-                </engine:VisualElement>
-            </engine:VisualElement>
-            <engine:VisualElement name="Col-3" class="stat-col" style="flex-grow: 1;">
-                <engine:VisualElement name="FatiguePbContainer" class="stat-bar" style="flex-grow: 1;">
-                    <engine:ProgressBar value="50" name="FatiguePB">
-                        <Bindings>
-                            <engine:DataBinding property="value" data-source-path="_fatigue" data-source-type="PetStats, Assembly-CSharp" binding-mode="ToTarget" />
-                        </Bindings>
-                    </engine:ProgressBar>
-                    <engine:VisualElement name="FatigueIcon" class="icon interactable" style="flex-grow: 1; translate: -35px -10px;">
-                        <engine:VisualElement name="IconImage" class="icon-image" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Lightning.png?fileID=2800000&amp;guid=6000e099b857fc5458ab4b00c419e618&amp;type=3#Icon_Lightning&quot;); background-size: 36% 56%; background-position-x: center 50%;" />
-                    </engine:VisualElement>
-                </engine:VisualElement>
-            </engine:VisualElement>
+        <engine:VisualElement class="stat-row" picking-mode="Ignore">
+            <engine:Button name="Mood" class="hud-pill stat-pill mood">
+                <engine:VisualElement name="Icon" class="stat-icon" picking-mode="Ignore" />
+                <hud:CurvedStatMeter class="stat-track" fill-color="#f3745c" picking-mode="Ignore" />
+            </engine:Button>
+            <engine:Button name="Hunger" class="hud-pill stat-pill hunger">
+                <engine:VisualElement name="Icon" class="stat-icon" picking-mode="Ignore" />
+                <hud:CurvedStatMeter class="stat-track" fill-color="#f89942" picking-mode="Ignore" />
+            </engine:Button>
+            <engine:Button name="Energy" class="hud-pill stat-pill energy">
+                <engine:VisualElement name="Icon" class="stat-icon" picking-mode="Ignore" />
+                <hud:CurvedStatMeter class="stat-track" fill-color="#f8bd29" picking-mode="Ignore" />
+            </engine:Button>
         </engine:VisualElement>
     </engine:VisualElement>
 </engine:UXML>

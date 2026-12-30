@@ -1,93 +1,95 @@
-using System;
 using UnityEngine;
 
 namespace FoxRunner
 {
     public class PlayerController : MonoBehaviour
     {
-        static readonly int Jump = Animator.StringToHash("Jump");
-        static readonly int Idle = Animator.StringToHash("Idle");
-        static readonly int Sleep = Animator.StringToHash("Sleep");
-        static readonly int LookAround = Animator.StringToHash("LookAround");
-
-        private CharacterController _characterController;
-        private Vector3 _direction;
-        private Animator _animator;
-
-
-        public float gravity = 9.81f * 2f;
+        public float gravity = 19.62f;
         public float jumpForce = 8f;
+
+        readonly Sprite[] run = new Sprite[8];
+        readonly Sprite[] jump = new Sprite[4];
+        Sprite idle;
+        SpriteRenderer view;
+        CharacterController body;
+        float velocity;
+        float stride;
+        float bufferedJump;
+        float landed;
 
         void Awake()
         {
-            _characterController = GetComponent<CharacterController>();
-            _animator = GetComponent<Animator>();
+            view = GetComponent<SpriteRenderer>();
+            body = GetComponent<CharacterController>();
+            idle = Load("idle");
+            for (int i = 0; i < run.Length; i++)
+                run[i] = Load("fox" + i);
+            for (int i = 0; i < jump.Length; i++)
+                jump[i] = Load("jump" + i);
+        }
+
+        static Sprite Load(string key)
+        {
+            var texture = Resources.Load<Texture2D>("Orchard/" + key);
+            return Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
+                new Vector2(.5f, 0), texture.width / 1.65f);
         }
 
         void OnEnable()
         {
-            _direction = Vector3.zero;
-            switch (UnityEngine.Random.Range(0, 1))
-            {
-                case 1:
-                    _animator.SetTrigger(Sleep);
-                    break;
-                case 0:
-                default:
-                    _animator.SetTrigger(Idle);
-                    LookAroundTrigger();
-                    break;
-            }
+            body.enabled = false;
+            transform.position = new Vector3(-Camera.main.orthographicSize * Camera.main.aspect * .72f, .05f, 0);
+            body.enabled = true;
+            view.sprite = idle;
+            velocity = stride = bufferedJump = landed = 0;
         }
 
-        void FixedUpdate()
+        void Update()
         {
-            if (_characterController.isGrounded)
+            var game = GameManager.Instance;
+            if (Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.W))
             {
-                _direction = Vector3.down;
-
-                if (Input.GetButton("Jump") || Input.GetKey(KeyCode.W))
-                {
-                    _direction = Vector3.up * jumpForce;
-                    _animator.SetTrigger(Jump);
-
-                    if (GameManager.Instance.GameSpeed == 0)
-                    {
-                        GameManager.Instance.StartGame();
-                    }
-                }
+                if (game.GameSpeed == 0)
+                    game.StartGame();
+                bufferedJump = .12f;
             }
-            else
+            if (game.GameSpeed == 0)
+                return;
+
+            bool grounded = body.isGrounded || transform.position.y <= .055f;
+            if (grounded && bufferedJump > 0)
             {
-                _direction += Vector3.down * (gravity * Time.deltaTime);
+                velocity = jumpForce;
+                bufferedJump = 0;
+            }
+            bufferedJump -= Time.deltaTime;
+            velocity -= gravity * Time.deltaTime;
+            body.Move(Vector3.up * (velocity * Time.deltaTime));
+            if (!body.isGrounded)
+            {
+                view.sprite = jump[velocity > 2 ? 0 : velocity < -2 ? 2 : 1];
+                return;
             }
 
-            _characterController.Move(_direction * Time.deltaTime);
+            if (!grounded)
+                landed = .06f;
+            velocity = -1;
+            landed -= Time.deltaTime;
+            stride += Time.deltaTime * Mathf.Min(18, game.GameSpeed * 2.4f);
+            view.sprite = landed > 0 ? jump[3] : run[(int)stride % run.Length];
         }
 
         void OnTriggerEnter(Collider other)
         {
-            if (other.CompareTag("Obstacle"))
-            {
+            if (other.CompareTag("Obstacle") && GameManager.Instance.GameSpeed > 0)
                 GameManager.Instance.GameOver();
-            }
         }
 
-        void InvokeLookAround()
+        void OnDestroy()
         {
-            Invoke(nameof(LookAroundTrigger), UnityEngine.Random.Range(5f, 15f));
-        }
-
-        void LookAroundTrigger()
-        {
-            var animatorInfo = _animator.GetCurrentAnimatorClipInfo(0);
-            var currentAnimation = animatorInfo[0].clip.GetHashCode();
-
-            if (currentAnimation == Idle)
-            {
-                _animator.SetTrigger(LookAround);
-                InvokeLookAround();
-            }
+            Destroy(idle);
+            foreach (var frame in run) Destroy(frame);
+            foreach (var frame in jump) Destroy(frame);
         }
     }
 }

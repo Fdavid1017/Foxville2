@@ -26,6 +26,7 @@ namespace PixelColoring
             float finalScale = Mathf.Max(scaleX, scaleY);
 
             transform.localScale = new Vector3(finalScale, finalScale, 1f);
+            transform.localPosition = new Vector3(0, 0, transform.localPosition.z);
         }
     }
 }

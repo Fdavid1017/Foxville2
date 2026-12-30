@@ -1,10 +1,46 @@
-<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+<engine:UXML xmlns:engine="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../../Styles/StatStyles.uss" />
     <Style src="project://database/Assets/Styles/ConsumablesShopStyle.uss?fileID=7433441132597879392&amp;guid=99f15019a8ae8684d80e6e064e512005&amp;type=3#ConsumablesShopStyle" />
-    <engine:VisualElement name="MainController" style="flex-grow: 1; position: relative; width: 100%; height: 100%;">
-        <engine:ScrollView mode="Horizontal" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" vertical-page-size="-1" horizontal-page-size="-1" name="ShopScrollView" touch-scroll-type="Clamped" mouse-wheel-scroll-size="0" scroll-deceleration-rate="0" style="height: 100%; flex-direction: column; width: 100%; position: absolute; top: 0; right: 0; bottom: 0; left: 0;" />
-        <engine:VisualElement name="ControlsContainer" picking-mode="Ignore" style="flex-grow: 1; flex-direction: row; align-items: center; justify-content: space-between; padding-top: 50px; padding-right: 50px; padding-bottom: 50px; padding-left: 50px; width: 100%; height: 100%; position: absolute; top: 0; right: 0; bottom: 0; left: 0;">
-            <engine:VisualElement name="PreviousCategoryIcon" class="tab-control tab-control-left interactable" style="background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Left.png?fileID=2800000&amp;guid=0ef3b4f69ef991644a138c1310474798&amp;type=3#Icon_Left&quot;); width: 90px; height: 100px; -unity-background-image-tint-color: rgb(255, 235, 156);" />
-            <engine:VisualElement name="NextCategoryIcon" class="tab-control tab-control-right interactable" style="background-image: url(&quot;project://database/Assets/Graphics/UI/Icons/Icon_Right.png?fileID=2800000&amp;guid=2bb92991d9cdd194ba27eda3cda548f3&amp;type=3#Icon_Right&quot;); width: 90px; height: 100px; background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: rgb(255, 235, 155);" />
+    <engine:VisualElement name="ShopOverlay" class="shop-overlay">
+        <engine:VisualElement name="ShopStage" class="shop-stage" picking-mode="Ignore">
+            <engine:VisualElement class="shop-booth" picking-mode="Ignore" />
+            <engine:VisualElement class="shop-hud shop-pill" picking-mode="Ignore">
+                <engine:VisualElement name="ShopHunger" class="hunger" picking-mode="Ignore">
+                    <engine:VisualElement class="stat-icon" picking-mode="Ignore" />
+                </engine:VisualElement>
+                <engine:VisualElement name="ShopMood" class="mood" picking-mode="Ignore">
+                    <engine:VisualElement class="stat-icon" picking-mode="Ignore" />
+                </engine:VisualElement>
+                <engine:VisualElement name="ShopEnergy" class="energy" picking-mode="Ignore">
+                    <engine:VisualElement class="stat-icon" picking-mode="Ignore" />
+                </engine:VisualElement>
+            </engine:VisualElement>
+            <engine:Label name="ShopTitle" class="shop-title" picking-mode="Ignore" />
+            <engine:VisualElement class="shop-wallet shop-pill" picking-mode="Ignore">
+                <engine:VisualElement class="shop-coin" picking-mode="Ignore" />
+                <engine:Label name="Balance" class="shop-balance" picking-mode="Ignore" />
+            </engine:VisualElement>
+            <engine:Button name="CloseButton" class="shop-close" />
+            <engine:VisualElement class="shop-leaf shop-leaf-tabs-left" picking-mode="Ignore" />
+            <engine:VisualElement class="shop-leaf shop-leaf-tabs-right" picking-mode="Ignore" />
+            <engine:ScrollView name="CategoryList" class="shop-categories" mode="Horizontal" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" />
+            <engine:ScrollView name="ProductList" class="shop-products" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" />
+            <engine:VisualElement name="Detail" class="shop-detail" picking-mode="Ignore">
+                <engine:Label name="DetailName" class="shop-detail-name" picking-mode="Ignore" />
+                <engine:VisualElement class="shop-leaf shop-leaf-detail-left" picking-mode="Ignore" />
+                <engine:VisualElement class="shop-leaf shop-leaf-detail-right" picking-mode="Ignore" />
+                <engine:VisualElement class="shop-plate" picking-mode="Ignore" />
+                <engine:VisualElement name="DetailIcon" class="shop-detail-icon" picking-mode="Ignore" />
+                <engine:VisualElement name="DetailStats" class="shop-detail-effects" picking-mode="Ignore" />
+                <engine:Button name="BuyButton" class="shop-buy">
+                    <engine:Label name="BuyLabel" class="shop-buy-label" picking-mode="Ignore" />
+                    <engine:VisualElement class="shop-buy-amount" picking-mode="Ignore">
+                        <engine:VisualElement class="shop-coin" picking-mode="Ignore" />
+                        <engine:Label name="BuyPrice" class="shop-buy-price" picking-mode="Ignore" />
+                    </engine:VisualElement>
+                </engine:Button>
+            </engine:VisualElement>
+            <engine:Label name="Feedback" class="shop-feedback" picking-mode="Ignore" />
         </engine:VisualElement>
     </engine:VisualElement>
 </engine:UXML>

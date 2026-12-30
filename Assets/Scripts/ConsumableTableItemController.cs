@@ -1,103 +1,61 @@
 using UnityEngine;
-using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace MainGame
 {
-    public class ConsumableTableItemController : MonoBehaviour
+    public class ConsumableTableItemController : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
-        static bool isDraggingItem = false;
-
-        public UnityEvent<ConsumableItem> ConsumableItemEatenEvent = new();
-        public UnityEvent<ConsumableItem> ConsumabeleItemDragStarted = new();
-        public UnityEvent ConsumabeleItemDragEnded = new();
-
-        public ConsumableItem consumable;
         public Image icon;
 
-        [Range(0f, 100f)]
-        public float dragSpeed = 5f;
+        KitchenConsumablesController kitchen;
+        RectTransform rect;
+        CanvasGroup group;
 
-        [HideInInspector]
-        public Transform mainKitchenTransform;
+        internal ConsumableItem Item { get; private set; }
+        internal Vector3 IconPosition => icon.rectTransform.position;
+        public static bool IsDraggingItem => KitchenConsumablesController.Instance != null &&
+                                             KitchenConsumablesController.Instance.HasDraggedItem;
 
-        public ScrollRect scrollController;
-
-        GameObject instatiatedIcon;
-        Camera mainCamera;
-
-        public static bool IsDraggingItem => isDraggingItem;
-
-        void Awake()
+        internal void Initialize(KitchenConsumablesController owner, ConsumableItem item, Sprite shadow)
         {
-            mainCamera = Camera.main;
-        }
+            kitchen = owner;
+            Item = item;
+            rect = (RectTransform)transform;
+            group = gameObject.AddComponent<CanvasGroup>();
 
-        // Start is called before the first frame update
-        void Start()
-        {
-            icon.sprite = consumable.Icon;
-        }
-
-        void OnMouseDown()
-        {
-            if (instatiatedIcon != null) Destroy(instatiatedIcon);
-
-            scrollController.horizontal = false;
-            icon.gameObject.SetActive(false);
-            SpawnDragItem();
-            isDraggingItem = true;
-            ConsumabeleItemDragStarted?.Invoke(consumable);
-        }
-
-        void OnMouseDrag()
-        {
-            if (instatiatedIcon != null)
-                instatiatedIcon.transform.position = Vector3.MoveTowards(instatiatedIcon.transform.position,
-                    GetMousePosition(), dragSpeed * Time.deltaTime);
-        }
-
-        void OnMouseUp()
-        {
-            scrollController.horizontal = true;
-            icon.gameObject.SetActive(true);
-            Destroy(instatiatedIcon);
-            isDraggingItem = false;
-            ConsumabeleItemDragEnded?.Invoke();
-
-            if (!MouthController.Instance.IsMouseOver) return;
-
-            PetController.Instance.PetStats.UpdateByConsumable(consumable);
-
-            var remainingItem = ConsumablesInventoryManager.Instance.AddItem(consumable.ID, -1);
-            if (remainingItem > 0) return;
-
-            Destroy(gameObject);
-            ConsumableItemEatenEvent?.Invoke(consumable);
-        }
-
-        void SpawnDragItem()
-        {
-            instatiatedIcon = new GameObject("DragAndDropIcon")
+            var plate = icon.transform.parent;
+            plate.GetComponent<Image>().enabled = false;
+            foreach (Transform child in plate)
             {
-                transform =
-                {
-                    parent = mainKitchenTransform,
-                    localScale = new Vector3(0.25f, 0.25f, 0.25f),
-                    position = transform.position
-                }
-            };
-            var sprite = instatiatedIcon.AddComponent<SpriteRenderer>();
-            sprite.sprite = consumable.Icon;
-            sprite.sortingOrder = 10;
-            sprite.sortingLayerName = "Foreground";
+                if (child != icon.transform) child.gameObject.SetActive(false);
+            }
+
+            GetComponent<Collider2D>().enabled = false;
+            icon.sprite = item.Icon;
+            icon.preserveAspect = true;
+            icon.raycastTarget = true;
+            icon.rectTransform.sizeDelta = new Vector2(29f, 32f);
+            icon.rectTransform.anchoredPosition = new Vector2(0f, 9.5f);
+
+            var contact = KitchenConsumablesController.CreateImage("Contact shadow", plate,
+                new Vector2(0f, -2.5f), new Vector2(27f, 6f), shadow,
+                new Color(.3f, .17f, .08f, .24f));
+            contact.transform.SetAsFirstSibling();
         }
 
-        Vector3 GetMousePosition()
+        internal void SetPlacement(Vector2 position, float scale, float visibility, bool selectable)
         {
-            var mousePosition = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-            mousePosition.z = -6;
-            return mousePosition;
+            rect.anchoredPosition = position;
+            rect.localScale = Vector3.one * scale;
+            group.alpha = visibility;
+            group.blocksRaycasts = selectable;
         }
+
+        internal void SetLifted(bool lifted) => icon.enabled = !lifted;
+
+        public void OnBeginDrag(PointerEventData eventData) => kitchen?.BeginItemDrag(this, eventData);
+        public void OnDrag(PointerEventData eventData) => kitchen?.MoveItemDrag(this, eventData);
+        public void OnEndDrag(PointerEventData eventData) => kitchen?.ReleaseItemDrag(this, eventData);
     }
 }

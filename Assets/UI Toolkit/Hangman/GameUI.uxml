@@ -1,18 +1,28 @@
-<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/Styles/HangmanStyle.uss?fileID=7433441132597879392&amp;guid=3eb02345f2b320b4fa7ae03bc09d07e9&amp;type=3#HangmanStyle" />
-    <engine:VisualElement name="Main" style="flex-grow: 1; flex-direction: row; padding-top: 50px; padding-right: 50px; padding-bottom: 50px; padding-left: 50px;">
-        <engine:VisualElement name="LeftSide" style="flex-grow: 1; width: 75%; align-items: center; justify-content: flex-end; padding-bottom: 100px;">
-            <engine:VisualElement name="WordToGuess" class="word-to-guess" style="flex-grow: 1; width: 75%; height: 150px; max-height: 150px; flex-direction: row; align-items: center; justify-content: center;" />
-        </engine:VisualElement>
-        <engine:VisualElement name="RightSide" style="flex-grow: 1; width: 50%; padding-top: 50px; padding-bottom: 50px;">
-            <engine:VisualElement name="LettersContainer" class="letter-option-container" style="flex-grow: 1; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; align-self: auto; align-content: auto;" />
-            <engine:VisualElement name="Footer" style="flex-grow: 1; height: 15%; max-height: 15%;">
-                <engine:Label text="Restart game" name="RestartText" class="restart-text interactable" style="height: 100%; -unity-text-align: middle-center; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Jersey15-Regular.ttf?fileID=12800000&amp;guid=810a8391df9b8fd47b96bb5b91c9b50a&amp;type=3#Jersey15-Regular&quot;); font-size: 85px; transition-duration: 0.15s; transition-timing-function: ease-out;">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(102440742912)" />
-                    </Bindings>
-                </engine:Label>
-            </engine:VisualElement>
-        </engine:VisualElement>
-    </engine:VisualElement>
-</engine:UXML>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../Styles/HangmanStyle.uss" />
+    <ui:VisualElement name="Main">
+        <ui:VisualElement name="Stage">
+            <ui:Image name="Fox" picking-mode="Ignore" />
+            <ui:Button name="Quit" class="plaque interactable" />
+            <ui:Label name="Title" class="plaque" />
+            <ui:Label name="Remaining" class="plaque" />
+            <ui:VisualElement name="Cord" />
+            <ui:VisualElement name="Lights" />
+            <ui:VisualElement name="Board">
+                <ui:VisualElement name="Word" />
+                <ui:VisualElement name="Keyboard" />
+                <ui:Label name="Hint" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Overlay">
+                <ui:VisualElement name="Card">
+                    <ui:Label name="Headline" />
+                    <ui:Label name="Detail" />
+                    <ui:VisualElement class="row">
+                        <ui:Button name="Primary" class="interactable" />
+                        <ui:Button name="Exit" class="interactable" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

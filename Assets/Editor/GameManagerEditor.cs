@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
@@ -15,7 +15,7 @@ namespace Hangman
 
             // WordController mező reflectionnel
             var wordControllerField = typeof(GameManager)
-                .GetField("wordController", BindingFlags.Instance | BindingFlags.NonPublic);
+                .GetField("words", BindingFlags.Instance | BindingFlags.NonPublic);
 
             var wordControllerInstance = wordControllerField?.GetValue(letterOptions);
 

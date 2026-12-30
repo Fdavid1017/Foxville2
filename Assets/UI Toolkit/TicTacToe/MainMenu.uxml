@@ -1,56 +1,66 @@
-<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/Styles/TicTacToeMenu.uss?fileID=7433441132597879392&amp;guid=eddda1126ec62e4408f01247c6fd79c4&amp;type=3#TicTacToeMenu" />
-    <engine:VisualElement name="Main" style="flex-grow: 1; -unity-background-scale-mode: scale-to-fit;">
-        <engine:VisualElement name="Logo" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/TicTacToe/TicTacToeLogo.png?fileID=-6261491735925642282&amp;guid=0aa84b61f49ffb54cab2d31d053c33b7&amp;type=3#TicTacToeLogo_0&quot;); -unity-background-scale-mode: scale-to-fit; position: relative; width: 500px; height: 400px; align-items: auto; align-self: center; align-content: flex-start; justify-content: flex-start; max-height: 400px; top: 75px;" />
-        <engine:VisualElement name="MarkSelect" style="flex-grow: 1; height: 200px; max-height: 200px; align-items: center; justify-content: center; top: 100px; flex-direction: row; align-self: auto; align-content: auto;">
-            <engine:VisualElement name="xMark" class="mark-selector interactable" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=-5906973516983679737&amp;guid=8515cee0649cb4c4a880e406c62862ca&amp;type=3#X&quot;); -unity-background-scale-mode: scale-to-fit; margin-right: 50px; -unity-background-image-tint-color: rgb(255, 255, 255); background-color: rgba(0, 0, 0, 0);" />
-            <engine:VisualElement name="OMark" class="mark-selector interactable" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/TicTacToe/spritesheet.png?fileID=-8276262488406422588&amp;guid=8515cee0649cb4c4a880e406c62862ca&amp;type=3#O&quot;); -unity-background-scale-mode: scale-to-fit; margin-left: 50px;" />
-        </engine:VisualElement>
-        <engine:VisualElement name="DifficultyContainer" style="flex-grow: 1; align-items: center; justify-content: center; flex-direction: row; height: 100px; max-height: 100px; top: 125px;">
-            <engine:VisualElement name="Easy" class="button interactable">
-                <engine:Label text="Easy" name="Label" class="button-text">
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../../Styles/TicTacToeStyle.uss" />
+    <Style src="../../Styles/TicTacToeMenu.uss" />
+    <ui:VisualElement name="Main">
+        <ui:VisualElement class="leaf" />
+        <ui:VisualElement class="leaf opposite" />
+        <ui:VisualElement name="Stage">
+            <ui:VisualElement name="Board">
+            </ui:VisualElement>
+            <ui:VisualElement name="Controls">
+                <ui:Label name="Title" class="">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(855493538066447)" />
+                    </Bindings>
+                </ui:Label>
+                <ui:VisualElement class="acorn" />
+                <ui:Label name="Mark" class="legend">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701512)" />
+                    </Bindings>
+                </ui:Label>
+                <ui:VisualElement class="row">
+                    <ui:Button name="X" class="mark interactable"><ui:VisualElement class="token X" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="O" class="mark interactable"><ui:VisualElement class="token O" picking-mode="Ignore" /></ui:Button>
+                </ui:VisualElement>
+                <ui:Label name="Difficulty" class="legend">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701511)" />
+                    </Bindings>
+                </ui:Label>
+                <ui:VisualElement class="row options">
+                    <ui:Button name="Easy" class="wood choice interactable">
                     <Bindings>
                         <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(721801031680)" />
                     </Bindings>
-                </engine:Label>
-            </engine:VisualElement>
-            <engine:VisualElement name="Medium" class="button interactable">
-                <engine:Label text="Medium" name="Label" class="button-text">
+                </ui:Button>
+                    <ui:Button name="Medium" class="wood choice interactable">
                     <Bindings>
                         <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(4788371697664)" />
                     </Bindings>
-                </engine:Label>
-            </engine:VisualElement>
-            <engine:VisualElement name="Hard" class="button interactable">
-                <engine:Label text="Hard" name="Label" class="button-text">
+                </ui:Button>
+                    <ui:Button name="Hard" class="wood choice interactable">
                     <Bindings>
                         <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5077405380608)" />
                     </Bindings>
-                </engine:Label>
-            </engine:VisualElement>
-            <engine:VisualElement name="Impossible" class="button interactable">
-                <engine:Label text="Impossible" name="Label" class="button-text">
+                </ui:Button>
+                    <ui:Button name="Impossible" class="wood choice interactable">
                     <Bindings>
                         <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5166500786176)" />
                     </Bindings>
-                </engine:Label>
-            </engine:VisualElement>
-        </engine:VisualElement>
-        <engine:VisualElement name="ControlButtons" style="flex-grow: 1; align-items: center; justify-content: center; flex-direction: row; height: 100px; max-height: 100px; top: 190px;">
-            <engine:VisualElement name="PlayBtn" class="button interactable" style="-unity-background-image-tint-color: rgb(71, 160, 37);">
-                <engine:Label text="Play" name="Label" class="button-text" style="color: rgb(219, 219, 219);">
+                </ui:Button>
+                </ui:VisualElement>
+                <ui:Button name="Play" class="primary interactable">
                     <Bindings>
                         <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5276844535808)" />
                     </Bindings>
-                </engine:Label>
-            </engine:VisualElement>
-            <engine:VisualElement name="ExitBtn" class="button interactable" style="-unity-background-image-tint-color: rgb(164, 36, 59);">
-                <engine:Label text="Quit" name="Label" class="button-text" style="color: rgb(219, 219, 219);">
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button name="Quit" class="wood interactable">
                     <Bindings>
                         <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5340899946496)" />
                     </Bindings>
-                </engine:Label>
-            </engine:VisualElement>
-        </engine:VisualElement>
-    </engine:VisualElement>
-</engine:UXML>
+                </ui:Button>
+    </ui:VisualElement>
+</ui:UXML>

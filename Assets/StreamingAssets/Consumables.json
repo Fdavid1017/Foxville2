@@ -1,7 +1,7 @@
 {
   "salad": {
     "_id": "salad",
-    "_iconPath": "ConsumableIcons/Salad",
+    "_iconPath": "ConsumableArt/Salad",
     "_price": 20,
     "_category": "Vegetable",
     "_moodModifier": 0,
@@ -10,7 +10,7 @@
   },
   "cucumber": {
     "_id": "cucumber",
-    "_iconPath": "ConsumableIcons/Cucumber",
+    "_iconPath": "ConsumableArt/Cucumber",
     "_price": 20,
     "_category": "Vegetable",
     "_moodModifier": 0,
@@ -19,7 +19,7 @@
   },
   "carrot": {
     "_id": "carrot",
-    "_iconPath": "ConsumableIcons/Carrot",
+    "_iconPath": "ConsumableArt/Carrot",
     "_price": 22,
     "_category": "Vegetable",
     "_moodModifier": 0,
@@ -28,7 +28,7 @@
   },
   "chili": {
     "_id": "chili",
-    "_iconPath": "ConsumableIcons/Chili",
+    "_iconPath": "ConsumableArt/Chili",
     "_price": 5,
     "_category": "Vegetable",
     "_moodModifier": -5,
@@ -37,7 +37,7 @@
   },
   "broccoli": {
     "_id": "broccoli",
-    "_iconPath": "ConsumableIcons/Broccoli",
+    "_iconPath": "ConsumableArt/Broccoli",
     "_price": 20,
     "_category": "Vegetable",
     "_moodModifier": 0,
@@ -46,7 +46,7 @@
   },
   "chocolate": {
     "_id": "chocolate",
-    "_iconPath": "ConsumableIcons/Chocolate",
+    "_iconPath": "ConsumableArt/Chocolate",
     "_price": 23,
     "_category": "Candy",
     "_moodModifier": 5,
@@ -55,7 +55,7 @@
   },
   "lollipop": {
     "_id": "lollipop",
-    "_iconPath": "ConsumableIcons/Lollipop",
+    "_iconPath": "ConsumableArt/Lollipop",
     "_price": 25,
     "_category": "Candy",
     "_moodModifier": 5,
@@ -64,7 +64,7 @@
   },
   "pretzel": {
     "_id": "pretzel",
-    "_iconPath": "ConsumableIcons/Pretzel",
+    "_iconPath": "ConsumableArt/Pretzel",
     "_price": 23,
     "_category": "Snack",
     "_moodModifier": 5,
@@ -73,7 +73,7 @@
   },
   "popcorn": {
     "_id": "popcorn",
-    "_iconPath": "ConsumableIcons/Popcorn",
+    "_iconPath": "ConsumableArt/Popcorn",
     "_price": 20,
     "_category": "Snack",
     "_moodModifier": 6,
@@ -82,7 +82,7 @@
   },
   "pancake": {
     "_id": "pancake",
-    "_iconPath": "ConsumableIcons/Pancake",
+    "_iconPath": "ConsumableArt/Pancake",
     "_price": 23,
     "_category": "Snack",
     "_moodModifier": 5,
@@ -91,7 +91,7 @@
   },
   "french_fries": {
     "_id": "french_fries",
-    "_iconPath": "ConsumableIcons/FrenchFries",
+    "_iconPath": "ConsumableArt/FrenchFries",
     "_price": 20,
     "_category": "FastFood",
     "_moodModifier": 0,
@@ -100,7 +100,7 @@
   },
   "hotdog": {
     "_id": "hotdog",
-    "_iconPath": "ConsumableIcons/HotDog",
+    "_iconPath": "ConsumableArt/HotDog",
     "_price": 25,
     "_category": "FastFood",
     "_moodModifier": 0,
@@ -109,7 +109,7 @@
   },
   "hamburger": {
     "_id": "hamburger",
-    "_iconPath": "ConsumableIcons/Hamburger",
+    "_iconPath": "ConsumableArt/Hamburger",
     "_price": 27,
     "_category": "FastFood",
     "_moodModifier": 0,
@@ -118,7 +118,7 @@
   },
   "pizza": {
     "_id": "pizza",
-    "_iconPath": "ConsumableIcons/Pizza",
+    "_iconPath": "ConsumableArt/Pizza",
     "_price": 25,
     "_category": "FastFood",
     "_moodModifier": 0,
@@ -127,7 +127,7 @@
   },
   "chicken": {
     "_id": "chicken",
-    "_iconPath": "ConsumableIcons/PoultryLeg",
+    "_iconPath": "ConsumableArt/PoultryLeg",
     "_price": 25,
     "_category": "FastFood",
     "_moodModifier": 0,
@@ -136,7 +136,7 @@
   },
   "strawberry": {
     "_id": "strawberry",
-    "_iconPath": "ConsumableIcons/Strawberry",
+    "_iconPath": "ConsumableArt/Strawberry",
     "_price": 16,
     "_category": "Fruit",
     "_moodModifier": 0,
@@ -145,7 +145,7 @@
   },
   "cherry": {
     "_id": "cherry",
-    "_iconPath": "ConsumableIcons/Cherries",
+    "_iconPath": "ConsumableArt/Cherries",
     "_price": 16,
     "_category": "Fruit",
     "_moodModifier": 0,
@@ -154,7 +154,7 @@
   },
   "kiwi": {
     "_id": "kiwi",
-    "_iconPath": "ConsumableIcons/Kiwi",
+    "_iconPath": "ConsumableArt/Kiwi",
     "_price": 16,
     "_category": "Fruit",
     "_moodModifier": 0,
@@ -163,7 +163,7 @@
   },
   "orange": {
     "_id": "orange",
-    "_iconPath": "ConsumableIcons/Orange",
+    "_iconPath": "ConsumableArt/Orange",
     "_price": 16,
     "_category": "Fruit",
     "_moodModifier": 0,
@@ -172,7 +172,7 @@
   },
   "banana": {
     "_id": "banana",
-    "_iconPath": "ConsumableIcons/Banana",
+    "_iconPath": "ConsumableArt/Banana",
     "_price": 16,
     "_category": "Fruit",
     "_moodModifier": 0,
@@ -181,7 +181,7 @@
   },
   "watermelon": {
     "_id": "watermelon",
-    "_iconPath": "ConsumableIcons/Watermelon",
+    "_iconPath": "ConsumableArt/Watermelon",
     "_price": 19,
     "_category": "Fruit",
     "_moodModifier": 0,
@@ -190,7 +190,7 @@
   },
   "apple": {
     "_id": "apple",
-    "_iconPath": "ConsumableIcons/Apple",
+    "_iconPath": "ConsumableArt/Apple",
     "_price": 16,
     "_category": "Fruit",
     "_moodModifier": 0,
@@ -199,7 +199,7 @@
   },
   "avocado": {
     "_id": "avocado",
-    "_iconPath": "ConsumableIcons/Avocado",
+    "_iconPath": "ConsumableArt/Avocado",
     "_price": 18,
     "_category": "Fruit",
     "_moodModifier": 0,
@@ -208,7 +208,7 @@
   },
   "ice_cream": {
     "_id": "ice_cream",
-    "_iconPath": "ConsumableIcons/IceCream",
+    "_iconPath": "ConsumableArt/IceCream",
     "_price": 25,
     "_category": "Dessert",
     "_moodModifier": 15,
@@ -217,7 +217,7 @@
   },
   "doughnut": {
     "_id": "doughnut",
-    "_iconPath": "ConsumableIcons/Doughnut",
+    "_iconPath": "ConsumableArt/Doughnut",
     "_price": 25,
     "_category": "Dessert",
     "_moodModifier": 7,
@@ -226,7 +226,7 @@
   },
   "cake": {
     "_id": "cake",
-    "_iconPath": "ConsumableIcons/Cake",
+    "_iconPath": "ConsumableArt/Cake",
     "_price": 30,
     "_category": "Dessert",
     "_moodModifier": 7,
@@ -235,7 +235,7 @@
   },
   "steak": {
     "_id": "steak",
-    "_iconPath": "ConsumableIcons/Steak",
+    "_iconPath": "ConsumableArt/Steak",
     "_price": 45,
     "_category": "Other",
     "_moodModifier": 0,
@@ -244,7 +244,7 @@
   },
   "bacon": {
     "_id": "bacon",
-    "_iconPath": "ConsumableIcons/Bacon",
+    "_iconPath": "ConsumableArt/Bacon",
     "_price": 28,
     "_category": "Other",
     "_moodModifier": 0,
@@ -253,7 +253,7 @@
   },
   "sushi": {
     "_id": "sushi",
-    "_iconPath": "ConsumableIcons/Sushi",
+    "_iconPath": "ConsumableArt/Sushi",
     "_price": 31,
     "_category": "Other",
     "_moodModifier": 0,
@@ -262,7 +262,7 @@
   },
   "fish": {
     "_id": "fish",
-    "_iconPath": "ConsumableIcons/Fish",
+    "_iconPath": "ConsumableArt/Fish",
     "_price": 26,
     "_category": "Other",
     "_moodModifier": 0,
@@ -271,7 +271,7 @@
   },
   "energy_drink": {
     "_id": "energy_drink",
-    "_iconPath": "ConsumableIcons/EnergyDrink",
+    "_iconPath": "ConsumableArt/EnergyDrink",
     "_price": 15,
     "_category": "Drink",
     "_moodModifier": 0,
@@ -280,7 +280,7 @@
   },
   "whiskey": {
     "_id": "whiskey",
-    "_iconPath": "ConsumableIcons/Whiskey",
+    "_iconPath": "ConsumableArt/Whiskey",
     "_price": 45,
     "_category": "Drink",
     "_moodModifier": 25,
@@ -290,7 +290,7 @@
   },
   "water": {
     "_id": "water",
-    "_iconPath": "ConsumableIcons/Water",
+    "_iconPath": "ConsumableArt/Water",
     "_price": 5,
     "_category": "Drink",
     "_moodModifier": 0,
@@ -299,7 +299,7 @@
   },
   "champagne": {
     "_id": "champagne",
-    "_iconPath": "ConsumableIcons/Champagne",
+    "_iconPath": "ConsumableArt/Champagne",
     "_price": 20,
     "_category": "Drink",
     "_moodModifier": 15,
@@ -308,7 +308,7 @@
   },
   "wine": {
     "_id": "wine",
-    "_iconPath": "ConsumableIcons/Wine",
+    "_iconPath": "ConsumableArt/Wine",
     "_price": 20,
     "_category": "Drink",
     "_moodModifier": 15,
@@ -317,7 +317,7 @@
   },
   "cocktail": {
     "_id": "cocktail",
-    "_iconPath": "ConsumableIcons/Cocktail",
+    "_iconPath": "ConsumableArt/Cocktail",
     "_price": 26,
     "_category": "Drink",
     "_moodModifier": 15,
@@ -326,7 +326,7 @@
   },
   "coffee": {
     "_id": "coffee",
-    "_iconPath": "ConsumableIcons/Coffee",
+    "_iconPath": "ConsumableArt/Coffee",
     "_price": 60,
     "_category": "Drink",
     "_moodModifier": 25,

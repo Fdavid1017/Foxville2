@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -8,183 +5,120 @@ namespace TicTacToe
 {
     public class GameUIController : MonoBehaviour
     {
-        const string ResultTextRevealClass = "game-result-text-revealed";
         public GameManager gameManager;
         public MenuController menuController;
-        public Sprite xSprite;
-        public Sprite oSprite;
-        public Sprite xIconColored;
-        public Sprite xIconBw;
-        public Sprite oIconColored;
-        public Sprite oIconBw;
-
-        readonly VisualElement[,] boardCells = new VisualElement[3, 3];
-        VisualElement botIcon;
-        VisualElement lostText;
-        VisualElement playerIcon;
-        VisualElement tieText;
-        UIDocument uiDocument;
-        Dictionary<WinLinePosition, VisualElement> winLines = new();
-        VisualElement wonText;
+        readonly Button[] cells = new Button[9];
+        VisualElement root;
+        Button again;
 
         void OnEnable()
         {
-            uiDocument = gameObject.GetComponent<UIDocument>();
-            var root = uiDocument.rootVisualElement;
-
-            playerIcon = root.Q<VisualElement>("PlayerIcon");
-            botIcon = root.Q<VisualElement>("BotIcon");
-
-            #region Result texts initialize
-
-            var resultTextsContainer = root.Q<VisualElement>("Results");
-            wonText = resultTextsContainer.Q("Won");
-            lostText = resultTextsContainer.Q("Lost");
-            tieText = resultTextsContainer.Q("Tie");
-
-            foreach (var text in new[] { wonText, lostText, tieText })
+            root = MenuController.Setup(GetComponent<UIDocument>());
+            again = root.Q<Button>("Again");
+            again.clicked += Restart;
+            root.Q<Button>("Menu").clicked += () =>
             {
-                text.style.display = DisplayStyle.None;
-                text.RemoveFromClassList(ResultTextRevealClass);
-            }
-
-            #endregion
-
-            #region Board cells initialize
-
-            var board = root.Q<VisualElement>("Main").Q<VisualElement>("BoardBg");
-            var visualElements = board.Children();
-            var panels = (visualElements as VisualElement[] ?? visualElements.ToArray())
-                .Select(x => x.Q<VisualElement>("CellInside")).ToArray();
-            for (byte i = 0; i < panels.Count(); i++)
-            {
-                var row = (byte)(i / 3);
-                var col = (byte)(i % 3);
-                var cell = panels[i];
-                cell.RegisterCallback((ClickEvent _) => { PlayerPlace(row, col); });
-                boardCells[row, col] = cell;
-            }
-
-            gameManager.onCellChange.AddListener(OnCellChange);
-
-            #endregion
-
-            #region Win lines initialize
-
-            var winLinesContainer = root.Q<VisualElement>("WinLinesContainer");
-            winLines = new Dictionary<WinLinePosition, VisualElement>
-            {
-                { WinLinePosition.Horizontal1, winLinesContainer.Q<VisualElement>("Horizontal1") },
-                { WinLinePosition.Horizontal2, winLinesContainer.Q<VisualElement>("Horizontal2") },
-                { WinLinePosition.Horizontal3, winLinesContainer.Q<VisualElement>("Horizontal3") },
-                { WinLinePosition.Vertical1, winLinesContainer.Q<VisualElement>("Vertical1") },
-                { WinLinePosition.Vertical2, winLinesContainer.Q<VisualElement>("Vertical2") },
-                { WinLinePosition.Vertical3, winLinesContainer.Q<VisualElement>("Vertical3") },
-                { WinLinePosition.DiagonalTLBR, winLinesContainer.Q<VisualElement>("DiagonalTL_BR") },
-                { WinLinePosition.DiagonalBLTR, winLinesContainer.Q<VisualElement>("DiagonalBL_TR") }
-            };
-
-            // Hide all win lines initially
-            foreach (var line in winLines.Values) line.style.display = DisplayStyle.None;
-
-            #endregion
-
-            #region Control buttons
-
-            var controlButtons = root.Q<VisualElement>("ControlButtons");
-            controlButtons.Q<VisualElement>("MenuBtn").RegisterCallback((ClickEvent _) =>
-            {
-                // Open back menu
                 menuController.gameObject.SetActive(true);
-                gameObject.SetActive(false);
-            });
-            controlButtons.Q<VisualElement>("ExitBtn").RegisterCallback((ClickEvent _) =>
-            {
-                // TODO
-                throw new NotImplementedException();
-            });
-
-            #endregion
-
-            DisplayCurrentPlayerIcon();
-            gameManager.onGameEnded.AddListener(OnGameEnded);
-            gameManager.onMoveEnded.AddListener(DisplayCurrentPlayerIcon);
-        }
-
-        void DisplayCurrentPlayerIcon()
-        {
-            if (gameManager.IsPlayersTurn)
-                switch (gameManager.PlayerValue)
-                {
-                    case CellValue.X:
-                        playerIcon.style.backgroundImage = new StyleBackground(xIconColored);
-                        botIcon.style.backgroundImage = new StyleBackground(oIconBw);
-                        break;
-                    case CellValue.O:
-                        playerIcon.style.backgroundImage = new StyleBackground(oIconColored);
-                        botIcon.style.backgroundImage = new StyleBackground(xIconBw);
-                        break;
-                }
-            else
-                switch (gameManager.PlayerValue)
-                {
-                    case CellValue.X:
-                        playerIcon.style.backgroundImage = new StyleBackground(xIconBw);
-                        botIcon.style.backgroundImage = new StyleBackground(oIconColored);
-                        break;
-                    case CellValue.O:
-                        playerIcon.style.backgroundImage = new StyleBackground(oIconBw);
-                        botIcon.style.backgroundImage = new StyleBackground(xIconColored);
-                        break;
-                }
-        }
-
-        void PlayerPlace(byte x, byte y)
-        {
-            if (!gameManager.IsPlayersTurn) return;
-
-            gameManager.MakeMove(x, y);
-            CursorController.Instance.ResetCursor();
-        }
-
-        void OnGameEnded(GameState state)
-        {
-            VisualElement resultText;
-
-            if (state.Position.HasValue)
-            {
-                // Someone won
-                winLines[state.Position.Value].style.display = DisplayStyle.Flex;
-
-                resultText = state.Winner == gameManager.PlayerValue
-                    ? wonText // Player won
-                    : lostText; // AI won
-            }
-            else
-            {
-                // Tie
-                resultText = tieText;
-            }
-
-            resultText.style.display = DisplayStyle.Flex;
-            resultText.AddToClassList(ResultTextRevealClass);
-        }
-
-        void OnCellChange((int x, int y, CellValue state) arg0)
-        {
-            // Set the background image of the cell based on the state
-            boardCells[arg0.x, arg0.y].style.backgroundImage = arg0.state switch
-            {
-                CellValue.X => new StyleBackground(xSprite),
-                CellValue.O => new StyleBackground(oSprite),
-                CellValue.Empty => throw new ArgumentException("Invalid cell state"),
-                _ => boardCells[arg0.x, arg0.y].style.backgroundImage
             };
+            for (int i = 0; i < cells.Length; i++)
+            {
+                int index = i;
+                cells[i] = root.Q<Button>("Cell" + i);
+                cells[i].clicked += () =>
+                {
+                    if (gameManager.IsPlayersTurn)
+                        gameManager.MakeMove((byte)(index / 3), (byte)(index % 3));
+                };
+            }
 
-            boardCells[arg0.x, arg0.y].AddToClassList("board-cell-filled");
-            boardCells[arg0.x, arg0.y].SetEnabled(false);
+            gameManager.onCellChange.AddListener(Place);
+            gameManager.onMoveEnded.AddListener(UpdateTurn);
+            gameManager.onGameEnded.AddListener(Finish);
+            ResetBoard();
+        }
 
-            CursorController.Instance.SetupUIElements(uiDocument);
+        void OnDisable()
+        {
+            gameManager.CancelInvoke();
+            gameManager.onCellChange.RemoveListener(Place);
+            gameManager.onMoveEnded.RemoveListener(UpdateTurn);
+            gameManager.onGameEnded.RemoveListener(Finish);
+        }
+
+        void Restart()
+        {
+            gameManager.StartGame();
+            ResetBoard();
+        }
+
+        static void SetPiece(VisualElement piece, CellValue value)
+        {
+            piece.EnableInClassList("X", value == CellValue.X);
+            piece.EnableInClassList("O", value == CellValue.O);
+        }
+
+        void ResetBoard()
+        {
+            again.style.display = DisplayStyle.None;
+            var mark = gameManager.PlayerValue;
+            SetPiece(root.Q("YouPanel").Q(className: "token"), mark);
+            SetPiece(root.Q("CPUPanel").Q(className: "token"), mark == CellValue.X ? CellValue.O : CellValue.X);
+            foreach (var cell in cells)
+            {
+                cell.SetEnabled(true);
+                cell.RemoveFromClassList("filled");
+                cell.RemoveFromClassList("winner");
+                cell.RemoveFromClassList("dim");
+                SetPiece(cell[0], mark);
+            }
+            UpdateTurn();
+        }
+
+        void ShowStatus(string name)
+        {
+            foreach (var label in root.Q("Status").Children())
+                label.style.display = label.name == name ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        void UpdateTurn()
+        {
+            if (gameManager.CurrentPlayer == CellValue.Empty) return;
+            bool human = gameManager.IsPlayersTurn;
+            root.EnableInClassList("playable", human);
+            root.Q("YouPanel").EnableInClassList("current", human);
+            root.Q("CPUPanel").EnableInClassList("current", !human);
+            ShowStatus(human ? "Turn" : "Thinking");
+        }
+
+        void Place((int x, int y, CellValue state) move)
+        {
+            var cell = cells[move.x * 3 + move.y];
+            SetPiece(cell[0], move.state);
+            cell.AddToClassList("filled");
+            cell.SetEnabled(false);
+        }
+
+        void Finish(GameState result)
+        {
+            root.RemoveFromClassList("playable");
+            again.style.display = DisplayStyle.Flex;
+            ShowStatus(!result.Position.HasValue ? "Draw" : result.Winner == gameManager.PlayerValue ? "Won" : "Lost");
+            root.Q("YouPanel").EnableInClassList("current", result.Winner == gameManager.PlayerValue);
+            root.Q("CPUPanel").EnableInClassList("current", result.Position.HasValue && result.Winner != gameManager.PlayerValue);
+            for (int i = 0; i < cells.Length; i++)
+            {
+                cells[i].SetEnabled(false);
+                if (!result.Position.HasValue) continue;
+                int line = (int)result.Position.Value;
+                bool won = line switch
+                {
+                    < 3 => i / 3 == line,
+                    < 6 => i % 3 == line - 3,
+                    6 => i / 3 == i % 3,
+                    _ => i / 3 + i % 3 == 2
+                };
+                cells[i].AddToClassList(won ? "winner" : "dim");
+            }
         }
     }
 }

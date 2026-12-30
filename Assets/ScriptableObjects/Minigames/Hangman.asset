@@ -16,4 +16,5 @@ MonoBehaviour:
     m_SceneAsset: {fileID: 102900000, guid: 70fba288d0df1a84fafee7162b2f119d, type: 3}
     m_SceneName: Hangman
   gameName: Hangman
-  cover: {fileID: 21300000, guid: 0c08bc65d6144be41b40f16364972d2f, type: 3}
+  cover: {fileID: 21300000, guid: 3b3ca2d2987749fe8f36c77241dc3469, type: 3}
+  cartridgeIcon: {fileID: 21300000, guid: f8dc98851a304ff3802c263782207163, type: 3}

@@ -1,0 +1,2795 @@
+fileFormatVersion: 2
+guid: 3afa74d3a5fa34955bfb2105f8edc981
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5778109613707237557
+    second: Neon_0
+  - first:
+      213: 7657886083043044610
+    second: Neon_1
+  - first:
+      213: -8352206788727196119
+    second: Neon_2
+  - first:
+      213: -5496339528575386867
+    second: Neon_3
+  - first:
+      213: 5391989513854710744
+    second: Neon_4
+  - first:
+      213: 2341784621918603319
+    second: Neon_5
+  - first:
+      213: 2149228644088651678
+    second: Neon_6
+  - first:
+      213: 6760226586615562777
+    second: Neon_7
+  - first:
+      213: -278263835355391612
+    second: Neon_8
+  - first:
+      213: -554498654609785882
+    second: Neon_9
+  - first:
+      213: -1212109256608883083
+    second: Neon_10
+  - first:
+      213: -8680525005669178821
+    second: Neon_11
+  - first:
+      213: 6636809133322682479
+    second: Neon_12
+  - first:
+      213: -1087193009159229520
+    second: Neon_13
+  - first:
+      213: -8507578537437412325
+    second: Neon_14
+  - first:
+      213: 5535473843365015118
+    second: Neon_15
+  - first:
+      213: 7444787559995064926
+    second: Neon_16
+  - first:
+      213: 4293196684171332353
+    second: Neon_17
+  - first:
+      213: -385712373372317891
+    second: Neon_18
+  - first:
+      213: -856069366082322417
+    second: Neon_19
+  - first:
+      213: 756411651904569910
+    second: Neon_20
+  - first:
+      213: 5083494008101236935
+    second: Neon_21
+  - first:
+      213: -2554519647439230569
+    second: Neon_22
+  - first:
+      213: -6399399889729471971
+    second: Neon_23
+  - first:
+      213: 7085772602615719429
+    second: Neon_24
+  - first:
+      213: 7234329855384999169
+    second: Neon_25
+  - first:
+      213: -7308879511809238602
+    second: Neon_26
+  - first:
+      213: 2536625674287292347
+    second: Neon_27
+  - first:
+      213: -1713793473550925037
+    second: Neon_28
+  - first:
+      213: -2230349602465585322
+    second: Neon_29
+  - first:
+      213: -5822102806432093335
+    second: Neon_30
+  - first:
+      213: 5774328808338868573
+    second: Neon_31
+  - first:
+      213: -7049151650756763883
+    second: Neon_32
+  - first:
+      213: -8167264835847345237
+    second: Neon_33
+  - first:
+      213: -4617616750082179737
+    second: Neon_34
+  - first:
+      213: -1504385852500273011
+    second: Neon_35
+  - first:
+      213: 6841912275775256357
+    second: Neon_36
+  - first:
+      213: -7543196013111425226
+    second: Neon_37
+  - first:
+      213: -2740327190755762391
+    second: Neon_38
+  - first:
+      213: 3745173024464859017
+    second: Neon_39
+  - first:
+      213: -2057096008086191465
+    second: Neon_40
+  - first:
+      213: 2424517704202939891
+    second: Neon_41
+  - first:
+      213: -3559575649098719603
+    second: Neon_42
+  - first:
+      213: 3700527265275074178
+    second: Neon_43
+  - first:
+      213: -2884433398637967215
+    second: Neon_44
+  - first:
+      213: 5128794359614825757
+    second: Neon_45
+  - first:
+      213: -5109931357809595418
+    second: Neon_46
+  - first:
+      213: -2326866607742055819
+    second: Neon_47
+  - first:
+      213: 5198615938620227880
+    second: Neon_48
+  - first:
+      213: 2954958512099053984
+    second: Neon_49
+  - first:
+      213: -1284182442202040003
+    second: Neon_50
+  - first:
+      213: 6947766123187337243
+    second: Neon_51
+  - first:
+      213: 6541589607308569081
+    second: Neon_52
+  - first:
+      213: -4892456385726897757
+    second: Neon_53
+  - first:
+      213: -9187486893466671609
+    second: Neon_54
+  - first:
+      213: -3290448796286576632
+    second: Neon_55
+  - first:
+      213: 3132452380295583888
+    second: Neon_56
+  - first:
+      213: 8698785423699537994
+    second: Neon_57
+  - first:
+      213: -6713607011039347784
+    second: Neon_58
+  - first:
+      213: 3293524605706479764
+    second: Neon_59
+  - first:
+      213: 1087686642258869874
+    second: Neon_60
+  - first:
+      213: 8769206818638158991
+    second: Neon_61
+  - first:
+      213: -6837946384197461521
+    second: Neon_62
+  - first:
+      213: 649222652887786339
+    second: Neon_63
+  - first:
+      213: -3147553083922424177
+    second: Neon_64
+  - first:
+      213: -6208013110087390340
+    second: Neon_65
+  - first:
+      213: 7542924789984772877
+    second: Neon_66
+  - first:
+      213: 2758664698201961210
+    second: Neon_67
+  - first:
+      213: -3356729659110415081
+    second: Neon_68
+  - first:
+      213: 7297747393864825770
+    second: Neon_69
+  - first:
+      213: 9032915060083665500
+    second: Neon_70
+  - first:
+      213: 3913330908922541930
+    second: Neon_71
+  - first:
+      213: 4366436516202993948
+    second: Neon_72
+  - first:
+      213: 357950269316478847
+    second: Neon_73
+  - first:
+      213: 6676549798087149320
+    second: Neon_74
+  - first:
+      213: 1147567714949793828
+    second: Neon_75
+  - first:
+      213: 2303247129782396191
+    second: Neon_76
+  - first:
+      213: 7997820348482449608
+    second: Neon_77
+  - first:
+      213: 8084611979991689696
+    second: Neon_78
+  - first:
+      213: -1494441989613839327
+    second: Neon_79
+  - first:
+      213: -311041476819268025
+    second: Neon_80
+  - first:
+      213: 7129373968733764435
+    second: Neon_81
+  - first:
+      213: 488400335594331441
+    second: Neon_82
+  - first:
+      213: -5334991124165061649
+    second: Neon_83
+  - first:
+      213: -4851014774409845972
+    second: Neon_84
+  - first:
+      213: 1104581909826379540
+    second: Neon_85
+  - first:
+      213: -55168220007301502
+    second: Neon_86
+  - first:
+      213: 2343856858155547293
+    second: Neon_87
+  - first:
+      213: 5043563392473509792
+    second: Neon_88
+  - first:
+      213: -1742923262234961969
+    second: Neon_89
+  - first:
+      213: -6764488090629955329
+    second: Neon_90
+  - first:
+      213: 2541377241096951114
+    second: Neon_91
+  - first:
+      213: 4703399088712041795
+    second: Neon_92
+  - first:
+      213: 2734145277674750835
+    second: Neon_93
+  - first:
+      213: -3972461179800756723
+    second: Neon_94
+  - first:
+      213: -8281113691617698788
+    second: Neon_95
+  - first:
+      213: -6894489604351154361
+    second: Neon_96
+  - first:
+      213: 5255005755734774955
+    second: Neon_97
+  - first:
+      213: -8859110858851461404
+    second: Neon_98
+  - first:
+      213: 4157661326352468671
+    second: Neon_99
+  - first:
+      213: -5393178288822163919
+    second: Neon_100
+  - first:
+      213: 1049546214598158650
+    second: Neon_101
+  - first:
+      213: 4138093554226904451
+    second: Neon_102
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Neon_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1453
+        height: 1070
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b81a467418ff2050800000000000000
+      internalID: 5778109613707237557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 951
+        width: 74
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20d203eb1d6464a60800000000000000
+      internalID: 7657886083043044610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_2
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 811
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9263f437d20071c80800000000000000
+      internalID: -8352206788727196119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_3
+      rect:
+        serializedVersion: 2
+        x: 1387
+        y: 807
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0b7352d15419b3b0800000000000000
+      internalID: -5496339528575386867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_4
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 749
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3f0f515e134da40800000000000000
+      internalID: 5391989513854710744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_5
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 755
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7384ee1d4b0bf7020800000000000000
+      internalID: 2341784621918603319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_6
+      rect:
+        serializedVersion: 2
+        x: 1379
+        y: 753
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9f9fff801893dd10800000000000000
+      internalID: 2149228644088651678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_7
+      rect:
+        serializedVersion: 2
+        x: 1387
+        y: 753
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9124f58634621dd50800000000000000
+      internalID: 6760226586615562777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_8
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 712
+        width: 11
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 489ddcb1488632cf0800000000000000
+      internalID: -278263835355391612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_9
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 729
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eb3d8759660e48f0800000000000000
+      internalID: -554498654609785882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_10
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 702
+        width: 15
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e5dda9d09bd2fe0800000000000000
+      internalID: -1212109256608883083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_11
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 643
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32613daf74988780800000000000000
+      internalID: -8680525005669178821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_12
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 647
+        width: 9
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6044c15ebeaa1c50800000000000000
+      internalID: 6636809133322682479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_13
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 620
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bfa6c6e7b389e0f0800000000000000
+      internalID: -1087193009159229520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_14
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 585
+        width: 58
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b144e4135620fe980800000000000000
+      internalID: -8507578537437412325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_15
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 591
+        width: 27
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4eec31e124f1dc40800000000000000
+      internalID: 5535473843365015118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_16
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 558
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e52c0c577d2315760800000000000000
+      internalID: 7444787559995064926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_17
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 542
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10bcaee43af749b30800000000000000
+      internalID: 4293196684171332353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_18
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 558
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f8ba7d3aca5aaf0800000000000000
+      internalID: -385712373372317891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_19
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 538
+        width: 25
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00c19b7271ae14f0800000000000000
+      internalID: -856069366082322417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_20
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 526
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6320db7c3605f7a00800000000000000
+      internalID: 756411651904569910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_21
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 536
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c073baedd23c8640800000000000000
+      internalID: 5083494008101236935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_22
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 536
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799e0a24ae58c8cd0800000000000000
+      internalID: -2554519647439230569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_23
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 491
+        width: 13
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1a300da4b3c037a0800000000000000
+      internalID: -6399399889729471971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_24
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 525
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 506ea1ad3a8b55260800000000000000
+      internalID: 7085772602615719429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_25
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 522
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105d932aca0856460800000000000000
+      internalID: 7234329855384999169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_26
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 509
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9da70eec4a19a90800000000000000
+      internalID: -7308879511809238602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_27
+      rect:
+        serializedVersion: 2
+        x: 1379
+        y: 521
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf97047c97e33320800000000000000
+      internalID: 2536625674287292347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_28
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 491
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3134d967ae16738e0800000000000000
+      internalID: -1713793473550925037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_29
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 487
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 657ea1c7ad43c01e0800000000000000
+      internalID: -2230349602465585322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_30
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 489
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b6fc8285cb33fa0800000000000000
+      internalID: -5822102806432093335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_31
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 469
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d59c75d1579822050800000000000000
+      internalID: 5774328808338868573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_32
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 467
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51fd8c0fbe16c2e90800000000000000
+      internalID: -7049151650756763883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_33
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 465
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baba7c067eb08ae80800000000000000
+      internalID: -8167264835847345237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_34
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 441
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76d357ee70eeaefb0800000000000000
+      internalID: -4617616750082179737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_35
+      rect:
+        serializedVersion: 2
+        x: 1397
+        y: 439
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d881998a9095f1be0800000000000000
+      internalID: -1504385852500273011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_36
+      rect:
+        serializedVersion: 2
+        x: 1403
+        y: 445
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 527f7fdf6fa53fe50800000000000000
+      internalID: 6841912275775256357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_37
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 443
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 637c95f013f215790800000000000000
+      internalID: -7543196013111425226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_38
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 429
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92f98aa50f668f9d0800000000000000
+      internalID: -2740327190755762391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_39
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 395
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98f6a91e50789f330800000000000000
+      internalID: 3745173024464859017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_40
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 383
+        width: 43
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7920621641ab373e0800000000000000
+      internalID: -2057096008086191465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 264
+        width: 37
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fd69ae910e95a120800000000000000
+      internalID: 2424517704202939891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_42
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 374
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e175c7ec8d99ec0800000000000000
+      internalID: -3559575649098719603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_43
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 378
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2865e5801f9ea5330800000000000000
+      internalID: 3700527265275074178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_44
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 356
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19849e73b1f68f7d0800000000000000
+      internalID: -2884433398637967215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_45
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 355
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d156edaeb432d2740800000000000000
+      internalID: 5128794359614825757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_46
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 341
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eb212fe080e519b0800000000000000
+      internalID: -5109931357809595418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_47
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 325
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a01d5062f45bfd0800000000000000
+      internalID: -2326866607742055819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_48
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 323
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 821842917a1352840800000000000000
+      internalID: 5198615938620227880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_49
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 323
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a15ea75c1f120920800000000000000
+      internalID: 2954958512099053984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_50
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 244
+        width: 57
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d39f0c96fdaad2ee0800000000000000
+      internalID: -1284182442202040003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_51
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 299
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b18f21b6a7c6b6060800000000000000
+      internalID: 6947766123187337243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_52
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 260
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f9a30ac61568ca50800000000000000
+      internalID: 6541589607308569081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_53
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 258
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a128a9a6d08a1cb0800000000000000
+      internalID: -4892456385726897757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_54
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 230
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 706ac58095d7f7080800000000000000
+      internalID: -9187486893466671609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_55
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 248
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8081ab9d04af552d0800000000000000
+      internalID: -3290448796286576632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_56
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 214
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 098585be7d4b87b20800000000000000
+      internalID: 3132452380295583888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_57
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 168
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a40f4f4314b48b870800000000000000
+      internalID: 8698785423699537994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_58
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 151
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bb7d616ef974d2a0800000000000000
+      internalID: -6713607011039347784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_59
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 112
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 498a426dd23f4bd20800000000000000
+      internalID: 3293524605706479764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_60
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 78
+        width: 25
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ef6c20d3d381f00800000000000000
+      internalID: 1087686642258869874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_61
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 94
+        width: 28
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c5cdae32b72b970800000000000000
+      internalID: 8769206818638158991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_62
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 90
+        width: 56
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe95eb81efbba11a0800000000000000
+      internalID: -6837946384197461521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_63
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 78
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36363852090820900800000000000000
+      internalID: 649222652887786339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_64
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 70
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e5e198525a154d0800000000000000
+      internalID: -3147553083922424177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_65
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 64
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7be544c7f4b8d9a0800000000000000
+      internalID: -6208013110087390340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_66
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 76
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d03c782e12adda860800000000000000
+      internalID: 7542924789984772877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_67
+      rect:
+        serializedVersion: 2
+        x: 733
+        y: 75
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af2fcbe4deeb84620800000000000000
+      internalID: 2758664698201961210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_68
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 80
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 715a4b5e8208a61d0800000000000000
+      internalID: -3356729659110415081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_69
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 46
+        width: 34
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aab78dfe69ec64560800000000000000
+      internalID: 7297747393864825770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_70
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 78
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a2092836c5b5d70800000000000000
+      internalID: 9032915060083665500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_71
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 80
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6772ea5ab1fe4630800000000000000
+      internalID: 3913330908922541930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_72
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 62
+        width: 33
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19d29a80e2b89c30800000000000000
+      internalID: 4366436516202993948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_73
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 50
+        width: 37
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f773dd99fd1b7f400800000000000000
+      internalID: 357950269316478847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_74
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 13
+        width: 60
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 807c030eaaed7ac50800000000000000
+      internalID: 6676549798087149320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_75
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 84
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4280a45b1cafcef00800000000000000
+      internalID: 1147567714949793828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_76
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 74
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f152e98bf07c6ff10800000000000000
+      internalID: 2303247129782396191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_77
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 74
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c0ffa09b37fdfe60800000000000000
+      internalID: 7997820348482449608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_78
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 67
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e9a54ef2cf423070800000000000000
+      internalID: 8084611979991689696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_79
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 52
+        width: 20
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c93a7adeca24be0800000000000000
+      internalID: -1494441989613839327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_80
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 64
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e46cfbc65feabf0800000000000000
+      internalID: -311041476819268025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_81
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 66
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35bfa4df9df90f260800000000000000
+      internalID: 7129373968733764435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_82
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 68
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d184f748527c600800000000000000
+      internalID: 488400335594331441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_83
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 64
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe3974ca6dd46f5b0800000000000000
+      internalID: -5334991124165061649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_84
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 64
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c232123b3cbbdacb0800000000000000
+      internalID: -4851014774409845972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_85
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 48
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f16880563445f00800000000000000
+      internalID: 1104581909826379540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_86
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 64
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ef293dbc00c3ff0800000000000000
+      internalID: -55168220007301502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_87
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 34
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a79bae46d078020800000000000000
+      internalID: 2343856858155547293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_88
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 48
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af2c8afe265ef540800000000000000
+      internalID: 5043563392473509792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_89
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 31
+        width: 9
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc758b30784efc7e0800000000000000
+      internalID: -1742923262234961969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_90
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 48
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff024aedbe5bf12a0800000000000000
+      internalID: -6764488090629955329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_91
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 15
+        width: 25
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4598dfc229c44320800000000000000
+      internalID: 2541377241096951114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_92
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 30
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 345c39f2d84d54140800000000000000
+      internalID: 4703399088712041795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_93
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 48
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3738d18d4a2a1f520800000000000000
+      internalID: 2734145277674750835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_94
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 33
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0e52fd9a9bfed8c0800000000000000
+      internalID: -3972461179800756723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_95
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 31
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1cd08209f2931d80800000000000000
+      internalID: -8281113691617698788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_96
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 31
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747a601cb3ad150a0800000000000000
+      internalID: -6894489604351154361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_97
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 39
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba4543384e78de840800000000000000
+      internalID: 5255005755734774955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_98
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e65a588c9d1e0580800000000000000
+      internalID: -8859110858851461404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_99
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 20
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba4e95b2faf2b930800000000000000
+      internalID: 4157661326352468671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_100
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 17
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 136e76cabe49725b0800000000000000
+      internalID: -5393178288822163919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_101
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 0
+        width: 94
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a39aa70b8bcb09e00800000000000000
+      internalID: 1049546214598158650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon_102
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 15
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38d370bb9267d6930800000000000000
+      internalID: 4138093554226904451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Neon_0: 5778109613707237557
+      Neon_1: 7657886083043044610
+      Neon_10: -1212109256608883083
+      Neon_100: -5393178288822163919
+      Neon_101: 1049546214598158650
+      Neon_102: 4138093554226904451
+      Neon_11: -8680525005669178821
+      Neon_12: 6636809133322682479
+      Neon_13: -1087193009159229520
+      Neon_14: -8507578537437412325
+      Neon_15: 5535473843365015118
+      Neon_16: 7444787559995064926
+      Neon_17: 4293196684171332353
+      Neon_18: -385712373372317891
+      Neon_19: -856069366082322417
+      Neon_2: -8352206788727196119
+      Neon_20: 756411651904569910
+      Neon_21: 5083494008101236935
+      Neon_22: -2554519647439230569
+      Neon_23: -6399399889729471971
+      Neon_24: 7085772602615719429
+      Neon_25: 7234329855384999169
+      Neon_26: -7308879511809238602
+      Neon_27: 2536625674287292347
+      Neon_28: -1713793473550925037
+      Neon_29: -2230349602465585322
+      Neon_3: -5496339528575386867
+      Neon_30: -5822102806432093335
+      Neon_31: 5774328808338868573
+      Neon_32: -7049151650756763883
+      Neon_33: -8167264835847345237
+      Neon_34: -4617616750082179737
+      Neon_35: -1504385852500273011
+      Neon_36: 6841912275775256357
+      Neon_37: -7543196013111425226
+      Neon_38: -2740327190755762391
+      Neon_39: 3745173024464859017
+      Neon_4: 5391989513854710744
+      Neon_40: -2057096008086191465
+      Neon_41: 2424517704202939891
+      Neon_42: -3559575649098719603
+      Neon_43: 3700527265275074178
+      Neon_44: -2884433398637967215
+      Neon_45: 5128794359614825757
+      Neon_46: -5109931357809595418
+      Neon_47: -2326866607742055819
+      Neon_48: 5198615938620227880
+      Neon_49: 2954958512099053984
+      Neon_5: 2341784621918603319
+      Neon_50: -1284182442202040003
+      Neon_51: 6947766123187337243
+      Neon_52: 6541589607308569081
+      Neon_53: -4892456385726897757
+      Neon_54: -9187486893466671609
+      Neon_55: -3290448796286576632
+      Neon_56: 3132452380295583888
+      Neon_57: 8698785423699537994
+      Neon_58: -6713607011039347784
+      Neon_59: 3293524605706479764
+      Neon_6: 2149228644088651678
+      Neon_60: 1087686642258869874
+      Neon_61: 8769206818638158991
+      Neon_62: -6837946384197461521
+      Neon_63: 649222652887786339
+      Neon_64: -3147553083922424177
+      Neon_65: -6208013110087390340
+      Neon_66: 7542924789984772877
+      Neon_67: 2758664698201961210
+      Neon_68: -3356729659110415081
+      Neon_69: 7297747393864825770
+      Neon_7: 6760226586615562777
+      Neon_70: 9032915060083665500
+      Neon_71: 3913330908922541930
+      Neon_72: 4366436516202993948
+      Neon_73: 357950269316478847
+      Neon_74: 6676549798087149320
+      Neon_75: 1147567714949793828
+      Neon_76: 2303247129782396191
+      Neon_77: 7997820348482449608
+      Neon_78: 8084611979991689696
+      Neon_79: -1494441989613839327
+      Neon_8: -278263835355391612
+      Neon_80: -311041476819268025
+      Neon_81: 7129373968733764435
+      Neon_82: 488400335594331441
+      Neon_83: -5334991124165061649
+      Neon_84: -4851014774409845972
+      Neon_85: 1104581909826379540
+      Neon_86: -55168220007301502
+      Neon_87: 2343856858155547293
+      Neon_88: 5043563392473509792
+      Neon_89: -1742923262234961969
+      Neon_9: -554498654609785882
+      Neon_90: -6764488090629955329
+      Neon_91: 2541377241096951114
+      Neon_92: 4703399088712041795
+      Neon_93: 2734145277674750835
+      Neon_94: -3972461179800756723
+      Neon_95: -8281113691617698788
+      Neon_96: -6894489604351154361
+      Neon_97: 5255005755734774955
+      Neon_98: -8859110858851461404
+      Neon_99: 4157661326352468671
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,89 @@
+#Backdrop {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #100e20;
+}
+#Desk {
+    flex-shrink: 0;
+    width: 1672px;
+    height: 941px;
+    background-image: url("../Graphics/UI/GameSelect/FoxConsole.png");
+    -unity-font-definition: url("../Fonts/Jersey15-Regular.ttf");
+    color: #fffbef;
+}
+#Screen, #Rack, #Shelf {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+#Screen {
+    position: absolute;
+    left: 220px;
+    top: 76px;
+    width: 1232px;
+    height: 440px;
+}
+#Cover { width: 510px; height: 358px; }
+#Details { width: 570px; align-items: center; }
+#Title {
+    font-size: 80px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 30px;
+}
+#Desk Button {
+    background-image: none;
+    background-color: #272942;
+    border-radius: 16px;
+    border-width: 2px;
+    border-bottom-width: 8px;
+    border-color: #494a63;
+    border-bottom-color: #151526;
+    transition-property: translate, scale, background-color;
+    transition-duration: 120ms;
+}
+#Desk #Play {
+    width: 300px;
+    height: 90px;
+    font-size: 56px;
+    color: #102533;
+    background-color: #77f6d2;
+    border-color: #b7ffe6;
+    border-bottom-color: #2b998e;
+}
+#Rack { position: absolute; top: 752px; width: 100%; height: 170px; }
+#Shelf { min-width: 250px; }
+#Desk .cartridge {
+    width: 220px;
+    height: 148px;
+    margin: 0 16px;
+    padding: 9px 13px;
+    align-items: center;
+}
+.sticker {
+    width: 100%;
+    height: 106px;
+    border-radius: 8px;
+    background-color: #10152a;
+    overflow: hidden;
+}
+.grip { width: 74px; height: 4px; background-color: #74778f; margin-top: 7px; }
+#Desk .selected { border-color: #77f6d2; translate: 0 -9px; }
+#Desk .arrow, #Desk #Close {
+    width: 74px;
+    height: 74px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+#Desk #Previous { background-image: url("../Graphics/UI/GameSelect/ChevronLeft.png"); }
+#Desk #Next { background-image: url("../Graphics/UI/GameSelect/ChevronRight.png"); }
+#Desk #Close {
+    position: absolute;
+    top: 36px;
+    right: 42px;
+    background-image: url("../Graphics/UI/GameSelect/Close.png");
+}
+#Desk Button:hover { scale: 1.06 1.06; }
+#Desk .cartridge:hover { translate: 0 -16px; }
+#Desk Button:active { scale: 0.96 0.96; }

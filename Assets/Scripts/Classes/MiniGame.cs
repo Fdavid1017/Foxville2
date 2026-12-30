@@ -6,4 +6,5 @@ public class MiniGame : ScriptableObject
     public SceneField scene;
     public string gameName;
     public Sprite cover;
+    public Sprite cartridgeIcon;
 }

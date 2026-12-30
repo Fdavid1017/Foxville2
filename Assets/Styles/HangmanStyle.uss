@@ -1,11 +1,126 @@
-.letter {
-    font-size: 150px;
+#Main, #Overlay, #Card, #Board, #Keyboard, .row, #Word, #Lights {
+    align-items: center;
+    justify-content: center;
 }
-
-.letter-option-container .letter:hover:enabled {
-    scale: 1.15 1.15;
+#Main {
+    flex-grow: 1;
+    background-color: #071921;
+    -unity-font-definition: url("../Fonts/Jersey15-Regular.ttf");
 }
+#Stage {
+    flex-shrink: 0;
+    width: 1672px;
+    height: 941px;
+    background-image: url("../Graphics/Hangman/Forest.png");
+}
+#Stage Label, #Stage Button {
+    -unity-font-definition: url("../Fonts/Jersey15-Regular.ttf");
+    -unity-text-align: middle-center;
+    color: #ffefc5;
+    font-size: 40px;
+    margin: 0;
+    padding: 0;
+}
+#Stage Button, #Stage .plaque, #Card, #Stage .tile {
+    background-image: none;
+    background-color: #153f46;
+    border-width: 4px;
+    border-color: #85b3a5 #416970 #092128 #588a85;
+    border-bottom-width: 8px;
+    border-radius: 12px;
+}
+#Card {
+    position: absolute;
+    top: 24px;
+    height: 76px;
+    background-color: #50291c;
+    border-color: #ffd581 #b56b30 #72391d #e19243;
+}
+#Stage .plaque, #Stage #Quit:hover, #Stage #Quit:focus {
+    position: absolute;
+    top: 20px;
+    height: 82px;
+    background-image: url("../Graphics/Hangman/Plaque.png");
+    background-size: 100% 175%;
+    background-position: center;
+    background-color: transparent;
+    border-width: 0;
+    border-radius: 0;
+}
+#Stage #Quit { left: 20px; width: 186px; }
+#Stage #Title { left: 580px; top: 10px; height: 104px; width: 512px; font-size: 64px; background-image: url("../Graphics/Hangman/Title.png"); background-size: 100% 165%; }
+#Remaining { right: 18px; width: 365px; }
+#Cord {
+    position: absolute;
+    left: 85px;
+    top: 207px;
+    width: 660px;
+    height: 7px;
+    background-color: #512e1a;
+    border-top-width: 2px;
+    border-top-color: #cc8540;
+}
+#Lights, #Word, .row { flex-direction: row; }
+#Lights { position: absolute; left: 99px; top: 197px; width: 630px; }
+.lantern {
+    width: 130px;
+    height: 130px;
+    margin: 0 -12px;
+    flex-shrink: 0;
+    background-image: url("../Graphics/Hangman/Lantern.png");
+    transform-origin: 50% 10%;
+    transition-property: scale; transition-duration: 0.25s;
+}
+.out { -unity-background-image-tint-color: #394767; scale: 0.9 0.9; }
+#Board { position: absolute; left: 800px; top: 225px; width: 780px; height: 580px; }
+#Word { height: 176px; }
+#Stage .tile {
+    margin: 4px;
+    background-color: #ffe4af;
+    color: #442318;
+    border-color: #fff4d2 #da994e #99552c #f7bc6c;
+    transition-property: scale;
+    transition-duration: 0.14s;
+}
+#Stage .revealed { scale: 1.06 1.06; }
+#Keyboard { height: 316px; }
+#Stage Button {
+    transition-property: scale, background-color;
+    transition-duration: 0.1s;
+}
+#Stage .key { width: 70px; height: 78px; margin: 4px; font-size: 52px; }
+#Stage .key:disabled { opacity: 1; }
+#Stage .hit, #Stage #Primary { background-color: #327137; border-color: #9bcc60 #638e37 #194424 #73a542; }
+#Stage .miss { background-color: #8e3530; border-color: #e27554 #af4a35 #561e22 #c45a3d; }
+#Stage .mark { position: absolute; bottom: 0; right: 3px; font-size: 24px; }
+#Stage Button:hover:enabled, #Stage Button:focus:enabled {
+    scale: 1.06 1.06;
+    background-color: #775127;
+    border-color: #ffd47c;
+}
+#Stage Button:active:enabled { scale: 0.96 0.96; }
+#Stage #Hint { height: 76px; font-size: 36px; }
+#Overlay {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    background-color: rgba(3, 10, 22, 0.72);
+    display: none;
+}
+#Card {
+    position: relative;
+    top: 0;
+    width: 780px;
+    height: 390px;
+    background-color: #103339;
+}
+#Stage #Headline { font-size: 78px; color: #ffcd72; }
+#Stage #Detail { height: 92px; font-size: 42px; }
+#Stage #Card Button { width: 270px; height: 82px; margin: 14px; }
 
-.restart-text:hover {
-    scale: 1.1 1.1;
+#Fox {
+    position: absolute;
+    left: 178px;
+    top: 333px;
+    width: 532px;
+    height: 532px;
 }
