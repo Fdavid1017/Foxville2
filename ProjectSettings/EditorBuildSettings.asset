@@ -23,6 +23,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Minigames/MoonlightCave.unity
     guid: 13f82ad5ea124f749b12a74e3be29806
+  - enabled: 1
+    path: Assets/Scenes/Minigames/RockPaperScissors.unity
+    guid: 6d713f7a901e491493d51c36ecbb1743
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 344424f9e67cf064da2b704407e2f0f3, type: 2}
     com.unity.localization.settings: {fileID: 11400000, guid: ce503baa65c332b4494813efc910cccb, type: 2}
