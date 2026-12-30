@@ -1,4 +1,4 @@
-﻿{
+{
   "Cleanliness": 15,
   "Fatigue": 15,
   "RockPaperScissorsWin": 3,
@@ -39,6 +39,10 @@
   },
   "FoxRunner": {
     "PointsPerPayout": 8,
+    "CoinsPerPayout": 1
+  },
+  "Moonhopp": {
+    "PointsPerPayout": 40,
     "CoinsPerPayout": 1
   },
   "MoonlightCave": {

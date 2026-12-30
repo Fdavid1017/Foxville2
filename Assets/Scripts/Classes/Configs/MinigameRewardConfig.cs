@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class MinigameRewardConfig
 {
@@ -21,6 +21,7 @@ public class MinigameRewardConfig
     public TicTacToeConfig TicTacToe;
     public ScoreReward FoxRunner;
     public ScoreReward MoonlightCave;
+    public ScoreReward Moonhopp;
     public int RockPaperScissorsWin;
 
     public static string ConfigLocation => $"{Application.streamingAssetsPath}/MinigameRewards.json";
@@ -35,6 +36,7 @@ public class MinigameRewardConfig
         PixelColoring = config.PixelColoring;
         FoxRunner = config.FoxRunner;
         MoonlightCave = config.MoonlightCave;
+        Moonhopp = config.Moonhopp;
         RockPaperScissorsWin = config.RockPaperScissorsWin;
     }
 }

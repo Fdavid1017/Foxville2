@@ -18,6 +18,46 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 988520000000300
+    m_Localized: "Moonhopp"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000301
+    m_Localized: "SCORE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000302
+    m_Localized: "HIGH SCORE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000303
+    m_Localized: "MOVE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000304
+    m_Localized: "A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000305
+    m_Localized: "D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000306
+    m_Localized: "←"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000307
+    m_Localized: "→"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000308
+    m_Localized: "ESC    PAUSE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000309
+    m_Localized: "Game over"
+    m_Metadata:
+      m_Items: []
   - m_Id: 988520000000100
     m_Localized: "Moonlight Cave"
     m_Metadata:

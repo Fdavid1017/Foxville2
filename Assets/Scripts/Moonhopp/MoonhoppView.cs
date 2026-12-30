@@ -1,0 +1,194 @@
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+using Kind = MoonhoppGame.Kind;
+
+public sealed class MoonhoppView : MonoBehaviour
+{
+    [SerializeField] Texture2D sky, sheet;
+    [SerializeField] Font font;
+
+    static readonly Color Ink = new Color32(27, 16, 69, 245);
+    static readonly Color Lilac = new Color32(182, 149, 246, 255);
+    static readonly Color Cream = new Color32(255, 235, 198, 255);
+    static readonly Rect[] Regions =
+    {
+        new(28, 24, 93, 103), new(139, 37, 107, 73), new(271, 33, 85, 88),
+        new(16, 163, 108, 53), new(136, 163, 109, 58), new(248, 150, 128, 77),
+        new(17, 281, 104, 63), new(140, 265, 103, 81), new(271, 268, 83, 75)
+    };
+
+    RectTransform field, objects, pony, pack, cap, dialog;
+    MoonhoppTrail trail;
+    Text points, best, heading, summary, proceed;
+    int shownScore;
+
+    static string Local(string key, params object[] args) =>
+        LocalizationHelper.GetLocalizedString("Main", key, args);
+
+    static RectTransform Box(Transform parent, string name, float x, float y, float w, float h)
+    {
+        var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+        rect.SetParent(parent, false);
+        rect.sizeDelta = new Vector2(w, h);
+        rect.anchoredPosition = new Vector2(x, y);
+        return rect;
+    }
+
+    static RectTransform Panel(Transform parent, Color color, float x, float y, float w, float h)
+    {
+        var rect = Box(parent, "Panel", x, y, w, h);
+        rect.gameObject.AddComponent<Image>().color = color;
+        return rect;
+    }
+
+    Text Label(Transform parent, string value, float y, int size, float width = 400)
+    {
+        var label = Box(parent, "Label", 0, y, width, size * 1.6f).gameObject.AddComponent<Text>();
+        label.font = font;
+        label.fontSize = size;
+        label.alignment = TextAnchor.MiddleCenter;
+        label.color = Cream;
+        label.text = value;
+        label.raycastTarget = false;
+        label.resizeTextForBestFit = true;
+        label.resizeTextMinSize = 16;
+        label.resizeTextMaxSize = size;
+        return label;
+    }
+
+    Text Action(Transform parent, float x, float y, string title, UnityAction handler)
+    {
+        var rect = Panel(parent, Cream, x, y, 192, 62);
+        var button = rect.gameObject.AddComponent<Button>();
+        button.targetGraphic = rect.GetComponent<Image>();
+        button.navigation = new Navigation { mode = Navigation.Mode.None };
+        button.onClick.AddListener(handler);
+        var label = Label(rect, title, 0, 37, 184);
+        label.color = Ink;
+        return label;
+    }
+
+    public void Build(UnityAction resume, UnityAction quit)
+    {
+        var root = Box(transform, "Moonhopp", 0, 0, 1600, 900);
+        var canvas = root.gameObject.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 20;
+        var scaler = root.gameObject.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1600, 900);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        root.gameObject.AddComponent<GraphicRaycaster>();
+        var background = Box(root, "Orbit", 0, 0, 0, 0);
+        background.anchorMin = Vector2.zero;
+        background.anchorMax = Vector2.one;
+        background.gameObject.AddComponent<RawImage>().texture = sky;
+        field = Panel(root, new Color(.08f, .04f, .22f, .42f), 0, 0, 660, 900);
+        field.gameObject.AddComponent<RectMask2D>();
+        Panel(root, Lilac, -332, 0, 4, 900);
+        Panel(root, Lilac, 332, 0, 4, 900);
+        objects = Box(field, "Platforms", 0, 0, 660, 900);
+        trail = Box(field, "Rainbow", 0, 0, 660, 900).gameObject.AddComponent<MoonhoppTrail>();
+        trail.raycastTarget = false;
+        pony = Sprite(field, Kind.Pony, 78, 84);
+        pack = Sprite(field, Kind.Jet, 41, 47);
+        cap = Sprite(field, Kind.Cap, 52, 45);
+
+        var left = Box(root, "Score", -565, 0, 440, 900);
+        var title = Label(left, Local("Minigames.Moonhopp"), 244, 98, 436);
+        var shadow = title.gameObject.AddComponent<Shadow>();
+        shadow.effectColor = new Color(.42f, .22f, .73f, 1);
+        shadow.effectDistance = new Vector2(0, -6);
+        Panel(left, Lilac, 0, 170, 290, 3);
+        points = Counter(left, "Moonhopp.Score", 49);
+        best = Counter(left, "Moonhopp.Record", -111);
+
+        var right = Box(root, "Controls", 565, 0, 440, 900);
+        Label(right, Local("Moonhopp.Move"), 145, 39);
+        Key(right, -57, 57, "Moonhopp.A");
+        Key(right, 57, 57, "Moonhopp.D");
+        Key(right, -57, -43, "Moonhopp.Left");
+        Key(right, 57, -43, "Moonhopp.Right");
+        Panel(right, Lilac, 0, -123, 250, 3);
+        Label(right, Local("Moonhopp.Pause"), -176, 36);
+
+        dialog = Panel(root, Lilac, 0, 0, 570, 392);
+        Panel(dialog, Ink, 0, 0, 560, 382);
+        heading = Label(dialog, "", 114, 65, 530);
+        summary = Label(dialog, "", 4, 34, 520);
+        summary.rectTransform.sizeDelta = new Vector2(520, 132);
+        proceed = Action(dialog, -111, -123, "", resume);
+        Action(dialog, 111, -123, Local("MoonlightCave.Quit"), quit);
+        HideDialog();
+    }
+
+    Text Counter(Transform parent, string key, float y)
+    {
+        var frame = Panel(parent, Lilac, 0, y, 318, 124);
+        Panel(frame, Ink, 0, 0, 310, 116);
+        Label(frame, Local(key), 30, 30, 300).color = Lilac;
+        return Label(frame, "", -17, 64, 300);
+    }
+
+    void Key(Transform parent, float x, float y, string key)
+    {
+        Panel(parent, Lilac, x, y - 6, 90, 78);
+        var face = Panel(parent, Cream, x, y, 90, 78);
+        Label(face, Local(key), 0, 53, 86).color = Ink;
+    }
+
+    RectTransform Sprite(Transform parent, Kind kind, float width, float height)
+    {
+        var rect = Box(parent, kind.ToString(), 0, 0, width, height);
+        rect.anchorMin = rect.anchorMax = new Vector2(.5f, 0);
+        var image = rect.gameObject.AddComponent<RawImage>();
+        image.texture = sheet;
+        var r = Regions[(int)kind];
+        image.uvRect = new Rect(r.x / 380, 1 - r.yMax / 380, r.width / 380, r.height / 380);
+        image.raycastTarget = false;
+        return rect;
+    }
+
+    public RectTransform Spawn(Kind kind)
+    {
+        if (kind == Kind.Satellite) return Sprite(objects, kind, 75, 53);
+        if (kind == Kind.Cap || kind == Kind.Jet) return Sprite(objects, kind, 49, 49);
+        var rect = Sprite(objects, kind, 142, kind == Kind.Lava ? 82 : 54);
+        rect.pivot = new Vector2(.5f, kind == Kind.Ice ? .78f : .95f);
+        return rect;
+    }
+
+    public void ResetRound(int record)
+    {
+        shownScore = -1;
+        best.text = record.ToString("D4");
+        trail.Clear();
+    }
+
+    public void Draw(float x, float y, int direction, bool flying, bool jet, int score, float scroll)
+    {
+        pony.anchoredPosition = new Vector2(x, y + 42);
+        pony.localScale = new Vector3(direction, 1, 1);
+        trail.Follow(new Vector2(x - 25 * direction, y + 29 - 450), scroll);
+        pack.gameObject.SetActive(jet);
+        cap.gameObject.SetActive(flying && !jet);
+        pack.anchoredPosition = new Vector2(x - direction * 24, y + 37);
+        cap.anchoredPosition = new Vector2(x + direction * 9, y + 78);
+        if (shownScore == score) return;
+        shownScore = score;
+        points.text = score.ToString("D4");
+    }
+
+    public void HideDialog() => dialog.gameObject.SetActive(false);
+
+    public void Dialog(bool dead, int score, int record, int coins)
+    {
+        dialog.gameObject.SetActive(true);
+        best.text = record.ToString("D4");
+        heading.text = Local(dead ? "Moonhopp.Over" : "MoonlightCave.Paused");
+        summary.text = Local("MoonlightCave.Points", score) + "\n" + Local("MoonlightCave.Record", record);
+        if (dead) summary.text += "\n" + Local("Minigames.CoinsEarned", coins);
+        proceed.text = Local(dead ? "MoonlightCave.Retry" : "MoonlightCave.Resume");
+    }
+}

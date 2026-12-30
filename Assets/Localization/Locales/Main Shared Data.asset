@@ -15,6 +15,46 @@ MonoBehaviour:
   m_TableCollectionName: Main
   m_TableCollectionNameGuidString: 2aaedac77b2caee4aa359e10fa82b77a
   m_Entries:
+  - m_Id: 988520000000300
+    m_Key: Minigames.Moonhopp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000301
+    m_Key: Moonhopp.Score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000302
+    m_Key: Moonhopp.Record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000303
+    m_Key: Moonhopp.Move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000304
+    m_Key: Moonhopp.A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000305
+    m_Key: Moonhopp.D
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000306
+    m_Key: Moonhopp.Left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000307
+    m_Key: Moonhopp.Right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000308
+    m_Key: Moonhopp.Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000309
+    m_Key: Moonhopp.Over
+    m_Metadata:
+      m_Items: []
   - m_Id: 988520000000100
     m_Key: Minigames.MoonlightCave
     m_Metadata:
