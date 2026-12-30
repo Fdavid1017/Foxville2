@@ -1,4 +1,8 @@
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
+using Button = UnityEngine.UI.Button;
+using HudButton = UnityEngine.UIElements.Button;
 
 namespace MainGame.RoomControllers
 {
@@ -22,6 +26,10 @@ namespace MainGame.RoomControllers
         bool tapRunning;
         float waterTime;
         MedicineCabinet medicineCabinet;
+        RectTransform bathOverlay, bathExitButton;
+        Vector2 bathOverlaySize;
+        VisualElement bathHudRoot, bathMoneyRow;
+        HudButton bathHudExit;
 
         public bool InBathtub { get; private set; }
 
@@ -59,7 +67,11 @@ namespace MainGame.RoomControllers
 
         void Update()
         {
-            if (InBathtub && Input.GetKeyDown(KeyCode.Escape)) OnBathtubClick(false);
+            if (InBathtub)
+            {
+                if (Input.GetKeyDown(KeyCode.Escape)) OnBathtubClick(false);
+                else UpdateBathExitLayout();
+            }
             if (medicineCabinet != null)
                 medicineCabinet.SetAvailable(!InBathtub && GameState.Instance.CurrentRoom == Room.Bathroom);
             if (background == null || mainCamera == null) return;
@@ -128,6 +140,60 @@ namespace MainGame.RoomControllers
             }
         }
 
+        void ShowBathExit()
+        {
+            var hud = FindFirstObjectByType<global::UI.StatsUIController>();
+            bathHudRoot = hud != null ? hud.GetComponent<UIDocument>().rootVisualElement : null;
+            bathMoneyRow = bathHudRoot?.Q(className: "money-row");
+            if (bathMoneyRow != null)
+            {
+                bathHudExit = new HudButton(() => OnBathtubClick(false));
+                bathHudExit.AddToClassList("bath-exit");
+                bathMoneyRow.AddToClassList("bath-money-row");
+                bathMoneyRow.Add(bathHudExit);
+                bathOverlaySize = Vector2.zero;
+                UpdateBathExitLayout();
+                return;
+            }
+
+            bathHudRoot = null;
+            if (bathOverlay == null)
+            {
+                var overlay = new GameObject("Bath exit overlay", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
+                overlay.transform.SetParent(transform, false);
+                bathOverlay = (RectTransform)overlay.transform;
+                var canvas = overlay.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                canvas.sortingOrder = 100;
+
+                var image = KitchenConsumablesController.CreateImage("Exit bath", bathOverlay,
+                    Vector2.zero, Vector2.zero, Resources.Load<Sprite>("ClothingShop/Close"), Color.white, true);
+                image.preserveAspect = true;
+                bathExitButton = image.rectTransform;
+                var button = image.gameObject.AddComponent<Button>();
+                button.targetGraphic = image;
+                button.transition = Selectable.Transition.None;
+                button.onClick.AddListener(() => OnBathtubClick(false));
+            }
+
+            bathOverlay.gameObject.SetActive(true);
+            UpdateBathExitLayout();
+        }
+
+        void UpdateBathExitLayout()
+        {
+            var size = bathHudRoot != null ? bathHudRoot.layout.size : bathOverlay.rect.size;
+            if (!(size.x > 0 && size.y > 0) || size == bathOverlaySize) return;
+            bathOverlaySize = size;
+            if (bathHudExit != null)
+            {
+                CloseButtonLayout.ApplySize(bathHudExit, size);
+                return;
+            }
+
+            CloseButtonLayout.Apply(bathExitButton, size);
+        }
+
         public void OnBathtubClick(bool isInTube)
         {
             if (InBathtub == isInTube || mainCamera == null || soapController == null) return;
@@ -155,10 +221,16 @@ namespace MainGame.RoomControllers
                 bathingPet.position = new Vector3(tubPosition.x + bathtubSeatOffset.x,
                     tubPosition.y + bathtubSeatOffset.y, ogPetPosition.z);
                 soapController.enabled = true;
+                ShowBathExit();
                 soapController.BeginBath();
             }
             else
             {
+                bathHudExit?.RemoveFromHierarchy();
+                bathMoneyRow?.RemoveFromClassList("bath-money-row");
+                bathHudExit = null;
+                bathMoneyRow = bathHudRoot = null;
+                if (bathOverlay != null) bathOverlay.gameObject.SetActive(false);
                 soapController.EndBath();
                 soapController.enabled = false;
                 mainCamera.transform.position = ogCameraPosition;

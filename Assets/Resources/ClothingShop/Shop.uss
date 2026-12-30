@@ -52,7 +52,6 @@
     flex-direction: row; align-items: center; justify-content: center;
 }
 .wallet {
-    position: absolute; right: 111px; top: 13px;
     background-color: #743716; border-color: #ffce80; color: white;
     border-radius: 36px; border-width: 4px;
     height: 64px; min-width: 166px; padding: 0 16px 0 0;
@@ -66,8 +65,7 @@
 }
 .number { font-size: 37px; }
 .clothes .close, .clothes .close:hover {
-    position: absolute; right: 26px; top: 8px;
-    width: 74px; height: 74px; border-width: 0;
+    border-width: 0;
     background-image: url("Close.png");
     -unity-background-scale-mode: scale-to-fit;
     background-color: transparent;

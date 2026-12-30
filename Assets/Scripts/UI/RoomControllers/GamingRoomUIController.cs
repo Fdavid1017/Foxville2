@@ -1,3 +1,4 @@
+using MainGame;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
@@ -70,6 +71,8 @@ public class GamingRoomUIController : MonoBehaviour
     {
         var size = evt.newRect.size;
         float scale = Mathf.Min(size.x / 1672f, size.y / 941f);
+        if (!(scale > 0) || float.IsInfinity(scale)) return;
+        CloseButtonLayout.Apply(desk.Q<Button>("Close"), CloseButtonLayout.ReferenceScale(size) / scale);
         desk.style.scale = new Scale(new Vector3(scale, scale, 1));
     }
 

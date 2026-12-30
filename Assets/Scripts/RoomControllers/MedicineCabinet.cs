@@ -198,18 +198,11 @@ namespace MainGame.RoomControllers
             packages[1] = BuildPackage("Tablets", pills, 1);
             held = ImageOn("Held dose", panel, null, Color.white);
             held.enabled = false;
-            closeButton = ImageOn("Close cabinet", panel, null, new Color(.21f, .26f, .25f, .95f), true);
+            closeButton = ImageOn("Close cabinet", panel, Resources.Load<Sprite>("ClothingShop/Close"), Color.white, true);
             var button = closeButton.gameObject.AddComponent<Button>();
             button.targetGraphic = closeButton;
+            button.transition = Selectable.Transition.None;
             button.onClick.AddListener(Close);
-            for (int direction = -1; direction <= 1; direction += 2)
-            {
-                var mark = ImageOn("Close mark", closeButton.rectTransform, null, new Color(.98f, .94f, .81f));
-                mark.rectTransform.anchorMin = new Vector2(.27f, .46f);
-                mark.rectTransform.anchorMax = new Vector2(.73f, .54f);
-                mark.rectTransform.offsetMin = mark.rectTransform.offsetMax = Vector2.zero;
-                mark.rectTransform.localRotation = Quaternion.Euler(0, 0, direction * 45f);
-            }
             overlay.SetActive(false);
         }
 
@@ -254,9 +247,7 @@ namespace MainGame.RoomControllers
                 rect.sizeDelta = artSize.y * PackageSizes[i];
             }
 
-            float closeSize = Mathf.Clamp(Mathf.Min(size.x, size.y) * .055f, 28f, 66f);
-            closeButton.rectTransform.anchoredPosition = new Vector2(size.x, size.y) * .5f - Vector2.one * closeSize;
-            closeButton.rectTransform.sizeDelta = Vector2.one * closeSize;
+            CloseButtonLayout.Apply(closeButton.rectTransform, size);
 
             float worldHeight = 2f * worldCamera.orthographicSize;
             float worldWidth = worldHeight * worldCamera.aspect;

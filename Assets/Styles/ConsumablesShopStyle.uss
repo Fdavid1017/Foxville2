@@ -15,19 +15,7 @@
 }
 
 .shop-wallet {
-    position: absolute;
-    left: 79.785%;
-    top: 2.232%;
-    width: 13.038%;
-    height: 8.502%;
-}
-
-.shop-close {
-    position: absolute;
-    left: 93.481%;
-    top: 1.594%;
-    width: 5.742%;
-    height: 9.777%;
+    min-width: 218px;
 }
 
 .shop-categories {
@@ -211,7 +199,7 @@
 
 .shop-wallet .shop-coin {
     width: 69px;
-    height: 69px;
+    height: 100%;
 }
 
 .shop-balance {
@@ -259,7 +247,7 @@
 }
 
 .shop-close {
-    background-image: url("../Graphics/UI/ConsumablesShop/CloseButton.png");
+    background-image: url("../Resources/ClothingShop/Close.png");
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
@@ -485,20 +473,17 @@
 }
 
 .shop-category:hover,
-.shop-close:hover,
 .shop-buy:hover {
     -unity-background-image-tint-color: #ffeece;
 }
 
 .shop-category:active,
-.shop-close:active,
 .shop-product:active,
 .shop-buy:active {
     translate: 0 2px;
 }
 
 .shop-category:focus,
-.shop-close:focus,
 .shop-product:focus,
 .shop-buy:focus {
     -unity-background-image-tint-color: #fff3c1;

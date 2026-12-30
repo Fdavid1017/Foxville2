@@ -28,7 +28,7 @@ namespace UI.RoomControllers
         readonly List<(VisualElement element, StyleEnum<DisplayStyle> display)> hiddenHud = new();
 
         UIDocument document;
-        VisualElement overlay, stage, detail, detailIcon;
+        VisualElement overlay, stage, wallet, detail, detailIcon;
         ScrollView categories, productList;
         Button closeButton, buyButton, selectedCategory;
         Label balance, detailName, buyPrice, feedback;
@@ -62,6 +62,7 @@ namespace UI.RoomControllers
             buyButton = Interactive(root.Q<Button>("BuyButton"));
             buyPrice = root.Q<Label>("BuyPrice");
             balance = root.Q<Label>("Balance");
+            wallet = balance.parent;
             feedback = root.Q<Label>("Feedback");
             hungerIcon = root.Q("ShopHunger");
             moodIcon = root.Q("ShopMood");
@@ -186,7 +187,10 @@ namespace UI.RoomControllers
         {
             var scale = Mathf.Min(area.x / StageWidth, area.y / StageHeight);
             if (scale > 0 && !float.IsInfinity(scale))
+            {
                 stage.style.scale = new Scale(new Vector3(scale, scale, 1));
+                CloseButtonLayout.Apply(closeButton, CloseButtonLayout.ReferenceScale(area) / scale, wallet);
+            }
             if (roomCamera == null) return;
 
             var height = 2f * roomCamera.orthographicSize;
