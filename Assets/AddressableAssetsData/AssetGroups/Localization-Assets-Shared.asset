@@ -16,7 +16,42 @@ MonoBehaviour:
   m_GUID: 8c0b987cb85bc634d832f6e0115bc4ea
   m_SerializeEntries:
   - m_GUID: 2aaedac77b2caee4aa359e10fa82b77a
-    m_Address: Assets/Localization/Locales/LocaleTable Shared Data.asset
+    m_Address: Assets/Localization/Locales/Main Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0f966e58079d448ebbced6522a4e3898
+    m_Address: Assets/Localization/Locales/Clothing Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8fd1508a32794a428b3dfb9d4535a5c4
+    m_Address: Assets/Localization/Locales/TicTacToe Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fda324456b094efb910b3cc62039afc8
+    m_Address: Assets/Localization/Locales/FoxRunner Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e90a34202a0c4f0aaf8b5fd2cd0100ad
+    m_Address: Assets/Localization/Locales/Hangman Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4312877a823e455db62f9ba82bb75a05
+    m_Address: Assets/Localization/Locales/PixelColoring Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a2f5258f91e44fa382006cab497e38eb
+    m_Address: Assets/Localization/Locales/Loading Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a513e1061ae6423b84397958ab73102b
+    m_Address: Assets/Localization/Locales/FoxFacts Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

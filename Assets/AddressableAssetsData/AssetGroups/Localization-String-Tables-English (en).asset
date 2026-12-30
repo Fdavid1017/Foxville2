@@ -22,7 +22,56 @@ MonoBehaviour:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 84ad006689e74be4eb70b0445103c293
-    m_Address: LocaleTable_en
+    m_Address: Main_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c062372a5fb348458105c838cec188c5
+    m_Address: Clothing_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 060c5185e32243688719b3a6e8ee6dd8
+    m_Address: TicTacToe_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d1adf82b7dbf4278a52ef1058dcfd417
+    m_Address: FoxRunner_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 962ca4b64a8a49b38498e4867675a743
+    m_Address: Hangman_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 937151dbe918406cb57a30e5c41306c1
+    m_Address: PixelColoring_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3e0cea2df8bd4ef6a1893f746e67961a
+    m_Address: Loading_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 73408867b94843e2bd5c3c3f34479955
+    m_Address: FoxFacts_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en

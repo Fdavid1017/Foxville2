@@ -94,7 +94,7 @@ namespace UI
                 return;
             }
 
-            sicknessHelp.text = LocalizationHelper.GetLocalizedString("LocaleTable", "Sickness.Help");
+            sicknessHelp.text = LocalizationHelper.GetLocalizedString("Main", "Sickness.Help");
             sicknessHelp.style.display = DisplayStyle.Flex;
             hideHelp = sicknessHelp.schedule.Execute(HideHelp).StartingIn(6500);
         }

@@ -6,11 +6,7 @@
                 <ui:Image name="Cover" />
                 <ui:VisualElement name="Details">
                     <ui:Label name="Title" />
-                    <ui:Button name="Play" class="interactable">
-                        <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5276844535808)" />
-                        </Bindings>
-                    </ui:Button>
+                    <ui:Button name="Play" class="interactable" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="Rack">

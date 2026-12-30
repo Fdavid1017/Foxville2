@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: FoxFacts_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: a513e1061ae6423b84397958ab73102b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1024
+    m_Localized: "Foxes are members of the Canidae family, closely related to dogs, wolves, and jackals."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1025
+    m_Localized: "There are 12 species of “true foxes” in the genus Vulpes, though about 37 species are called foxes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1026
+    m_Localized: "The red fox has the largest natural distribution of any land mammal except humans."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1027
+    m_Localized: "Foxes are primarily solitary, though family groups form during breeding season."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1028
+    m_Localized: "A group of foxes is called a “skulk” or a “leash”."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1029
+    m_Localized: "Foxes are active mostly at night (nocturnal), but sometimes at dawn or dusk."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1030
+    m_Localized: "Red foxes can hear rodents moving under snow up to about 3 feet beneath the surface."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1031
+    m_Localized: "Foxes use Earth’s magnetic field to align their attacks when hunting prey."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032
+    m_Localized: "When hunting in snow, foxes leap and dive head‑first at nearly 10 mph to capture prey."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033
+    m_Localized: "Their long, narrow snouts reduce impact force and protect them during snow dives."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034
+    m_Localized: "Gray foxes have retractable claws and can climb vertical tree trunks up to 18 m high."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1035
+    m_Localized: "Foxes commonly cache or hide extra food to eat later."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1036
+    m_Localized: "Foxes are omnivores: diet includes small mammals, insects, birds, eggs, fruit and berries."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1037
+    m_Localized: "A fox’s hearing is so acute it can detect a watch tick from over 40 yards away."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1038
+    m_Localized: "Foxes can produce over 40 different vocal sounds, spanning about five octaves."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1039
+    m_Localized: "Foxes don’t live in packs like wolves but may have complex social hierarchies when densities are high."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1040
+    m_Localized: "Most true foxes are monogamous and often mate with the same partner yearly."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041
+    m_Localized: "Gestation (pregnancy) in foxes lasts around 50–60 days depending on species."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1042
+    m_Localized: "Fox cubs—called kits or pups—are born blind, deaf, and helpless."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1043
+    m_Localized: "Kits remain in the den for several weeks and are cared for by both parents."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1044
+    m_Localized: "Foxes live in diverse habitats: tundra, forests, grasslands, deserts, and urban areas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1045
+    m_Localized: "Urban foxes often den under porches, sheds, or railway embankments."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1046
+    m_Localized: "Foxes do not hibernate during winter and remain active year‑round."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1047
+    m_Localized: "A fox’s bushy tail helps with balance, communication, and keeping warm in cold weather."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048
+    m_Localized: "The Arctic fox can handle temperatures down to –60 °F (–70 °C) without shivering."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1049
+    m_Localized: "Fennec foxes have fur-covered paws to protect them from hot desert sand."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1050
+    m_Localized: "Some foxes change coat color seasonally—for example, the Arctic fox turns white in winter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1051
+    m_Localized: "Foxes can live up to 10–14 years in the wild or longer in captivity."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1052
+    m_Localized: "Foxes play frequently—kits and adults chase, wrestle, and sometimes steal objects like golf balls."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053
+    m_Localized: "Selective breeding of tame foxes in Russia produced domestic-like foxes with floppy ears and friendly behavior."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

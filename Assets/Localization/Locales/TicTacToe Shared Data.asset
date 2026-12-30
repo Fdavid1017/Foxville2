@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: TicTacToe Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: TicTacToe
+  m_TableCollectionNameGuidString: 8fd1508a32794a428b3dfb9d4535a5c4
+  m_Entries:
+  - m_Id: 721801031680
+    m_Key: Difficulty.Easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4788371697664
+    m_Key: Difficulty.Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5077405380608
+    m_Key: Difficulty.Hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5166500786176
+    m_Key: Difficulty.Impossible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5340899946496
+    m_Key: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5520747507712
+    m_Key: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054533369856
+    m_Key: TicTacToe.Yourturn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701504
+    m_Key: TicTacToe.Thinking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701505
+    m_Key: TicTacToe.Youwin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701506
+    m_Key: TicTacToe.Youlose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701507
+    m_Key: TicTacToe.Draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701508
+    m_Key: TicTacToe.You
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701509
+    m_Key: TicTacToe.CPU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701510
+    m_Key: TicTacToe.Playagain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701511
+    m_Key: TicTacToe.Difficulty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583701512
+    m_Key: TicTacToe.Yourmark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5276844535808
+    m_Key: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066447
+    m_Key: Minigames.TicTacToe
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2385461443065807104
+  references:
+    version: 2
+    RefIds:
+    - rid: 2385461443065807104
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1753523006107

@@ -1,10 +1,7 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using MainGame;
 using UnityEngine;
-using UnityEngine.Localization.Settings;
-using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
 
 namespace Hangman
@@ -19,7 +16,6 @@ namespace Hangman
         MinigameRewardConfig config;
         WordController words;
         PetStatsHelper stats;
-        StringTable table;
         VisualElement stage;
         VisualElement overlay;
         Button primary;
@@ -29,7 +25,7 @@ namespace Hangman
         [SerializeField] Texture2D foxSheet;
         ForestAnimation forest;
 
-        IEnumerator Start()
+        void Start()
         {
             config = new MinigameRewardConfig();
             config.Load();
@@ -45,9 +41,6 @@ namespace Hangman
                 stage.style.scale = new Scale(new Vector3(scale, scale, 1));
             });
 
-            var request = LocalizationSettings.StringDatabase.GetTableAsync("LocaleTable");
-            yield return request;
-            table = request.Result;
             overlay = stage.Q("Overlay");
             primary = stage.Q<Button>("Primary");
             primary.clicked += () =>
@@ -55,11 +48,11 @@ namespace Hangman
                 if (state == State.ConfirmQuit) Resume();
                 else if (state == State.Finished) NewRound();
             };
-            stage.Q<Label>("Title").text = table.GetEntry("Minigames.Hangman").Value;
+            stage.Q<Label>("Title").text = LocalizationHelper.GetLocalizedString("Hangman", "Minigames.Hangman");
             stage.Q<Label>("Hint").text = Caption("Hint");
             var quit = stage.Q<Button>("Quit");
             var exit = stage.Q<Button>("Exit");
-            quit.text = exit.text = table.GetEntry("Quit").Value;
+            quit.text = exit.text = LocalizationHelper.GetLocalizedString("Hangman", "Quit");
             quit.clicked += ConfirmQuit;
             exit.clicked += Leave;
 
@@ -90,7 +83,8 @@ namespace Hangman
             NewRound();
         }
 
-        string Caption(string key) => table.GetEntry("Hangman." + key).Value;
+        static string Caption(string key, params object[] arguments) =>
+            LocalizationHelper.GetLocalizedString("Hangman", "Hangman." + key, arguments);
 
         void Update()
         {
@@ -143,7 +137,7 @@ namespace Hangman
             for (int i = 0; i < lights.Length; i++)
                 lights[i].EnableInClassList("out", i >= remaining);
             stage.Q<Label>("Remaining").text = remaining == 1
-                ? Caption("Last") : string.Format(Caption("Remaining"), remaining);
+                ? Caption("Last") : Caption("Remaining", remaining);
         }
 
         void Guess(char letter)
@@ -177,7 +171,7 @@ namespace Hangman
             state = State.Finished;
             if (won)
                 foreach (var light in lights) light.RemoveFromClassList("out");
-            ShowDialog(won ? "Win" : "Loss", string.Format(Caption("Answer"), words.CurrentWord), "Again");
+            ShowDialog(won ? "Win" : "Loss", Caption("Answer", words.CurrentWord), "Again");
             var values = stats.PetStatValues;
             values.Money += config.Hangman.PerCorrectLetter * revealed;
             values.Cleanliness -= config.Cleanliness;

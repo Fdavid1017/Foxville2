@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -15,7 +14,6 @@ public class AsyncLoader : SingletonBehaviour<AsyncLoader>
 
     [SerializeField] TextMeshProUGUI loadingLabel;
 
-    readonly LocalizedString loadingMessage = new("LocaleTable", "Loading.Status");
     readonly CanvasGroup[] paws = new CanvasGroup[3];
     readonly RawImage[] leaves = new RawImage[4];
     Texture2D shape;
@@ -34,6 +32,7 @@ public class AsyncLoader : SingletonBehaviour<AsyncLoader>
         }
 
         randomFactText.SetText(RandomFoxFacts.GetRandomFact());
+        loadingLabel.SetText(LocalizationHelper.GetLocalizedString("Loading", "Loading.Status"));
         if (shape == null)
             BuildArtwork();
 
@@ -50,7 +49,6 @@ public class AsyncLoader : SingletonBehaviour<AsyncLoader>
 
     IEnumerator LoadLevelAsync(string levelName)
     {
-        loadingMessage.StringChanged += SetLoadingLabel;
         yield return null;
 
         var operation = SceneManager.LoadSceneAsync(levelName);
@@ -63,11 +61,8 @@ public class AsyncLoader : SingletonBehaviour<AsyncLoader>
         }
 
         loadingScreen.SetActive(false);
-        loadingMessage.StringChanged -= SetLoadingLabel;
         loading = false;
     }
-
-    void SetLoadingLabel(string value) => loadingLabel.SetText(value);
 
     void Update()
     {
@@ -192,7 +187,6 @@ public class AsyncLoader : SingletonBehaviour<AsyncLoader>
 
     void OnDestroy()
     {
-        loadingMessage.StringChanged -= SetLoadingLabel;
         if (cardSprite != null)
             Destroy(cardSprite);
         if (shape != null)

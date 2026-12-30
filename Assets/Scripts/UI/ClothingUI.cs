@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UI.RoomControllers;
 using UnityEngine;
-using UnityEngine.Localization;
 using UnityEngine.UIElements;
 
 namespace MainGame
@@ -12,7 +11,6 @@ namespace MainGame
     {
         public static ClothingUI Instance { get; private set; }
         readonly Dictionary<string, string> labels = new();
-        readonly List<(LocalizedString key, LocalizedString.ChangeHandler handler)> bindings = new();
         readonly List<(VisualElement element, StyleEnum<DisplayStyle> display)> hidden = new();
         readonly Dictionary<ClothingCategory, Button> paws = new();
         readonly Dictionary<ClothingItem[], Button> cards = new();
@@ -48,20 +46,8 @@ namespace MainGame
 
         void Bind(string key)
         {
-            var reference = new LocalizedString("LocaleTable", key);
-            void UpdateLabel(string value)
-            {
-                labels[key] = value;
-                if (overlay == null) return;
-                overlay.Query<Button>().ForEach(button =>
-                {
-                    if (button.name == key) button.text = value;
-                });
-                if (key == "Clothing.Shop") overlay.Q<Label>("Title").text = value;
-                Refresh();
-            }
-            reference.StringChanged += UpdateLabel;
-            bindings.Add((reference, UpdateLabel));
+            var table = key.StartsWith("Clothing.") ? "Clothing" : "Main";
+            labels[key] = LocalizationHelper.GetLocalizedString(table, key);
         }
 
         string Text(string key) => labels.GetValueOrDefault(key, "");
@@ -262,7 +248,7 @@ namespace MainGame
             ShowBlocker();
         }
 
-        string BlockerText(ClothingItem blocker) => string.Format(Text("Clothing.BlockedBy"), Text("Clothing." + blocker.ID));
+        string BlockerText(ClothingItem blocker) => LocalizationHelper.GetLocalizedString("Clothing", "Clothing.BlockedBy", Text("Clothing." + blocker.ID));
 
         void ShowBlocker()
         {
@@ -424,8 +410,6 @@ namespace MainGame
         void OnDisable()
         {
             Close();
-            foreach (var (key, handler) in bindings) key.StringChanged -= handler;
-            bindings.Clear();
             Instance = null;
         }
     }

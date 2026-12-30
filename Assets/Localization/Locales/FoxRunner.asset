@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
-  m_Name: LocaleTable
+  m_Name: FoxRunner
   m_EditorClassIdentifier: 
-  m_SharedTableData: {fileID: 11400000, guid: 2aaedac77b2caee4aa359e10fa82b77a, type: 2}
+  m_SharedTableData: {fileID: 11400000, guid: fda324456b094efb910b3cc62039afc8, type: 2}
   m_Tables:
-  - {fileID: 11400000, guid: 84ad006689e74be4eb70b0445103c293, type: 2}
+  - {fileID: 11400000, guid: d1adf82b7dbf4278a52ef1058dcfd417, type: 2}
   m_Extensions: []
   m_Group: String Table
   references:

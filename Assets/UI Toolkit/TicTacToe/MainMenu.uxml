@@ -8,59 +8,23 @@
             <ui:VisualElement name="Board">
             </ui:VisualElement>
             <ui:VisualElement name="Controls">
-                <ui:Label name="Title" class="">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(855493538066447)" />
-                    </Bindings>
-                </ui:Label>
+                <ui:Label name="Title" class="" />
                 <ui:VisualElement class="acorn" />
-                <ui:Label name="Mark" class="legend">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701512)" />
-                    </Bindings>
-                </ui:Label>
+                <ui:Label name="Mark" class="legend" />
                 <ui:VisualElement class="row">
                     <ui:Button name="X" class="mark interactable"><ui:VisualElement class="token X" picking-mode="Ignore" /></ui:Button>
                     <ui:Button name="O" class="mark interactable"><ui:VisualElement class="token O" picking-mode="Ignore" /></ui:Button>
                 </ui:VisualElement>
-                <ui:Label name="Difficulty" class="legend">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701511)" />
-                    </Bindings>
-                </ui:Label>
+                <ui:Label name="Difficulty" class="legend" />
                 <ui:VisualElement class="row options">
-                    <ui:Button name="Easy" class="wood choice interactable">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(721801031680)" />
-                    </Bindings>
-                </ui:Button>
-                    <ui:Button name="Medium" class="wood choice interactable">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(4788371697664)" />
-                    </Bindings>
-                </ui:Button>
-                    <ui:Button name="Hard" class="wood choice interactable">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5077405380608)" />
-                    </Bindings>
-                </ui:Button>
-                    <ui:Button name="Impossible" class="wood choice interactable">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5166500786176)" />
-                    </Bindings>
-                </ui:Button>
+                    <ui:Button name="Easy" class="wood choice interactable" />
+                    <ui:Button name="Medium" class="wood choice interactable" />
+                    <ui:Button name="Hard" class="wood choice interactable" />
+                    <ui:Button name="Impossible" class="wood choice interactable" />
                 </ui:VisualElement>
-                <ui:Button name="Play" class="primary interactable">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5276844535808)" />
-                    </Bindings>
-                </ui:Button>
+                <ui:Button name="Play" class="primary interactable" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Button name="Quit" class="wood interactable">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5340899946496)" />
-                    </Bindings>
-                </ui:Button>
+        <ui:Button name="Quit" class="wood interactable" />
     </ui:VisualElement>
 </ui:UXML>

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Newtonsoft.Json;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -10,10 +9,9 @@ namespace PixelColoring
     internal static class WorkshopUI
     {
         static readonly Dictionary<string, Sprite> Frames = new();
-        static readonly Dictionary<string, string> English =
-            JsonConvert.DeserializeObject<Dictionary<string, string>>(Resources.Load<TextAsset>("Workshop/English").text);
         public static TMP_FontAsset Font;
-        public static string T(string key) => English[key];
+        public static string T(string key, params object[] arguments) =>
+            LocalizationHelper.GetLocalizedString("PixelColoring", key, arguments);
 
         public static void Place(RectTransform rect, float x, float y, float w, float h)
         {

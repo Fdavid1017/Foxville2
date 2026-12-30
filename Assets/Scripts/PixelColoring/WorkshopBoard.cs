@@ -68,7 +68,7 @@ namespace PixelColoring
             manager.paletteUI.colorItemPrefab = null;
 
             Image progress = WorkshopUI.Panel(root, "Progress", 1090, 24, 280, 106, "actionCream");
-            progressText = WorkshopUI.Label(progress.transform, WorkshopUI.T("progress") + "  0%", 12, 4, 256, 48, 32);
+            progressText = WorkshopUI.Label(progress.transform, WorkshopUI.T("progress", 0), 12, 4, 256, 48, 32);
             Image track = WorkshopUI.Panel(progress.transform, "Track", 26, 59, 228, 26, "meter");
             GameObject fillObject = new GameObject("Fill", typeof(RectTransform), typeof(Image));
             fillObject.transform.SetParent(track.transform, false);
@@ -125,7 +125,7 @@ namespace PixelColoring
                     if (pixel.Colored) colored++;
             }
             float fraction = total == 0 ? 0 : (float)colored / total;
-            progressText.text = WorkshopUI.T("progress") + "  " + Mathf.FloorToInt(fraction * 100) + "%";
+            progressText.text = WorkshopUI.T("progress", Mathf.FloorToInt(fraction * 100));
             progressFill.enabled = fraction > 0;
             progressFill.rectTransform.anchorMax = new Vector2(fraction, 1);
         }

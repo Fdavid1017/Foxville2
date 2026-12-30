@@ -50,14 +50,7 @@ namespace UI.RoomControllers
 
         void Refresh()
         {
-            roomName.text = gameState.CurrentRoom switch
-            {
-                Room.GamingRoom => "Gaming Room",
-                Room.Kitchen => "Kitchen",
-                Room.Bathroom => "Bathroom",
-                Room.Bedroom => "Bedroom",
-                _ => gameState.CurrentRoom.ToString()
-            };
+            roomName.text = LocalizationHelper.GetLocalizedString("Main", "Room." + gameState.CurrentRoom);
         }
     }
 }

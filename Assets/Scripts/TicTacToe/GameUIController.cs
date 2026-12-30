@@ -14,6 +14,15 @@ namespace TicTacToe
         void OnEnable()
         {
             root = MenuController.Setup(GetComponent<UIDocument>());
+            root.Q<TextElement>("You").text = LocalizationHelper.GetLocalizedString("TicTacToe", "TicTacToe.You");
+            root.Q<TextElement>("CPU").text = LocalizationHelper.GetLocalizedString("TicTacToe", "TicTacToe.CPU");
+            root.Q<TextElement>("Turn").text = LocalizationHelper.GetLocalizedString("TicTacToe", "TicTacToe.Yourturn");
+            root.Q<TextElement>("Thinking").text = LocalizationHelper.GetLocalizedString("TicTacToe", "TicTacToe.Thinking");
+            root.Q<TextElement>("Won").text = LocalizationHelper.GetLocalizedString("TicTacToe", "TicTacToe.Youwin");
+            root.Q<TextElement>("Lost").text = LocalizationHelper.GetLocalizedString("TicTacToe", "TicTacToe.Youlose");
+            root.Q<TextElement>("Draw").text = LocalizationHelper.GetLocalizedString("TicTacToe", "TicTacToe.Draw");
+            root.Q<TextElement>("Again").text = LocalizationHelper.GetLocalizedString("TicTacToe", "TicTacToe.Playagain");
+            root.Q<TextElement>("Menu").text = LocalizationHelper.GetLocalizedString("TicTacToe", "Menu");
             again = root.Q<Button>("Again");
             again.clicked += Restart;
             root.Q<Button>("Menu").clicked += () =>

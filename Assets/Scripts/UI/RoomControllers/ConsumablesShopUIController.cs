@@ -13,7 +13,7 @@ namespace UI.RoomControllers
     [RequireComponent(typeof(UIDocument))]
     public class ConsumablesShopUIController : MonoBehaviour
     {
-        const string ShopTable = "LocaleTable";
+        const string ShopTable = "Main";
         const string ConsumablesTable = "Consumables";
         const string SelectedClass = "is-selected";
         const float StageWidth = 1672f;
@@ -22,7 +22,6 @@ namespace UI.RoomControllers
         public ConsumablesInventoryManager InventoryManager;
         [SerializeField] UIDocument[] roomHud = Array.Empty<UIDocument>();
 
-        readonly List<(LocalizedString reference, LocalizedString.ChangeHandler callback)> localizations = new();
         readonly List<(ConsumableItem item, Button button, Label name, Label price, Label[] effects)> products = new();
         readonly List<(VisualElement row, Label value)> detailEffects = new();
         readonly List<(VisualElement element, StyleEnum<DisplayStyle> display)> hiddenHud = new();
@@ -112,7 +111,6 @@ namespace UI.RoomControllers
             buyButton.clicked += BuySelection;
             overlay.RegisterCallback<GeometryChangedEvent>(Resize);
             petStats.onStatChanged.AddListener(RefreshStats);
-            LocalizationSettings.SelectedLocaleChanged += SetNumberCulture;
             SetNumberCulture(LocalizationSettings.SelectedLocale);
             SelectCategory(all, _ => true, preferred: "coffee");
             SetFraming(overlay.layout.size);
@@ -120,11 +118,6 @@ namespace UI.RoomControllers
 
         void OnDisable()
         {
-            LocalizationSettings.SelectedLocaleChanged -= SetNumberCulture;
-            foreach (var (reference, callback) in localizations)
-                reference.StringChanged -= callback;
-            localizations.Clear();
-
             gameState?.onStateChanged.RemoveListener(CloseWhenLeavingKitchen);
             petStats?.onStatChanged.RemoveListener(RefreshStats);
             if (overlay != null) overlay.UnregisterCallback<GeometryChangedEvent>(Resize);
@@ -204,11 +197,9 @@ namespace UI.RoomControllers
             pet.localPosition = petRestPosition + localOffset;
         }
 
-        void Bind(string table, string key, LocalizedString.ChangeHandler callback)
+        void Bind(string table, string key, Action<string> callback)
         {
-            var reference = new LocalizedString(table, key);
-            localizations.Add((reference, callback));
-            reference.StringChanged += callback;
+            callback(LocalizationHelper.GetLocalizedString(table, key));
         }
 
         static T Styled<T>(T element, string className) where T : VisualElement

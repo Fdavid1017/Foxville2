@@ -2,29 +2,29 @@
     <ui:VisualElement name="Main" style="flex-grow: 1; width: 100%; height: 100%; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Jersey15-Regular.ttf?fileID=12800000&amp;guid=810a8391df9b8fd47b96bb5b91c9b50a&amp;type=3#Jersey15-Regular&quot;);">
         <ui:VisualElement name="Hud" picking-mode="Ignore" style="position: absolute; top: 0; left: 0; right: 0; height: 150px; align-items: flex-start; padding-left: 32px; padding-right: 32px; padding-top: 26px; flex-direction: row; justify-content: flex-end;">
             <ui:VisualElement name="ScoreCard" picking-mode="Ignore" style="width: 380px; height: 140px; padding-left: 100px; padding-right: 60px; padding-top: 35px; justify-content: center; align-items: center;">
-                <ui:Label name="HighScore" text="HIGH SCORE 0" picking-mode="Ignore" style="font-size: 29px; white-space: nowrap; margin: 0; color: rgb(255, 231, 173); " />
+                <ui:Label name="HighScore" picking-mode="Ignore" style="font-size: 29px; white-space: nowrap; margin: 0; color: rgb(255, 231, 173); " />
                 <ui:Label name="Current" text="0" picking-mode="Ignore" style="font-size: 36px; white-space: nowrap; margin: 0; color: rgb(255, 246, 212); " />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="GameStartPanel" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; align-items: center; justify-content: flex-end; padding-bottom: 1%;">
             <ui:VisualElement name="Logo" picking-mode="Ignore" style="position: absolute; top: 2%; width: 42%; height: 32%; -unity-background-scale-mode: scale-to-fit;" />
             <ui:VisualElement name="StartCard" style="align-items: center;">
-                <ui:Button name="StartBtn" text="START" style="width: 430px; height: 100px; background-color: transparent; color: rgb(113, 32, 18); font-size: 38px; border-width: 0;" />
+                <ui:Button name="StartBtn" style="width: 430px; height: 100px; background-color: transparent; color: rgb(113, 32, 18); font-size: 38px; border-width: 0;" />
                 <ui:VisualElement name="ControlsBar" picking-mode="Ignore" style="width: 510px; height: 100px; flex-direction: row; align-items: center; justify-content: center; color: rgb(255, 236, 196); font-size: 30px;">
                     <ui:Label text="SPACE" picking-mode="Ignore" style="background-color: rgb(255, 232, 183); border-radius: 6px; border-bottom-width: 5px; border-bottom-color: rgb(190, 145, 98); padding: 6px 15px; margin-top: 5px; margin-bottom: 5px; color: rgb(80, 38, 21);" />
                     <ui:Label text="/" picking-mode="Ignore" />
                     <ui:Label text="W" picking-mode="Ignore" style="background-color: rgb(255, 232, 183); border-radius: 6px; border-bottom-width: 5px; border-bottom-color: rgb(190, 145, 98); padding: 6px 15px; margin-top: 5px; margin-bottom: 5px; color: rgb(80, 38, 21);" />
                     <ui:Label text="•" picking-mode="Ignore" />
-                    <ui:Label name="Controls" text="JUMP" picking-mode="Ignore" />
+                    <ui:Label name="Controls" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="GameOverPanel" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(15, 8, 8, 0.65); align-items: center; justify-content: center;">
             <ui:VisualElement name="GameOverCard" style="width: 1300px; height: 408px; padding-top: 75px; padding-bottom: 65px; padding-left: 100px; padding-right: 100px; align-items: center; justify-content: center; -unity-background-scale-mode: scale-to-fit;">
-                <ui:Label name="GameOverHeading" text="GREAT RUN!" picking-mode="Ignore" style="font-size: 60px; color: rgb(255, 249, 224); margin: 0;" />
-                <ui:Label name="Result" text="0 POINTS" picking-mode="Ignore" style="font-size: 42px; color: rgb(255, 234, 178); margin: 0;" />
-                <ui:Button name="RestartBtn" text="RETRY" style="width: 410px; height: 90px; padding: 0; margin: 0; -unity-text-align: middle-center; background-color: transparent; color: rgb(113, 32, 18); font-size: 50px; border-width: 0;" />
-                <ui:Button name="BackBtn" text="QUIT" style="width: 270px; height: 70px; padding: 10px 12px 0 0; margin: 0; -unity-text-align: middle-center; font-size: 42px; background-color: transparent; color: rgb(255, 231, 173); border-width: 0;" />
+                <ui:Label name="GameOverHeading" picking-mode="Ignore" style="font-size: 60px; color: rgb(255, 249, 224); margin: 0;" />
+                <ui:Label name="Result" picking-mode="Ignore" style="font-size: 42px; color: rgb(255, 234, 178); margin: 0;" />
+                <ui:Button name="RestartBtn" style="width: 410px; height: 90px; padding: 0; margin: 0; -unity-text-align: middle-center; background-color: transparent; color: rgb(113, 32, 18); font-size: 50px; border-width: 0;" />
+                <ui:Button name="BackBtn" style="width: 270px; height: 70px; padding: 10px 12px 0 0; margin: 0; -unity-text-align: middle-center; font-size: 42px; background-color: transparent; color: rgb(255, 231, 173); border-width: 0;" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

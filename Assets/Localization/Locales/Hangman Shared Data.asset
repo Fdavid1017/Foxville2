@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Hangman Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Hangman
+  m_TableCollectionNameGuidString: e90a34202a0c4f0aaf8b5fd2cd0100ad
+  m_Entries:
+  - m_Id: 188808054583702001
+    m_Key: Hangman.Remaining
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702002
+    m_Key: Hangman.Last
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702003
+    m_Key: Hangman.Hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702004
+    m_Key: Hangman.Win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702005
+    m_Key: Hangman.Loss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702006
+    m_Key: Hangman.Answer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702007
+    m_Key: Hangman.Again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702008
+    m_Key: Hangman.Leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702009
+    m_Key: Hangman.Warning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702010
+    m_Key: Hangman.Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5340899946496
+    m_Key: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066446
+    m_Key: Minigames.Hangman
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2385461443065807104
+  references:
+    version: 2
+    RefIds:
+    - rid: 2385461443065807104
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1753523006107

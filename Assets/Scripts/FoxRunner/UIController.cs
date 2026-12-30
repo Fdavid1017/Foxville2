@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Localization;
 using UnityEngine.UIElements;
 
 namespace FoxRunner
@@ -12,11 +11,8 @@ namespace FoxRunner
         Label _highScore;
         Label _result;
         VisualElement _root;
-        readonly LocalizedString record = new("LocaleTable", "FoxRunner.HighScore");
-        readonly LocalizedString points = new("LocaleTable", "FoxRunner.Points");
         int shownScore = -1;
         int shownRecord = -1;
-        string recordLabel;
 
         void Start()
         {
@@ -31,13 +27,11 @@ namespace FoxRunner
             _highScore = _root.Q<Label>("HighScore");
             _result = _root.Q<Label>("Result");
 
-            BindText("StartBtn", "Start");
-            BindText("Controls", "Controls");
-            BindText("GameOverHeading", "GreatRun");
-            BindText("RestartBtn", "Retry");
-            BindText("BackBtn", "Back");
-            record.StringChanged += SetRecordLabel;
-            points.StringChanged += SetResult;
+            SetText("StartBtn", "Start");
+            SetText("Controls", "Controls");
+            SetText("GameOverHeading", "GreatRun");
+            SetText("RestartBtn", "Retry");
+            SetText("BackBtn", "Back");
             ApplyThemeArtwork();
 
             _root.Q<Button>("StartBtn").clicked += StartGame;
@@ -57,27 +51,13 @@ namespace FoxRunner
             RefreshScore();
         }
 
-        void BindText(string element, string key)
+        void SetText(string element, string key)
         {
-            _root.Q<TextElement>(element).SetBinding("text", new LocalizedString("LocaleTable", "FoxRunner." + key));
+            _root.Q<TextElement>(element).text = Caption(key);
         }
 
-        void SetRecordLabel(string value)
-        {
-            recordLabel = value;
-            shownRecord = -1;
-        }
-
-        void SetResult(string value)
-        {
-            _result.text = $"{GameManager.Instance.Score:N0} {value}";
-        }
-
-        void OnDestroy()
-        {
-            record.StringChanged -= SetRecordLabel;
-            points.StringChanged -= SetResult;
-        }
+        static string Caption(string key, params object[] arguments) =>
+            LocalizationHelper.GetLocalizedString("FoxRunner", "FoxRunner." + key, arguments);
 
         void ApplyThemeArtwork()
         {
@@ -153,7 +133,7 @@ namespace FoxRunner
             if (shownRecord != game.Record)
             {
                 shownRecord = game.Record;
-                _highScore.text = $"{recordLabel} {shownRecord:N0}";
+                _highScore.text = Caption("HighScore", shownRecord);
             }
         }
 
@@ -179,7 +159,7 @@ namespace FoxRunner
         {
             RefreshScore();
             if (_result != null)
-                SetResult(points.GetLocalizedString());
+                _result.text = Caption("Points", GameManager.Instance.Score);
             if (_gameOverPanel != null)
                 _gameOverPanel.style.display = DisplayStyle.Flex;
         }

@@ -2,9 +2,11 @@
 
 public static class LocalizationHelper
 {
-    public static string GetLocalizedString(string table, string key)
+    public static string GetLocalizedString(string table, string key, params object[] arguments)
     {
         var localizedString = new LocalizedString(table, key);
-        return localizedString.GetLocalizedString();
+        return arguments == null || arguments.Length == 0
+            ? localizedString.GetLocalizedString()
+            : localizedString.GetLocalizedString(arguments);
     }
 }

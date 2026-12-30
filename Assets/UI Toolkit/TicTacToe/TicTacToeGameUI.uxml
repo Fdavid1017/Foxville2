@@ -18,67 +18,23 @@
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="Controls">
-                <ui:Label name="Title" class="">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(855493538066447)" />
-                    </Bindings>
-                </ui:Label>
+                <ui:Label name="Title" class="" />
                 <ui:VisualElement class="acorn" />
                 <ui:VisualElement class="row">
-                    <ui:VisualElement class="player" name="YouPanel"><ui:VisualElement class="token" /><ui:Label name="You" class="">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701508)" />
-                    </Bindings>
-                </ui:Label></ui:VisualElement>
-                    <ui:VisualElement class="player" name="CPUPanel"><ui:VisualElement class="token" /><ui:Label name="CPU" class="">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701509)" />
-                    </Bindings>
-                </ui:Label></ui:VisualElement>
+                    <ui:VisualElement class="player" name="YouPanel"><ui:VisualElement class="token" /><ui:Label name="You" class="" /></ui:VisualElement>
+                    <ui:VisualElement class="player" name="CPUPanel"><ui:VisualElement class="token" /><ui:Label name="CPU" class="" /></ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="Status">
-                    <ui:Label name="Turn" class="status">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054533369856)" />
-                    </Bindings>
-                </ui:Label>
-                    <ui:Label name="Thinking" class="status">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701504)" />
-                    </Bindings>
-                </ui:Label>
-                    <ui:Label name="Won" class="status">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701505)" />
-                    </Bindings>
-                </ui:Label>
-                    <ui:Label name="Lost" class="status">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701506)" />
-                    </Bindings>
-                </ui:Label>
-                    <ui:Label name="Draw" class="status">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701507)" />
-                    </Bindings>
-                </ui:Label>
+                    <ui:Label name="Turn" class="status" />
+                    <ui:Label name="Thinking" class="status" />
+                    <ui:Label name="Won" class="status" />
+                    <ui:Label name="Lost" class="status" />
+                    <ui:Label name="Draw" class="status" />
                 </ui:VisualElement>
-                <ui:Button name="Again" class="primary interactable">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(188808054583701510)" />
-                    </Bindings>
-                </ui:Button>
-                <ui:Button name="Menu" class="wood interactable">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5520747507712)" />
-                    </Bindings>
-                </ui:Button>
+                <ui:Button name="Again" class="primary interactable" />
+                <ui:Button name="Menu" class="wood interactable" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Button name="Quit" class="wood interactable">
-                    <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2aaedac77b2caee4aa359e10fa82b77a" entry="Id(5340899946496)" />
-                    </Bindings>
-                </ui:Button>
+        <ui:Button name="Quit" class="wood interactable" />
     </ui:VisualElement>
 </ui:UXML>

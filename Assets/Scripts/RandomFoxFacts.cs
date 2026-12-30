@@ -1,29 +1,15 @@
-using System;
-using System.IO;
-using Newtonsoft.Json;
+using System.Linq;
 using UnityEngine;
-using Random = System.Random;
+using UnityEngine.Localization.Settings;
 
 public static class RandomFoxFacts
 {
-    static string[] facts;
-
-    static string FactsJsonPath => $"{Application.streamingAssetsPath}/FoxFacts.json";
-
-    static void SetFactsList()
-    {
-        if (!File.Exists(FactsJsonPath))
-            throw new Exception("Words JSON file not found at " + FactsJsonPath);
-
-        var json = File.ReadAllText(FactsJsonPath);
-        facts = JsonConvert.DeserializeObject<string[]>(json);
-        if (facts == null || facts.Length == 0)
-            throw new Exception("No words found in the JSON file.");
-    }
-
     public static string GetRandomFact()
     {
-        if (facts == null || facts.Length == 0) SetFactsList();
-        return facts![new Random().Next(0, facts.Length)];
+        var table = LocalizationSettings.StringDatabase.GetTable("FoxFacts");
+        if (table == null || table.Count == 0)
+            return string.Empty;
+
+        return table.Values.ElementAt(Random.Range(0, table.Count)).GetLocalizedString();
     }
 }

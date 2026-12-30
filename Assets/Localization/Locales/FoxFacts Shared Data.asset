@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: FoxFacts Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: FoxFacts
+  m_TableCollectionNameGuidString: a513e1061ae6423b84397958ab73102b
+  m_Entries:
+  - m_Id: 1024
+    m_Key: "Fact.1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1025
+    m_Key: "Fact.2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1026
+    m_Key: "Fact.3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1027
+    m_Key: "Fact.4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1028
+    m_Key: "Fact.5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1029
+    m_Key: "Fact.6"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1030
+    m_Key: "Fact.7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1031
+    m_Key: "Fact.8"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032
+    m_Key: "Fact.9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033
+    m_Key: "Fact.10"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034
+    m_Key: "Fact.11"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1035
+    m_Key: "Fact.12"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1036
+    m_Key: "Fact.13"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1037
+    m_Key: "Fact.14"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1038
+    m_Key: "Fact.15"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1039
+    m_Key: "Fact.16"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1040
+    m_Key: "Fact.17"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041
+    m_Key: "Fact.18"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1042
+    m_Key: "Fact.19"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1043
+    m_Key: "Fact.20"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1044
+    m_Key: "Fact.21"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1045
+    m_Key: "Fact.22"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1046
+    m_Key: "Fact.23"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1047
+    m_Key: "Fact.24"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048
+    m_Key: "Fact.25"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1049
+    m_Key: "Fact.26"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1050
+    m_Key: "Fact.27"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1051
+    m_Key: "Fact.28"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1052
+    m_Key: "Fact.29"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053
+    m_Key: "Fact.30"
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2385461443065807104
+  references:
+    version: 2
+    RefIds:
+    - rid: 2385461443065807104
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1753523006107

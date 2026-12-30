@@ -2,7 +2,6 @@ using MainGame;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.Localization;
 using UnityEngine.UIElements;
 
 public class GamingRoomUIController : MonoBehaviour
@@ -36,6 +35,7 @@ public class GamingRoomUIController : MonoBehaviour
         previous = desk.Q<Button>("Previous");
         next = desk.Q<Button>("Next");
         play = desk.Q<Button>("Play");
+        play.text = LocalizationHelper.GetLocalizedString("Main", "Play");
         title = desk.Q<Label>("Title");
         cover = desk.Q<Image>("Cover");
         cover.scaleMode = ScaleMode.ScaleToFit;
@@ -145,7 +145,7 @@ public class GamingRoomUIController : MonoBehaviour
     {
         var game = games[selected];
         cover.sprite = game.cover;
-        title.SetBinding("text", new LocalizedString("LocaleTable", "Minigames." + game.scene.SceneName));
+        title.text = LocalizationHelper.GetLocalizedString("Main", "Minigames." + game.scene.SceneName);
     }
 
     IEnumerator Insert(Vector2 start)

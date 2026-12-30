@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UI.RoomControllers;
 using UnityEngine;
-using UnityEngine.Localization;
 using UnityEngine.UIElements;
 
 namespace MainGame
@@ -17,7 +16,6 @@ namespace MainGame
         };
         const int PageSize = 4;
         readonly List<(VisualElement root, StyleEnum<DisplayStyle> display)> hidden = new();
-        readonly Dictionary<string, LocalizedString> strings = new();
         ClothingManager manager;
         ClothingPreview preview;
         Texture2D normalTabs, selectedTabs;
@@ -37,12 +35,7 @@ namespace MainGame
             manager = GetComponent<ClothingManager>();
         }
 
-        string Text(string key)
-        {
-            if (!strings.TryGetValue(key, out var value))
-                strings[key] = value = new LocalizedString("LocaleTable", "Clothing." + key);
-            return value.GetLocalizedString();
-        }
+        string Text(string key) => LocalizationHelper.GetLocalizedString("Clothing", "Clothing." + key);
 
         static T Add<T>(VisualElement parent, T element, string style) where T : VisualElement
         {
@@ -184,7 +177,7 @@ namespace MainGame
             if (start + PageSize < products.Length) Arrow(1, "Next");
         }
 
-        string BlockerText(ClothingItem blocker) => string.Format(Text("BlockedBy"), Text(blocker.ID));
+        string BlockerText(ClothingItem blocker) => LocalizationHelper.GetLocalizedString("Clothing", "Clothing.BlockedBy", Text(blocker.ID));
 
         void ShowBlocker(ClothingItem blocker, int left, int top)
         {

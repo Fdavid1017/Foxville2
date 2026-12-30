@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Main Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Main
+  m_TableCollectionNameGuidString: 2aaedac77b2caee4aa359e10fa82b77a
+  m_Entries:
+  - m_Id: 5276844535808
+    m_Key: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066433
+    m_Key: Shop.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066434
+    m_Key: Shop.All
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066436
+    m_Key: Shop.Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066437
+    m_Key: Shop.Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066438
+    m_Key: Shop.Wallet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066439
+    m_Key: Shop.Hunger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066440
+    m_Key: Shop.Mood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066441
+    m_Key: Shop.Fatigue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066442
+    m_Key: Shop.NotEnoughMoney
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066443
+    m_Key: Shop.Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066444
+    m_Key: Shop.Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066445
+    m_Key: Shop.Purchased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066446
+    m_Key: Minigames.Hangman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066447
+    m_Key: Minigames.TicTacToe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066448
+    m_Key: Minigames.PixelColoring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 855493538066449
+    m_Key: Minigames.FoxRunner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703086
+    m_Key: 'Sickness.Help'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001
+    m_Key: "Room.GamingRoom"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1002
+    m_Key: "Room.Kitchen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1003
+    m_Key: "Room.Bathroom"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1004
+    m_Key: "Room.Bedroom"
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2385461443065807104
+  references:
+    version: 2
+    RefIds:
+    - rid: 2385461443065807104
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1753523006107

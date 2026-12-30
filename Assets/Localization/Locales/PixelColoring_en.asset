@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: PixelColoring_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 4312877a823e455db62f9ba82bb75a05, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1005
+    m_Localized: "Opening gallery..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1006
+    m_Localized: "Preparing your canvas…"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1007
+    m_Localized: "Gallery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1008
+    m_Localized: "Generator"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009
+    m_Localized: "Picture complete!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1010
+    m_Localized: "Coloring"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1011
+    m_Localized: "Progress  {0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1012
+    m_Localized: "My image"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013
+    m_Localized: "Complete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1014
+    m_Localized: "Continue"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015
+    m_Localized: "Select image"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1016
+    m_Localized: "Colors"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017
+    m_Localized: "Pixel size"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1018
+    m_Localized: "Back to menu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1019
+    m_Localized: "Start coloring"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1020
+    m_Localized: "Export"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1021
+    m_Localized: "Quit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022
+    m_Localized: "Images"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1023
+    m_Localized: "Choose My image to start coloring."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
