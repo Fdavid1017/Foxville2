@@ -85,7 +85,7 @@ namespace UI.RoomControllers
             pet = petController.transform;
             petRestPosition = pet.localPosition;
             roomCamera = Camera.main;
-            CreateBackgroundBlur();
+            backgroundBlur = CreateBackgroundBlur(roomCamera);
             gameState = GameState.Instance;
             gameState.onStateChanged.AddListener(CloseWhenLeavingKitchen);
             foreach (var hudDocument in roomHud)
@@ -165,20 +165,21 @@ namespace UI.RoomControllers
 
         void Resize(GeometryChangedEvent evt) => SetFraming(evt.newRect.size);
 
-        void CreateBackgroundBlur()
+        public static SpriteRenderer CreateBackgroundBlur(Camera roomCamera)
         {
-            if (roomCamera == null) return;
+            if (roomCamera == null) return null;
             var shader = Resources.Load<Shader>("ShopBackgroundBlur");
-            if (shader == null || !shader.isSupported) return;
+            if (shader == null || !shader.isSupported) return null;
 
             var texture = Texture2D.whiteTexture;
-            backgroundBlur = new GameObject("Shop Background Blur").AddComponent<SpriteRenderer>();
+            var backgroundBlur = new GameObject("Shop Background Blur").AddComponent<SpriteRenderer>();
             backgroundBlur.sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
                 new Vector2(0.5f, 0.5f), texture.width, 0, SpriteMeshType.FullRect);
             backgroundBlur.sharedMaterial = new Material(shader);
             backgroundBlur.sortingOrder = short.MinValue;
             backgroundBlur.transform.SetParent(roomCamera.transform, false);
             backgroundBlur.transform.localPosition = Vector3.forward * (roomCamera.nearClipPlane + 0.1f);
+            return backgroundBlur;
         }
 
         void SetFraming(Vector2 area)

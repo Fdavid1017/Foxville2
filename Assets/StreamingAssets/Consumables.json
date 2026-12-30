@@ -2,109 +2,109 @@
   "salad": {
     "_id": "salad",
     "_iconPath": "ConsumableArt/Salad",
-    "_price": 20,
+    "_price": 17,
     "_category": "Vegetable",
-    "_moodModifier": 0,
-    "_hungerModifier": 10,
+    "_moodModifier": 2,
+    "_hungerModifier": 15,
     "_fatigueModifier": 0
   },
   "cucumber": {
     "_id": "cucumber",
     "_iconPath": "ConsumableArt/Cucumber",
-    "_price": 20,
+    "_price": 7,
     "_category": "Vegetable",
     "_moodModifier": 0,
-    "_hungerModifier": 10,
+    "_hungerModifier": 7,
     "_fatigueModifier": 0
   },
   "carrot": {
     "_id": "carrot",
     "_iconPath": "ConsumableArt/Carrot",
-    "_price": 22,
+    "_price": 10,
     "_category": "Vegetable",
     "_moodModifier": 0,
-    "_hungerModifier": 15,
+    "_hungerModifier": 11,
     "_fatigueModifier": 0
   },
   "chili": {
     "_id": "chili",
     "_iconPath": "ConsumableArt/Chili",
-    "_price": 5,
+    "_price": 8,
     "_category": "Vegetable",
-    "_moodModifier": -5,
+    "_moodModifier": -2,
     "_hungerModifier": 5,
-    "_fatigueModifier": 3
+    "_fatigueModifier": 5
   },
   "broccoli": {
     "_id": "broccoli",
     "_iconPath": "ConsumableArt/Broccoli",
-    "_price": 20,
+    "_price": 12,
     "_category": "Vegetable",
     "_moodModifier": 0,
-    "_hungerModifier": 10,
+    "_hungerModifier": 13,
     "_fatigueModifier": 0
   },
   "chocolate": {
     "_id": "chocolate",
     "_iconPath": "ConsumableArt/Chocolate",
-    "_price": 23,
+    "_price": 15,
     "_category": "Candy",
-    "_moodModifier": 5,
-    "_hungerModifier": 10,
-    "_fatigueModifier": 0
+    "_moodModifier": 11,
+    "_hungerModifier": 4,
+    "_fatigueModifier": 1
   },
   "lollipop": {
     "_id": "lollipop",
     "_iconPath": "ConsumableArt/Lollipop",
-    "_price": 25,
+    "_price": 10,
     "_category": "Candy",
-    "_moodModifier": 5,
-    "_hungerModifier": 15,
+    "_moodModifier": 8,
+    "_hungerModifier": 2,
     "_fatigueModifier": 0
   },
   "pretzel": {
     "_id": "pretzel",
     "_iconPath": "ConsumableArt/Pretzel",
-    "_price": 23,
+    "_price": 13,
     "_category": "Snack",
-    "_moodModifier": 5,
-    "_hungerModifier": 10,
+    "_moodModifier": 3,
+    "_hungerModifier": 11,
     "_fatigueModifier": 0
   },
   "popcorn": {
     "_id": "popcorn",
     "_iconPath": "ConsumableArt/Popcorn",
-    "_price": 20,
+    "_price": 12,
     "_category": "Snack",
     "_moodModifier": 6,
-    "_hungerModifier": 4,
+    "_hungerModifier": 6,
     "_fatigueModifier": 0
   },
   "pancake": {
     "_id": "pancake",
     "_iconPath": "ConsumableArt/Pancake",
-    "_price": 23,
+    "_price": 20,
     "_category": "Snack",
-    "_moodModifier": 5,
-    "_hungerModifier": 10,
+    "_moodModifier": 7,
+    "_hungerModifier": 15,
     "_fatigueModifier": 0
   },
   "french_fries": {
     "_id": "french_fries",
     "_iconPath": "ConsumableArt/FrenchFries",
-    "_price": 20,
+    "_price": 16,
     "_category": "FastFood",
-    "_moodModifier": 0,
-    "_hungerModifier": 10,
+    "_moodModifier": 4,
+    "_hungerModifier": 13,
     "_fatigueModifier": 0
   },
   "hotdog": {
     "_id": "hotdog",
     "_iconPath": "ConsumableArt/HotDog",
-    "_price": 25,
+    "_price": 21,
     "_category": "FastFood",
-    "_moodModifier": 0,
-    "_hungerModifier": 18,
+    "_moodModifier": 3,
+    "_hungerModifier": 19,
     "_fatigueModifier": 0
   },
   "hamburger": {
@@ -112,143 +112,143 @@
     "_iconPath": "ConsumableArt/Hamburger",
     "_price": 27,
     "_category": "FastFood",
-    "_moodModifier": 0,
-    "_hungerModifier": 20,
+    "_moodModifier": 5,
+    "_hungerModifier": 23,
     "_fatigueModifier": 0
   },
   "pizza": {
     "_id": "pizza",
     "_iconPath": "ConsumableArt/Pizza",
-    "_price": 25,
+    "_price": 29,
     "_category": "FastFood",
-    "_moodModifier": 0,
-    "_hungerModifier": 16,
+    "_moodModifier": 7,
+    "_hungerModifier": 24,
     "_fatigueModifier": 0
   },
   "chicken": {
     "_id": "chicken",
     "_iconPath": "ConsumableArt/PoultryLeg",
-    "_price": 25,
+    "_price": 24,
     "_category": "FastFood",
-    "_moodModifier": 0,
-    "_hungerModifier": 15,
+    "_moodModifier": 2,
+    "_hungerModifier": 23,
     "_fatigueModifier": 0
   },
   "strawberry": {
     "_id": "strawberry",
     "_iconPath": "ConsumableArt/Strawberry",
-    "_price": 16,
+    "_price": 10,
     "_category": "Fruit",
-    "_moodModifier": 0,
+    "_moodModifier": 5,
     "_hungerModifier": 5,
     "_fatigueModifier": 0
   },
   "cherry": {
     "_id": "cherry",
     "_iconPath": "ConsumableArt/Cherries",
-    "_price": 16,
+    "_price": 8,
     "_category": "Fruit",
-    "_moodModifier": 0,
-    "_hungerModifier": 5,
+    "_moodModifier": 4,
+    "_hungerModifier": 4,
     "_fatigueModifier": 0
   },
   "kiwi": {
     "_id": "kiwi",
     "_iconPath": "ConsumableArt/Kiwi",
-    "_price": 16,
+    "_price": 11,
     "_category": "Fruit",
-    "_moodModifier": 0,
-    "_hungerModifier": 5,
-    "_fatigueModifier": 0
+    "_moodModifier": 3,
+    "_hungerModifier": 7,
+    "_fatigueModifier": 1
   },
   "orange": {
     "_id": "orange",
     "_iconPath": "ConsumableArt/Orange",
-    "_price": 16,
+    "_price": 12,
     "_category": "Fruit",
-    "_moodModifier": 0,
-    "_hungerModifier": 5,
-    "_fatigueModifier": 0
+    "_moodModifier": 2,
+    "_hungerModifier": 8,
+    "_fatigueModifier": 2
   },
   "banana": {
     "_id": "banana",
     "_iconPath": "ConsumableArt/Banana",
-    "_price": 16,
+    "_price": 13,
     "_category": "Fruit",
-    "_moodModifier": 0,
-    "_hungerModifier": 5,
-    "_fatigueModifier": 0
+    "_moodModifier": 1,
+    "_hungerModifier": 11,
+    "_fatigueModifier": 2
   },
   "watermelon": {
     "_id": "watermelon",
     "_iconPath": "ConsumableArt/Watermelon",
-    "_price": 19,
+    "_price": 15,
     "_category": "Fruit",
-    "_moodModifier": 0,
-    "_hungerModifier": 20,
+    "_moodModifier": 4,
+    "_hungerModifier": 12,
     "_fatigueModifier": 0
   },
   "apple": {
     "_id": "apple",
     "_iconPath": "ConsumableArt/Apple",
-    "_price": 16,
+    "_price": 11,
     "_category": "Fruit",
-    "_moodModifier": 0,
-    "_hungerModifier": 5,
+    "_moodModifier": 2,
+    "_hungerModifier": 10,
     "_fatigueModifier": 0
   },
   "avocado": {
     "_id": "avocado",
     "_iconPath": "ConsumableArt/Avocado",
-    "_price": 18,
+    "_price": 16,
     "_category": "Fruit",
-    "_moodModifier": 0,
-    "_hungerModifier": 6,
-    "_fatigueModifier": 0
+    "_moodModifier": 1,
+    "_hungerModifier": 15,
+    "_fatigueModifier": 1
   },
   "ice_cream": {
     "_id": "ice_cream",
     "_iconPath": "ConsumableArt/IceCream",
-    "_price": 25,
+    "_price": 23,
     "_category": "Dessert",
-    "_moodModifier": 15,
-    "_hungerModifier": 5,
+    "_moodModifier": 14,
+    "_hungerModifier": 6,
     "_fatigueModifier": 0
   },
   "doughnut": {
     "_id": "doughnut",
     "_iconPath": "ConsumableArt/Doughnut",
-    "_price": 25,
+    "_price": 17,
     "_category": "Dessert",
-    "_moodModifier": 7,
-    "_hungerModifier": 7,
+    "_moodModifier": 9,
+    "_hungerModifier": 8,
     "_fatigueModifier": 0
   },
   "cake": {
     "_id": "cake",
     "_iconPath": "ConsumableArt/Cake",
-    "_price": 30,
+    "_price": 27,
     "_category": "Dessert",
-    "_moodModifier": 7,
+    "_moodModifier": 16,
     "_hungerModifier": 10,
     "_fatigueModifier": 0
   },
   "steak": {
     "_id": "steak",
     "_iconPath": "ConsumableArt/Steak",
-    "_price": 45,
+    "_price": 35,
     "_category": "Other",
-    "_moodModifier": 0,
-    "_hungerModifier": 30,
+    "_moodModifier": 4,
+    "_hungerModifier": 34,
     "_fatigueModifier": 0
   },
   "bacon": {
     "_id": "bacon",
     "_iconPath": "ConsumableArt/Bacon",
-    "_price": 28,
+    "_price": 19,
     "_category": "Other",
-    "_moodModifier": 0,
-    "_hungerModifier": 20,
+    "_moodModifier": 3,
+    "_hungerModifier": 17,
     "_fatigueModifier": 0
   },
   "sushi": {
@@ -256,82 +256,82 @@
     "_iconPath": "ConsumableArt/Sushi",
     "_price": 31,
     "_category": "Other",
-    "_moodModifier": 0,
-    "_hungerModifier": 25,
+    "_moodModifier": 6,
+    "_hungerModifier": 27,
     "_fatigueModifier": 0
   },
   "fish": {
     "_id": "fish",
     "_iconPath": "ConsumableArt/Fish",
-    "_price": 26,
+    "_price": 23,
     "_category": "Other",
-    "_moodModifier": 0,
-    "_hungerModifier": 19,
+    "_moodModifier": 2,
+    "_hungerModifier": 22,
     "_fatigueModifier": 0
   },
   "energy_drink": {
     "_id": "energy_drink",
     "_iconPath": "ConsumableArt/EnergyDrink",
-    "_price": 15,
+    "_price": 24,
     "_category": "Drink",
     "_moodModifier": 0,
-    "_hungerModifier": 2,
-    "_fatigueModifier": 22
+    "_hungerModifier": 0,
+    "_fatigueModifier": 21
   },
   "whiskey": {
     "_id": "whiskey",
     "_iconPath": "ConsumableArt/Whiskey",
-    "_price": 45,
+    "_price": 15,
     "_category": "Drink",
-    "_moodModifier": 25,
-    "_hungerModifier": 2,
-    "_fatigueModifier": -10,
+    "_moodModifier": 6,
+    "_hungerModifier": 0,
+    "_fatigueModifier": -4,
     "_loved": true
   },
   "water": {
     "_id": "water",
     "_iconPath": "ConsumableArt/Water",
-    "_price": 5,
+    "_price": 6,
     "_category": "Drink",
     "_moodModifier": 0,
-    "_hungerModifier": 3,
-    "_fatigueModifier": 0
+    "_hungerModifier": 0,
+    "_fatigueModifier": 4
   },
   "champagne": {
     "_id": "champagne",
     "_iconPath": "ConsumableArt/Champagne",
-    "_price": 20,
+    "_price": 19,
     "_category": "Drink",
-    "_moodModifier": 15,
-    "_hungerModifier": 2,
-    "_fatigueModifier": -5
+    "_moodModifier": 8,
+    "_hungerModifier": 0,
+    "_fatigueModifier": -3
   },
   "wine": {
     "_id": "wine",
     "_iconPath": "ConsumableArt/Wine",
-    "_price": 20,
+    "_price": 13,
     "_category": "Drink",
-    "_moodModifier": 15,
-    "_hungerModifier": 2,
-    "_fatigueModifier": -5
+    "_moodModifier": 5,
+    "_hungerModifier": 0,
+    "_fatigueModifier": -2
   },
   "cocktail": {
     "_id": "cocktail",
     "_iconPath": "ConsumableArt/Cocktail",
-    "_price": 26,
+    "_price": 22,
     "_category": "Drink",
-    "_moodModifier": 15,
-    "_hungerModifier": 4,
-    "_fatigueModifier": -5
+    "_moodModifier": 9,
+    "_hungerModifier": 3,
+    "_fatigueModifier": -3
   },
   "coffee": {
     "_id": "coffee",
     "_iconPath": "ConsumableArt/Coffee",
-    "_price": 60,
+    "_price": 22,
     "_category": "Drink",
-    "_moodModifier": 25,
-    "_hungerModifier": 5,
-    "_fatigueModifier": 25,
+    "_moodModifier": 4,
+    "_hungerModifier": 1,
+    "_fatigueModifier": 15,
     "_loved": true
   }
 }

@@ -1,0 +1,77 @@
+.wardrobe {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    align-items: center; justify-content: center;
+    background-color: rgba(37, 15, 5, .86);
+    -unity-font-definition: url("../../Fonts/LilitaOne-Regular.ttf");
+    -unity-text-align: middle-center;
+}
+.cabinet {
+    width: 1675px; height: 939px; flex-shrink: 0;
+    background-image: url("Cabinet.png");
+}
+.wardrobe Button {
+    margin: 0; padding: 0; border-width: 0;
+    background-image: none; background-color: transparent;
+    transition-property: scale; transition-duration: 100ms;
+}
+.wardrobe Button:hover { scale: 1.04 1.04; }
+.wardrobe Button:active { scale: .96 .96; }
+.title {
+    position: absolute; left: 651px; top: 14px; width: 370px; height: 92px;
+    color: #522705; text-shadow: 0 2px 1px #fff3cd;
+}
+.wardrobe .close {
+    position: absolute; left: 1468px; top: 12px; width: 112px; height: 112px; border-radius: 56px;
+}
+.wardrobe .close:hover { background-color: rgba(255,235,150,.22); }
+.tabs {
+    position: absolute; left: 206px; top: 163px;
+    width: 547px; flex-direction: row; justify-content: space-between;
+}
+.wardrobe .tab {
+    width: 105px; height: 105px; align-items: center; justify-content: center;
+    border-width: 4px; border-color: transparent; border-radius: 24px;
+}
+.icon { width: 101px; height: 98px; }
+.wardrobe .chosen { border-color: #fff7ad; background-color: #62601b; }
+.shelves { position: absolute; left: 0; top: 0; width: 820px; height: 780px; }
+.wardrobe .card {
+    position: absolute; width: 246px; height: 193px; overflow: visible;
+    border-radius: 34px; border-width: 5px; border-color: transparent;
+    align-items: center; justify-content: center;
+}
+.wardrobe .card:hover { background-color: rgba(255,232,154,.16); }
+.wardrobe .worn { border-color: #fff59a; background-color: rgba(154,141,39,.45); }
+.art { width: 222px; height: 177px; }
+.check, .pipette {
+    position: absolute; right: -17px; width: 51px; height: 51px;
+    border-width: 3px; border-color: #ffefad; border-radius: 26px;
+}
+.check { top: -17px; background-color: #756526; color: #fffbe2; font-size: 34px; -unity-text-align: middle-center; }
+.pipette {
+    bottom: -17px; background-color: #fff0c8;
+    background-image: url("../ClothingShop/Pipette.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+.arrow-holder { position: absolute; top: 471px; }
+.wardrobe .arrow {
+    width: 76px; height: 76px;
+    border-width: 5px; border-color: #ffda7a; border-radius: 38px;
+    background-color: #756126; align-items: center; justify-content: center;
+}
+.wardrobe .arrow-holder:hover .arrow { opacity: 1; background-color: #756126; }
+.chevron { width: 26px; height: 26px; border-left-width: 8px; border-bottom-width: 8px; border-color: #fff5cd; }
+.empty {
+    position: absolute; top: 350px; left: 220px; width: 520px; height: 90px;
+    font-size: 32px; color: #fff4d8; white-space: normal; text-shadow: 0 2px 3px #311b08;
+}
+.fox { position: absolute; left: 833px; top: 176px; width: 640px; height: 640px; }
+.palette {
+    position: absolute; bottom: 91px; left: 885px; width: 535px;
+    flex-direction: row; justify-content: center; flex-wrap: wrap;
+}
+.wardrobe .swatch {
+    width: 61px; height: 61px; margin: 6px; border-radius: 23px;
+    border-width: 5px; border-color: #ffdf9a #eac178 #975224 #eac178;
+}
+.wardrobe .picked { border-color: #fffce5; scale: 1.12 1.12; }

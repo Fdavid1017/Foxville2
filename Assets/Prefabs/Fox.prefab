@@ -7583,6 +7583,7 @@ GameObject:
   - component: {fileID: 8462750011262216425}
   - component: {fileID: 1687048880013683494}
   - component: {fileID: 2851405542077450240}
+  - component: {fileID: 5211740927430381351}
   m_Layer: 0
   m_Name: Fox
   m_TagString: Untagged
@@ -7590,6 +7591,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5211740927430381351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8977191580521887763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0eaafed2227e48b38f8c2e0d7c1bac50, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!4 &1718537209819097091
 Transform:
   m_ObjectHideFlags: 0
@@ -8005,7 +8018,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1570480419
   m_SortingLayer: 1
-  m_SortingOrder: 24
+  m_SortingOrder: 23
   m_Sprite: {fileID: 21300000, guid: ac54b4ac75946a344b9592a2d7ecd450, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

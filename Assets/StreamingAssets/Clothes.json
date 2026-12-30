@@ -1,0 +1,1562 @@
+{
+  "cap": {
+    "_price": 40,
+    "_category": "Head",
+    "_layers": [
+      {
+        "Path": "ClothesArt/red_cap",
+        "Anchor": "Head_1",
+        "X": 0,
+        "Y": 1.99,
+        "Width": 3.35,
+        "Order": 39
+      }
+    ],
+    "colors": {
+      "red_cap": {
+        "_iconPath": "ClothesIcons/red_cap",
+        "color": "#E53535"
+      },
+      "yellow_cap": {
+        "_iconPath": "ClothesIcons/yellow_cap",
+        "color": "#FFCA27",
+        "_layers": [
+          {
+            "Path": "ClothesArt/yellow_cap",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.99,
+            "Width": 3.35,
+            "Order": 39
+          }
+        ]
+      }
+    }
+  },
+  "glasses": {
+    "_id": "glasses",
+    "_price": 35,
+    "_category": "Face",
+    "_iconPath": "ClothesIcons/glasses",
+    "_layers": [
+      {
+        "Path": "ClothesArt/glasses",
+        "Anchor": "Head_1",
+        "X": 0,
+        "Y": -0.041,
+        "Width": 3.683,
+        "Order": 37
+      }
+    ]
+  },
+  "scarf": {
+    "_id": "scarf",
+    "_price": 25,
+    "_category": "Neck",
+    "_iconPath": "ClothesIcons/scarf",
+    "_layers": [
+      {
+        "Path": "ClothesArt/scarf",
+        "Anchor": "Chest",
+        "X": 0,
+        "Y": -0.35,
+        "Width": 3.6,
+        "Order": 25
+      }
+    ]
+  },
+  "boots": {
+    "_id": "boots",
+    "_price": 45,
+    "_category": "Feet",
+    "_iconPath": "ClothesIcons/boots",
+    "_layers": [
+      {
+        "Path": "ClothesArt/boots",
+        "Anchor": "Arm_L",
+        "X": -0.18,
+        "Y": -2,
+        "Width": 2.25,
+        "Order": 23
+      },
+      {
+        "Path": "ClothesArt/boots",
+        "Anchor": "Arm_R",
+        "X": 0.18,
+        "Y": -2,
+        "Width": 2.25,
+        "Order": 23
+      }
+    ]
+  },
+  "vest": {
+    "_id": "vest",
+    "_price": 50,
+    "_category": "Body",
+    "_iconPath": "ClothesIcons/vest",
+    "_layers": [
+      {
+        "Path": "ClothesArt/vest",
+        "Anchor": "Body_1",
+        "X": 0,
+        "Y": 0.605,
+        "Width": 3.13,
+        "Order": 24
+      }
+    ]
+  },
+  "blazer": {
+    "_price": 95,
+    "_category": "Body",
+    "colors": {
+      "navy_blazer": {
+        "_iconPath": "ClothesIcons/navy_blazer",
+        "_layers": [
+          {
+            "Path": "ClothesArt/navy_blazer",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.523,
+            "Width": 3.35,
+            "Order": 24
+          }
+        ],
+        "color": "#1D355E"
+      },
+      "black_blazer": {
+        "_iconPath": "ClothesIcons/black_blazer",
+        "_layers": [
+          {
+            "Path": "ClothesArt/black_blazer",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.523,
+            "Width": 3.35,
+            "Order": 24
+          }
+        ],
+        "color": "#35313D"
+      },
+      "cream_blazer": {
+        "_iconPath": "ClothesIcons/cream_blazer",
+        "_layers": [
+          {
+            "Path": "ClothesArt/cream_blazer",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.523,
+            "Width": 3.35,
+            "Order": 24
+          }
+        ],
+        "color": "#F7DFB7"
+      }
+    }
+  },
+  "shirt": {
+    "_price": 48,
+    "_category": "Body",
+    "colors": {
+      "black_shirt": {
+        "_iconPath": "ClothesIcons/black_shirt",
+        "_layers": [
+          {
+            "Path": "ClothesArt/black_shirt",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.629,
+            "Width": 3.309,
+            "Order": 24
+          }
+        ],
+        "color": "#35313D"
+      },
+      "navy_shirt": {
+        "_iconPath": "ClothesIcons/navy_shirt",
+        "_layers": [
+          {
+            "Path": "ClothesArt/navy_shirt",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.629,
+            "Width": 3.309,
+            "Order": 24
+          }
+        ],
+        "color": "#1D355E"
+      },
+      "white_shirt": {
+        "_iconPath": "ClothesIcons/white_shirt",
+        "_layers": [
+          {
+            "Path": "ClothesArt/white_shirt",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.629,
+            "Width": 3.309,
+            "Order": 24
+          }
+        ],
+        "color": "#FFF9F2"
+      }
+    }
+  },
+  "flannel": {
+    "_price": 58,
+    "_category": "Body",
+    "colors": {
+      "red_flannel": {
+        "_iconPath": "ClothesIcons/red_flannel",
+        "_layers": [
+          {
+            "Path": "ClothesArt/red_flannel",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.613,
+            "Width": 3.336,
+            "Order": 24
+          }
+        ],
+        "color": "#E73543"
+      },
+      "blue_flannel": {
+        "_iconPath": "ClothesIcons/blue_flannel",
+        "_layers": [
+          {
+            "Path": "ClothesArt/blue_flannel",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.613,
+            "Width": 3.336,
+            "Order": 24
+          }
+        ],
+        "color": "#2C67CB"
+      },
+      "yellow_flannel": {
+        "_iconPath": "ClothesIcons/yellow_flannel",
+        "_layers": [
+          {
+            "Path": "ClothesArt/yellow_flannel",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.613,
+            "Width": 3.336,
+            "Order": 24
+          }
+        ],
+        "color": "#FFCA35"
+      }
+    }
+  },
+  "tee": {
+    "_price": 25,
+    "_category": "Body",
+    "colors": {
+      "white_tee": {
+        "_iconPath": "ClothesIcons/white_tee",
+        "_layers": [
+          {
+            "Path": "ClothesArt/white_tee",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.784,
+            "Width": 3.24,
+            "Order": 24
+          }
+        ],
+        "color": "#FFF9F2"
+      },
+      "black_tee": {
+        "_iconPath": "ClothesIcons/black_tee",
+        "_layers": [
+          {
+            "Path": "ClothesArt/black_tee",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.784,
+            "Width": 3.24,
+            "Order": 24
+          }
+        ],
+        "color": "#35313D"
+      },
+      "yellow_tee": {
+        "_iconPath": "ClothesIcons/yellow_tee",
+        "_layers": [
+          {
+            "Path": "ClothesArt/yellow_tee",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.784,
+            "Width": 3.24,
+            "Order": 24
+          }
+        ],
+        "color": "#FFCA35"
+      },
+      "red_tee": {
+        "_iconPath": "ClothesIcons/red_tee",
+        "_layers": [
+          {
+            "Path": "ClothesArt/red_tee",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.784,
+            "Width": 3.24,
+            "Order": 24
+          }
+        ],
+        "color": "#E73543"
+      },
+      "blue_tee": {
+        "_iconPath": "ClothesIcons/blue_tee",
+        "_layers": [
+          {
+            "Path": "ClothesArt/blue_tee",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.784,
+            "Width": 3.24,
+            "Order": 24
+          }
+        ],
+        "color": "#2C67CB"
+      },
+      "green_tee": {
+        "_iconPath": "ClothesIcons/green_tee",
+        "_layers": [
+          {
+            "Path": "ClothesArt/green_tee",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.784,
+            "Width": 3.24,
+            "Order": 24
+          }
+        ],
+        "color": "#39AE72"
+      },
+      "pink_tee": {
+        "_iconPath": "ClothesIcons/pink_tee",
+        "_layers": [
+          {
+            "Path": "ClothesArt/pink_tee",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.784,
+            "Width": 3.24,
+            "Order": 24
+          }
+        ],
+        "color": "#FF83B5"
+      },
+      "orange_tee": {
+        "_iconPath": "ClothesIcons/orange_tee",
+        "_layers": [
+          {
+            "Path": "ClothesArt/orange_tee",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.784,
+            "Width": 3.24,
+            "Order": 24
+          }
+        ],
+        "color": "#FF8432"
+      },
+      "purple_tee": {
+        "_iconPath": "ClothesIcons/purple_tee",
+        "_layers": [
+          {
+            "Path": "ClothesArt/purple_tee",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.784,
+            "Width": 3.24,
+            "Order": 24
+          }
+        ],
+        "color": "#914ECF"
+      }
+    }
+  },
+  "polo": {
+    "_price": 45,
+    "_category": "Body",
+    "colors": {
+      "white_polo": {
+        "_iconPath": "ClothesIcons/white_polo",
+        "_layers": [
+          {
+            "Path": "ClothesArt/white_polo",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.637,
+            "Width": 3.24,
+            "Order": 24
+          }
+        ],
+        "color": "#FFF9F2"
+      },
+      "black_polo": {
+        "_iconPath": "ClothesIcons/black_polo",
+        "_layers": [
+          {
+            "Path": "ClothesArt/black_polo",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.637,
+            "Width": 3.24,
+            "Order": 24
+          }
+        ],
+        "color": "#35313D"
+      },
+      "navy_polo": {
+        "_iconPath": "ClothesIcons/navy_polo",
+        "_layers": [
+          {
+            "Path": "ClothesArt/navy_polo",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.637,
+            "Width": 3.24,
+            "Order": 24
+          }
+        ],
+        "color": "#1D355E"
+      },
+      "cream_polo": {
+        "_iconPath": "ClothesIcons/cream_polo",
+        "_layers": [
+          {
+            "Path": "ClothesArt/cream_polo",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.637,
+            "Width": 3.24,
+            "Order": 24
+          }
+        ],
+        "color": "#F7DFB7"
+      }
+    }
+  },
+  "dress": {
+    "_price": 105,
+    "_category": "Body",
+    "colors": {
+      "black_dress": {
+        "_iconPath": "ClothesIcons/black_dress",
+        "_layers": [
+          {
+            "Path": "ClothesArt/black_dress",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.279,
+            "Width": 4.86,
+            "Order": 24
+          }
+        ],
+        "color": "#35313D"
+      },
+      "white_dress": {
+        "_iconPath": "ClothesIcons/white_dress",
+        "_layers": [
+          {
+            "Path": "ClothesArt/white_dress",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.279,
+            "Width": 4.86,
+            "Order": 24
+          }
+        ],
+        "color": "#FFF9F2"
+      },
+      "red_dress": {
+        "_iconPath": "ClothesIcons/red_dress",
+        "_layers": [
+          {
+            "Path": "ClothesArt/red_dress",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.279,
+            "Width": 4.86,
+            "Order": 24
+          }
+        ],
+        "color": "#E73543"
+      }
+    }
+  },
+  "hoodie": {
+    "_price": 70,
+    "_category": "Body",
+    "colors": {
+      "black_hoodie": {
+        "_iconPath": "ClothesIcons/black_hoodie",
+        "_layers": [
+          {
+            "Path": "ClothesArt/black_hoodie",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.605,
+            "Width": 3.487,
+            "Order": 24
+          }
+        ],
+        "color": "#35313D"
+      },
+      "white_hoodie": {
+        "_iconPath": "ClothesIcons/white_hoodie",
+        "_layers": [
+          {
+            "Path": "ClothesArt/white_hoodie",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.605,
+            "Width": 3.487,
+            "Order": 24
+          }
+        ],
+        "color": "#FFF9F2"
+      },
+      "purple_hoodie": {
+        "_iconPath": "ClothesIcons/purple_hoodie",
+        "_layers": [
+          {
+            "Path": "ClothesArt/purple_hoodie",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.605,
+            "Width": 3.487,
+            "Order": 24
+          }
+        ],
+        "color": "#914ECF"
+      }
+    }
+  },
+  "cable_knit": {
+    "_price": 75,
+    "_category": "Body",
+    "colors": {
+      "navy_cable_knit": {
+        "_iconPath": "ClothesIcons/navy_cable_knit",
+        "_layers": [
+          {
+            "Path": "ClothesArt/navy_cable_knit",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.653,
+            "Width": 3.35,
+            "Order": 24
+          }
+        ],
+        "color": "#1D355E"
+      },
+      "white_cable_knit": {
+        "_iconPath": "ClothesIcons/white_cable_knit",
+        "_layers": [
+          {
+            "Path": "ClothesArt/white_cable_knit",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.653,
+            "Width": 3.35,
+            "Order": 24
+          }
+        ],
+        "color": "#FFF9F2"
+      },
+      "black_cable_knit": {
+        "_iconPath": "ClothesIcons/black_cable_knit",
+        "_layers": [
+          {
+            "Path": "ClothesArt/black_cable_knit",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.653,
+            "Width": 3.35,
+            "Order": 24
+          }
+        ],
+        "color": "#35313D"
+      },
+      "cream_cable_knit": {
+        "_iconPath": "ClothesIcons/cream_cable_knit",
+        "_layers": [
+          {
+            "Path": "ClothesArt/cream_cable_knit",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.653,
+            "Width": 3.35,
+            "Order": 24
+          }
+        ],
+        "color": "#F7DFB7"
+      }
+    }
+  },
+  "quarter_zip": {
+    "_price": 80,
+    "_category": "Body",
+    "colors": {
+      "navy_quarter_zip": {
+        "_iconPath": "ClothesIcons/navy_quarter_zip",
+        "_layers": [
+          {
+            "Path": "ClothesArt/navy_quarter_zip",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.58,
+            "Width": 3.336,
+            "Order": 24
+          }
+        ],
+        "color": "#1D355E"
+      },
+      "white_quarter_zip": {
+        "_iconPath": "ClothesIcons/white_quarter_zip",
+        "_layers": [
+          {
+            "Path": "ClothesArt/white_quarter_zip",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.58,
+            "Width": 3.336,
+            "Order": 24
+          }
+        ],
+        "color": "#FFF9F2"
+      },
+      "black_quarter_zip": {
+        "_iconPath": "ClothesIcons/black_quarter_zip",
+        "_layers": [
+          {
+            "Path": "ClothesArt/black_quarter_zip",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.58,
+            "Width": 3.336,
+            "Order": 24
+          }
+        ],
+        "color": "#35313D"
+      },
+      "cream_quarter_zip": {
+        "_iconPath": "ClothesIcons/cream_quarter_zip",
+        "_layers": [
+          {
+            "Path": "ClothesArt/cream_quarter_zip",
+            "Anchor": "Body_1",
+            "X": 0,
+            "Y": 0.58,
+            "Width": 3.336,
+            "Order": 24
+          }
+        ],
+        "color": "#F7DFB7"
+      }
+    }
+  },
+  "fox_tee": {
+    "_price": 45,
+    "_category": "Body",
+    "_id": "fox_tee",
+    "_iconPath": "ClothesIcons/fox_tee",
+    "_layers": [
+      {
+        "Path": "ClothesArt/fox_tee",
+        "Anchor": "Body_1",
+        "X": 0,
+        "Y": 0.784,
+        "Width": 3.24,
+        "Order": 24
+      }
+    ]
+  },
+  "raccoon_tee": {
+    "_price": 45,
+    "_category": "Body",
+    "_id": "raccoon_tee",
+    "_iconPath": "ClothesIcons/raccoon_tee",
+    "_layers": [
+      {
+        "Path": "ClothesArt/raccoon_tee",
+        "Anchor": "Body_1",
+        "X": 0,
+        "Y": 0.784,
+        "Width": 3.24,
+        "Order": 24
+      }
+    ]
+  },
+  "duck_tee": {
+    "_price": 45,
+    "_category": "Body",
+    "_id": "duck_tee",
+    "_iconPath": "ClothesIcons/duck_tee",
+    "_layers": [
+      {
+        "Path": "ClothesArt/duck_tee",
+        "Anchor": "Body_1",
+        "X": 0,
+        "Y": 0.784,
+        "Width": 3.24,
+        "Order": 24
+      }
+    ]
+  },
+  "bunny_tee": {
+    "_price": 45,
+    "_category": "Body",
+    "_id": "bunny_tee",
+    "_iconPath": "ClothesIcons/bunny_tee",
+    "_layers": [
+      {
+        "Path": "ClothesArt/bunny_tee",
+        "Anchor": "Body_1",
+        "X": 0,
+        "Y": 0.784,
+        "Width": 3.24,
+        "Order": 24
+      }
+    ]
+  },
+  "panda_tee": {
+    "_price": 45,
+    "_category": "Body",
+    "_id": "panda_tee",
+    "_iconPath": "ClothesIcons/panda_tee",
+    "_layers": [
+      {
+        "Path": "ClothesArt/panda_tee",
+        "Anchor": "Body_1",
+        "X": 0,
+        "Y": 0.784,
+        "Width": 3.24,
+        "Order": 24
+      }
+    ]
+  },
+  "suspenders": {
+    "_price": 85,
+    "_category": "Body",
+    "_id": "suspenders",
+    "_iconPath": "ClothesIcons/suspenders",
+    "_layers": [
+      {
+        "Path": "ClothesArt/suspenders",
+        "Anchor": "Body_1",
+        "X": 0,
+        "Y": 0.466,
+        "Width": 3.405,
+        "Order": 24
+      }
+    ]
+  },
+  "pikachu_onesie": {
+    "_price": 160,
+    "_category": "Body",
+    "_blocks": [
+      "Head",
+      "Neck"
+    ],
+    "_hideParts": [
+      "Ear_L",
+      "Ear_L copy"
+    ],
+    "_id": "pikachu_onesie",
+    "_iconPath": "ClothesIcons/pikachu_onesie",
+    "_layers": [
+      {
+        "Path": "ClothesArt/pikachu_onesie",
+        "Anchor": "Body_1",
+        "X": 0,
+        "Y": 0.075,
+        "Width": 4.88,
+        "Order": 24
+      },
+      {
+        "Path": "ClothesArt/pikachu_onesie_hood",
+        "Anchor": "Head_1",
+        "X": 0,
+        "Y": 0.453,
+        "Width": 5.596,
+        "Order": 36
+      }
+    ]
+  },
+  "unicorn_onesie": {
+    "_price": 160,
+    "_category": "Body",
+    "_blocks": [
+      "Head",
+      "Neck"
+    ],
+    "_hideParts": [
+      "Ear_L",
+      "Ear_L copy"
+    ],
+    "_id": "unicorn_onesie",
+    "_iconPath": "ClothesIcons/unicorn_onesie",
+    "_layers": [
+      {
+        "Path": "ClothesArt/unicorn_onesie",
+        "Anchor": "Body_1",
+        "X": 0,
+        "Y": 0.075,
+        "Width": 4.88,
+        "Order": 24
+      },
+      {
+        "Path": "ClothesArt/unicorn_onesie_hood",
+        "Anchor": "Head_1",
+        "X": 0,
+        "Y": 0.845,
+        "Width": 5.596,
+        "Order": 36
+      }
+    ]
+  },
+  "fedora": {
+    "_price": 65,
+    "_category": "Head",
+    "_id": "fedora",
+    "_iconPath": "ClothesIcons/fedora",
+    "_layers": [
+      {
+        "Path": "ClothesArt/fedora",
+        "Anchor": "Head_1",
+        "X": 0,
+        "Y": 1.923,
+        "Width": 3.785,
+        "Order": 39
+      }
+    ]
+  },
+  "beanie": {
+    "_price": 35,
+    "_category": "Head",
+    "colors": {
+      "blue_beanie": {
+        "_iconPath": "ClothesIcons/blue_beanie",
+        "_layers": [
+          {
+            "Path": "ClothesArt/blue_beanie",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.882,
+            "Width": 3.215,
+            "Order": 39
+          }
+        ],
+        "color": "#2C67CB"
+      },
+      "black_beanie": {
+        "_iconPath": "ClothesIcons/black_beanie",
+        "_layers": [
+          {
+            "Path": "ClothesArt/black_beanie",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.882,
+            "Width": 3.215,
+            "Order": 39
+          }
+        ],
+        "color": "#35313D"
+      },
+      "white_beanie": {
+        "_iconPath": "ClothesIcons/white_beanie",
+        "_layers": [
+          {
+            "Path": "ClothesArt/white_beanie",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.882,
+            "Width": 3.215,
+            "Order": 39
+          }
+        ],
+        "color": "#FFF9F2"
+      },
+      "yellow_beanie": {
+        "_iconPath": "ClothesIcons/yellow_beanie",
+        "_layers": [
+          {
+            "Path": "ClothesArt/yellow_beanie",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.882,
+            "Width": 3.215,
+            "Order": 39
+          }
+        ],
+        "color": "#FFCA35"
+      },
+      "pink_beanie": {
+        "_iconPath": "ClothesIcons/pink_beanie",
+        "_layers": [
+          {
+            "Path": "ClothesArt/pink_beanie",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.882,
+            "Width": 3.215,
+            "Order": 39
+          }
+        ],
+        "color": "#FF83B5"
+      },
+      "red_beanie": {
+        "_iconPath": "ClothesIcons/red_beanie",
+        "_layers": [
+          {
+            "Path": "ClothesArt/red_beanie",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.882,
+            "Width": 3.215,
+            "Order": 39
+          }
+        ],
+        "color": "#E73543"
+      }
+    }
+  },
+  "baseball": {
+    "_price": 40,
+    "_category": "Head",
+    "colors": {
+      "blue_baseball": {
+        "_iconPath": "ClothesIcons/blue_baseball",
+        "_layers": [
+          {
+            "Path": "ClothesArt/blue_baseball",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.913,
+            "Width": 3.378,
+            "Order": 39
+          }
+        ],
+        "color": "#2C67CB"
+      },
+      "black_baseball": {
+        "_iconPath": "ClothesIcons/black_baseball",
+        "_layers": [
+          {
+            "Path": "ClothesArt/black_baseball",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.913,
+            "Width": 3.378,
+            "Order": 39
+          }
+        ],
+        "color": "#35313D"
+      },
+      "white_baseball": {
+        "_iconPath": "ClothesIcons/white_baseball",
+        "_layers": [
+          {
+            "Path": "ClothesArt/white_baseball",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.913,
+            "Width": 3.378,
+            "Order": 39
+          }
+        ],
+        "color": "#FFF9F2"
+      },
+      "yellow_baseball": {
+        "_iconPath": "ClothesIcons/yellow_baseball",
+        "_layers": [
+          {
+            "Path": "ClothesArt/yellow_baseball",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.913,
+            "Width": 3.378,
+            "Order": 39
+          }
+        ],
+        "color": "#FFCA35"
+      },
+      "pink_baseball": {
+        "_iconPath": "ClothesIcons/pink_baseball",
+        "_layers": [
+          {
+            "Path": "ClothesArt/pink_baseball",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.913,
+            "Width": 3.378,
+            "Order": 39
+          }
+        ],
+        "color": "#FF83B5"
+      },
+      "red_baseball": {
+        "_iconPath": "ClothesIcons/red_baseball",
+        "_layers": [
+          {
+            "Path": "ClothesArt/red_baseball",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.913,
+            "Width": 3.378,
+            "Order": 39
+          }
+        ],
+        "color": "#E73543"
+      }
+    }
+  },
+  "hair_bow": {
+    "_price": 28,
+    "_category": "Head",
+    "colors": {
+      "red_hair_bow": {
+        "_iconPath": "ClothesIcons/red_hair_bow",
+        "_layers": [
+          {
+            "Path": "ClothesArt/red_hair_bow",
+            "Anchor": "Head_1",
+            "X": 1.221,
+            "Y": 1.435,
+            "Width": 1.536,
+            "Order": 39
+          }
+        ],
+        "color": "#E73543"
+      },
+      "pink_hair_bow": {
+        "_iconPath": "ClothesIcons/pink_hair_bow",
+        "_layers": [
+          {
+            "Path": "ClothesArt/pink_hair_bow",
+            "Anchor": "Head_1",
+            "X": 1.221,
+            "Y": 1.435,
+            "Width": 1.536,
+            "Order": 39
+          }
+        ],
+        "color": "#FF83B5"
+      }
+    }
+  },
+  "flat_cap": {
+    "_price": 55,
+    "_category": "Head",
+    "_id": "flat_cap",
+    "_iconPath": "ClothesIcons/flat_cap",
+    "_layers": [
+      {
+        "Path": "ClothesArt/flat_cap",
+        "Anchor": "Head_1",
+        "X": 0,
+        "Y": 1.77,
+        "Width": 3.5,
+        "Order": 39
+      }
+    ]
+  },
+  "panama": {
+    "_price": 55,
+    "_category": "Head",
+    "_id": "panama",
+    "_iconPath": "ClothesIcons/panama",
+    "_layers": [
+      {
+        "Path": "ClothesArt/panama",
+        "Anchor": "Head_1",
+        "X": 0,
+        "Y": 1.903,
+        "Width": 3.989,
+        "Order": 39
+      }
+    ]
+  },
+  "sun_hat": {
+    "_price": 70,
+    "_category": "Head",
+    "_id": "sun_hat",
+    "_iconPath": "ClothesIcons/sun_hat",
+    "_layers": [
+      {
+        "Path": "ClothesArt/sun_hat",
+        "Anchor": "Head_1",
+        "X": 0,
+        "Y": 1.933,
+        "Width": 4.202,
+        "Order": 39
+      }
+    ]
+  },
+  "winter_hat": {
+    "_price": 55,
+    "_category": "Head",
+    "colors": {
+      "white_winter_hat": {
+        "_iconPath": "ClothesIcons/white_winter_hat",
+        "_layers": [
+          {
+            "Path": "ClothesArt/white_winter_hat",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 2.361,
+            "Width": 3.195,
+            "Order": 39
+          }
+        ],
+        "color": "#FFF9F2"
+      },
+      "black_winter_hat": {
+        "_iconPath": "ClothesIcons/black_winter_hat",
+        "_layers": [
+          {
+            "Path": "ClothesArt/black_winter_hat",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 2.361,
+            "Width": 3.195,
+            "Order": 39
+          }
+        ],
+        "color": "#35313D"
+      }
+    }
+  },
+  "witch_hat": {
+    "_price": 90,
+    "_category": "Head",
+    "colors": {
+      "purple_witch_hat": {
+        "_iconPath": "ClothesIcons/purple_witch_hat",
+        "_layers": [
+          {
+            "Path": "ClothesArt/purple_witch_hat",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 2.473,
+            "Width": 4.202,
+            "Order": 39
+          }
+        ],
+        "color": "#914ECF"
+      },
+      "black_witch_hat": {
+        "_iconPath": "ClothesIcons/black_witch_hat",
+        "_layers": [
+          {
+            "Path": "ClothesArt/black_witch_hat",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 2.473,
+            "Width": 4.202,
+            "Order": 39
+          }
+        ],
+        "color": "#35313D"
+      }
+    }
+  },
+  "aviator_hat": {
+    "_price": 95,
+    "_category": "Head",
+    "_id": "aviator_hat",
+    "_iconPath": "ClothesIcons/aviator_hat",
+    "_layers": [
+      {
+        "Path": "ClothesArt/aviator_hat",
+        "Anchor": "Head_1",
+        "X": 0,
+        "Y": 1.699,
+        "Width": 4.375,
+        "Order": 39
+      }
+    ]
+  },
+  "oxfords": {
+    "_price": 60,
+    "_category": "Feet",
+    "_id": "oxfords",
+    "_iconPath": "ClothesIcons/oxfords",
+    "_layers": [
+      {
+        "Path": "ClothesArt/oxfords",
+        "Anchor": "Arm_L",
+        "X": -0.18,
+        "Y": -2.581,
+        "Width": 2.179,
+        "Order": 23
+      },
+      {
+        "Path": "ClothesArt/oxfords",
+        "Anchor": "Arm_R",
+        "X": 0.18,
+        "Y": -2.581,
+        "Width": 2.179,
+        "Order": 23
+      }
+    ]
+  },
+  "pumps": {
+    "_price": 65,
+    "_category": "Feet",
+    "_id": "pumps",
+    "_iconPath": "ClothesIcons/pumps",
+    "_layers": [
+      {
+        "Path": "ClothesArt/pumps",
+        "Anchor": "Arm_L",
+        "X": -0.11,
+        "Y": -2.96,
+        "Width": 2.23,
+        "Order": 23
+      },
+      {
+        "Path": "ClothesArt/pumps",
+        "Anchor": "Arm_R",
+        "X": 0.11,
+        "Y": -2.96,
+        "Width": 2.23,
+        "Order": 23
+      }
+    ]
+  },
+  "high_tops": {
+    "_price": 55,
+    "_category": "Feet",
+    "_id": "high_tops",
+    "_iconPath": "ClothesIcons/high_tops",
+    "_layers": [
+      {
+        "Path": "ClothesArt/high_tops",
+        "Anchor": "Arm_L",
+        "X": -0.18,
+        "Y": -2.206,
+        "Width": 2.179,
+        "Order": 23
+      },
+      {
+        "Path": "ClothesArt/high_tops",
+        "Anchor": "Arm_R",
+        "X": 0.18,
+        "Y": -2.206,
+        "Width": 2.179,
+        "Order": 23
+      }
+    ]
+  },
+  "skate_shoes": {
+    "_price": 48,
+    "_category": "Feet",
+    "_id": "skate_shoes",
+    "_iconPath": "ClothesIcons/skate_shoes",
+    "_layers": [
+      {
+        "Path": "ClothesArt/skate_shoes",
+        "Anchor": "Arm_L",
+        "X": -0.18,
+        "Y": -2.47,
+        "Width": 2.179,
+        "Order": 23
+      },
+      {
+        "Path": "ClothesArt/skate_shoes",
+        "Anchor": "Arm_R",
+        "X": 0.18,
+        "Y": -2.47,
+        "Width": 2.179,
+        "Order": 23
+      }
+    ]
+  },
+  "hikers": {
+    "_price": 65,
+    "_category": "Feet",
+    "_id": "hikers",
+    "_iconPath": "ClothesIcons/hikers",
+    "_layers": [
+      {
+        "Path": "ClothesArt/hikers",
+        "Anchor": "Arm_L",
+        "X": -0.18,
+        "Y": -2.146,
+        "Width": 2.179,
+        "Order": 23
+      },
+      {
+        "Path": "ClothesArt/hikers",
+        "Anchor": "Arm_R",
+        "X": 0.18,
+        "Y": -2.146,
+        "Width": 2.179,
+        "Order": 23
+      }
+    ]
+  },
+  "rain_boots": {
+    "_price": 45,
+    "_category": "Feet",
+    "colors": {
+      "blue_rain_boots": {
+        "_iconPath": "ClothesIcons/blue_rain_boots",
+        "_layers": [
+          {
+            "Path": "ClothesArt/blue_rain_boots",
+            "Anchor": "Arm_L",
+            "X": -0.18,
+            "Y": -2.055,
+            "Width": 2.179,
+            "Order": 23
+          },
+          {
+            "Path": "ClothesArt/blue_rain_boots",
+            "Anchor": "Arm_R",
+            "X": 0.18,
+            "Y": -2.055,
+            "Width": 2.179,
+            "Order": 23
+          }
+        ],
+        "color": "#2C67CB"
+      },
+      "yellow_rain_boots": {
+        "_iconPath": "ClothesIcons/yellow_rain_boots",
+        "_layers": [
+          {
+            "Path": "ClothesArt/yellow_rain_boots",
+            "Anchor": "Arm_L",
+            "X": -0.18,
+            "Y": -2.055,
+            "Width": 2.179,
+            "Order": 23
+          },
+          {
+            "Path": "ClothesArt/yellow_rain_boots",
+            "Anchor": "Arm_R",
+            "X": 0.18,
+            "Y": -2.055,
+            "Width": 2.179,
+            "Order": 23
+          }
+        ],
+        "color": "#FFCA35"
+      },
+      "red_rain_boots": {
+        "_iconPath": "ClothesIcons/red_rain_boots",
+        "_layers": [
+          {
+            "Path": "ClothesArt/red_rain_boots",
+            "Anchor": "Arm_L",
+            "X": -0.18,
+            "Y": -2.055,
+            "Width": 2.179,
+            "Order": 23
+          },
+          {
+            "Path": "ClothesArt/red_rain_boots",
+            "Anchor": "Arm_R",
+            "X": 0.18,
+            "Y": -2.055,
+            "Width": 2.179,
+            "Order": 23
+          }
+        ],
+        "color": "#E73543"
+      },
+      "pink_rain_boots": {
+        "_iconPath": "ClothesIcons/pink_rain_boots",
+        "_layers": [
+          {
+            "Path": "ClothesArt/pink_rain_boots",
+            "Anchor": "Arm_L",
+            "X": -0.18,
+            "Y": -2.055,
+            "Width": 2.179,
+            "Order": 23
+          },
+          {
+            "Path": "ClothesArt/pink_rain_boots",
+            "Anchor": "Arm_R",
+            "X": 0.18,
+            "Y": -2.055,
+            "Width": 2.179,
+            "Order": 23
+          }
+        ],
+        "color": "#FF83B5"
+      }
+    }
+  },
+  "aviators": {
+    "_price": 55,
+    "_category": "Face",
+    "_id": "aviators",
+    "_iconPath": "ClothesIcons/aviators",
+    "_layers": [
+      {
+        "Path": "ClothesArt/aviators",
+        "Anchor": "Head_1",
+        "X": 0,
+        "Y": -0.041,
+        "Width": 3.683,
+        "Order": 37
+      }
+    ]
+  },
+  "cat_eye": {
+    "_price": 55,
+    "_category": "Face",
+    "_id": "cat_eye",
+    "_iconPath": "ClothesIcons/cat_eye",
+    "_layers": [
+      {
+        "Path": "ClothesArt/cat_eye",
+        "Anchor": "Head_1",
+        "X": 0,
+        "Y": -0.041,
+        "Width": 3.683,
+        "Order": 37
+      }
+    ]
+  },
+  "round_specs": {
+    "_price": 32,
+    "_category": "Face",
+    "_id": "round_specs",
+    "_iconPath": "ClothesIcons/round_specs",
+    "_layers": [
+      {
+        "Path": "ClothesArt/round_specs",
+        "Anchor": "Head_1",
+        "X": 0,
+        "Y": -0.041,
+        "Width": 3.683,
+        "Order": 37
+      }
+    ]
+  },
+  "striped_scarf": {
+    "_price": 40,
+    "_category": "Neck",
+    "_id": "striped_scarf",
+    "_iconPath": "ClothesIcons/striped_scarf",
+    "_layers": [
+      {
+        "Path": "ClothesArt/striped_scarf",
+        "Anchor": "Chest",
+        "X": 0,
+        "Y": -0.486,
+        "Width": 3.362,
+        "Order": 25
+      }
+    ]
+  },
+  "bandana": {
+    "_price": 30,
+    "_category": "Neck",
+    "_id": "bandana",
+    "_iconPath": "ClothesIcons/bandana",
+    "_layers": [
+      {
+        "Path": "ClothesArt/bandana",
+        "Anchor": "Chest",
+        "X": 0,
+        "Y": -0.473,
+        "Width": 3.063,
+        "Order": 25
+      }
+    ]
+  },
+  "snood": {
+    "_price": 45,
+    "_category": "Neck",
+    "_id": "snood",
+    "_iconPath": "ClothesIcons/snood",
+    "_layers": [
+      {
+        "Path": "ClothesArt/snood",
+        "Anchor": "Chest",
+        "X": 0,
+        "Y": -0.208,
+        "Width": 3.348,
+        "Order": 25
+      }
+    ]
+  },
+  "black_tie": {
+    "_price": 30,
+    "_category": "Neck",
+    "_id": "black_tie",
+    "_iconPath": "ClothesIcons/black_tie",
+    "_layers": [
+      {
+        "Path": "ClothesArt/black_tie",
+        "Anchor": "Chest",
+        "X": 0,
+        "Y": -0.611,
+        "Width": 0.983,
+        "Order": 25
+      }
+    ]
+  },
+  "red_tie": {
+    "_price": 30,
+    "_category": "Neck",
+    "_id": "red_tie",
+    "_iconPath": "ClothesIcons/red_tie",
+    "_layers": [
+      {
+        "Path": "ClothesArt/red_tie",
+        "Anchor": "Chest",
+        "X": 0,
+        "Y": -0.611,
+        "Width": 0.983,
+        "Order": 25
+      }
+    ]
+  },
+  "duck_tie": {
+    "_price": 50,
+    "_category": "Neck",
+    "_id": "duck_tie",
+    "_iconPath": "ClothesIcons/duck_tie",
+    "_layers": [
+      {
+        "Path": "ClothesArt/duck_tie",
+        "Anchor": "Chest",
+        "X": 0,
+        "Y": -0.611,
+        "Width": 1.054,
+        "Order": 25
+      }
+    ]
+  },
+  "bow_tie": {
+    "_price": 35,
+    "_category": "Neck",
+    "_id": "bow_tie",
+    "_iconPath": "ClothesIcons/bow_tie",
+    "_layers": [
+      {
+        "Path": "ClothesArt/bow_tie",
+        "Anchor": "Chest",
+        "X": 0,
+        "Y": -0.111,
+        "Width": 2.051,
+        "Order": 25
+      }
+    ]
+  }
+}

@@ -222,6 +222,446 @@ MonoBehaviour:
     m_Localized: 'Loading…'
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054583702100
+    m_Localized: 'Wardrobe'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702101
+    m_Localized: 'Close'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702102
+    m_Localized: 'Buy'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702103
+    m_Localized: 'Equip'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702104
+    m_Localized: 'Remove'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702105
+    m_Localized: 'Coins: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702118
+    m_Localized: 'Yellow cap'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702106
+    m_Localized: 'Red cap'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702107
+    m_Localized: 'Glasses'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702108
+    m_Localized: 'Scarf'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702109
+    m_Localized: 'Boots'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702111
+    m_Localized: 'Clothing Shop'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702112
+    m_Localized: 'Equipped'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702113
+    m_Localized: 'Body'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702114
+    m_Localized: 'Feet'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702115
+    m_Localized: 'Head'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702116
+    m_Localized: 'Face'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702117
+    m_Localized: 'Neck'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702110
+    m_Localized: 'Vest'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702119
+    m_Localized: 'Wardrobe'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702120
+    m_Localized: 'Previous'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702121
+    m_Localized: 'Next'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702122
+    m_Localized: 'No clothes yet.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703000
+    m_Localized: 'Navy Blue Blazer & Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703001
+    m_Localized: 'Black Blazer & Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703002
+    m_Localized: 'Cream Blazer & Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703003
+    m_Localized: 'Black Button-Up Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703004
+    m_Localized: 'Navy Blue Button-Up Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703005
+    m_Localized: 'White Button-Up Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703006
+    m_Localized: 'Red Plaid Flannel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703007
+    m_Localized: 'Blue Plaid Flannel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703008
+    m_Localized: 'Yellow Plaid Flannel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703009
+    m_Localized: 'White T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703010
+    m_Localized: 'Black T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703011
+    m_Localized: 'Yellow T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703012
+    m_Localized: 'Red T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703013
+    m_Localized: 'Blue T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703014
+    m_Localized: 'Green T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703015
+    m_Localized: 'Pink T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703016
+    m_Localized: 'Orange T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703017
+    m_Localized: 'Purple T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703018
+    m_Localized: 'White Polo Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703019
+    m_Localized: 'Black Polo Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703020
+    m_Localized: 'Navy Blue Polo Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703021
+    m_Localized: 'Cream Polo Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703022
+    m_Localized: 'Black Evening Dress'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703023
+    m_Localized: 'White Evening Dress'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703024
+    m_Localized: 'Red Evening Dress'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703025
+    m_Localized: 'Black Hoodie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703026
+    m_Localized: 'White Hoodie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703027
+    m_Localized: 'Purple Hoodie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703028
+    m_Localized: 'Navy Blue Cable Knit Sweater'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703029
+    m_Localized: 'White Cable Knit Sweater'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703030
+    m_Localized: 'Black Cable Knit Sweater'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703031
+    m_Localized: 'Cream Cable Knit Sweater'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703032
+    m_Localized: 'Navy Blue Quarter-Zip Sweater'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703033
+    m_Localized: 'White Quarter-Zip Sweater'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703034
+    m_Localized: 'Black Quarter-Zip Sweater'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703035
+    m_Localized: 'Cream Quarter-Zip Sweater'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703036
+    m_Localized: 'Fox T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703037
+    m_Localized: 'Raccoon T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703038
+    m_Localized: 'Duck T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703039
+    m_Localized: 'Bunny T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703040
+    m_Localized: 'Panda T-Shirt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703041
+    m_Localized: 'Shirt & Suspenders'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703042
+    m_Localized: 'Pikachu Onesie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703043
+    m_Localized: 'Unicorn Onesie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703044
+    m_Localized: 'Fedora'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703045
+    m_Localized: 'Blue Beanie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703046
+    m_Localized: 'Black Beanie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703047
+    m_Localized: 'White Beanie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703048
+    m_Localized: 'Yellow Beanie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703049
+    m_Localized: 'Pink Beanie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703050
+    m_Localized: 'Red Beanie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703051
+    m_Localized: 'Blue Baseball Cap'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703052
+    m_Localized: 'Black Baseball Cap'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703053
+    m_Localized: 'White Baseball Cap'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703054
+    m_Localized: 'Yellow Baseball Cap'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703055
+    m_Localized: 'Pink Baseball Cap'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703056
+    m_Localized: 'Red Baseball Cap'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703057
+    m_Localized: 'Red Hair Bow'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703058
+    m_Localized: 'Pink Hair Bow'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703059
+    m_Localized: 'Flat Cap'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703060
+    m_Localized: 'Straw Panama'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703061
+    m_Localized: 'Bow Sun Hat'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703062
+    m_Localized: 'White Pom-Pom Hat'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703063
+    m_Localized: 'Black Pom-Pom Hat'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703064
+    m_Localized: 'Purple Witch Hat'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703065
+    m_Localized: 'Black Witch Hat'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703066
+    m_Localized: 'Aviator Hat'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703067
+    m_Localized: 'Dress Shoes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703068
+    m_Localized: 'Bow Heels'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703069
+    m_Localized: 'High Tops'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703070
+    m_Localized: 'Skate Shoes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703071
+    m_Localized: 'Hiking Boots'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703072
+    m_Localized: 'Blue Rain Boots'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703073
+    m_Localized: 'Yellow Rain Boots'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703074
+    m_Localized: 'Red Rain Boots'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703075
+    m_Localized: 'Pink Rain Boots'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703076
+    m_Localized: 'Aviator Sunglasses'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703077
+    m_Localized: 'Cat-Eye Sunglasses'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703078
+    m_Localized: 'Round Glasses'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703079
+    m_Localized: 'Striped Scarf'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703080
+    m_Localized: 'Teal Bandana'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703081
+    m_Localized: 'Knit Snood'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703082
+    m_Localized: 'Black Tie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703083
+    m_Localized: 'Red Tie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703084
+    m_Localized: 'Duck Tie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583703085
+    m_Localized: 'Bow Tie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702123
+    m_Localized: 'Blocked by {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
