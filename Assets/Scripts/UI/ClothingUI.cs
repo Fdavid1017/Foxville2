@@ -1,76 +1,316 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using UI.RoomControllers;
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.UIElements;
 
 namespace MainGame
 {
-    public class ClothingUI : MonoBehaviour
+    public sealed class ClothingUI : MonoBehaviour
     {
-        ClothingManager manager;
-        bool open;
+        public static ClothingUI Instance { get; private set; }
         readonly Dictionary<string, string> labels = new();
-        readonly List<(LocalizedString reference, LocalizedString.ChangeHandler callback)> references = new();
-        static readonly string[] Keys = {
-            "Clothing.Title", "Clothing.Close", "Clothing.Buy", "Clothing.Equip",
-            "Clothing.Remove", "Clothing.Wallet", "Clothing.red_cap", "Clothing.glasses",
-            "Clothing.scarf", "Clothing.boots", "Clothing.vest"
-        };
+        readonly List<(LocalizedString key, LocalizedString.ChangeHandler handler)> bindings = new();
+        readonly List<(VisualElement element, StyleEnum<DisplayStyle> display)> hidden = new();
+        readonly Dictionary<ClothingCategory, Button> paws = new();
+        readonly Dictionary<ClothingItem, Button> cards = new();
+        ClothingManager manager;
+        ClothingPreview preview;
+        ClothingItem selection;
+        UIDocument document;
+        VisualElement overlay, stage, tabs, portrait, price, pulse;
+        ScrollView grid;
+        Label balance, amount;
+        Button action;
+        SpriteRenderer blur;
+        Vector2 origin;
+        float opened;
+        bool hovering, opening;
 
         void OnEnable()
         {
+            Instance = this;
             manager = GetComponent<ClothingManager>();
-            foreach (var key in Keys)
+            foreach (var key in new[] { "Shop.All", "Clothing.Shop", "Clothing.Close", "Clothing.Buy",
+                         "Clothing.Equip", "Clothing.Equipped", "Clothing.Remove", "Shop.NotEnoughMoney" })
+                Bind(key);
+            foreach (ClothingCategory category in Enum.GetValues(typeof(ClothingCategory)))
+                Bind("Clothing." + category);
+            foreach (var item in manager.Items) Bind("Clothing." + item.ID);
+        }
+
+        void Bind(string key)
+        {
+            var reference = new LocalizedString("LocaleTable", key);
+            void UpdateLabel(string value)
             {
-                var reference = new LocalizedString("LocaleTable", key);
-                LocalizedString.ChangeHandler callback = value => labels[key] = value;
-                reference.StringChanged += callback;
-                references.Add((reference, callback));
+                labels[key] = value;
+                if (overlay == null) return;
+                overlay.Query<Button>().ForEach(button =>
+                {
+                    if (button.name == key) button.text = value;
+                });
+                if (key == "Clothing.Shop") overlay.Q<Label>("Title").text = value;
+                Refresh();
             }
+            reference.StringChanged += UpdateLabel;
+            bindings.Add((reference, UpdateLabel));
+        }
+
+        string Text(string key) => labels.GetValueOrDefault(key, "");
+
+        static T Add<T>(VisualElement parent, T child, string style) where T : VisualElement
+        {
+            child.AddToClassList(style);
+            if (child is Button) child.AddToClassList(PawCursor.InteractableUssClassName);
+            parent.Add(child);
+            return child;
+        }
+
+        static VisualElement Box(VisualElement parent, string style) => Add(parent, new VisualElement(), style);
+
+        static Label Money(VisualElement parent, string style)
+        {
+            var row = Box(parent, style);
+            Box(row, "coin");
+            return Add(row, new Label(), "number");
+        }
+
+        public void Open(Vector2 screenPosition)
+        {
+            if (document || !isActiveAndEnabled) return;
+            var hud = FindFirstObjectByType<RoomChangeUIController>().GetComponent<UIDocument>();
+            foreach (var ui in FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
+            {
+                if (ui.panelSettings != hud.panelSettings || ui.rootVisualElement == null) continue;
+                var root = ui.rootVisualElement;
+                hidden.Add((root, root.style.display));
+                root.style.display = DisplayStyle.None;
+            }
+            document = new GameObject("Clothing shop").AddComponent<UIDocument>();
+            document.panelSettings = hud.panelSettings;
+            document.sortingOrder = 1000;
+            overlay = Box(document.rootVisualElement, "clothes");
+            overlay.styleSheets.Add(Resources.Load<StyleSheet>("ClothingShop/Shop"));
+            origin = new Vector2(screenPosition.x / Screen.width, 1 - screenPosition.y / Screen.height);
+            opened = Time.unscaledTime;
+            opening = true;
+            stage = Box(overlay, "stage");
+            overlay.RegisterCallback<GeometryChangedEvent>(evt => AnimateOpening(evt.newRect.size));
+            stage.style.opacity = 0;
+            var panel = Box(stage, "panel");
+            var header = Box(panel, "header");
+            Add(header, new Label(Text("Clothing.Shop")) { name = "Title" }, "title");
+            balance = Money(panel, "wallet");
+            Add(panel, new Button(Close) { text = "×", tooltip = Text("Clothing.Close") }, "close");
+            tabs = Box(panel, "tabs");
+            Tab(null);
+            var body = Box(panel, "body");
+            grid = Add(body, new ScrollView(ScrollViewMode.Vertical), "grid");
+            grid.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            var right = Box(body, "right");
+            var area = Box(right, "area");
+            Box(area, "stand");
+            preview = gameObject.AddComponent<ClothingPreview>();
+            portrait = Add(area, new Image { image = preview.Texture }, "portrait");
+            area.RegisterCallback<PointerEnterEvent>(_ => Hover(true));
+            area.RegisterCallback<PointerLeaveEvent>(_ => Hover(false));
+            foreach (ClothingCategory category in Enum.GetValues(typeof(ClothingCategory)))
+            {
+                Tab(category);
+                var paw = Add(portrait, new Button(() => Filter(category)), "hit");
+                paw.tooltip = Text("Clothing." + category);
+                var dot = Box(paw, "dot");
+                Box(dot, "paw");
+                var ring = Box(paw, "ring");
+                ring.pickingMode = PickingMode.Ignore;
+                paw.RegisterCallback<PointerEnterEvent>(_ => pulse = ring);
+                paw.RegisterCallback<PointerLeaveEvent>(_ =>
+                {
+                    ring.style.opacity = 0;
+                    if (pulse == ring) pulse = null;
+                });
+                paws.Add(category, paw);
+            }
+            Hover(false);
+            var footer = Box(right, "footer");
+            amount = Money(footer, "price");
+            price = amount.parent;
+            action = Add(footer, new Button(Apply), "action");
+            foreach (var item in manager.Items)
+            {
+                var card = Add(grid.contentContainer, new Button(() => Select(item)), "card");
+                card.name = item.ID;
+                Add(card, new Image { sprite = item.Icon }, "product");
+                Money(card, "cost");
+                Add(card, new Label("✓"), "tick");
+                cards.Add(item, card);
+            }
+            manager.Changed += Refresh;
+            GameState.Instance.onStateChanged.AddListener(Close);
+            Filter(null);
+            blur = ConsumablesShopUIController.CreateBackgroundBlur(Camera.main);
+        }
+
+        void Tab(ClothingCategory? category)
+        {
+            var key = category.HasValue ? "Clothing." + category : "Shop.All";
+            Add(tabs, new Button(() => Filter(category)) { text = Text(key), name = key }, "tab");
+        }
+
+        void Filter(ClothingCategory? category)
+        {
+            foreach (var tab in tabs.Children())
+                tab.EnableInClassList("chosen", tab.name == (category.HasValue ? "Clothing." + category : "Shop.All"));
+            ClothingItem first = null;
+            foreach (var (item, card) in cards)
+            {
+                bool show = category == null || item.Category == category;
+                card.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
+                if (show) first ??= item;
+            }
+            grid.scrollOffset = Vector2.zero;
+            Select(first);
+        }
+
+        void Select(ClothingItem item)
+        {
+            selection = item;
+            preview.Show(item);
+            Refresh();
+        }
+
+        void Apply()
+        {
+            if (selection == null) return;
+            if (manager.IsEquipped(selection.ID))
+            {
+                manager.Toggle(selection.ID);
+                Select(null);
+            }
+            else if (manager.Owns(selection.ID)) manager.Equip(selection.ID);
+            else manager.Buy(selection.ID);
+        }
+
+        void Refresh()
+        {
+            if (action == null) return;
+            balance.text = manager.Balance.ToString();
+            foreach (var (item, card) in cards)
+            {
+                card.tooltip = Text("Clothing." + item.ID);
+                card.EnableInClassList("selected", item == selection);
+                card.Q(className: "coin").style.display = manager.Owns(item.ID) ? DisplayStyle.None : DisplayStyle.Flex;
+                card.Q<Label>(className: "number").text = manager.IsEquipped(item.ID) ? Text("Clothing.Equipped")
+                    : manager.Owns(item.ID) ? Text("Clothing.Equip") : item.Price.ToString();
+            }
+            action.parent.style.visibility = selection == null ? Visibility.Hidden : Visibility.Visible;
+            if (selection == null) return;
+            var owned = manager.Owns(selection.ID);
+            var affordable = owned || manager.Balance >= selection.Price;
+            price.style.display = owned ? DisplayStyle.None : DisplayStyle.Flex;
+            amount.text = selection.Price.ToString();
+            action.text = Text(manager.IsEquipped(selection.ID) ? "Clothing.Remove" :
+                owned ? "Clothing.Equip" : "Clothing.Buy");
+            action.SetEnabled(affordable);
+            action.tooltip = affordable ? Text("Clothing." + selection.ID) : Text("Shop.NotEnoughMoney");
+        }
+
+        void Hover(bool active)
+        {
+            hovering = active;
+            foreach (var paw in paws.Values)
+                paw.style.display = active ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!active && pulse != null)
+            {
+                pulse.style.opacity = 0;
+                pulse = null;
+            }
+        }
+
+        void LateUpdate()
+        {
+            if (!document) return;
+            if (Input.GetKeyDown(KeyCode.Escape)) { Close(); return; }
+            var size = overlay.layout.size;
+            if (!(size.x > 0 && size.y > 0)) return;
+            if (opening) AnimateOpening(size);
+            if (!hovering) return;
+            foreach (var (category, paw) in paws)
+            {
+                var point = preview.Anchor(category);
+                float offset = category switch
+                {
+                    ClothingCategory.Neck => -48,
+                    ClothingCategory.Body => 44,
+                    _ => 0
+                };
+                paw.style.left = Mathf.Clamp(point.x * 540 + offset, 30, 510) - 30;
+                paw.style.top = Mathf.Clamp(point.y * 540, 30, 510) - 30;
+            }
+            if (pulse == null) return;
+            float phase = Mathf.Repeat(Time.unscaledTime, 1);
+            pulse.style.scale = new Scale(Vector3.one * (1 + phase * .85f));
+            pulse.style.opacity = 1 - phase;
+        }
+
+        void AnimateOpening(Vector2 size)
+        {
+            float elapsed = Time.unscaledTime - opened;
+            float t = Mathf.SmoothStep(0, 1, (elapsed - .12f) / .34f);
+            float scale = Mathf.Min(size.x / 1240, size.y / 940);
+            stage.style.scale = new Scale(Vector3.one * (scale * Mathf.Lerp(.08f, 1, t)));
+            stage.style.translate = new Translate((origin.x - .5f) * size.x * (1-t), (origin.y - .5f) * size.y * (1-t));
+            stage.style.opacity = t;
+            if (blur)
+            {
+                var cam = blur.GetComponentInParent<Camera>();
+                float height = cam.orthographicSize * 2;
+                blur.transform.localScale = new Vector3(height * cam.aspect, height, 1);
+            }
+            int index = 0;
+            foreach (var card in cards.Values.Take(6))
+            {
+                float progress = Mathf.SmoothStep(0, 1, (elapsed - .17f - index * .035f) / .32f);
+                card.style.opacity = progress;
+                card.style.translate = new Translate((index % 2 == 0 ? 105 : -105) * (1 - progress), 145 * (1 - progress));
+                card.style.rotate = new Rotate(new Angle((index % 2 == 0 ? -12 : 12) * (1 - progress)));
+                index++;
+            }
+            opening = elapsed < .7f;
+        }
+
+        public void Close()
+        {
+            if (!document) return;
+            GameState.Instance.onStateChanged.RemoveListener(Close);
+            manager.Changed -= Refresh;
+            foreach (var (element, display) in hidden) element.style.display = display;
+            hidden.Clear();
+            if (blur)
+            {
+                Destroy(blur.sharedMaterial);
+                Destroy(blur.sprite);
+                Destroy(blur.gameObject);
+            }
+            Destroy(preview);
+            Destroy(document.gameObject);
+            document = null;
+            action = null;
+            overlay = null;
+            pulse = null;
+            paws.Clear();
+            cards.Clear();
         }
 
         void OnDisable()
         {
-            foreach (var (reference, callback) in references)
-                reference.StringChanged -= callback;
-            references.Clear();
-        }
-
-        string Text(string key) => labels.TryGetValue("Clothing." + key, out var value) ? value : "";
-
-        void OnGUI()
-        {
-            if (manager == null) return;
-            var scale = Mathf.Min(Screen.width / 960f, Screen.height / 540f);
-            if (scale <= 0) return;
-            GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, Vector3.one * scale);
-            var width = Screen.width / scale;
-            if (!open)
-            {
-                if (GUI.Button(new Rect(width - 150, 12, 138, 36), Text("Title"))) open = true;
-            }
-            else
-            {
-                GUILayout.BeginArea(new Rect(width - 280, 55, 266, 360), GUI.skin.window);
-                GUILayout.Label(Text("Title"));
-                GUILayout.Label(string.Format(Text("Wallet"), manager.Balance));
-                foreach (var item in manager.Items)
-                {
-                    GUILayout.BeginHorizontal();
-                    GUILayout.Label(Text(item.ID), GUILayout.Width(130));
-                    var owned = manager.Owns(item.ID);
-                    GUI.enabled = owned || manager.Balance >= item.Price;
-                    if (GUILayout.Button(owned ? Text(manager.IsEquipped(item.ID) ? "Remove" : "Equip") : Text("Buy") + " " + item.Price))
-                    {
-                        if (owned) manager.Toggle(item.ID);
-                        else manager.Buy(item.ID);
-                    }
-                    GUI.enabled = true;
-                    GUILayout.EndHorizontal();
-                }
-                if (GUILayout.Button(Text("Close"))) open = false;
-                GUILayout.EndArea();
-            }
-            GUI.matrix = Matrix4x4.identity;
+            Close();
+            foreach (var (key, handler) in bindings) key.StringChanged -= handler;
+            bindings.Clear();
+            Instance = null;
         }
     }
 }

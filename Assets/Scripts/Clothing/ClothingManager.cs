@@ -73,24 +73,33 @@ namespace MainGame
             state.Equipped = state.Equipped.Where(id => id != null && state.Owned.Contains(id) &&
                 categories.Add(items[id].Category)).Distinct().ToList();
 
-            gameObject.AddComponent<ClothingUI>();
             gameObject.AddComponent<ClothingRenderer>();
+            gameObject.AddComponent<ClothingUI>();
             Changed?.Invoke();
         }
 
         public bool Owns(string id) => id != null && state.Owned.Contains(id);
         public bool IsEquipped(string id) => id != null && state.Equipped.Contains(id);
 
+        public void Equip(string id)
+        {
+            if (!Owns(id) || IsEquipped(id) || !items.TryGetValue(id, out var item)) return;
+            state.Equipped.RemoveAll(other => items.TryGetValue(other, out var equipped) &&
+                equipped.Category == item.Category);
+            state.Equipped.Add(id);
+            saveController.Save(state);
+            Changed?.Invoke();
+        }
+
         public void Toggle(string id)
         {
             if (!Owns(id) || !items.TryGetValue(id, out var item)) return;
-            if (IsEquipped(id)) state.Equipped.Remove(id);
-            else
+            if (!IsEquipped(id))
             {
-                state.Equipped.RemoveAll(other => items.TryGetValue(other, out var equipped) &&
-                    equipped.Category == item.Category);
-                state.Equipped.Add(id);
+                Equip(id);
+                return;
             }
+            state.Equipped.Remove(id);
             saveController.Save(state);
             Changed?.Invoke();
         }

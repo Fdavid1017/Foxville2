@@ -263,6 +263,34 @@ MonoBehaviour:
     m_Key: Clothing.boots
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054583702111
+    m_Key: Clothing.Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702112
+    m_Key: Clothing.Equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702113
+    m_Key: Clothing.Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702114
+    m_Key: Clothing.Feet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702115
+    m_Key: Clothing.Head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702116
+    m_Key: Clothing.Face
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702117
+    m_Key: Clothing.Neck
+    m_Metadata:
+      m_Items: []
   - m_Id: 188808054583702110
     m_Key: Clothing.vest
     m_Metadata:
