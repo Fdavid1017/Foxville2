@@ -107,7 +107,7 @@ namespace MainGame
 
         public void Refuse()
         {
-            if (mouth == null || PetController.Instance?.PetStats?.IsSick != false) return;
+            if (mouth == null) return;
             idle?.InterruptForInteraction();
             refusal = RefusalDuration;
         }

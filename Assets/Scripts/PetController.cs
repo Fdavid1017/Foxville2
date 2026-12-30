@@ -6,6 +6,8 @@ using UnityEngine;
 public class PetController : SingletonBehaviour<PetController>
 {
     public PetStats PetStats;
+    double lastRest;
+    DateTime? pausedAt;
     static bool startupSicknessChecked;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -45,12 +47,60 @@ public class PetController : SingletonBehaviour<PetController>
             startupSicknessChecked = true;
         }
 
+        if (PetStats.IsSleeping) MainGame.GameState.Instance.CurrentRoom = MainGame.Room.Bedroom;
+        lastRest = Time.realtimeSinceStartupAsDouble;
         SaveStats();
         PetStats.onStatChanged.AddListener(_ => SaveStats());
     }
 
+    public void SetSleeping(bool sleeping)
+    {
+        if (PetStats.IsSleeping == sleeping || sleeping && PetStats.Fatigue >= 100) return;
+        if (!sleeping) FlushRest();
+        if (PetStats.IsSleeping == sleeping) return;
+        PetStats.IsSleeping = sleeping;
+        lastRest = Time.realtimeSinceStartupAsDouble;
+        PetStats.onStatChanged.Invoke(PetStats);
+    }
+
+    void Update()
+    {
+        if (PetStats.IsSleeping && !pausedAt.HasValue)
+            FlushRest();
+    }
+
+    void FlushRest()
+    {
+        var now = Time.realtimeSinceStartupAsDouble;
+        var seconds = (float)(now - lastRest);
+        lastRest = now;
+        PetStats.RestInGame(seconds);
+    }
+
+    void OnApplicationPause(bool paused)
+    {
+        if (paused && PetStats.IsSleeping && !pausedAt.HasValue)
+        {
+            FlushRest();
+            if (PetStats.IsSleeping)
+            {
+                pausedAt = DateTime.UtcNow;
+                SaveStats();
+            }
+        }
+        else if (!paused && pausedAt.HasValue)
+        {
+            var hours = (float)(DateTime.UtcNow - pausedAt.Value).TotalHours;
+            pausedAt = null;
+            lastRest = Time.realtimeSinceStartupAsDouble;
+            PetStats.UpdateStatsByTime(Mathf.Max(0, hours));
+        }
+    }
+
     void OnDisable()
     {
+        if (pausedAt.HasValue) return;
+        if (PetStats.IsSleeping) FlushRest();
         SaveStats();
     }
 

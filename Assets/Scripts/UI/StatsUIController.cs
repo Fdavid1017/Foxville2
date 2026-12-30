@@ -106,6 +106,11 @@ namespace UI
             sicknessHelp.style.display = DisplayStyle.None;
         }
 
+        void Update()
+        {
+            if (stats != null && stats.IsSleeping) SetStat(energy, energyFill, stats.Fatigue);
+        }
+
         void Refresh(PetStatsBase values)
         {
             sickness.style.display = values.IsSick ? DisplayStyle.Flex : DisplayStyle.None;

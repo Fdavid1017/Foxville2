@@ -70,20 +70,35 @@ public class PetStats : PetStatsBase
         SetFormatedMoney();
 
         var elapsedTimeSinceSave = Mathf.Max(0, (float)(stats.LoadTime - stats.SaveTime).TotalHours);
-        UpdateStatsByTime(elapsedTimeSinceSave, config);
+        UpdateStatsByTime(elapsedTimeSinceSave);
     }
 
-    void UpdateStatsByTime(float elapsedTime, StatsConfig modifiers)
+    public void UpdateStatsByTime(float elapsedTime)
     {
-        var sicknessMultiplier = IsSick ? modifiers.sickMultiplier : 1;
-
+        var decay = elapsedTime * (IsSick ? config.sickMultiplier : 1f);
+        if (IsSleeping) decay *= Mathf.Max(0, config.sleepingDecayMultiplier);
+        _hunger = Mathf.Clamp(_hunger - decay * config.hungerMultiplier, 0, 100);
+        _mood = Mathf.Clamp(_mood - decay * config.moodMultiplier, 0, 100);
+        _cleanliness = Mathf.Clamp(_cleanliness - decay * config.cleanlinessMultiplier, 0, 100);
         if (IsSleeping)
-            Fatigue += elapsedTime * modifiers.sleepingMultiplier;
-        else
-            Fatigue -= elapsedTime * (modifiers.fatigueMultiplier * sicknessMultiplier);
+        {
+            AddRestEnergy(elapsedTime * config.sleepingMultiplier);
+            onStatChanged?.Invoke(this);
+        }
+        else Fatigue -= decay * config.fatigueMultiplier;
+    }
 
-        Hunger -= elapsedTime * (modifiers.hungerMultiplier * sicknessMultiplier);
-        Mood -= elapsedTime * (modifiers.moodMultiplier * sicknessMultiplier);
-        Cleanliness -= elapsedTime * (modifiers.cleanlinessMultiplier * sicknessMultiplier);
+    public void RestInGame(float seconds)
+    {
+        if (!IsSleeping) return;
+        var duration = config.activeSleepSeconds > 0 ? config.activeSleepSeconds : 10f;
+        AddRestEnergy(100f * seconds / duration);
+        if (!IsSleeping) onStatChanged?.Invoke(this);
+    }
+
+    void AddRestEnergy(float energy)
+    {
+        _fatigue = Mathf.Clamp(_fatigue + energy, 0, 100);
+        if (_fatigue >= 100) IsSleeping = false;
     }
 }
