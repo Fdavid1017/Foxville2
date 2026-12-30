@@ -12,6 +12,9 @@ namespace UI
         Button mood;
         Button hunger;
         Button energy;
+        Button sickness;
+        Label sicknessHelp;
+        IVisualElementScheduledItem hideHelp;
         VisualElement moodFill;
         VisualElement hungerFill;
         VisualElement energyFill;
@@ -41,6 +44,10 @@ namespace UI
             mood = root.Q<Button>("Mood");
             hunger = root.Q<Button>("Hunger");
             energy = root.Q<Button>("Energy");
+            sickness = root.Q<Button>("Sickness");
+            sickness.style.backgroundImage = new StyleBackground(Resources.Load<Sprite>("Medicine/Health"));
+            sicknessHelp = root.Q<Label>("SicknessHelp");
+            sickness.clicked += ToggleHelp;
             moodFill = mood.Q("Fill");
             hungerFill = hunger.Q("Fill");
             energyFill = energy.Q("Fill");
@@ -68,6 +75,8 @@ namespace UI
             mood.clicked -= GoToGamingRoom;
             hunger.clicked -= GoToKitchen;
             energy.clicked -= GoToBedroom;
+            sickness.clicked -= ToggleHelp;
+            HideHelp();
             moneyAnimation?.Pause();
             hideGain?.Pause();
             ClearGain();
@@ -77,8 +86,30 @@ namespace UI
         void GoToKitchen() => cameraController.MoveToRoom(Room.Kitchen);
         void GoToBedroom() => cameraController.MoveToRoom(Room.Bedroom);
 
+        void ToggleHelp()
+        {
+            if (hideHelp != null)
+            {
+                HideHelp();
+                return;
+            }
+
+            sicknessHelp.text = LocalizationHelper.GetLocalizedString("LocaleTable", "Sickness.Help");
+            sicknessHelp.style.display = DisplayStyle.Flex;
+            hideHelp = sicknessHelp.schedule.Execute(HideHelp).StartingIn(6500);
+        }
+
+        void HideHelp()
+        {
+            hideHelp?.Pause();
+            hideHelp = null;
+            sicknessHelp.style.display = DisplayStyle.None;
+        }
+
         void Refresh(PetStatsBase values)
         {
+            sickness.style.display = values.IsSick ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!values.IsSick) HideHelp();
             SetStat(mood, moodFill, values.Mood);
             SetStat(hunger, hungerFill, values.Hunger);
             SetStat(energy, energyFill, values.Fatigue);

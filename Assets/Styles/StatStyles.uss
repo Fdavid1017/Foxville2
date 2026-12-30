@@ -76,6 +76,33 @@
     justify-content: center;
 }
 
+.sickness-button {
+    display: none;
+    align-self: center;
+    width: 90px;
+    height: 90px;
+    background-color: transparent;
+    border-width: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.sickness-button:hover {
+    scale: 1.08 1.08;
+}
+
+.sickness-help {
+    display: none;
+    position: absolute;
+    bottom: 172px;
+    right: 12.5%;
+    max-width: 600px;
+    white-space: normal;
+    font-size: 30px;
+    padding: 18px 26px;
+    background-color: #ffecd4;
+    border-radius: 22px;
+}
+
 .stat-pill {
     flex-grow: 1;
     flex-basis: 0;

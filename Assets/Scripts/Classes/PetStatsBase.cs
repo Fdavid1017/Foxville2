@@ -34,6 +34,9 @@ public class PetStatsBase
     [SerializeField]
     protected bool _isSleeping;
 
+    [SerializeField]
+    protected long _immuneUntilUtcTicks;
+
     [ReadOnly]
     [SerializeField]
     protected int _money = 1000;
@@ -132,7 +135,8 @@ public class PetStatsBase
             _cleanliness = petStatsBase.Cleanliness,
             _money = petStatsBase.Money,
             _isSick = petStatsBase.IsSick,
-            _isSleeping = petStatsBase.IsSleeping
+            _isSleeping = petStatsBase.IsSleeping,
+            _immuneUntilUtcTicks = petStatsBase._immuneUntilUtcTicks
         };
     }
 
@@ -147,6 +151,7 @@ public class PetStatsBase
         public int _money;
         public bool _isSick;
         public bool _isSleeping;
+        public long _immuneUntilUtcTicks;
 
         public static explicit operator PetStatsBase(PetStatsSaveWrapper wrapper)
         {
@@ -158,7 +163,8 @@ public class PetStatsBase
                 _cleanliness = wrapper._cleanliness,
                 _money = wrapper._money,
                 _isSick = wrapper._isSick,
-                _isSleeping = wrapper._isSleeping
+                _isSleeping = wrapper._isSleeping,
+                _immuneUntilUtcTicks = wrapper._immuneUntilUtcTicks
             };
         }
     }

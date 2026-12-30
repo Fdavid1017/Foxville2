@@ -13,12 +13,20 @@ namespace MainGame
         [SerializeField] SpriteRenderer yawnMouth;
 
         public bool IsFeeding { get; private set; }
+        internal bool IsOpen => IsFeeding || (yawnMouth != null && yawnAmount > .02f);
         float yawnAmount;
         Vector3 yawnScale;
         bool yawnScaleInitialized;
         Vector3 feedingPosition;
         Vector3 feedingScale;
         bool feedingPoseInitialized;
+
+        new void Awake()
+        {
+            base.Awake();
+            if (smile != null && GetComponentInParent<PetController>() != null)
+                gameObject.AddComponent<SickFoxVisuals>().Initialize(this, smile);
+        }
 
         public Vector3 FeedingAnchor
         {

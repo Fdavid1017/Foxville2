@@ -1,10 +1,18 @@
 using System;
 using System.IO;
 using Configs;
+using UnityEngine;
 
 public class PetController : SingletonBehaviour<PetController>
 {
     public PetStats PetStats;
+    static bool startupSicknessChecked;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStartupCheck()
+    {
+        startupSicknessChecked = false;
+    }
 
     SaveController<StatsConfig> statsConfigController;
     SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>> statsSaveController;
@@ -20,6 +28,7 @@ public class PetController : SingletonBehaviour<PetController>
 
         if (!statsConfigLoaded) throw new FileNotFoundException("Stats config cannot be loaded!");
 
+        PetStats.SetConfig(statsConfig);
         if (statsLoaded)
         {
             PetStats.UpdateFromSave(saveData, statsConfig);
@@ -28,6 +37,12 @@ public class PetController : SingletonBehaviour<PetController>
             SaveTime = saveData.SaveTime;
             LoadTime = saveData.LoadTime;
 #endif
+        }
+
+        if (!startupSicknessChecked)
+        {
+            PetStats.RollStartupSickness();
+            startupSicknessChecked = true;
         }
 
         SaveStats();

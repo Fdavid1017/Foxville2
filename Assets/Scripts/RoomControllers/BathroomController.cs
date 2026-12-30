@@ -21,6 +21,7 @@ namespace MainGame.RoomControllers
         Material waterMaterial;
         bool tapRunning;
         float waterTime;
+        MedicineCabinet medicineCabinet;
 
         public bool InBathtub { get; private set; }
 
@@ -29,6 +30,8 @@ namespace MainGame.RoomControllers
             mainCamera = Camera.main;
             var backgroundTransform = transform.Find("Background");
             if (backgroundTransform != null) background = backgroundTransform.GetComponent<SpriteRenderer>();
+            if (background != null && mainCamera != null)
+                medicineCabinet = MedicineCabinet.Create(this, background, mainCamera);
             GameState.Instance.onStateChanged.AddListener(OnRoomChanged);
             subscribed = true;
             if (soapController != null) soapController.enabled = false;
@@ -36,6 +39,7 @@ namespace MainGame.RoomControllers
 
         void OnRoomChanged()
         {
+            if (medicineCabinet != null) medicineCabinet.Close();
             SetTap(false);
             if (InBathtub) OnBathtubClick(false);
         }
@@ -48,6 +52,7 @@ namespace MainGame.RoomControllers
 
         void OnDisable()
         {
+            if (medicineCabinet != null) medicineCabinet.SetAvailable(false);
             SetTap(false);
             if (InBathtub) OnBathtubClick(false);
         }
@@ -55,6 +60,8 @@ namespace MainGame.RoomControllers
         void Update()
         {
             if (InBathtub && Input.GetKeyDown(KeyCode.Escape)) OnBathtubClick(false);
+            if (medicineCabinet != null)
+                medicineCabinet.SetAvailable(!InBathtub && GameState.Instance.CurrentRoom == Room.Bathroom);
             if (background == null || mainCamera == null) return;
             if (GameState.Instance.CurrentRoom != Room.Bathroom || InBathtub)
             {
@@ -66,7 +73,8 @@ namespace MainGame.RoomControllers
 
         public void OnTapClick()
         {
-            if (background != null && !InBathtub && GameState.Instance.CurrentRoom == Room.Bathroom)
+            if (background != null && !InBathtub && GameState.Instance.CurrentRoom == Room.Bathroom &&
+                (medicineCabinet == null || !medicineCabinet.IsOpen))
                 SetTap(!tapRunning);
         }
 
@@ -124,7 +132,8 @@ namespace MainGame.RoomControllers
         {
             if (InBathtub == isInTube || mainCamera == null || soapController == null) return;
             if (isInTube && (bathtubFront == null || GameState.Instance.CurrentRoom != Room.Bathroom || PetController.Instance == null ||
-                             PetController.Instance.PetStats == null || PetController.Instance.PetStats.IsSleeping)) return;
+                             PetController.Instance.PetStats == null || PetController.Instance.PetStats.IsSleeping ||
+                             (medicineCabinet != null && medicineCabinet.IsOpen))) return;
             InBathtub = isInTube;
             if (isInTube)
             {

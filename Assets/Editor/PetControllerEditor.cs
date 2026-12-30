@@ -22,6 +22,13 @@ namespace MainGame
             GUILayout.Label($"Loaded save time: {loadedSaveTime}");
             GUILayout.Label($"Previous save time: {previousSaveTime}");
 
+            using (new EditorGUI.DisabledScope(!Application.isPlaying || petController.PetStats == null ||
+                                               petController.PetStats.IsSick))
+            {
+                if (GUILayout.Button("Trigger sickness"))
+                    petController.PetStats.BecomeSick();
+            }
+
             if (GUILayout.Button("Show stats in explorer"))
             {
                 OpenInExpolorer.OpenInFileBrowser(PetStats.GetSaveLocation());
