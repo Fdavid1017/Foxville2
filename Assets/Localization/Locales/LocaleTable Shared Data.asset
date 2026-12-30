@@ -299,6 +299,22 @@ MonoBehaviour:
     m_Key: Clothing.vest
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054583702119
+    m_Key: Clothing.Wardrobe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702120
+    m_Key: Clothing.Previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702121
+    m_Key: Clothing.Next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702122
+    m_Key: Clothing.Empty
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

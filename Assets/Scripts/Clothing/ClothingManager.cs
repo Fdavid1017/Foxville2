@@ -79,6 +79,7 @@ namespace MainGame
 
             gameObject.AddComponent<ClothingRenderer>();
             gameObject.AddComponent<ClothingUI>();
+            gameObject.AddComponent<WardrobeUI>();
             Changed?.Invoke();
         }
 

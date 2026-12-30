@@ -298,6 +298,22 @@ MonoBehaviour:
     m_Localized: 'Vest'
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054583702119
+    m_Localized: 'Wardrobe'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702120
+    m_Localized: 'Previous'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702121
+    m_Localized: 'Next'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702122
+    m_Localized: 'No clothes yet.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
