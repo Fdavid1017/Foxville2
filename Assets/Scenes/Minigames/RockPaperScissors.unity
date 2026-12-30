@@ -370,6 +370,10 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   font: {fileID: 12800000, guid: 810a8391df9b8fd47b96bb5b91c9b50a, type: 3}
   dojo: {fileID: 21300000, guid: 251cdbc916af4dcd881b32e71fd9c250, type: 3}
+  lantern: {fileID: 21300000, guid: 9a359a5ca45e4c35baa5132fc056665b, type: 3}
+  cloud: {fileID: 21300000, guid: 8a0f463457834890a14a6166bac2b60c, type: 3}
+  cloudBank: {fileID: 21300000, guid: c61539933a22499eb9264821d15986c0, type: 3}
+  petal: {fileID: 21300000, guid: e4bfafb1fdb54bc18968545f3fe8b294, type: 3}
   fighters:
   - {fileID: 21300000, guid: ce3ff2042dbe4a709ad23f516117f263, type: 3}
   - {fileID: 21300000, guid: 84e77fd955db4b889b5d976db37d7234, type: 3}

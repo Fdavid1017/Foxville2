@@ -86,6 +86,7 @@ public sealed partial class RockPaperScissorsGame
         var fit = sky.gameObject.AddComponent<AspectRatioFitter>();
         fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
         fit.aspectRatio = 16f / 9;
+        BuildScenery(sky.rectTransform);
         var menu = Box(root, "Selection");
         selection = menu.gameObject;
         Label(menu, Local("ChooseFighter"), 0, 278, 86, Gold);
@@ -105,7 +106,9 @@ public sealed partial class RockPaperScissorsGame
         }
         var fight = Box(root, "Fight");
         arena = fight.gameObject;
-        stage = Box(fight, "Fighters");
+        var floor = Box(fight, "Arena floor", 0, -40);
+        stage = Box(floor, "Fighters");
+        BuildShadows();
         var intro = Box(root, "Face off");
         versus = intro.gameObject;
         Tile(intro, "Orange", 0, 0, 6000, 4000, new Color32(255, 133, 52, 255));
@@ -130,7 +133,7 @@ public sealed partial class RockPaperScissorsGame
         Label(vs, Local("VS"), -13, -23, 254, Coral);
         Label(vs, Local("VS"), 0, 0, 254, Gold);
 
-        var gift = Box(fight, "Wrapped rock", 0, 0, 190, 166);
+        var gift = Box(floor, "Wrapped rock", 0, 0, 190, 166);
         parcel = gift.gameObject;
         Tile(gift, "Border", 0, 0, 190, 166, Ink);
         Tile(gift, "Wrapping", 0, 0, 176, 152, Cream);
@@ -143,7 +146,8 @@ public sealed partial class RockPaperScissorsGame
             Pose(Tile(gift, "Bow", 0, 0, 64, 27, Coral), i * 28, 93, i * 28);
         }
         Tile(gift, "Knot", 0, 84, 28, 25, Gold);
-        sparks = Box(fight, "Impact").gameObject;
+        sparks = Box(floor, "Impact").gameObject;
+        sparks.SetActive(false);
         for (int i = 0; i < bits.Length; i++)
             bits[i] = Tile(sparks.transform, "Spark", 0, 0, 14, 14, Cream);
 

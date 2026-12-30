@@ -94,11 +94,12 @@ public sealed partial class RockPaperScissorsGame : MonoBehaviour
         rect.localScale = new Vector3(sx, sy, 1);
     }
 
-    static void Idle(Image image, int id, float x, float y, int side = 1)
+    void Idle(Image image, int id, float x, float y, int side = 1)
     {
         float beat = Mathf.Floor(Time.unscaledTime * 15) / 15 * (5 + id);
         float hop = Mathf.Abs(Mathf.Sin(beat));
-        Pose(image, x + 5 * Mathf.Cos(beat), y + hop * (7 + id * 4),
+        float rise = image == portrait ? hop * (7 + id * 4) : (hop * .06f - .04f) * 130;
+        Pose(image, x + 5 * Mathf.Cos(beat), y + rise,
             Mathf.Sin(beat) * (2 + id), side * (1.03f - hop * .04f), .96f + hop * .06f);
     }
 
