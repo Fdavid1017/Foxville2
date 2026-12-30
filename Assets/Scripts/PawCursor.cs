@@ -11,6 +11,7 @@ public sealed class PawCursor : MonoBehaviour
 {
     public const string InteractableUssClassName = "interactable";
     static readonly Vector2 pawHotspot = new(4, 3);
+    static readonly Vector2 interactionHotspot = new(6, 3);
     static PawCursor instance;
 
     readonly List<RaycastResult> raycasts = new();
@@ -80,7 +81,7 @@ public sealed class PawCursor : MonoBehaviour
         Texture2D texture = idle;
         if (Input.GetMouseButton(0)) texture = pressed;
         else if (IsOverInteraction(Input.mousePosition)) texture = hover;
-        Show(texture, pawHotspot);
+        Show(texture, texture == idle ? pawHotspot : interactionHotspot);
     }
 
     bool IsOverInteraction(Vector2 position)
