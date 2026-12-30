@@ -159,6 +159,62 @@ MonoBehaviour:
     m_Key: "Room.Bedroom"
     m_Metadata:
       m_Items: []
+  - m_Id: 988520000000200
+    m_Key: Minigames.RockPaperScissors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000201
+    m_Key: RockPaperScissors.ChooseFighter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000202
+    m_Key: RockPaperScissors.Rock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000203
+    m_Key: RockPaperScissors.Paper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000204
+    m_Key: RockPaperScissors.Scissors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000205
+    m_Key: RockPaperScissors.Player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000206
+    m_Key: RockPaperScissors.CPU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000207
+    m_Key: RockPaperScissors.VS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000208
+    m_Key: RockPaperScissors.Win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000209
+    m_Key: RockPaperScissors.Loss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000210
+    m_Key: RockPaperScissors.Draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000211
+    m_Key: RockPaperScissors.Rematch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000212
+    m_Key: RockPaperScissors.Exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988520000000213
+    m_Key: RockPaperScissors.Coins
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

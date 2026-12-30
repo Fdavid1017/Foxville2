@@ -1,6 +1,7 @@
 ﻿{
   "Cleanliness": 15,
   "Fatigue": 15,
+  "RockPaperScissorsWin": 3,
   "TicTacToe": {
     "Win": {
       "Money": 8,
