@@ -51,3 +51,7 @@ Existing room, UI, and other legacy assets must not be
 treated as authoritative art-style references.
 
 All new visual assets must follow the approved art direction.
+
+## Minijáték-választó képei
+
+Monitorborító, kazettamatrica vagy ezekhez tartozó prompt készítéséhez használd a [`foxville-minigame-selector-art` skillt](.agents/skills/foxville-minigame-selector-art/SKILL.md).

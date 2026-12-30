@@ -2879,6 +2879,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2be04d3844c5e3e4a8c55eb9271fe019, type: 2}
   - {fileID: 11400000, guid: 61ca1563f32f37746b1c88528edd40ed, type: 2}
   - {fileID: 11400000, guid: 6d83d71b4f124bfc9e60e7b4ab654e1c, type: 2}
+  - {fileID: 11400000, guid: 95259c3af6ac4fba9769bc89c1f57323, type: 2}
   roomController: {fileID: 18095222}
 --- !u!114 &1540602236
 MonoBehaviour:
