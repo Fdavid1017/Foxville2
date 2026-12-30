@@ -41,6 +41,10 @@ namespace MainGame
         public string IconPath { get; set; }
         [Newtonsoft.Json.JsonProperty("_layers")]
         public ClothingLayer[] Layers { get; set; }
+        [JsonProperty("_blocks")]
+        public ClothingCategory[] Blocks { get; set; }
+        [JsonProperty("_hideParts")]
+        public string[] HideParts { get; set; }
         [Newtonsoft.Json.JsonIgnore]
         public Sprite Icon => string.IsNullOrEmpty(IconPath) ? null : Resources.Load<Sprite>(IconPath);
 
@@ -68,6 +72,8 @@ namespace MainGame
                     ID = id,
                     Category = Category,
                     Price = Price,
+                    Blocks = Blocks,
+                    HideParts = HideParts,
                     IconPath = variant.IconPath,
                     Swatch = color,
                     Layers = variant.Layers ?? Layers

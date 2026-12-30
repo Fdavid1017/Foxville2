@@ -23,6 +23,8 @@ namespace MainGame
         Texture2D normalTabs, selectedTabs;
         UIDocument document;
         VisualElement overlay, cabinet, tabs, shelves, palette;
+        Label blockerTip;
+        IVisualElementScheduledItem hideTip;
         ClothingCategory category;
         int page;
         Vector2 origin;
@@ -94,6 +96,16 @@ namespace MainGame
             preview = gameObject.AddComponent<ClothingPreview>();
             Add(cabinet, new Image { image = preview.Texture }, "fox");
             palette = Add(cabinet, new VisualElement(), "palette");
+            blockerTip = Add(cabinet, new Label(), "blocker-tip");
+            blockerTip.style.position = Position.Absolute;
+            blockerTip.style.width = 270;
+            blockerTip.style.whiteSpace = WhiteSpace.Normal;
+            blockerTip.style.backgroundColor = new Color(.33f, .16f, .05f, .98f);
+            blockerTip.style.color = new Color(1, .95f, .8f);
+            blockerTip.style.fontSize = 25;
+            blockerTip.style.paddingLeft = blockerTip.style.paddingRight = 12;
+            blockerTip.style.paddingTop = blockerTip.style.paddingBottom = 8;
+            blockerTip.style.display = DisplayStyle.None;
             manager.Changed += Refresh;
             GameState.Instance.onStateChanged.AddListener(Close);
             var first = manager.Items.FirstOrDefault(item => manager.IsEquipped(item.ID))
@@ -133,9 +145,26 @@ namespace MainGame
                 var variants = products[start + i];
                 var worn = variants.FirstOrDefault(item => manager.IsEquipped(item.ID));
                 var item = worn ?? variants[0];
-                var card = Control(shelves, "card", item.ID, () => manager.Toggle(item.ID));
-                card.style.left = 222 + (i % 2) * 269;
-                card.style.top = 304 + (i / 2) * 227;
+                var holder = Add(shelves, new VisualElement(), "card-holder");
+                holder.pickingMode = PickingMode.Position;
+                int left = 222 + (i % 2) * 269;
+                int top = 304 + (i / 2) * 227;
+                holder.style.position = Position.Absolute;
+                holder.style.left = left;
+                holder.style.top = top;
+                holder.style.width = 246;
+                holder.style.height = 193;
+                var blocker = worn == null ? manager.GetBlocker(item.ID) : null;
+                var card = Control(holder, "card", item.ID, () => manager.Toggle(item.ID));
+                card.style.position = Position.Relative;
+                if (blocker != null)
+                {
+                    card.tooltip = BlockerText(blocker);
+                    card.style.opacity = .55f;
+                    card.SetEnabled(false);
+                    card.pickingMode = PickingMode.Ignore;
+                    holder.RegisterCallback<PointerDownEvent>(_ => ShowBlocker(blocker, left, top));
+                }
                 Add(card, new Image { sprite = item.Icon }, "art");
                 if (variants.Length > 1) Add(card, new VisualElement(), "pipette");
                 if (worn == null) continue;
@@ -152,6 +181,18 @@ namespace MainGame
             }
             if (start > 0) Arrow(-1, "Previous");
             if (start + PageSize < products.Length) Arrow(1, "Next");
+        }
+
+        string BlockerText(ClothingItem blocker) => string.Format(Text("BlockedBy"), Text(blocker.ID));
+
+        void ShowBlocker(ClothingItem blocker, int left, int top)
+        {
+            blockerTip.text = BlockerText(blocker);
+            blockerTip.style.left = left;
+            blockerTip.style.top = top - 74;
+            blockerTip.style.display = DisplayStyle.Flex;
+            hideTip?.Pause();
+            hideTip = blockerTip.schedule.Execute(() => blockerTip.style.display = DisplayStyle.None).StartingIn(3000);
         }
 
         void Arrow(int direction, string key)
@@ -192,6 +233,9 @@ namespace MainGame
             Destroy(preview);
             Destroy(document.gameObject);
             document = null;
+            hideTip?.Pause();
+            hideTip = null;
+            blockerTip = null;
             overlay = cabinet = tabs = shelves = palette = null;
         }
 

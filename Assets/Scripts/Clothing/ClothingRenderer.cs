@@ -7,6 +7,7 @@ namespace MainGame
     {
         ClothingManager manager;
         readonly Dictionary<string, List<GameObject>> pieces = new();
+        readonly Dictionary<SpriteRenderer, List<ClothingItem>> coveredParts = new();
 
         void Awake()
         {
@@ -19,6 +20,14 @@ namespace MainGame
             {
                 var parts = new List<GameObject>();
                 pieces.Add(item.ID, parts);
+                if (item.HideParts != null)
+                    foreach (var name in item.HideParts)
+                    {
+                        if (!anchors.TryGetValue(name, out var source)) continue;
+                        if (!coveredParts.TryGetValue(source, out var covers))
+                            coveredParts[source] = covers = new List<ClothingItem>();
+                        covers.Add(item);
+                    }
                 foreach (var layer in item.Layers)
                 {
                     var sprite = Resources.Load<Sprite>(layer.Path);
@@ -52,10 +61,14 @@ namespace MainGame
         void OnDisable()
         {
             manager.Changed -= Refresh;
+            foreach (var source in coveredParts.Keys)
+                if (source) source.forceRenderingOff = false;
         }
 
         void Refresh()
         {
+            foreach (var (source, covers) in coveredParts)
+                source.forceRenderingOff = covers.Exists(item => manager.IsEquipped(item.ID));
             foreach (var pair in pieces)
                 foreach (var part in pair.Value)
                     part.SetActive(manager.IsEquipped(pair.Key));

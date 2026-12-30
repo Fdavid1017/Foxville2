@@ -76,6 +76,10 @@ namespace MainGame
             var categories = new HashSet<ClothingCategory>();
             state.Equipped = state.Equipped.Where(id => id != null && items.ContainsKey(id) && state.Owned.Contains(id) &&
                 categories.Add(items[id].Category)).Distinct().ToList();
+            var savedEquipped = state.Equipped;
+            state.Equipped = new List<string>();
+            foreach (var id in savedEquipped)
+                if (GetBlocker(id) == null) AddEquipped(id);
 
             gameObject.AddComponent<ClothingRenderer>();
             gameObject.AddComponent<ClothingUI>();
@@ -86,12 +90,28 @@ namespace MainGame
         public bool Owns(string id) => id != null && state.Owned.Contains(id);
         public bool IsEquipped(string id) => id != null && state.Equipped.Contains(id);
 
+        public ClothingItem GetBlocker(string id)
+        {
+            if (id == null || !items.TryGetValue(id, out var item)) return null;
+            foreach (var other in state.Equipped)
+                if (other != id && items.TryGetValue(other, out var equipped) &&
+                    equipped.Category != item.Category && equipped.Blocks != null && equipped.Blocks.Contains(item.Category))
+                    return equipped;
+            return null;
+        }
+
+        void AddEquipped(string id)
+        {
+            var item = items[id];
+            state.Equipped.RemoveAll(other => items.TryGetValue(other, out var equipped) &&
+                (equipped.Category == item.Category || item.Blocks != null && item.Blocks.Contains(equipped.Category)));
+            state.Equipped.Add(id);
+        }
+
         public void Equip(string id)
         {
-            if (!Owns(id) || IsEquipped(id) || !items.TryGetValue(id, out var item)) return;
-            state.Equipped.RemoveAll(other => items.TryGetValue(other, out var equipped) &&
-                equipped.Category == item.Category);
-            state.Equipped.Add(id);
+            if (!Owns(id) || IsEquipped(id) || !items.ContainsKey(id) || GetBlocker(id) != null) return;
+            AddEquipped(id);
             saveController.Save(state);
             Changed?.Invoke();
         }

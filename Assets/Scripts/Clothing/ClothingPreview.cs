@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace MainGame
@@ -13,6 +14,7 @@ namespace MainGame
             public SpriteRenderer Source;
             public SpriteRenderer Renderer;
             public ClothingItem Item;
+            public List<ClothingItem> Covers;
         }
 
         readonly List<Copy> copies = new();
@@ -42,7 +44,10 @@ namespace MainGame
                 part.transform.SetParent(root.transform, false);
                 var renderer = part.AddComponent<SpriteRenderer>();
                 renderer.sharedMaterial = material;
-                copies.Add(new Copy { Source = source, Renderer = renderer, Item = item });
+                var copy = new Copy { Source = source, Renderer = renderer, Item = item };
+                if (item == null)
+                    copy.Covers = items.Values.Where(i => i.HideParts != null && i.HideParts.Contains(source.name)).ToList();
+                copies.Add(copy);
             }
 
             foreach (var source in GetComponentsInChildren<SpriteMask>(true))
@@ -107,11 +112,8 @@ namespace MainGame
                 if (!source) { renderer.enabled = false; continue; }
                 var active = copy.Item == null
                     ? source.gameObject.activeInHierarchy
-                    : source.transform.parent.gameObject.activeInHierarchy &&
-                      (selected != null && selected.Category == copy.Item.Category
-                          ? selected.ID == copy.Item.ID
-                          : manager.IsEquipped(copy.Item.ID));
-                renderer.enabled = active && source.enabled;
+                    : source.transform.parent.gameObject.activeInHierarchy && Visible(copy.Item);
+                renderer.enabled = active && source.enabled && (copy.Covers == null || !copy.Covers.Exists(Visible));
                 renderer.sprite = source.sprite;
                 renderer.color = source.color;
                 renderer.flipX = source.flipX;
@@ -121,6 +123,15 @@ namespace MainGame
                 renderer.maskInteraction = source.maskInteraction;
                 CopyTransform(source.transform, renderer.transform);
             }
+        }
+
+        bool Visible(ClothingItem item)
+        {
+            if (selected == null) return manager.IsEquipped(item.ID);
+            if (selected.Category == item.Category) return selected.ID == item.ID;
+            if (selected.Blocks != null && selected.Blocks.Contains(item.Category)) return false;
+            if (item.Blocks != null && item.Blocks.Contains(selected.Category)) return false;
+            return manager.IsEquipped(item.ID);
         }
 
         void CopyTransform(Transform source, Transform target)

@@ -23,7 +23,9 @@ namespace MainGame
         ClothingPreview preview;
         ClothingItem selection;
         UIDocument document;
-        VisualElement overlay, stage, tabs, portrait, price, pulse;
+        VisualElement overlay, stage, tabs, portrait, price, pulse, actionArea;
+        Label blockerTip;
+        IVisualElementScheduledItem hideTip;
         ScrollView grid;
         Label balance, amount;
         Button action;
@@ -37,7 +39,7 @@ namespace MainGame
             Instance = this;
             manager = GetComponent<ClothingManager>();
             foreach (var key in new[] { "Shop.All", "Clothing.Shop", "Clothing.Close", "Clothing.Buy",
-                         "Clothing.Equip", "Clothing.Equipped", "Clothing.Remove", "Shop.NotEnoughMoney" })
+                         "Clothing.Equip", "Clothing.Equipped", "Clothing.Remove", "Shop.NotEnoughMoney", "Clothing.BlockedBy" })
                 Bind(key);
             foreach (ClothingCategory category in Enum.GetValues(typeof(ClothingCategory)))
                 Bind("Clothing." + category);
@@ -145,7 +147,26 @@ namespace MainGame
             var footer = Box(right, "footer");
             amount = Money(footer, "price");
             price = amount.parent;
-            action = Add(footer, new Button(Apply), "action");
+            actionArea = Box(footer, "action-area");
+            actionArea.style.flexGrow = 1;
+            actionArea.style.height = 80;
+            actionArea.style.justifyContent = Justify.Center;
+            action = Add(actionArea, new Button(Apply), "action");
+            action.style.width = Length.Percent(100);
+            actionArea.RegisterCallback<PointerDownEvent>(_ => ShowBlocker());
+            blockerTip = Add(actionArea, new Label(), "blocker-tip");
+            blockerTip.pickingMode = PickingMode.Ignore;
+            blockerTip.style.position = Position.Absolute;
+            blockerTip.style.bottom = Length.Percent(100);
+            blockerTip.style.left = 0;
+            blockerTip.style.right = 0;
+            blockerTip.style.whiteSpace = WhiteSpace.Normal;
+            blockerTip.style.backgroundColor = new Color(.12f, .22f, .26f, .98f);
+            blockerTip.style.color = Color.white;
+            blockerTip.style.fontSize = 24;
+            blockerTip.style.paddingLeft = blockerTip.style.paddingRight = 12;
+            blockerTip.style.paddingTop = blockerTip.style.paddingBottom = 8;
+            blockerTip.style.display = DisplayStyle.None;
             foreach (var (key, variants) in manager.Products)
             {
                 var card = Add(grid.contentContainer, new Button(() => SelectProduct(variants)), "card");
@@ -234,8 +255,23 @@ namespace MainGame
         void Select(ClothingItem item)
         {
             selection = item;
+            if (blockerTip != null) blockerTip.style.display = DisplayStyle.None;
             preview.Show(item);
             Refresh();
+            ShowBlocker();
+        }
+
+        string BlockerText(ClothingItem blocker) => string.Format(Text("Clothing.BlockedBy"), Text("Clothing." + blocker.ID));
+
+        void ShowBlocker()
+        {
+            if (selection == null || blockerTip == null || !manager.Owns(selection.ID) || manager.IsEquipped(selection.ID)) return;
+            var blocker = manager.GetBlocker(selection.ID);
+            if (blocker == null) return;
+            blockerTip.text = BlockerText(blocker);
+            blockerTip.style.display = DisplayStyle.Flex;
+            hideTip?.Pause();
+            hideTip = blockerTip.schedule.Execute(() => blockerTip.style.display = DisplayStyle.None).StartingIn(3000);
         }
 
         void Apply()
@@ -258,7 +294,9 @@ namespace MainGame
             {
                 var item = variants == selectedProduct ? selection : Preferred(variants);
                 card.Q<Image>().sprite = item.Icon;
-                card.tooltip = Text("Clothing." + item.ID);
+                var blocker = manager.IsEquipped(item.ID) ? null : manager.GetBlocker(item.ID);
+                card.tooltip = blocker == null ? Text("Clothing." + item.ID) : BlockerText(blocker);
+                card.style.opacity = blocker == null ? 1 : .65f;
                 card.EnableInClassList("selected", variants == selectedProduct);
                 if (variants.Length > 1)
                 {
@@ -275,16 +313,19 @@ namespace MainGame
                 button.EnableInClassList("picked", variant == selection);
                 button.Q<Label>().style.visibility = manager.Owns(variant.ID) ? Visibility.Visible : Visibility.Hidden;
             }
-            action.parent.style.visibility = selection == null ? Visibility.Hidden : Visibility.Visible;
+            actionArea.style.visibility = selection == null ? Visibility.Hidden : Visibility.Visible;
             if (selection == null) return;
             var owned = manager.Owns(selection.ID);
             var affordable = owned || manager.Balance >= selection.Price;
+            var blockingItem = manager.IsEquipped(selection.ID) ? null : manager.GetBlocker(selection.ID);
+            bool blocked = owned && blockingItem != null;
             price.style.display = owned ? DisplayStyle.None : DisplayStyle.Flex;
             amount.text = selection.Price.ToString();
             action.text = Text(manager.IsEquipped(selection.ID) ? "Clothing.Remove" :
                 owned ? "Clothing.Equip" : "Clothing.Buy");
-            action.SetEnabled(affordable);
-            action.tooltip = affordable ? Text("Clothing." + selection.ID) : Text("Shop.NotEnoughMoney");
+            action.SetEnabled(affordable && !blocked);
+            action.pickingMode = blocked ? PickingMode.Ignore : PickingMode.Position;
+            action.tooltip = blocked ? BlockerText(blockingItem) : affordable ? Text("Clothing." + selection.ID) : Text("Shop.NotEnoughMoney");
         }
 
         void Hover(bool active)
@@ -368,6 +409,9 @@ namespace MainGame
             Destroy(document.gameObject);
             document = null;
             action = null;
+            hideTip?.Pause();
+            hideTip = null;
+            blockerTip = null;
             overlay = null;
             pulse = null;
             paws.Clear();
