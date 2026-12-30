@@ -1,0 +1,89 @@
+.moonlight-hud {
+    -unity-font-definition: url("../Fonts/Jersey15-Regular.ttf");
+    align-items: center;
+    justify-content: center;
+    color: #fff0d3;
+}
+.moonlight-top {
+    position: absolute;
+    top: 16px;
+    align-items: center;
+}
+.moonlight-score {
+    font-size: 64px;
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: #1d163a;
+}
+.moonlight-ready, .moonlight-dialog {
+    min-width: 320px;
+    max-width: 90%;
+    align-items: center;
+    padding: 18px 26px 20px;
+    background-color: rgba(25, 21, 54, 0.96);
+    border-width: 3px;
+    border-color: #a271c3;
+    border-radius: 6px;
+}
+.moonlight-ready {
+    position: absolute;
+    bottom: 30px;
+}
+.moonlight-heading {
+    font-size: 42px;
+    color: #ffe3b2;
+    -unity-text-align: middle-center;
+}
+.moonlight-record, .moonlight-note, .moonlight-reward {
+    font-size: 22px;
+    -unity-text-align: middle-center;
+}
+.moonlight-record {
+    color: #e6caef;
+}
+.moonlight-reward {
+    color: #ffd683;
+}
+.moonlight-row {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 8px;
+    margin-bottom: 5px;
+}
+.moonlight-key {
+    margin: 0 4px;
+    padding: 4px 11px;
+    background-color: #462e69;
+    border-width: 2px;
+    border-color: #ae7fce;
+    border-bottom-width: 4px;
+    border-radius: 3px;
+    font-size: 21px;
+    -unity-text-align: middle-center;
+}
+.moonlight-action {
+    color: #25173f;
+    background-color: #edbeee;
+    border-color: #ffdfff;
+    border-width: 2px;
+    border-radius: 4px;
+    min-width: 98px;
+    padding: 3px 12px 4px;
+    margin: 5px 5px 0;
+    font-size: 23px;
+}
+.moonlight-action:hover {
+    background-color: #ffe2ff;
+}
+.moonlight-secondary {
+    background-color: #392653;
+    color: #f0d7f0;
+    border-color: #9872ae;
+}
+.moonlight-secondary:hover {
+    background-color: #54386d;
+}
+.moonlight-pause {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+}
