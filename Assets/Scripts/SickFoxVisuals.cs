@@ -15,6 +15,8 @@ namespace MainGame
         readonly List<(SpriteRenderer renderer, Material original, Material sick)> recolored = new();
         MouthController mouth;
         SpriteRenderer smile;
+        Sprite normalMouthSprite;
+        Sprite thermometerMouthSprite;
         SpriteRenderer thermometer;
         Material furMaterial;
         Material eyeMaterial;
@@ -41,6 +43,7 @@ namespace MainGame
 
             mouth = controller;
             smile = closedMouth;
+            normalMouthSprite = smile.sprite;
             headRest = head.localRotation;
             headPosition = head.localPosition;
             var headSprite = head.Find("Head_1");
@@ -67,7 +70,8 @@ namespace MainGame
             }
 
             var sprite = Resources.Load<Sprite>("Medicine/Thermometer");
-            if (sprite == null || smile.sprite == null) return;
+            thermometerMouthSprite = Resources.Load<Sprite>("Medicine/ThermometerMouth");
+            if (sprite == null || normalMouthSprite == null) return;
 
             thermometer = new GameObject("Sick Thermometer").AddComponent<SpriteRenderer>();
             thermometer.enabled = false;
@@ -78,13 +82,15 @@ namespace MainGame
             thermometer.gameObject.layer = smile.gameObject.layer;
 
             var anchor = smile.transform;
-            var scale = anchor.localScale.x * smile.sprite.bounds.size.x * 1.45f / sprite.bounds.size.x;
+            var mouthSize = Vector3.Scale(normalMouthSprite.bounds.size, anchor.localScale);
+            var scale = mouthSize.x * 1.45f / sprite.bounds.size.x;
             var angle = Quaternion.Euler(0f, 0f, -7f);
-            var grip = new Vector3(sprite.bounds.min.x, sprite.bounds.center.y);
+            var grip = new Vector3(Mathf.Lerp(sprite.bounds.min.x, sprite.bounds.max.x, .1f), sprite.bounds.center.y);
             thermometer.transform.SetParent(anchor.parent, false);
             thermometer.transform.localScale = Vector3.one * scale;
             thermometer.transform.localRotation = angle;
-            thermometer.transform.localPosition = anchor.localPosition + Vector3.right * .12f - angle * (grip * scale);
+            thermometer.transform.localPosition = anchor.localPosition +
+                new Vector3(mouthSize.x * .27f, mouthSize.y * .18f) - angle * (grip * scale);
         }
 
         bool IsFur(Transform part)
@@ -126,7 +132,12 @@ namespace MainGame
             var restingFace = !stats.IsSleeping && !mouth.IsOpen && smile.enabled;
             var refusing = refusal > 0f && restingFace;
             if (thermometer != null)
+            {
                 thermometer.enabled = sick && restingFace && !refusing;
+                smile.sprite = thermometer.enabled && thermometerMouthSprite != null
+                    ? thermometerMouthSprite
+                    : normalMouthSprite;
+            }
 
             if (refusal > 0f)
             {
@@ -195,7 +206,11 @@ namespace MainGame
         void OnDisable()
         {
             if (mouth == null) return;
-            if (thermometer != null) thermometer.enabled = false;
+            if (thermometer != null)
+            {
+                thermometer.enabled = false;
+                smile.sprite = normalMouthSprite;
+            }
             if (ownsExpression) blink?.ClearExpression();
             ownsExpression = false;
 
