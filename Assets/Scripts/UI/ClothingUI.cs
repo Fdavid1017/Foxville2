@@ -15,7 +15,10 @@ namespace MainGame
         readonly List<(LocalizedString key, LocalizedString.ChangeHandler handler)> bindings = new();
         readonly List<(VisualElement element, StyleEnum<DisplayStyle> display)> hidden = new();
         readonly Dictionary<ClothingCategory, Button> paws = new();
-        readonly Dictionary<ClothingItem, Button> cards = new();
+        readonly Dictionary<ClothingItem[], Button> cards = new();
+        readonly Dictionary<ClothingItem, Button> swatches = new();
+        ClothingItem[] selectedProduct;
+        VisualElement palette;
         ClothingManager manager;
         ClothingPreview preview;
         ClothingItem selection;
@@ -138,20 +141,21 @@ namespace MainGame
                 paws.Add(category, paw);
             }
             Hover(false);
+            palette = Box(area, "palette");
             var footer = Box(right, "footer");
             amount = Money(footer, "price");
             price = amount.parent;
             action = Add(footer, new Button(Apply), "action");
-            foreach (var item in manager.Items)
+            foreach (var (key, variants) in manager.Products)
             {
-                var card = Add(grid.contentContainer, new Button(() => Select(item)), "card");
-                card.name = item.ID;
+                var card = Add(grid.contentContainer, new Button(() => SelectProduct(variants)), "card");
+                card.name = key;
                 var product = Box(card, "product");
-                var icon = item.Icon;
                 var shadow = Box(product, "product-shadow");
-                var artwork = Add(product, new Image { sprite = icon }, "artwork");
+                var artwork = Add(product, new Image(), "artwork");
                 artwork.RegisterCallback<GeometryChangedEvent>(evt =>
                 {
+                    var icon = artwork.sprite;
                     if (!icon) return;
                     var size = evt.newRect.size;
                     var scale = Mathf.Min(size.x / icon.rect.width, size.y / icon.rect.height);
@@ -160,7 +164,13 @@ namespace MainGame
                 });
                 Money(card, "cost");
                 Add(card, new Label("✓"), "tick");
-                cards.Add(item, card);
+                if (variants.Length > 1)
+                {
+                    var badge = Box(card, "color-badge");
+                    Add(badge, new Label(), "color-count");
+                    Box(badge, "pipette");
+                }
+                cards.Add(variants, card);
             }
             manager.Changed += Refresh;
             GameState.Instance.onStateChanged.AddListener(Close);
@@ -185,15 +195,40 @@ namespace MainGame
         {
             foreach (var tab in tabs.Children())
                 tab.EnableInClassList("chosen", tab.name == (category.HasValue ? "Clothing." + category : "Shop.All"));
-            ClothingItem first = null;
-            foreach (var (item, card) in cards)
+            ClothingItem[] first = null;
+            foreach (var (variants, card) in cards)
             {
-                bool show = category == null || item.Category == category;
+                bool show = category == null || variants[0].Category == category;
                 card.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
-                if (show) first ??= item;
+                if (show) first ??= variants;
             }
             grid.scrollOffset = Vector2.zero;
-            Select(first);
+            SelectProduct(first);
+        }
+
+        ClothingItem Preferred(ClothingItem[] variants) =>
+            variants.FirstOrDefault(item => manager.IsEquipped(item.ID))
+            ?? variants.FirstOrDefault(item => manager.Owns(item.ID))
+            ?? variants[0];
+
+        void SelectProduct(ClothingItem[] variants)
+        {
+            selectedProduct = variants;
+            palette.Clear();
+            swatches.Clear();
+            bool multiple = variants is { Length: > 1 };
+            palette.style.display = multiple ? DisplayStyle.Flex : DisplayStyle.None;
+            if (multiple)
+            {
+                foreach (var item in variants)
+                {
+                    var button = Add(palette, new Button(() => Select(item)) { name = item.ID }, "swatch");
+                    button.style.backgroundColor = item.Swatch;
+                    Add(button, new Label("✓"), "owned-mark");
+                    swatches.Add(item, button);
+                }
+            }
+            Select(variants == null ? null : Preferred(variants));
         }
 
         void Select(ClothingItem item)
@@ -219,13 +254,26 @@ namespace MainGame
         {
             if (action == null) return;
             balance.text = manager.Balance.ToString();
-            foreach (var (item, card) in cards)
+            foreach (var (variants, card) in cards)
             {
+                var item = variants == selectedProduct ? selection : Preferred(variants);
+                card.Q<Image>().sprite = item.Icon;
                 card.tooltip = Text("Clothing." + item.ID);
-                card.EnableInClassList("selected", item == selection);
+                card.EnableInClassList("selected", variants == selectedProduct);
+                if (variants.Length > 1)
+                {
+                    int count = variants.Count(variant => manager.Owns(variant.ID));
+                    card.Q<Label>(className: "color-count").text = count == 0 ? "" : $"{count}/{variants.Length}";
+                }
                 card.Q(className: "coin").style.display = manager.Owns(item.ID) ? DisplayStyle.None : DisplayStyle.Flex;
                 card.Q<Label>(className: "number").text = manager.IsEquipped(item.ID) ? Text("Clothing.Equipped")
                     : manager.Owns(item.ID) ? Text("Clothing.Equip") : item.Price.ToString();
+            }
+            foreach (var (variant, button) in swatches)
+            {
+                button.tooltip = Text("Clothing." + variant.ID);
+                button.EnableInClassList("picked", variant == selection);
+                button.Q<Label>().style.visibility = manager.Owns(variant.ID) ? Visibility.Visible : Visibility.Hidden;
             }
             action.parent.style.visibility = selection == null ? Visibility.Hidden : Visibility.Visible;
             if (selection == null) return;
@@ -324,6 +372,8 @@ namespace MainGame
             pulse = null;
             paws.Clear();
             cards.Clear();
+            swatches.Clear();
+            selectedProduct = null;
         }
 
         void OnDisable()

@@ -18,12 +18,14 @@ namespace MainGame
             public List<string> Equipped = new();
         }
 
-        Dictionary<string, ClothingItem> items = new();
+        readonly Dictionary<string, ClothingItem> items = new();
+        readonly Dictionary<string, ClothingItem[]> products = new();
         ClothingSave state = new();
         SaveController<ClothingSave> saveController;
         PetStatsBase Stats => PetController.Instance != null ? PetController.Instance.PetStats : null;
 
         public IEnumerable<ClothingItem> Items => items.Values;
+        public IReadOnlyDictionary<string, ClothingItem[]> Products => products;
         public int Balance => Stats?.Money ?? 0;
         public event Action Changed;
 
@@ -55,8 +57,13 @@ namespace MainGame
                 }
                 try
                 {
-                    items = JsonConvert.DeserializeObject<Dictionary<string, ClothingItem>>(request.downloadHandler.text)
-                            ?? new Dictionary<string, ClothingItem>();
+                    var catalog = JsonConvert.DeserializeObject<Dictionary<string, ClothingItem>>(request.downloadHandler.text);
+                    foreach (var (key, product) in catalog)
+                    {
+                        var variants = product.Variants(key).ToArray();
+                        foreach (var variant in variants) items.Add(variant.ID, variant);
+                        products.Add(key, variants);
+                    }
                 }
                 catch (Exception exception)
                 {
@@ -65,12 +72,9 @@ namespace MainGame
                 }
             }
 
-            foreach (var pair in items)
-                if (pair.Value != null && string.IsNullOrEmpty(pair.Value.ID)) pair.Value.ID = pair.Key;
-
-            state.Owned = state.Owned.Where(id => id != null && items.ContainsKey(id)).Distinct().ToList();
+            state.Owned = state.Owned.Where(id => !string.IsNullOrEmpty(id)).Distinct().ToList();
             var categories = new HashSet<ClothingCategory>();
-            state.Equipped = state.Equipped.Where(id => id != null && state.Owned.Contains(id) &&
+            state.Equipped = state.Equipped.Where(id => id != null && items.ContainsKey(id) && state.Owned.Contains(id) &&
                 categories.Add(items[id].Category)).Distinct().ToList();
 
             gameObject.AddComponent<ClothingRenderer>();
@@ -93,7 +97,7 @@ namespace MainGame
 
         public void Toggle(string id)
         {
-            if (!Owns(id) || !items.TryGetValue(id, out var item)) return;
+            if (!Owns(id) || !items.ContainsKey(id)) return;
             if (!IsEquipped(id))
             {
                 Equip(id);

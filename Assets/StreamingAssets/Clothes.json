@@ -1,6 +1,5 @@
 {
-  "red_cap": {
-    "_id": "red_cap",
+  "cap": {
     "_price": 40,
     "_category": "Head",
     "_iconPath": "ClothesArt/red_cap",
@@ -13,7 +12,17 @@
         "Width": 3.35,
         "Order": 39
       }
-    ]
+    ],
+    "colors": {
+      "red_cap": {
+        "_iconPath": "ClothesArt/red_cap",
+        "color": "#E53535"
+      },
+      "yellow_cap": {
+        "_iconPath": "ClothesArt/yellow_cap",
+        "color": "#FFCA27"
+      }
+    }
   },
   "glasses": {
     "_id": "glasses",

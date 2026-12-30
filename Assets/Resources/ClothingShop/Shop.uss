@@ -115,6 +115,35 @@
     border-radius: 21px; -unity-text-align: middle-center;
 }
 .selected .tick { display: flex; }
+.color-badge {
+    position: absolute; top: 5px; left: 4px;
+    flex-direction: row; align-items: center;
+    background-color: #fff3dc; border-radius: 17px;
+    padding: 2px 4px;
+}
+.color-count { font-size: 22px; }
+.pipette {
+    width: 30px; height: 33px;
+    background-image: url("Pipette.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+.palette {
+    position: absolute; bottom: 8px; max-width: 96%;
+    flex-direction: row; flex-wrap: wrap; justify-content: center;
+    background-color: #fff4df; border-radius: 18px; padding: 3px 6px;
+    border-width: 2px; border-color: white;
+}
+.clothes .swatch {
+    width: 46px; height: 46px; margin: 2px 4px;
+    border-width: 4px; border-radius: 12px; border-color: white;
+    align-items: center; justify-content: center;
+}
+.clothes .swatch:hover { scale: 1.08 1.08; }
+.clothes .picked { border-color: #006a59; }
+.owned-mark {
+    font-size: 26px; color: white;
+    -unity-text-outline-width: 2px; -unity-text-outline-color: #5c431e;
+}
 .right { width: 568px; justify-content: space-between; }
 .area {
     width: 568px; height: 528px; background-image: url("Stage.png");

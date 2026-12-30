@@ -247,6 +247,10 @@ MonoBehaviour:
     m_Key: Clothing.Wallet
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054583702118
+    m_Key: Clothing.yellow_cap
+    m_Metadata:
+      m_Items: []
   - m_Id: 188808054583702106
     m_Key: Clothing.red_cap
     m_Metadata:

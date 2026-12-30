@@ -246,6 +246,10 @@ MonoBehaviour:
     m_Localized: 'Coins: {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054583702118
+    m_Localized: 'Yellow cap'
+    m_Metadata:
+      m_Items: []
   - m_Id: 188808054583702106
     m_Localized: 'Red cap'
     m_Metadata:
