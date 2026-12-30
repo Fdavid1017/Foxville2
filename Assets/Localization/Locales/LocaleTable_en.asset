@@ -222,6 +222,50 @@ MonoBehaviour:
     m_Localized: 'Loading…'
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054583702100
+    m_Localized: 'Wardrobe'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702101
+    m_Localized: 'Close'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702102
+    m_Localized: 'Buy'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702103
+    m_Localized: 'Equip'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702104
+    m_Localized: 'Remove'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702105
+    m_Localized: 'Coins: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702106
+    m_Localized: 'Red cap'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702107
+    m_Localized: 'Glasses'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702108
+    m_Localized: 'Scarf'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702109
+    m_Localized: 'Boots'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188808054583702110
+    m_Localized: 'Vest'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
