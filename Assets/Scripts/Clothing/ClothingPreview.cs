@@ -16,6 +16,7 @@ namespace MainGame
         }
 
         readonly List<Copy> copies = new();
+        readonly List<(SpriteMask source, SpriteMask target)> masks = new();
         readonly Dictionary<string, SpriteRenderer> anchors = new();
         ClothingManager manager;
         ClothingItem selected;
@@ -42,6 +43,20 @@ namespace MainGame
                 var renderer = part.AddComponent<SpriteRenderer>();
                 renderer.sharedMaterial = material;
                 copies.Add(new Copy { Source = source, Renderer = renderer, Item = item });
+            }
+
+            foreach (var source in GetComponentsInChildren<SpriteMask>(true))
+            {
+                var part = new GameObject(source.name + " mask") { layer = PreviewLayer };
+                part.transform.SetParent(root.transform, false);
+                var mask = part.AddComponent<SpriteMask>();
+                mask.isCustomRangeActive = source.isCustomRangeActive;
+                mask.frontSortingLayerID = source.frontSortingLayerID;
+                mask.backSortingLayerID = source.backSortingLayerID;
+                mask.frontSortingOrder = source.frontSortingOrder;
+                mask.backSortingOrder = source.backSortingOrder;
+                mask.alphaCutoff = source.alphaCutoff;
+                masks.Add((source, mask));
             }
 
             var cameraObject = new GameObject("Clothing preview camera") { layer = PreviewLayer };
@@ -78,11 +93,18 @@ namespace MainGame
 
         void Sync()
         {
+            foreach (var (source, target) in masks)
+            {
+                target.enabled = source && source.enabled && source.gameObject.activeInHierarchy;
+                if (!target.enabled) continue;
+                target.sprite = source.sprite;
+                CopyTransform(source.transform, target.transform);
+            }
             foreach (var copy in copies)
             {
                 var source = copy.Source;
                 var renderer = copy.Renderer;
-                if (!source || !renderer) continue;
+                if (!source) { renderer.enabled = false; continue; }
                 var active = copy.Item == null
                     ? source.gameObject.activeInHierarchy
                     : source.transform.parent.gameObject.activeInHierarchy &&
@@ -96,10 +118,16 @@ namespace MainGame
                 renderer.flipY = source.flipY;
                 renderer.sortingLayerID = source.sortingLayerID;
                 renderer.sortingOrder = source.sortingOrder;
-                renderer.transform.position = PreviewPosition(source.transform.position);
-                renderer.transform.rotation = source.transform.rotation;
-                renderer.transform.localScale = source.transform.lossyScale;
+                renderer.maskInteraction = source.maskInteraction;
+                CopyTransform(source.transform, renderer.transform);
             }
+        }
+
+        void CopyTransform(Transform source, Transform target)
+        {
+            target.position = PreviewPosition(source.position);
+            target.rotation = source.rotation;
+            target.localScale = source.lossyScale;
         }
 
         void Frame()
@@ -110,6 +138,7 @@ namespace MainGame
             foreach (var copy in copies)
             {
                 if ((!copy.Renderer.enabled && copy.Item == null) || !copy.Renderer.sprite) continue;
+                if (copy.Renderer.maskInteraction != SpriteMaskInteraction.None) continue;
                 if (!hasBounds) bounds = copy.Renderer.bounds;
                 else bounds.Encapsulate(copy.Renderer.bounds);
                 hasBounds = true;

@@ -102,17 +102,20 @@ namespace MainGame
             stage.style.opacity = 0;
             var panel = Box(stage, "panel");
             var header = Box(panel, "header");
+            Box(header, "hanger");
             Add(header, new Label(Text("Clothing.Shop")) { name = "Title" }, "title");
             balance = Money(panel, "wallet");
-            Add(panel, new Button(Close) { text = "×", tooltip = Text("Clothing.Close") }, "close");
+            Add(panel, new Button(Close) { tooltip = Text("Clothing.Close") }, "close");
             tabs = Box(panel, "tabs");
             Tab(null);
             var body = Box(panel, "body");
             grid = Add(body, new ScrollView(ScrollViewMode.Vertical), "grid");
             grid.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            grid.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            grid.contentContainer.RegisterCallback<GeometryChangedEvent>(UpdateScrollbar);
+            grid.contentViewport.RegisterCallback<GeometryChangedEvent>(UpdateScrollbar);
             var right = Box(body, "right");
             var area = Box(right, "area");
-            Box(area, "stand");
             preview = gameObject.AddComponent<ClothingPreview>();
             portrait = Add(area, new Image { image = preview.Texture }, "portrait");
             area.RegisterCallback<PointerEnterEvent>(_ => Hover(true));
@@ -143,7 +146,18 @@ namespace MainGame
             {
                 var card = Add(grid.contentContainer, new Button(() => Select(item)), "card");
                 card.name = item.ID;
-                Add(card, new Image { sprite = item.Icon }, "product");
+                var product = Box(card, "product");
+                var icon = item.Icon;
+                var shadow = Box(product, "product-shadow");
+                var artwork = Add(product, new Image { sprite = icon }, "artwork");
+                artwork.RegisterCallback<GeometryChangedEvent>(evt =>
+                {
+                    if (!icon) return;
+                    var size = evt.newRect.size;
+                    var scale = Mathf.Min(size.x / icon.rect.width, size.y / icon.rect.height);
+                    shadow.style.width = icon.rect.width * scale * .96f;
+                    shadow.style.top = (size.y + icon.rect.height * scale) / 2 - 13;
+                });
                 Money(card, "cost");
                 Add(card, new Label("✓"), "tick");
                 cards.Add(item, card);
@@ -158,6 +172,13 @@ namespace MainGame
         {
             var key = category.HasValue ? "Clothing." + category : "Shop.All";
             Add(tabs, new Button(() => Filter(category)) { text = Text(key), name = key }, "tab");
+        }
+
+        void UpdateScrollbar(GeometryChangedEvent evt)
+        {
+            var viewport = grid.contentViewport.layout.height;
+            grid.verticalScrollerVisibility = viewport > 0 && grid.contentContainer.layout.height > viewport + 1
+                ? ScrollerVisibility.AlwaysVisible : ScrollerVisibility.Hidden;
         }
 
         void Filter(ClothingCategory? category)
@@ -188,7 +209,7 @@ namespace MainGame
             if (manager.IsEquipped(selection.ID))
             {
                 manager.Toggle(selection.ID);
-                Select(null);
+                preview.Show(null);
             }
             else if (manager.Owns(selection.ID)) manager.Equip(selection.ID);
             else manager.Buy(selection.ID);
@@ -247,8 +268,8 @@ namespace MainGame
                     ClothingCategory.Body => 44,
                     _ => 0
                 };
-                paw.style.left = Mathf.Clamp(point.x * 540 + offset, 30, 510) - 30;
-                paw.style.top = Mathf.Clamp(point.y * 540, 30, 510) - 30;
+                paw.style.left = Mathf.Clamp(point.x * portrait.layout.width + offset, 30, portrait.layout.width - 30) - 30;
+                paw.style.top = Mathf.Clamp(point.y * portrait.layout.height, 30, portrait.layout.height - 30) - 30;
             }
             if (pulse == null) return;
             float phase = Mathf.Repeat(Time.unscaledTime, 1);
@@ -271,7 +292,7 @@ namespace MainGame
                 blur.transform.localScale = new Vector3(height * cam.aspect, height, 1);
             }
             int index = 0;
-            foreach (var card in cards.Values.Take(6))
+            foreach (var card in grid.contentContainer.Children().Take(6))
             {
                 float progress = Mathf.SmoothStep(0, 1, (elapsed - .17f - index * .035f) / .32f);
                 card.style.opacity = progress;

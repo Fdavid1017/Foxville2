@@ -3,17 +3,25 @@ using UnityEngine.EventSystems;
 
 namespace MainGame.RoomControllers
 {
-    public sealed class BedroomClothingBag : MonoBehaviour, IPointerClickHandler
+    public sealed class BedroomClothingBag : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
     {
+        SpriteRenderer bag;
+        Sprite closed, open;
         Vector3 restingPosition;
         Quaternion restingRotation;
         float bounceTime = -1;
 
         void Awake()
         {
+            bag = GetComponent<SpriteRenderer>();
+            closed = bag.sprite;
+            open = Resources.Load<Sprite>("ClothingShop/BagOpen");
             restingPosition = transform.localPosition;
             restingRotation = transform.localRotation;
         }
+
+        public void OnPointerEnter(PointerEventData eventData) => bag.sprite = open;
+        public void OnPointerExit(PointerEventData eventData) => bag.sprite = closed;
 
         public void OnPointerClick(PointerEventData eventData)
         {
@@ -38,6 +46,7 @@ namespace MainGame.RoomControllers
 
         void OnDisable()
         {
+            bag.sprite = closed;
             transform.localPosition = restingPosition;
             transform.localRotation = restingRotation;
             bounceTime = -1;
