@@ -17,12 +17,19 @@ namespace FoxRunner
 
         float score = 0;
         float highScore = 0;
+        MinigameRewardConfig.ScoreReward reward;
+
+        internal bool ClearedObstacle { get; set; }
+        public int EarnedMoney { get; private set; }
 
         public int Score => Mathf.RoundToInt(score);
         public int Record => Mathf.RoundToInt(highScore);
 
         void Start()
         {
+            var config = new MinigameRewardConfig();
+            config.Load();
+            reward = config.FoxRunner;
             highScore = PlayerPrefs.GetFloat("HighScore", 0);
             NewGame();
         }
@@ -43,6 +50,8 @@ namespace FoxRunner
         public void NewGame()
         {
             score = 0f;
+            ClearedObstacle = false;
+            EarnedMoney = 0;
             GameSpeed = 0;
             enabled = true;
             player.gameObject.SetActive(true);
@@ -73,11 +82,15 @@ namespace FoxRunner
 
         public void GameOver()
         {
+            if (GameSpeed <= 0f) return;
+
             GameSpeed = 0f;
             player.gameObject.SetActive(false);
             spawner.gameObject.SetActive(false);
             PlayerPrefs.SetFloat("HighScore", highScore);
             PlayerPrefs.Save();
+            if (ClearedObstacle)
+                EarnedMoney = PetStatsHelper.AwardMoney(reward?.CoinsForScore(Score) ?? 0);
             OnGameOver?.Invoke();
         }
     }

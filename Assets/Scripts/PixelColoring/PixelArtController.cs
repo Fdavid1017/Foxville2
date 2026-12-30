@@ -10,7 +10,7 @@ namespace PixelColoring
     public class PixelArtController : SingletonBehaviour<PixelArtController>
     {
         public static UnityEvent<Color32> OnColorCompleted = new();
-        public static UnityEvent OnImageCompleted = new();
+        public static UnityEvent<Color32> OnImageCompleted = new();
 
         public bool measure = true;
 
@@ -96,7 +96,7 @@ namespace PixelColoring
 
 
                 GameManager.Instance.Complete(mapData);
-                OnImageCompleted?.Invoke();
+                OnImageCompleted?.Invoke(pixelColor);
             }
             else if (mapData[pixelColor].All(x => x.Colored))
             {

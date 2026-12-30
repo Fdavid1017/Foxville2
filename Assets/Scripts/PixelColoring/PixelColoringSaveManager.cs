@@ -59,18 +59,18 @@ namespace PixelColoring
         void ColorCompleted(Color32 color)
         {
             petStatsHelper.PetStatValues.Mood += config.PixelColoring.CompletedColorMood;
-            petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedColorReward;
+            if (_mapData[color].Count >= config.PixelColoring.MinimumColorPixels)
+                petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedColorReward;
             TriggerAutoSave();
         }
 
-        void ImageCompleted()
+        void ImageCompleted(Color32 lastColor)
         {
-            petStatsHelper.PetStatValues.Mood += config.PixelColoring.CompletedColorMood;
-            petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedColorReward;
-
             petStatsHelper.PetStatValues.Mood += config.PixelColoring.CompletedImageMood;
-            petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedImageReward;
-            TriggerAutoSave();
+            if (_mapData.Width * _mapData.Height >= config.PixelColoring.MinimumImagePixels)
+                petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedImageReward;
+
+            ColorCompleted(lastColor);
         }
 
         void Update()
@@ -102,9 +102,9 @@ namespace PixelColoring
 
             if (coloredPixelsNow == _coloredPixelsCount) return;
 
-            int newlyColoredPixels = coloredPixelsNow - _coloredPixelsCount;
-
-            petStatsHelper.PetStatValues.Money += newlyColoredPixels * config.PixelColoring.SinglePixelReward;
+            int pixelsPerCoin = config.PixelColoring.PixelsPerCoin;
+            if (pixelsPerCoin > 0)
+                petStatsHelper.PetStatValues.Money += coloredPixelsNow / pixelsPerCoin - _coloredPixelsCount / pixelsPerCoin;
             petStatsHelper.Save();
 
             _coloredPixelsCount = coloredPixelsNow;

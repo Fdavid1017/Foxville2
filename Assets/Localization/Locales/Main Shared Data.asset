@@ -68,7 +68,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988520000000113
-    m_Key: MoonlightCave.Coins
+    m_Key: Minigames.CoinsEarned
     m_Metadata:
       m_Items: []
   - m_Id: 5276844535808

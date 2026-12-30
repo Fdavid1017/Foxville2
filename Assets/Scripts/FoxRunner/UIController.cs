@@ -159,7 +159,11 @@ namespace FoxRunner
         {
             RefreshScore();
             if (_result != null)
-                _result.text = Caption("Points", GameManager.Instance.Score);
+            {
+                var game = GameManager.Instance;
+                var coins = LocalizationHelper.GetLocalizedString("Main", "Minigames.CoinsEarned", game.EarnedMoney);
+                _result.text = $"{Caption("Points", game.Score)}  ·  {coins}";
+            }
             if (_gameOverPanel != null)
                 _gameOverPanel.style.display = DisplayStyle.Flex;
         }

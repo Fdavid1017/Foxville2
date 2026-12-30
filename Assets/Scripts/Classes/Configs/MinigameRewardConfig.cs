@@ -2,6 +2,16 @@
 
 public class MinigameRewardConfig
 {
+    public class ScoreReward
+    {
+        public int PointsPerPayout;
+        public int CoinsPerPayout;
+
+        public int CoinsForScore(int score) => PointsPerPayout > 0
+            ? (int)((long)score * CoinsPerPayout / PointsPerPayout)
+            : 0;
+    }
+
     readonly SaveController<MinigameRewardConfig> saveController = new(ConfigLocation, false);
 
     public float Cleanliness;
@@ -9,6 +19,8 @@ public class MinigameRewardConfig
     public HangmanConfig Hangman;
     public PixelColoringConfig PixelColoring;
     public TicTacToeConfig TicTacToe;
+    public ScoreReward FoxRunner;
+    public ScoreReward MoonlightCave;
 
     public static string ConfigLocation => $"{Application.streamingAssetsPath}/MinigameRewards.json";
 
@@ -20,5 +32,7 @@ public class MinigameRewardConfig
         TicTacToe = config.TicTacToe;
         Hangman = config.Hangman;
         PixelColoring = config.PixelColoring;
+        FoxRunner = config.FoxRunner;
+        MoonlightCave = config.MoonlightCave;
     }
 }

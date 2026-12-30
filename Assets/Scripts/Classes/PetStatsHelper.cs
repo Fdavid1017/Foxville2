@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine;
 
 public class PetStatsHelper
 {
@@ -25,5 +26,23 @@ public class PetStatsHelper
             data = (PetStatsBase.PetStatsSaveWrapper)PetStatValues
         };
         statsSaveController.Save(saveData);
+    }
+
+    public static int AwardMoney(int amount)
+    {
+        if (amount <= 0) return 0;
+
+        try
+        {
+            var stats = new PetStatsHelper();
+            stats.PetStatValues.Money += amount;
+            stats.Save();
+            return amount;
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning($"Minigame reward unavailable: {exception.Message}");
+            return 0;
+        }
     }
 }

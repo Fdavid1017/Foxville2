@@ -17,6 +17,8 @@ namespace FoxRunner
         float bufferedJump;
         float landed;
 
+        internal float LeftEdge => body.bounds.min.x;
+
         void Awake()
         {
             view = GetComponent<SpriteRenderer>();

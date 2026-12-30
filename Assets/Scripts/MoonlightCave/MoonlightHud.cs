@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 public sealed class MoonlightHud : MonoBehaviour
 {
     const string RecordKey = "MoonlightCave.HighScore";
-    const int CoinsPerPoint = 1;
+    MinigameRewardConfig.ScoreReward reward;
 
     UIDocument document;
     PanelSettings panelSettings;
@@ -56,6 +56,9 @@ public sealed class MoonlightHud : MonoBehaviour
 
     void Awake()
     {
+        var config = new MinigameRewardConfig();
+        config.Load();
+        reward = config.MoonlightCave;
         record = PlayerPrefs.GetInt(RecordKey);
         panelSettings = Instantiate(Resources.Load<PanelSettings>("MoonlightHudPanel"));
         panelSettings.sortingOrder = 20;
@@ -136,7 +139,8 @@ public sealed class MoonlightHud : MonoBehaviour
 
         finalScore.text = Caption("Points", score);
         finalRecord.text = Caption("Record", record);
-        rewardLabel.text = Caption("Coins", AwardCoins(score * CoinsPerPoint));
+        int coins = PetStatsHelper.AwardMoney(reward?.CoinsForScore(score) ?? 0);
+        rewardLabel.text = LocalizationHelper.GetLocalizedString("Main", "Minigames.CoinsEarned", coins);
         Show(ready, false);
         Show(results, true);
         Show(pauseButton, false);
@@ -172,25 +176,6 @@ public sealed class MoonlightHud : MonoBehaviour
 
         shownScore = score;
         scoreLabel.text = score.ToString("N0");
-    }
-
-    static int AwardCoins(int coins)
-    {
-        if (coins == 0)
-            return 0;
-
-        try
-        {
-            var stats = new PetStatsHelper();
-            stats.PetStatValues.Money += coins;
-            stats.Save();
-            return coins;
-        }
-        catch (Exception exception)
-        {
-            Debug.LogWarning($"Moonlight Cave reward unavailable: {exception.Message}");
-            return 0;
-        }
     }
 
     static string Caption(string key, params object[] arguments) =>

@@ -3,11 +3,11 @@
   "Fatigue": 15,
   "TicTacToe": {
     "Win": {
-      "Money": 100,
+      "Money": 8,
       "Mood": 20
     },
     "Tie": {
-      "Money": 50,
+      "Money": 5,
       "Mood": 10
     },
     "Lose": {
@@ -16,22 +16,32 @@
     },
     "DifficultyMultiplier": {
       "Easy": 1.0,
-      "Medium": 1.5,
-      "Hard": 2.0,
-      "Impossible": 10.0
+      "Medium": 1.25,
+      "Hard": 1.5,
+      "Impossible": 2.0
     }
   },
   "Hangman": {
     "Mood": 15,
     "GuessedMood": 30,
-    "PerCorrectLetter": 10,
-    "WordGuessedBonus": 100
+    "PerCorrectLetter": 1,
+    "WordGuessedBonus": 8
   },
   "PixelColoring": {
-    "SinglePixelReward": 1,
-    "CompletedColorReward": 10,
-    "CompletedImageReward": 100,
+    "PixelsPerCoin": 5,
+    "CompletedColorReward": 1,
+    "MinimumColorPixels": 20,
+    "CompletedImageReward": 4,
+    "MinimumImagePixels": 100,
     "CompletedColorMood": 10,
     "CompletedImageMood": 100
+  },
+  "FoxRunner": {
+    "PointsPerPayout": 8,
+    "CoinsPerPayout": 1
+  },
+  "MoonlightCave": {
+    "PointsPerPayout": 3,
+    "CoinsPerPayout": 4
   }
 }
