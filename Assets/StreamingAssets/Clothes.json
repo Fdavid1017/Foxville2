@@ -99,8 +99,8 @@
         "Path": "ClothesArt/vest",
         "Anchor": "Body_1",
         "X": 0,
-        "Y": 0.32,
-        "Width": 3.65,
+        "Y": 0.605,
+        "Width": 3.13,
         "Order": 24
       }
     ]
@@ -116,8 +116,8 @@
             "Path": "ClothesArt/navy_blazer",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.523,
+            "Width": 3.35,
             "Order": 24
           }
         ],
@@ -130,8 +130,8 @@
             "Path": "ClothesArt/black_blazer",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.523,
+            "Width": 3.35,
             "Order": 24
           }
         ],
@@ -144,8 +144,8 @@
             "Path": "ClothesArt/cream_blazer",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.523,
+            "Width": 3.35,
             "Order": 24
           }
         ],
@@ -164,8 +164,8 @@
             "Path": "ClothesArt/black_shirt",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.629,
+            "Width": 3.309,
             "Order": 24
           }
         ],
@@ -178,8 +178,8 @@
             "Path": "ClothesArt/navy_shirt",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.629,
+            "Width": 3.309,
             "Order": 24
           }
         ],
@@ -192,8 +192,8 @@
             "Path": "ClothesArt/white_shirt",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.629,
+            "Width": 3.309,
             "Order": 24
           }
         ],
@@ -212,8 +212,8 @@
             "Path": "ClothesArt/red_flannel",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.613,
+            "Width": 3.336,
             "Order": 24
           }
         ],
@@ -226,8 +226,8 @@
             "Path": "ClothesArt/blue_flannel",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.613,
+            "Width": 3.336,
             "Order": 24
           }
         ],
@@ -240,8 +240,8 @@
             "Path": "ClothesArt/yellow_flannel",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.613,
+            "Width": 3.336,
             "Order": 24
           }
         ],
@@ -260,8 +260,8 @@
             "Path": "ClothesArt/white_tee",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.784,
+            "Width": 3.24,
             "Order": 24
           }
         ],
@@ -274,8 +274,8 @@
             "Path": "ClothesArt/black_tee",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.784,
+            "Width": 3.24,
             "Order": 24
           }
         ],
@@ -288,8 +288,8 @@
             "Path": "ClothesArt/yellow_tee",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.784,
+            "Width": 3.24,
             "Order": 24
           }
         ],
@@ -302,8 +302,8 @@
             "Path": "ClothesArt/red_tee",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.784,
+            "Width": 3.24,
             "Order": 24
           }
         ],
@@ -316,8 +316,8 @@
             "Path": "ClothesArt/blue_tee",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.784,
+            "Width": 3.24,
             "Order": 24
           }
         ],
@@ -330,8 +330,8 @@
             "Path": "ClothesArt/green_tee",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.784,
+            "Width": 3.24,
             "Order": 24
           }
         ],
@@ -344,8 +344,8 @@
             "Path": "ClothesArt/pink_tee",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.784,
+            "Width": 3.24,
             "Order": 24
           }
         ],
@@ -358,8 +358,8 @@
             "Path": "ClothesArt/orange_tee",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.784,
+            "Width": 3.24,
             "Order": 24
           }
         ],
@@ -372,8 +372,8 @@
             "Path": "ClothesArt/purple_tee",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.784,
+            "Width": 3.24,
             "Order": 24
           }
         ],
@@ -392,8 +392,8 @@
             "Path": "ClothesArt/white_polo",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.637,
+            "Width": 3.24,
             "Order": 24
           }
         ],
@@ -406,8 +406,8 @@
             "Path": "ClothesArt/black_polo",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.637,
+            "Width": 3.24,
             "Order": 24
           }
         ],
@@ -420,8 +420,8 @@
             "Path": "ClothesArt/navy_polo",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.637,
+            "Width": 3.24,
             "Order": 24
           }
         ],
@@ -434,8 +434,8 @@
             "Path": "ClothesArt/cream_polo",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.637,
+            "Width": 3.24,
             "Order": 24
           }
         ],
@@ -454,8 +454,8 @@
             "Path": "ClothesArt/black_dress",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.309,
-            "Width": 4.874,
+            "Y": 0.279,
+            "Width": 4.86,
             "Order": 24
           }
         ],
@@ -468,8 +468,8 @@
             "Path": "ClothesArt/white_dress",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.309,
-            "Width": 4.874,
+            "Y": 0.279,
+            "Width": 4.86,
             "Order": 24
           }
         ],
@@ -482,8 +482,8 @@
             "Path": "ClothesArt/red_dress",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.309,
-            "Width": 4.874,
+            "Y": 0.279,
+            "Width": 4.86,
             "Order": 24
           }
         ],
@@ -502,8 +502,8 @@
             "Path": "ClothesArt/black_hoodie",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.605,
+            "Width": 3.487,
             "Order": 24
           }
         ],
@@ -516,8 +516,8 @@
             "Path": "ClothesArt/white_hoodie",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.605,
+            "Width": 3.487,
             "Order": 24
           }
         ],
@@ -530,8 +530,8 @@
             "Path": "ClothesArt/purple_hoodie",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.605,
+            "Width": 3.487,
             "Order": 24
           }
         ],
@@ -550,8 +550,8 @@
             "Path": "ClothesArt/navy_cable_knit",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.653,
+            "Width": 3.35,
             "Order": 24
           }
         ],
@@ -564,8 +564,8 @@
             "Path": "ClothesArt/white_cable_knit",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.653,
+            "Width": 3.35,
             "Order": 24
           }
         ],
@@ -578,8 +578,8 @@
             "Path": "ClothesArt/black_cable_knit",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.653,
+            "Width": 3.35,
             "Order": 24
           }
         ],
@@ -592,8 +592,8 @@
             "Path": "ClothesArt/cream_cable_knit",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.653,
+            "Width": 3.35,
             "Order": 24
           }
         ],
@@ -612,8 +612,8 @@
             "Path": "ClothesArt/navy_quarter_zip",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.58,
+            "Width": 3.336,
             "Order": 24
           }
         ],
@@ -626,8 +626,8 @@
             "Path": "ClothesArt/white_quarter_zip",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.58,
+            "Width": 3.336,
             "Order": 24
           }
         ],
@@ -640,8 +640,8 @@
             "Path": "ClothesArt/black_quarter_zip",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.58,
+            "Width": 3.336,
             "Order": 24
           }
         ],
@@ -654,8 +654,8 @@
             "Path": "ClothesArt/cream_quarter_zip",
             "Anchor": "Body_1",
             "X": 0,
-            "Y": 0.456,
-            "Width": 4.229,
+            "Y": 0.58,
+            "Width": 3.336,
             "Order": 24
           }
         ],
@@ -673,8 +673,8 @@
         "Path": "ClothesArt/fox_tee",
         "Anchor": "Body_1",
         "X": 0,
-        "Y": 0.456,
-        "Width": 4.229,
+        "Y": 0.784,
+        "Width": 3.24,
         "Order": 24
       }
     ]
@@ -689,8 +689,8 @@
         "Path": "ClothesArt/raccoon_tee",
         "Anchor": "Body_1",
         "X": 0,
-        "Y": 0.456,
-        "Width": 4.229,
+        "Y": 0.784,
+        "Width": 3.24,
         "Order": 24
       }
     ]
@@ -705,8 +705,8 @@
         "Path": "ClothesArt/duck_tee",
         "Anchor": "Body_1",
         "X": 0,
-        "Y": 0.456,
-        "Width": 4.229,
+        "Y": 0.784,
+        "Width": 3.24,
         "Order": 24
       }
     ]
@@ -721,8 +721,8 @@
         "Path": "ClothesArt/bunny_tee",
         "Anchor": "Body_1",
         "X": 0,
-        "Y": 0.456,
-        "Width": 4.229,
+        "Y": 0.784,
+        "Width": 3.24,
         "Order": 24
       }
     ]
@@ -737,8 +737,8 @@
         "Path": "ClothesArt/panda_tee",
         "Anchor": "Body_1",
         "X": 0,
-        "Y": 0.456,
-        "Width": 4.229,
+        "Y": 0.784,
+        "Width": 3.24,
         "Order": 24
       }
     ]
@@ -753,8 +753,8 @@
         "Path": "ClothesArt/suspenders",
         "Anchor": "Body_1",
         "X": 0,
-        "Y": 0.358,
-        "Width": 4.366,
+        "Y": 0.466,
+        "Width": 3.405,
         "Order": 24
       }
     ]
@@ -777,8 +777,8 @@
         "Path": "ClothesArt/pikachu_onesie",
         "Anchor": "Body_1",
         "X": 0,
-        "Y": 0.114,
-        "Width": 5.204,
+        "Y": 0.075,
+        "Width": 4.88,
         "Order": 24
       },
       {
@@ -809,8 +809,8 @@
         "Path": "ClothesArt/unicorn_onesie",
         "Anchor": "Body_1",
         "X": 0,
-        "Y": 0.114,
-        "Width": 5.204,
+        "Y": 0.075,
+        "Width": 4.88,
         "Order": 24
       },
       {
@@ -1197,7 +1197,7 @@
         "X": -0.18,
         "Y": -2.581,
         "Width": 2.179,
-        "Order": 25
+        "Order": 23
       },
       {
         "Path": "ClothesArt/oxfords",
@@ -1205,7 +1205,7 @@
         "X": 0.18,
         "Y": -2.581,
         "Width": 2.179,
-        "Order": 25
+        "Order": 23
       }
     ]
   },
@@ -1218,18 +1218,18 @@
       {
         "Path": "ClothesArt/pumps",
         "Anchor": "Arm_L",
-        "X": -0.18,
-        "Y": -2.51,
-        "Width": 2.179,
-        "Order": 25
+        "X": -0.11,
+        "Y": -2.96,
+        "Width": 2.23,
+        "Order": 23
       },
       {
         "Path": "ClothesArt/pumps",
         "Anchor": "Arm_R",
-        "X": 0.18,
-        "Y": -2.51,
-        "Width": 2.179,
-        "Order": 25
+        "X": 0.11,
+        "Y": -2.96,
+        "Width": 2.23,
+        "Order": 23
       }
     ]
   },
@@ -1245,7 +1245,7 @@
         "X": -0.18,
         "Y": -2.206,
         "Width": 2.179,
-        "Order": 25
+        "Order": 23
       },
       {
         "Path": "ClothesArt/high_tops",
@@ -1253,7 +1253,7 @@
         "X": 0.18,
         "Y": -2.206,
         "Width": 2.179,
-        "Order": 25
+        "Order": 23
       }
     ]
   },
@@ -1269,7 +1269,7 @@
         "X": -0.18,
         "Y": -2.47,
         "Width": 2.179,
-        "Order": 25
+        "Order": 23
       },
       {
         "Path": "ClothesArt/skate_shoes",
@@ -1277,7 +1277,7 @@
         "X": 0.18,
         "Y": -2.47,
         "Width": 2.179,
-        "Order": 25
+        "Order": 23
       }
     ]
   },
@@ -1293,7 +1293,7 @@
         "X": -0.18,
         "Y": -2.146,
         "Width": 2.179,
-        "Order": 25
+        "Order": 23
       },
       {
         "Path": "ClothesArt/hikers",
@@ -1301,7 +1301,7 @@
         "X": 0.18,
         "Y": -2.146,
         "Width": 2.179,
-        "Order": 25
+        "Order": 23
       }
     ]
   },
@@ -1318,7 +1318,7 @@
             "X": -0.18,
             "Y": -2.055,
             "Width": 2.179,
-            "Order": 25
+            "Order": 23
           },
           {
             "Path": "ClothesArt/blue_rain_boots",
@@ -1326,7 +1326,7 @@
             "X": 0.18,
             "Y": -2.055,
             "Width": 2.179,
-            "Order": 25
+            "Order": 23
           }
         ],
         "color": "#2C67CB"
@@ -1340,7 +1340,7 @@
             "X": -0.18,
             "Y": -2.055,
             "Width": 2.179,
-            "Order": 25
+            "Order": 23
           },
           {
             "Path": "ClothesArt/yellow_rain_boots",
@@ -1348,7 +1348,7 @@
             "X": 0.18,
             "Y": -2.055,
             "Width": 2.179,
-            "Order": 25
+            "Order": 23
           }
         ],
         "color": "#FFCA35"
@@ -1362,7 +1362,7 @@
             "X": -0.18,
             "Y": -2.055,
             "Width": 2.179,
-            "Order": 25
+            "Order": 23
           },
           {
             "Path": "ClothesArt/red_rain_boots",
@@ -1370,7 +1370,7 @@
             "X": 0.18,
             "Y": -2.055,
             "Width": 2.179,
-            "Order": 25
+            "Order": 23
           }
         ],
         "color": "#E73543"
@@ -1384,7 +1384,7 @@
             "X": -0.18,
             "Y": -2.055,
             "Width": 2.179,
-            "Order": 25
+            "Order": 23
           },
           {
             "Path": "ClothesArt/pink_rain_boots",
@@ -1392,7 +1392,7 @@
             "X": 0.18,
             "Y": -2.055,
             "Width": 2.179,
-            "Order": 25
+            "Order": 23
           }
         ],
         "color": "#FF83B5"
