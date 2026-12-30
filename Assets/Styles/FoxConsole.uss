@@ -71,7 +71,7 @@
 }
 .grip { width: 74px; height: 4px; background-color: #74778f; margin-top: 7px; }
 #Desk .selected { border-color: #77f6d2; translate: 0 -9px; }
-#Desk .arrow, #Desk #Close {
+#Desk .arrow {
     width: 74px;
     height: 74px;
     -unity-background-scale-mode: scale-to-fit;
@@ -80,9 +80,13 @@
 #Desk #Next { background-image: url("../Graphics/UI/GameSelect/ChevronRight.png"); }
 #Desk #Close {
     position: absolute;
-    top: 36px;
-    right: 42px;
-    background-image: url("../Graphics/UI/GameSelect/Close.png");
+    margin: 0;
+    padding: 0;
+    -unity-background-scale-mode: scale-to-fit;
+    background-image: url("../Resources/ClothingShop/Close.png");
+    background-color: transparent;
+    border-width: 0;
+    border-bottom-width: 0;
 }
 #Desk Button:hover { scale: 1.06 1.06; }
 #Desk .cartridge:hover { translate: 0 -16px; }

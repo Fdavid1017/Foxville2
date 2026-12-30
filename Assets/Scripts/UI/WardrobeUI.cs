@@ -23,6 +23,7 @@ namespace MainGame
         Texture2D normalTabs, selectedTabs;
         UIDocument document;
         VisualElement overlay, cabinet, tabs, shelves, palette;
+        Button closeButton;
         Label blockerTip;
         IVisualElementScheduledItem hideTip;
         ClothingCategory category;
@@ -81,7 +82,7 @@ namespace MainGame
             opened = Time.unscaledTime;
             var title = Add(cabinet, new Label(Text("Wardrobe")), "title");
             title.style.fontSize = Mathf.Min(68, 610f / Mathf.Max(1, title.text.Length));
-            Control(cabinet, "close", "Close", Close);
+            closeButton = Control(cabinet, "close", "Close", Close);
             tabs = Add(cabinet, new VisualElement(), "tabs");
             normalTabs = Resources.Load<Texture2D>("Wardrobe/Categories");
             selectedTabs = Resources.Load<Texture2D>("Wardrobe/Selected");
@@ -218,6 +219,7 @@ namespace MainGame
             if (!(size.x > 0 && size.y > 0)) return;
             var t = Mathf.SmoothStep(0, 1, (Time.unscaledTime - opened) / .32f);
             var scale = Mathf.Min(size.x / 1675, size.y / 939);
+            CloseButtonLayout.Apply(closeButton, CloseButtonLayout.ReferenceScale(size) / scale);
             cabinet.style.scale = new Scale(Vector3.one * scale * Mathf.Lerp(.12f, 1, t));
             cabinet.style.translate = new Translate((origin.x - .5f) * size.x * (1-t), (origin.y - .5f) * size.y * (1-t));
             cabinet.style.opacity = t;

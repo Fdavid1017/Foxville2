@@ -21,9 +21,11 @@
     color: #522705; text-shadow: 0 2px 1px #fff3cd;
 }
 .wardrobe .close {
-    position: absolute; left: 1468px; top: 12px; width: 112px; height: 112px; border-radius: 56px;
+    position: absolute;
+    background-image: url("../ClothingShop/Close.png");
+    -unity-background-scale-mode: scale-to-fit;
 }
-.wardrobe .close:hover { background-color: rgba(255,235,150,.22); }
+.wardrobe .close:hover, .wardrobe .close:active { scale: 1 1; }
 .tabs {
     position: absolute; left: 206px; top: 163px;
     width: 547px; flex-direction: row; justify-content: space-between;

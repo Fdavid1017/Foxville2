@@ -16,11 +16,13 @@
                 </engine:VisualElement>
             </engine:VisualElement>
             <engine:Label name="ShopTitle" class="shop-title" picking-mode="Ignore" />
-            <engine:VisualElement class="shop-wallet shop-pill" picking-mode="Ignore">
-                <engine:VisualElement class="shop-coin" picking-mode="Ignore" />
-                <engine:Label name="Balance" class="shop-balance" picking-mode="Ignore" />
+            <engine:VisualElement picking-mode="Ignore">
+                <engine:VisualElement class="shop-wallet shop-pill" picking-mode="Ignore">
+                    <engine:VisualElement class="shop-coin" picking-mode="Ignore" />
+                    <engine:Label name="Balance" class="shop-balance" picking-mode="Ignore" />
+                </engine:VisualElement>
+                <engine:Button name="CloseButton" class="shop-close" />
             </engine:VisualElement>
-            <engine:Button name="CloseButton" class="shop-close" />
             <engine:VisualElement class="shop-leaf shop-leaf-tabs-left" picking-mode="Ignore" />
             <engine:VisualElement class="shop-leaf shop-leaf-tabs-right" picking-mode="Ignore" />
             <engine:ScrollView name="CategoryList" class="shop-categories" mode="Horizontal" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" />

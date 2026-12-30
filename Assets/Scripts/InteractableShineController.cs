@@ -18,6 +18,12 @@ namespace MainGame
         float delay, progress;
         bool sweeping;
 
+        internal void ConfigureFrom(InteractableShineController source, int order)
+        {
+            shineSprite = source.shineSprite;
+            sortingOrder = order;
+        }
+
         void OnEnable()
         {
             target = GetComponent<SpriteRenderer>();

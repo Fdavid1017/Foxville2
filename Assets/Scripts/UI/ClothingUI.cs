@@ -109,8 +109,9 @@ namespace MainGame
             var header = Box(panel, "header");
             Box(header, "hanger");
             Add(header, new Label(Text("Clothing.Shop")) { name = "Title" }, "title");
-            balance = Money(panel, "wallet");
-            Add(panel, new Button(Close) { tooltip = Text("Clothing.Close") }, "close");
+            var controls = Box(panel, "shop-controls");
+            balance = Money(controls, "wallet");
+            CloseButtonLayout.Apply(Add(controls, new Button(Close) { tooltip = Text("Clothing.Close") }, "close"), 1f, balance.parent);
             tabs = Box(panel, "tabs");
             Tab(null);
             var body = Box(panel, "body");
@@ -370,7 +371,7 @@ namespace MainGame
         {
             float elapsed = Time.unscaledTime - opened;
             float t = Mathf.SmoothStep(0, 1, (elapsed - .12f) / .34f);
-            float scale = Mathf.Min(size.x / 1240, size.y / 940);
+            float scale = CloseButtonLayout.ReferenceScale(size);
             stage.style.scale = new Scale(Vector3.one * (scale * Mathf.Lerp(.08f, 1, t)));
             stage.style.translate = new Translate((origin.x - .5f) * size.x * (1-t), (origin.y - .5f) * size.y * (1-t));
             stage.style.opacity = t;

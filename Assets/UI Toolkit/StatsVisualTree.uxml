@@ -8,6 +8,7 @@
                 <engine:Label name="MoneyGain" class="money-gain" picking-mode="Ignore" />
             </engine:VisualElement>
         </engine:VisualElement>
+        <engine:Label name="SicknessHelp" class="sickness-help" picking-mode="Ignore" />
         <engine:VisualElement class="stat-row" picking-mode="Ignore">
             <engine:Button name="Mood" class="hud-pill stat-pill mood">
                 <engine:VisualElement name="Icon" class="stat-icon" picking-mode="Ignore" />
@@ -21,6 +22,7 @@
                 <engine:VisualElement name="Icon" class="stat-icon" picking-mode="Ignore" />
                 <hud:CurvedStatMeter class="stat-track" fill-color="#f8bd29" picking-mode="Ignore" />
             </engine:Button>
+            <engine:Button name="Sickness" class="sickness-button" />
         </engine:VisualElement>
     </engine:VisualElement>
 </engine:UXML>

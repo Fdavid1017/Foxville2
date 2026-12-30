@@ -662,6 +662,10 @@ MonoBehaviour:
     m_Localized: 'Blocked by {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 188808054583703086
+    m_Localized: 'Your fox is sick! Open the medicine cabinet in the bathroom and drag either medicine to your fox’s mouth.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
