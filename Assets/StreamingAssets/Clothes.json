@@ -2,7 +2,6 @@
   "cap": {
     "_price": 40,
     "_category": "Head",
-    "_iconPath": "ClothesArt/red_cap",
     "_layers": [
       {
         "Path": "ClothesArt/red_cap",
@@ -15,12 +14,22 @@
     ],
     "colors": {
       "red_cap": {
-        "_iconPath": "ClothesArt/red_cap",
+        "_iconPath": "ClothesIcons/red_cap",
         "color": "#E53535"
       },
       "yellow_cap": {
-        "_iconPath": "ClothesArt/yellow_cap",
-        "color": "#FFCA27"
+        "_iconPath": "ClothesIcons/yellow_cap",
+        "color": "#FFCA27",
+        "_layers": [
+          {
+            "Path": "ClothesArt/yellow_cap",
+            "Anchor": "Head_1",
+            "X": 0,
+            "Y": 1.99,
+            "Width": 3.35,
+            "Order": 39
+          }
+        ]
       }
     }
   },
@@ -28,7 +37,7 @@
     "_id": "glasses",
     "_price": 35,
     "_category": "Face",
-    "_iconPath": "ClothesArt/glasses",
+    "_iconPath": "ClothesIcons/glasses",
     "_layers": [
       {
         "Path": "ClothesArt/glasses",
@@ -44,7 +53,7 @@
     "_id": "scarf",
     "_price": 25,
     "_category": "Neck",
-    "_iconPath": "ClothesArt/scarf",
+    "_iconPath": "ClothesIcons/scarf",
     "_layers": [
       {
         "Path": "ClothesArt/scarf",
@@ -60,7 +69,7 @@
     "_id": "boots",
     "_price": 45,
     "_category": "Feet",
-    "_iconPath": "ClothesArt/boots",
+    "_iconPath": "ClothesIcons/boots",
     "_layers": [
       {
         "Path": "ClothesArt/boots",
@@ -84,7 +93,7 @@
     "_id": "vest",
     "_price": 50,
     "_category": "Body",
-    "_iconPath": "ClothesArt/vest",
+    "_iconPath": "ClothesIcons/vest",
     "_layers": [
       {
         "Path": "ClothesArt/vest",

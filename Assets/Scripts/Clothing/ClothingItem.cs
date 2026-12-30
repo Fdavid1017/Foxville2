@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Newtonsoft.Json;
 using UnityEngine;
 
@@ -20,18 +19,11 @@ namespace MainGame
         public float Y;
         public float Width;
         public int Order;
-
-        public ClothingLayer WithPath(string path)
-        {
-            var layer = (ClothingLayer)MemberwiseClone();
-            layer.Path = path;
-            return layer;
-        }
     }
 
     public class ClothingColor
     {
-        [JsonProperty("_iconPath")] public string IconPath;
+        [JsonProperty("_iconPath", Required = Required.Always)] public string IconPath;
         [JsonProperty("color")] public string Hex;
         [JsonProperty("_layers")] public ClothingLayer[] Layers;
     }
@@ -60,6 +52,8 @@ namespace MainGame
             if (colors == null || colors.Count == 0)
             {
                 if (string.IsNullOrEmpty(ID)) ID = key;
+                if (string.IsNullOrWhiteSpace(IconPath))
+                    throw new JsonException($"Missing _iconPath for {ID}");
                 yield return this;
                 yield break;
             }
@@ -76,8 +70,7 @@ namespace MainGame
                     Price = Price,
                     IconPath = variant.IconPath,
                     Swatch = color,
-                    Layers = variant.Layers ?? Layers.Select(layer =>
-                        layer.Path == IconPath ? layer.WithPath(variant.IconPath) : layer).ToArray()
+                    Layers = variant.Layers ?? Layers
                 };
             }
         }
