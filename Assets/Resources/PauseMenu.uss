@@ -1,38 +1,57 @@
-.arcade { -unity-font-definition: url("../Fonts/Jersey15-Regular.ttf"); }
+.home Label { -unity-font-definition: url("../Fonts/LilitaOne-Regular.ttf"); }
+.arcade Label { -unity-font-definition: url("../Fonts/Jersey15-Regular.ttf"); }
 #shade {
     position: absolute; left: 0; top: 0; right: 0; bottom: 0;
     align-items: center; justify-content: center;
     background-color: rgba(15, 10, 31, 0.78);
 }
 #card {
-    flex-direction: row; align-items: center;
-    padding: 18px; border-width: 5px; border-radius: 12px;
-    background-color: #30223b; border-color: #ffe6bc;
+    align-items: center;
+    padding: 46px 42px 44px;
+    -unity-slice-left: 220;
+    -unity-slice-right: 220;
+    -unity-slice-top: 210;
+    -unity-slice-bottom: 210;
+    -unity-slice-scale: 0.26px;
+    background-image: url("PauseFrame.png");
+    -unity-background-scale-mode: stretch-to-fill;
 }
-.home #card { border-radius: 36px; background-color: #60352c; }
-#art { width: 404px; height: 404px; border-radius: 10px; overflow: hidden; }
-.home #art { border-radius: 22px; }
-#actions { width: 378px; margin: 0 10px 0 28px; justify-content: center; }
+#actions { width: 420px; justify-content: center; align-items: center; }
 #actions Label { color: #ffedce; font-size: 30px; -unity-text-align: middle-center; }
-#actions #title { font-size: 54px; margin-bottom: 12px; }
-.home #actions #title { font-size: 40px; -unity-font-style: bold; }
+#actions #title { font-size: 48px; color: #ffdc91; margin-bottom: 5px; }
+.home #actions #title { font-size: 40px; }
 #actions Button, #pause {
-    height: 58px; margin: 5px 0; border-radius: 8px; border-width: 0 0 5px 0;
-    border-bottom-color: #ae764e; background-color: #ffedce;
-    color: #30223b; font-size: 33px; -unity-text-align: middle-center;
+    margin: 0; padding: 0; border-width: 0;
+    background-image: none; background-color: transparent;
+    justify-content: center; align-items: center;
 }
-.home #actions Button, .home #pause { border-radius: 25px; font-size: 24px; -unity-font-style: bold; }
-#actions Button.quit { background-color: #ff9a91; border-bottom-color: #bd5257; }
+#actions Button { width: 316px; height: 81px; }
+#actions Button Label { color: #492212; font-size: 32px; }
+.home #actions Button Label { font-size: 25px; }
 #actions Button:hover, #pause:hover { scale: 1.035 1.035; }
 #actions Button:active, #pause:active { scale: 0.97 0.97; }
-#pause {
-    position: absolute; left: 16px; top: 18%; width: 58px;
-    flex-direction: row; justify-content: center; align-items: center;
+#pause { position: absolute; left: 12px; top: 12px; width: 62px; height: 62px; }
+.paint { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#counter {
+    position: absolute; top: 78px; left: 12px; padding: 3px 9px;
+    background-color: rgba(30, 12, 12, .8); color: #fff3da; font-size: 20px; border-radius: 10px;
 }
-#pause > VisualElement { width: 8px; height: 25px; margin: 0 3px; background-color: #30223b; }
-#actions TabView { margin-bottom: 14px; }
-#actions TabView Label { font-size: 26px; }
-#actions .unity-tab__header { background-color: #53415f; padding: 2px 12px; }
-#actions SliderInt { height: 40px; margin: 0 12px 10px; }
-#actions SliderInt #unity-tracker { height: 10px; background-color: #b7a6bf; }
-#actions SliderInt #unity-dragger { width: 26px; height: 26px; background-color: #ffb659; border-radius: 13px; }
+#tabs { flex-direction: row; margin-bottom: 10px; }
+#actions #tabs Button { width: 192px; height: 50px; }
+#actions #tabs Button Label { font-size: 24px; }
+.home #actions #tabs Button Label { font-size: 19px; }
+#volume { width: 342px; height: 81px; margin-bottom: 8px; }
+#lane { position: absolute; top: 0; left: 50px; right: 50px; height: 81px; }
+#fill { position: absolute; top: 20px; height: 42px; overflow: hidden; }
+#strip { width: 242px; height: 42px; }
+#paw { top: 11px; width: 56px; height: 58px; margin-left: -28px; }
+#volume SliderInt {
+    position: absolute; left: 22px; right: 22px; top: 8px; bottom: 8px;
+    margin: 0; padding: 0; opacity: 0;
+}
+#volume SliderInt #unity-dragger { width: 56px; }
+.option { flex-direction: row; align-items: center; width: 100%; height: 45px; }
+#actions .option Label { width: 158px; font-size: 24px; }
+.home #actions .option Label { font-size: 18px; }
+#actions .option > #setting { width: 178px; -unity-text-align: middle-left; }
+#actions .option Button { width: 41px; height: 43px; }

@@ -341,7 +341,7 @@ namespace MainGame.RoomControllers
         {
             if (PauseMenu.Blocked) return;
             if (!IsOpen) return;
-            if (!PetAwake || Input.GetKeyDown(KeyCode.Escape) || (closeAt > 0f && Time.unscaledTime >= closeAt))
+            if (!PetAwake || PauseMenu.TakeEscape() || (closeAt > 0f && Time.unscaledTime >= closeAt))
             {
                 Close();
                 return;

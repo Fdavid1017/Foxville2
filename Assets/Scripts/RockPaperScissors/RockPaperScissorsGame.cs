@@ -175,7 +175,7 @@ public sealed partial class RockPaperScissorsGame : MonoBehaviour
         {
             float recoil = Mathf.Clamp01(t * 2);
             float jump = Mathf.Sin(recoil * Mathf.PI);
-            float shake = 13 * Mathf.Max(0, 1 - t * 4);
+            float shake = (FoxGraphics.Shake ? 13 : 0) * Mathf.Max(0, 1 - t * 4);
             stage.anchoredPosition = new Vector2(Mathf.Sin(90 * t), Mathf.Cos(78 * t)) * shake;
             Burst(hit, t, move == Fighter.Scissors && !draw);
             if (!draw) hp[1 - attacker].sizeDelta = new Vector2(446 * Mathf.Max(0, 1 - t * 5), 24);

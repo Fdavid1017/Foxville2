@@ -133,6 +133,12 @@ public partial class FoxSortingGame
     void Update()
     {
         if (PauseMenu.Blocked) { held = pressed = null; panning = false; return; }
+        if ((pressed != null || ModalOpen) && PauseMenu.TakeEscape())
+        {
+            if (pressed != null) held = pressed = null;
+            else ToggleMenu();
+            return;
+        }
         UpdateFlights();
         if (minigameCoins != round.coins) Changed();
         if (dirty && Time.time >= saveAt) Save();
@@ -186,12 +192,6 @@ public partial class FoxSortingGame
         Vector2 margin = (new Vector2(Screen.width, Screen.height) - Center * (2 * scale)) * .5f;
         GUI.matrix = Matrix4x4.TRS(margin, Quaternion.identity, new Vector3(scale, scale, 1));
         pointer = e.mousePosition;
-        if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape)
-        {
-            if (pressed != null) held = pressed = null;
-            else ToggleMenu();
-            e.Use();
-        }
         if (e.type == EventType.MouseUp && e.button == 0 && pressed != null)
         {
             if (!ModalOpen) Release();

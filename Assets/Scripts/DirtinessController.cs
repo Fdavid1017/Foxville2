@@ -68,10 +68,15 @@ namespace MainGame
             }
         }
 
-        void OnEnable() => UpdateEffects();
+        void OnEnable()
+        {
+            FoxGraphics.EffectsChanged += UpdateEffects;
+            UpdateEffects();
+        }
 
         void OnDisable()
         {
+            FoxGraphics.EffectsChanged -= UpdateEffects;
             flyResumeTime = 0f;
             foreach (var effect in new[]{smellCloud, flyParticles, cleanSparkles})
                 if (effect != null) effect.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -82,7 +87,7 @@ namespace MainGame
             if (effect == null) return;
             var emission = effect.emission;
             emission.rateOverTime = rate;
-            if (active)
+            if (active && FoxGraphics.Effects)
             {
                 var main = effect.main;
                 main.maxParticles = max;
@@ -101,7 +106,7 @@ namespace MainGame
 
         public void PlayBathSparkles()
         {
-            if (cleanSparkles != null) cleanSparkles.Emit(6);
+            if (FoxGraphics.Effects && cleanSparkles != null) cleanSparkles.Emit(6);
         }
 
         void UpdateEffects()

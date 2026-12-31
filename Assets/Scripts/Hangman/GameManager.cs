@@ -89,7 +89,8 @@ namespace Hangman
         void Update()
         {
             if (PauseMenu.Blocked) return;
-            forest?.Tick(Time.time);
+            if (state == State.ConfirmQuit && PauseMenu.TakeEscape()) { Resume(); return; }
+            if (FoxGraphics.Effects) forest?.Tick(Time.time);
             if (state != State.Playing) return;
             foreach (char c in Input.inputString)
                 Guess(char.ToUpperInvariant(c));

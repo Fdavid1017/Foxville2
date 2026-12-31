@@ -208,7 +208,7 @@ namespace MainGame
         {
             if (PauseMenu.Blocked) return;
             if (!document) return;
-            if (Input.GetKeyDown(KeyCode.Escape)) { Close(); return; }
+            if (PauseMenu.TakeEscape()) { Close(); return; }
             var size = overlay.layout.size;
             if (!(size.x > 0 && size.y > 0)) return;
             var t = Mathf.SmoothStep(0, 1, (Time.unscaledTime - opened) / .32f);

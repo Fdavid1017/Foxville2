@@ -45,7 +45,6 @@ public sealed class MoonlightCaveGame : MonoBehaviour
         rider = Draw("Moonlight rider", 5);
         hud = gameObject.AddComponent<MoonlightHud>();
         hud.Retry = ResetRound;
-        hud.TogglePause = PauseMenu.Open;
         ResetRound();
     }
 

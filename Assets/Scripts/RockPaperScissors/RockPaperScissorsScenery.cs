@@ -55,6 +55,7 @@ public sealed partial class RockPaperScissorsGame
     void LateUpdate()
     {
         if (!scenery || phase == Phase.Exit || versus.activeSelf) return;
+        if (!FoxGraphics.Effects || PauseMenu.Blocked) return;
         float t = Time.unscaledTime;
         scenery.localScale = Vector3.one * (((RectTransform)scenery.parent).rect.width / 1280);
         for (int i = 0; i < clouds.Length; i++)

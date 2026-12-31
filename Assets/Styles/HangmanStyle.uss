@@ -47,7 +47,7 @@
     border-width: 0;
     border-radius: 0;
 }
-#Stage #Quit { left: 20px; width: 186px; }
+#Stage #Quit { left: 124px; width: 186px; }
 #Stage #Title { left: 580px; top: 10px; height: 104px; width: 512px; font-size: 64px; background-image: url("../Graphics/Hangman/Title.png"); background-size: 100% 165%; }
 #Remaining { right: 18px; width: 365px; }
 #Cord {

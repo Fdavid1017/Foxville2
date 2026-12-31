@@ -70,7 +70,7 @@ namespace MainGame.RoomControllers
             if (PauseMenu.Blocked) return;
             if (InBathtub)
             {
-                if (Input.GetKeyDown(KeyCode.Escape)) OnBathtubClick(false);
+                if (PauseMenu.TakeEscape()) OnBathtubClick(false);
                 else UpdateBathExitLayout();
             }
             if (medicineCabinet != null)

@@ -307,6 +307,66 @@ MonoBehaviour:
     m_Key: Pause.More
     m_Metadata:
       m_Items: []
+  - m_Id: 989550000000200
+    m_Key: Pause.Graphics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000201
+    m_Key: Pause.Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000202
+    m_Key: Pause.Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000203
+    m_Key: Pause.Window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000204
+    m_Key: Pause.Borderless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000205
+    m_Key: Pause.Full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000206
+    m_Key: Pause.Limit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000207
+    m_Key: Pause.Unlimited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000208
+    m_Key: Pause.Sync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000209
+    m_Key: Pause.Visuals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000210
+    m_Key: Pause.Shake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000211
+    m_Key: Pause.Counter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000212
+    m_Key: Pause.On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000213
+    m_Key: Pause.Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000214
+    m_Key: Pause.FPS
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -310,6 +310,66 @@ MonoBehaviour:
     m_Localized: Sorting options
     m_Metadata:
       m_Items: []
+  - m_Id: 989550000000200
+    m_Localized: "Graphics"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000201
+    m_Localized: "Resolution"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000202
+    m_Localized: "Display mode"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000203
+    m_Localized: "Windowed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000204
+    m_Localized: "Borderless"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000205
+    m_Localized: "Fullscreen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000206
+    m_Localized: "FPS limit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000207
+    m_Localized: "Unlimited"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000208
+    m_Localized: "VSync"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000209
+    m_Localized: "Visual effects"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000210
+    m_Localized: "Screen shake"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000211
+    m_Localized: "FPS counter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000212
+    m_Localized: "On"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000213
+    m_Localized: "Off"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000214
+    m_Localized: "{0} FPS"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

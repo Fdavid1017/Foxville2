@@ -19,10 +19,10 @@ public partial class FoxSortingGame
     static readonly Color[] PowerColors = { Honey, Moss, new Color32(81, 135, 166, 255), Grape };
     static readonly string[] PowerKeys = { "Highlight", "Collect", "Find", "Auto" };
     static readonly string[] KeyLabels = { "1", "2", "3", "4" };
-    static readonly Rect ProgressPanel = new(24, 24, 404, 84);
+    static readonly Rect ProgressPanel = new(134, 24, 404, 84);
     static readonly Rect ShopButton = new(1434, 24, 252, 76);
     static readonly Rect HelpButton = new(1700, 24, 86, 76);
-    static readonly Rect MenuButton = new(1800, 24, 96, 76);
+    static readonly Rect MenuButton = new(0, 0, 130, 130);
     const float PowerWidth = 129, PowerGap = 9, PowerPadding = 12;
 
     readonly Dictionary<string, string> uiTranslations = new();
@@ -40,7 +40,6 @@ public partial class FoxSortingGame
         activePanel = SortingPanel.Complete;
     }
 
-    public bool HasPanel => ModalOpen;
     public void OpenOptions() => activePanel = SortingPanel.Menu;
 
     void ToggleMenu()
@@ -177,10 +176,10 @@ public partial class FoxSortingGame
     void DrawProgress()
     {
         DrawPlate(ProgressPanel, PlateTone.Cream);
-        DrawPixels(PawPixels, new Rect(43, 40, 54, 51), new Color32(171, 83, 44, 255));
-        InkText(new Rect(104, 35, 155, 61), Local("Progress", CorrectCount, Total), 39);
+        DrawPixels(PawPixels, new Rect(153, 40, 54, 51), new Color32(171, 83, 44, 255));
+        InkText(new Rect(214, 35, 155, 61), Local("Progress", CorrectCount, Total), 39);
 
-        var progress = new Rect(270, 56, 128, 22);
+        var progress = new Rect(380, 56, 128, 22);
         CutRect(progress, 5, Ink);
         var track = Inset(progress, 4);
         CutRect(track, 2, new Color32(180, 122, 91, 255));
@@ -202,14 +201,11 @@ public partial class FoxSortingGame
 
         bool helpPressed = ActionPlate(HelpButton, string.Empty, PlateTone.Cream);
         DrawPixels(HelpPixels, Inset(HelpButton, 21), Ink);
-        bool menuPressed = ActionPlate(MenuButton, string.Empty, PlateTone.Cream);
-        DrawPixels(PausePixels, Inset(MenuButton, 20), Ink);
 
         if (shopPressed)
             OpenShop(SortingPanel.None);
         if (helpPressed)
             OpenHelp(SortingPanel.None);
-        if (menuPressed) PauseMenu.Open();
     }
 
     void OpenHelp(SortingPanel from)
@@ -587,12 +583,6 @@ public partial class FoxSortingGame
     {
         "..#####..", ".##...##.", "......##.", ".....##..", "...###...",
         "...##....", ".........", "...##....", "...##...."
-    };
-
-    static readonly string[] PausePixels =
-    {
-        ".##...##.", ".##...##.", ".##...##.", ".##...##.", ".##...##.",
-        ".##...##.", ".##...##.", ".##...##.", ".##...##."
     };
 
     static readonly string[] StarPixels =

@@ -29,6 +29,7 @@ namespace TicTacToe
 
             main.schedule.Execute(() =>
             {
+                if (!FoxGraphics.Effects || PauseMenu.Blocked) return;
                 float now = Time.unscaledTime;
                 topBranch.style.rotate = new Rotate(Mathf.Sin(now * 0.88f) * 2.2f);
                 bottomBranch.style.rotate = new Rotate(180f + Mathf.Sin(now * 0.73f + 1.4f) * 2f);

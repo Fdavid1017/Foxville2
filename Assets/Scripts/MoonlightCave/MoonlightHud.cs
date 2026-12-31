@@ -12,7 +12,6 @@ public sealed class MoonlightHud : MonoBehaviour
     VisualElement root;
     VisualElement ready;
     VisualElement results;
-    Button pauseButton;
     Label scoreLabel;
     Label startRecord;
     Label finalRecord;
@@ -25,7 +24,6 @@ public sealed class MoonlightHud : MonoBehaviour
     bool exiting;
 
     public Action Retry;
-    public Action TogglePause;
 
     public bool BlocksInput
     {
@@ -73,7 +71,6 @@ public sealed class MoonlightHud : MonoBehaviour
 
         var title = Inset(root, "moonlight-top");
         scoreLabel = Text(title, "0", "moonlight-score");
-        pauseButton = ActionButton(root, Caption("Pause"), () => TogglePause?.Invoke(), "moonlight-pause");
 
         ready = Inset(root, "moonlight-ready");
         Text(ready, LocalizationHelper.GetLocalizedString("Main", "Minigames.MoonlightCave"), "moonlight-heading");
@@ -104,7 +101,6 @@ public sealed class MoonlightHud : MonoBehaviour
         startRecord.text = Caption("Record", record);
         Show(ready, true);
         Show(results, false);
-        Show(pauseButton, false);
     }
 
     public void Playing(int score)
@@ -112,7 +108,6 @@ public sealed class MoonlightHud : MonoBehaviour
         SetScore(score);
         Show(ready, false);
         Show(results, false);
-        Show(pauseButton, true);
     }
 
     public void Dead(int score)
@@ -135,7 +130,6 @@ public sealed class MoonlightHud : MonoBehaviour
         rewardLabel.text = LocalizationHelper.GetLocalizedString("Main", "Minigames.CoinsEarned", coins);
         Show(ready, false);
         Show(results, true);
-        Show(pauseButton, false);
     }
 
     public void Exit()
