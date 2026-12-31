@@ -25,6 +25,12 @@
 - Minden játékosnak megjelenített szöveget a meglévő Unity Localization rendszerből tölts be. Ez a feliratokra, gombokra, elemnevekre, hibaüzenetekre, súgószövegekre és az akadálymentesítési címkékre is vonatkozik. A dinamikus mondatokhoz lokalizációs sablont használj. Az új kulcsokat a megfelelő string táblába vedd fel, és add meg az értéküket minden támogatott nyelvhez.
 - Játék közbeni jelenetváltáskor, beleértve a minijátékok megnyitását és a főjátékba való visszalépést, jelenjen meg a rókás töltőképernyő véletlenszerű rókainformációkkal. Használd a meglévő `AsyncLoader.LoadLevel` folyamatot és az `Assets/Prefabs/ASyncManager.prefab` prefabot. Ellenőrizd, hogy a betöltő elérhető a kiinduló jelenetben, és a töltőképernyő ténylegesen látható a váltás során.
 
+## Hangeffektek
+
+- Új játékelem, minijáték, UI-elem vagy interakció készítésekor adj hozzá illő hangeffektet, ha az segíti a játékos tájékozódását vagy erősíti a hangulatot.
+- Először nézd át az `Assets/Resources/Audio` mappát és a `FoxAudio.Cue` listát. Ha nincs megfelelő effekt, generálj újat, vagy keress a játékban jogszerűen felhasználható hangot, és dokumentáld a forrását és a licencét.
+- Az effektet a megfelelő eseménynél a `FoxAudio.Play` hívással játszd le. Ismétlődő effekteknél használd a rendszer beépített véletlen hangmagasság-változtatását és lejátszási időkorlátját.
+
 ## Assetek és biztonságos módosítás
 
 - A minijátékok vizuális stílusa alapértelmezés szerint pixel art; ettől csak külön kérésre térj el. A részleteket az art-direction.md tartalmazza.
