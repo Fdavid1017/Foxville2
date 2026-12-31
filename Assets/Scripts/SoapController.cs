@@ -214,6 +214,7 @@ namespace MainGame
 
         void Update()
         {
+            if (PauseMenu.Blocked) return;
             if (!session) return;
             ResetPose();
             if (bathroomController == null || !bathroomController.InBathtub || pet == null ||

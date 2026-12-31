@@ -78,6 +78,7 @@ public class GamingRoomUIController : MonoBehaviour
 
     void Update()
     {
+        if (PauseMenu.Blocked) return;
         if (Input.GetKeyDown(KeyCode.Escape)) Close();
         else if (Input.GetKeyDown(KeyCode.LeftArrow)) PreviousPage();
         else if (Input.GetKeyDown(KeyCode.RightArrow)) NextPage();

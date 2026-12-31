@@ -52,6 +52,7 @@ namespace PixelColoring
 
         void Update()
         {
+            if (PauseMenu.Blocked) return;
             if (GameManager.Instance == null || GameManager.Instance.gameState != GameState.Game || !IsPointerInViewport)
             {
                 dragging = false;

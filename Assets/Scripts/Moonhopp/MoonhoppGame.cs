@@ -15,7 +15,7 @@ public sealed class MoonhoppGame : MonoBehaviour
     MinigameRewardConfig.ScoreReward reward;
     float lastBottom, x, y, velocity, cameraBottom, nextX, nextY, clock, remainder, flight;
     int score, record, direction;
-    bool started, paused, dead, jet, exiting;
+    bool started, dead, jet, exiting;
 
     public enum Kind { Pony, Satellite, Jet, Stone, Broken, Ice, Spring, Lava, Cap }
 
@@ -43,7 +43,7 @@ public sealed class MoonhoppGame : MonoBehaviour
             Destroy(body.image.gameObject);
         bodies.Clear();
         lastBottom = x = cameraBottom = flight = remainder = clock = 0;
-        started = paused = dead = jet = false;
+        started = dead = jet = false;
         direction = 1;
         score = 0;
         velocity = Jump;
@@ -97,18 +97,8 @@ public sealed class MoonhoppGame : MonoBehaviour
     void Update()
     {
         if (exiting) return;
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            if (dead) Exit();
-            else if (paused) Continue();
-            else
-            {
-                paused = true;
-                view.Dialog(false, score, record, 0);
-            }
-            return;
-        }
-        if (paused || dead)
+        if (PauseMenu.Blocked) return;
+        if (dead)
         {
             if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
                 Continue();
@@ -236,7 +226,6 @@ public sealed class MoonhoppGame : MonoBehaviour
     void Continue()
     {
         if (dead) Restart();
-        paused = false;
         view.HideDialog();
     }
 
@@ -250,8 +239,6 @@ public sealed class MoonhoppGame : MonoBehaviour
 
     void OnApplicationFocus(bool focused)
     {
-        if (focused || !started || paused || dead || exiting) return;
-        paused = true;
-        view.Dialog(false, score, record, 0);
+        if (!focused && started && !dead && !exiting) PauseMenu.Open();
     }
 }

@@ -84,8 +84,7 @@ namespace FoxRunner
 
         void OnKeyDown(KeyDownEvent evt)
         {
-            if (evt.keyCode == KeyCode.Escape)
-                ReturnToMain();
+            if (PauseMenu.Blocked) return;
             if (evt.keyCode == KeyCode.Return || evt.keyCode == KeyCode.KeypadEnter)
             {
                 if (_gameOverPanel != null && _gameOverPanel.resolvedStyle.display == DisplayStyle.Flex)

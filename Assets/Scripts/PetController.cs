@@ -65,6 +65,11 @@ public class PetController : SingletonBehaviour<PetController>
 
     void Update()
     {
+        if (PauseMenu.Blocked)
+        {
+            lastRest = Time.realtimeSinceStartupAsDouble;
+            return;
+        }
         if (PetStats.IsSleeping && !pausedAt.HasValue)
             FlushRest();
     }

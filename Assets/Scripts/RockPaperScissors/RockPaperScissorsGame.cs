@@ -56,7 +56,7 @@ public sealed partial class RockPaperScissorsGame : MonoBehaviour
     void Update()
     {
         if (phase == Phase.Loading || phase == Phase.Exit) return;
-        if (Input.GetKeyDown(KeyCode.Escape)) Exit();
+        if (PauseMenu.Blocked) return;
         if (phase == Phase.Select)
         {
             if (Input.GetKeyDown(KeyCode.LeftArrow)) Preview((selected + 2) % 3);
@@ -105,7 +105,7 @@ public sealed partial class RockPaperScissorsGame : MonoBehaviour
 
     static IEnumerator Animate(float duration, System.Action<float> draw)
     {
-        for (float t = 0; t < duration; t += Time.unscaledDeltaTime)
+        for (float t = 0; t < duration; t += Time.deltaTime)
         {
             draw(t / duration);
             yield return null;

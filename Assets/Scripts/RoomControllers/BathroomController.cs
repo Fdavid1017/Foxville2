@@ -67,6 +67,7 @@ namespace MainGame.RoomControllers
 
         void Update()
         {
+            if (PauseMenu.Blocked) return;
             if (InBathtub)
             {
                 if (Input.GetKeyDown(KeyCode.Escape)) OnBathtubClick(false);

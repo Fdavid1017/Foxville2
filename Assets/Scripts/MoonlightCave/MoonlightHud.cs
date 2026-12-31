@@ -12,7 +12,6 @@ public sealed class MoonlightHud : MonoBehaviour
     VisualElement root;
     VisualElement ready;
     VisualElement results;
-    VisualElement pauseMenu;
     Button pauseButton;
     Label scoreLabel;
     Label startRecord;
@@ -95,12 +94,6 @@ public sealed class MoonlightHud : MonoBehaviour
         ActionButton(resultActions, Caption("Retry"), () => Retry?.Invoke());
         ActionButton(resultActions, Caption("Quit"), Exit, "moonlight-secondary");
 
-        pauseMenu = Inset(root, "moonlight-dialog");
-        Text(pauseMenu, Caption("Paused"), "moonlight-heading");
-        var pauseActions = Inset(pauseMenu, "moonlight-row");
-        ActionButton(pauseActions, Caption("Resume"), () => TogglePause?.Invoke());
-        ActionButton(pauseActions, Caption("Quit"), Exit, "moonlight-secondary");
-
         Ready();
     }
 
@@ -111,7 +104,6 @@ public sealed class MoonlightHud : MonoBehaviour
         startRecord.text = Caption("Record", record);
         Show(ready, true);
         Show(results, false);
-        Show(pauseMenu, false);
         Show(pauseButton, false);
     }
 
@@ -144,13 +136,6 @@ public sealed class MoonlightHud : MonoBehaviour
         Show(ready, false);
         Show(results, true);
         Show(pauseButton, false);
-        Show(pauseMenu, false);
-    }
-
-    public void Pause(bool paused)
-    {
-        Show(pauseMenu, paused);
-        Show(pauseButton, !paused);
     }
 
     public void Exit()

@@ -64,7 +64,7 @@ public partial class FoxSortingGame
         if (SlotType(slot) < 0) return;
         SelectedSlot = slot;
         pressed = places[FirstSlot + slot];
-        pressedAt = Time.unscaledTime;
+        pressedAt = Time.time;
         origin = pointer;
     }
 
@@ -132,9 +132,10 @@ public partial class FoxSortingGame
 
     void Update()
     {
+        if (PauseMenu.Blocked) { held = pressed = null; panning = false; return; }
         UpdateFlights();
         if (minigameCoins != round.coins) Changed();
-        if (dirty && Time.unscaledTime >= saveAt) Save();
+        if (dirty && Time.time >= saveAt) Save();
         float dt = Mathf.Min(.04f, Time.unscaledDeltaTime);
         if (ModalOpen) { held = pressed = null; panning = false; return; }
         Vector2 movement = new((Input.GetKey(KeyCode.D) ? 1 : 0) - (Input.GetKey(KeyCode.A) ? 1 : 0),
@@ -178,6 +179,7 @@ public partial class FoxSortingGame
 
     void OnGUI()
     {
+        if (PauseMenu.Blocked) return;
         var e = Event.current;
         Matrix4x4 old = GUI.matrix;
         float scale = Mathf.Min(Screen.width / 1920f, Screen.height / 1080f);
@@ -201,7 +203,7 @@ public partial class FoxSortingGame
         if (!ModalOpen && e.type == EventType.Repaint) DrawFlights();
         if (!ModalOpen)
         {
-            if (pressed != null && held == null && (Time.unscaledTime - pressedAt > .22f ||
+            if (pressed != null && held == null && (Time.time - pressedAt > .22f ||
                 (e.type == EventType.MouseDrag && (pointer - origin).sqrMagnitude > 25)))
             {
                 FoxAudio.Play(FoxAudio.Cue.Slide, .32f);
@@ -231,7 +233,7 @@ public partial class FoxSortingGame
                 if (e.button == 0)
                 {
                     origin = pointer;
-                    pressedAt = Time.unscaledTime;
+                    pressedAt = Time.time;
                     pressed = Pick(World(pointer));
                     if (pressed == null) TouchWorld(World(pointer));
                 }

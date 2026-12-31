@@ -259,6 +259,54 @@ MonoBehaviour:
     m_Key: Minigames.FoxSorting
     m_Metadata:
       m_Items: []
+  - m_Id: 989550000000100
+    m_Key: Pause.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000101
+    m_Key: Pause.Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000102
+    m_Key: Pause.Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000103
+    m_Key: Pause.Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000104
+    m_Key: Pause.Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000105
+    m_Key: Pause.Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000106
+    m_Key: Pause.Home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000107
+    m_Key: Pause.Exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000108
+    m_Key: Pause.Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000109
+    m_Key: Pause.Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000110
+    m_Key: Pause.Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000111
+    m_Key: Pause.More
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

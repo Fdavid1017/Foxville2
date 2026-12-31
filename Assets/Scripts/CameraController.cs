@@ -23,6 +23,7 @@ namespace MainGame
         // Update is called once per frame
         void Update()
         {
+            if (PauseMenu.Blocked) return;
             if (Input.GetKeyDown(KeyCode.LeftArrow)) MoveToPreviousRoom();
 
             if (Input.GetKeyDown(KeyCode.RightArrow)) MoveToNextRoom();

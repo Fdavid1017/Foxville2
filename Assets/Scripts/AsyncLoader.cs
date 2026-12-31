@@ -20,6 +20,11 @@ public class AsyncLoader : SingletonBehaviour<AsyncLoader>
     Sprite cardSprite;
     bool loading;
 
+    void Start()
+    {
+        new GameObject("Pause Menu").AddComponent<PauseMenu>();
+    }
+
     public void LoadLevel(string levelName)
     {
         if (loading)
@@ -38,6 +43,7 @@ public class AsyncLoader : SingletonBehaviour<AsyncLoader>
             BuildArtwork();
 
         loading = true;
+        PauseMenu.HideForLoading();
         loadingScreen.SetActive(true);
         foreach (var target in objectsToDisable)
         {

@@ -56,12 +56,12 @@ public partial class FoxSortingGame : MonoBehaviour
     int RewardAmount => round.reward;
     int SlotType(int slot) => slot >= 0 && slot < Capacity ? places[FirstSlot + slot]?.type ?? -1 : -1;
     int TargetType => held?.type ?? SlotType(SelectedSlot);
-    int HighlightType => Time.unscaledTime < foundUntil ? TargetType : -1;
+    int HighlightType => Time.time < foundUntil ? TargetType : -1;
     int MarkedRow
     {
         get
         {
-            if (Time.unscaledTime >= markedUntil || TargetType < 0) return -1;
+            if (Time.time >= markedUntil || TargetType < 0) return -1;
             int cell = BestCell(TargetType);
             return cell < 0 ? -1 : cell / Columns;
         }
@@ -173,7 +173,7 @@ public partial class FoxSortingGame : MonoBehaviour
 
     void Changed()
     {
-        if (!dirty) saveAt = Time.unscaledTime + .45f;
+        if (!dirty) saveAt = Time.time + .45f;
         dirty = true;
     }
 
@@ -286,7 +286,7 @@ public partial class FoxSortingGame : MonoBehaviour
         else if (dest >= 0 && Fits(t.type, dest / Columns))
         {
             flash = dest;
-            flashUntil = Time.unscaledTime + .55f;
+            flashUntil = Time.time + .55f;
         }
     }
 
@@ -314,8 +314,8 @@ public partial class FoxSortingGame : MonoBehaviour
         }
         int type = TargetType;
         if (type < 0) return false;
-        if (index == 0) return Time.unscaledTime >= markedUntil && BestCell(type) >= 0;
-        if (index == 2 && Time.unscaledTime < foundUntil) return false;
+        if (index == 0) return Time.time >= markedUntil && BestCell(type) >= 0;
+        if (index == 2 && Time.time < foundUntil) return false;
         if (index == 1 && Empty(FirstSlot, Capacity) < 0) return false;
         foreach (var t in round.toys)
             if (t != held && t != pressed && t.place == Floor && t.type == type) return true;
@@ -331,7 +331,7 @@ public partial class FoxSortingGame : MonoBehaviour
         switch (index)
         {
             case 0:
-                markedUntil = Time.unscaledTime + 12;
+                markedUntil = Time.time + 12;
                 break;
             case 1:
                 foreach (var t in round.toys)
@@ -343,7 +343,7 @@ public partial class FoxSortingGame : MonoBehaviour
                 }
                 break;
             case 2:
-                foundUntil = Time.unscaledTime + 10;
+                foundUntil = Time.time + 10;
                 break;
             case 3:
                 for (int i = 0; i < Capacity; i++)
@@ -353,7 +353,7 @@ public partial class FoxSortingGame : MonoBehaviour
                     int dest = BestCell(t.type);
                     if (dest < 0) continue;
                     t.launchPoint = TraySlot(i).center;
-                    t.landingTime = Time.unscaledTime + FlightDuration + flights.Count * .11f;
+                    t.landingTime = Time.time + FlightDuration + flights.Count * .11f;
                     flights.Add(t);
                     Put(t, dest);
                     flash = -1;

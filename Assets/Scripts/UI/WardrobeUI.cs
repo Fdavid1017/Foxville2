@@ -206,6 +206,7 @@ namespace MainGame
 
         void Update()
         {
+            if (PauseMenu.Blocked) return;
             if (!document) return;
             if (Input.GetKeyDown(KeyCode.Escape)) { Close(); return; }
             var size = overlay.layout.size;

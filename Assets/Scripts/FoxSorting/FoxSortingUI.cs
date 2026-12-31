@@ -40,6 +40,9 @@ public partial class FoxSortingGame
         activePanel = SortingPanel.Complete;
     }
 
+    public bool HasPanel => ModalOpen;
+    public void OpenOptions() => activePanel = SortingPanel.Menu;
+
     void ToggleMenu()
     {
         activePanel = activePanel switch
@@ -55,7 +58,7 @@ public partial class FoxSortingGame
     void Notify(string message)
     {
         noticeText = message;
-        noticeEnd = Time.unscaledTime + 2.8f;
+        noticeEnd = Time.time + 2.8f;
     }
 
     string Local(string key, params object[] args)
@@ -137,7 +140,7 @@ public partial class FoxSortingGame
         if (modalWasOpen && ModalOpen)
             DrawSortingModal(activePanel);
 
-        if (!ModalOpen && noticeEnd > Time.unscaledTime && !string.IsNullOrEmpty(noticeText))
+        if (!ModalOpen && noticeEnd > Time.time && !string.IsNullOrEmpty(noticeText))
         {
             var box = new Rect(641, 846, 638, 54);
             DrawPlate(box, PlateTone.Wood);
@@ -206,8 +209,7 @@ public partial class FoxSortingGame
             OpenShop(SortingPanel.None);
         if (helpPressed)
             OpenHelp(SortingPanel.None);
-        if (menuPressed)
-            ToggleMenu();
+        if (menuPressed) PauseMenu.Open();
     }
 
     void OpenHelp(SortingPanel from)

@@ -339,6 +339,7 @@ namespace MainGame.RoomControllers
 
         void LateUpdate()
         {
+            if (PauseMenu.Blocked) return;
             if (!IsOpen) return;
             if (!PetAwake || Input.GetKeyDown(KeyCode.Escape) || (closeAt > 0f && Time.unscaledTime >= closeAt))
             {

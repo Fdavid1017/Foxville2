@@ -17,7 +17,27 @@ public sealed class FoxAudio : MonoBehaviour
     static readonly System.Random pitchRandom = new();
     readonly AudioSource[] effects = new AudioSource[10];
     AudioSource music, previous, water;
-    float duckUntil;
+    float duckUntil, level, fadingLevel;
+    public static float Music { get; private set; }
+    public static float Effects { get; private set; }
+
+    public static void SetVolume(bool isMusic, float value)
+    {
+        value = Mathf.Clamp01(value);
+        PlayerPrefs.SetFloat(isMusic ? "Audio.Music" : "Audio.Effects", value);
+        if (isMusic) Music = value;
+        else Effects = value;
+        instance.ApplyVolume();
+    }
+
+    void ApplyVolume()
+    {
+        music.volume = level * Music;
+        previous.volume = fadingLevel * Music;
+        water.volume = .35f * Effects;
+        foreach (var voice in effects)
+            if (voice != null) voice.volume = Effects;
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Initialize()
@@ -40,7 +60,9 @@ public sealed class FoxAudio : MonoBehaviour
         music = Source(true);
         previous = Source(true);
         water = Source(true);
-        water.volume = .35f;
+        Music = PlayerPrefs.GetFloat("Audio.Music", 1);
+        Effects = PlayerPrefs.GetFloat("Audio.Effects", 1);
+        ApplyVolume();
         SceneManager.sceneLoaded += OnLoaded;
     }
 
@@ -60,17 +82,20 @@ public sealed class FoxAudio : MonoBehaviour
         (previous, music) = (music, previous);
         music.Stop();
         music.clip = track;
-        music.volume = 0;
+        fadingLevel = level;
+        level = 0;
+        ApplyVolume();
         if (track != null) music.Play();
     }
 
     void Update()
     {
         float step = Time.unscaledDeltaTime * .55f;
-        music.volume = Mathf.MoveTowards(music.volume, Time.unscaledTime < duckUntil ? .14f : .32f, step);
-        if (previous.clip == null) return;
-        previous.volume = Mathf.MoveTowards(previous.volume, 0, step);
-        if (previous.volume > 0) return;
+        level = Mathf.MoveTowards(level, Time.unscaledTime < duckUntil ? .14f : .32f, step);
+        fadingLevel = Mathf.MoveTowards(fadingLevel, 0, step);
+        music.volume = level * Music;
+        previous.volume = fadingLevel * Music;
+        if (previous.clip == null || fadingLevel > 0) return;
         previous.Stop();
         previous.clip = null;
     }
@@ -117,6 +142,7 @@ public sealed class FoxAudio : MonoBehaviour
         if (voice == null) return;
         bool result = cue is Cue.Win or Cue.Lose or Cue.Draw;
         if (result) instance.duckUntil = now + clip.length;
+        voice.volume = Effects;
         voice.pitch = result ? 1f : RandomPitch();
         voice.PlayOneShot(clip, gain);
     }

@@ -32,7 +32,7 @@ public sealed class MoonlightCaveGame : MonoBehaviour
     Camera view;
     float distance, height, velocity, animationTime, wingTime, previousCenter;
     int score, lastColumn = -1;
-    bool running, paused, dead;
+    bool running, dead;
     float Edge => view.orthographicSize * view.aspect;
     float PlayerX => -Edge * .48f;
 
@@ -45,7 +45,7 @@ public sealed class MoonlightCaveGame : MonoBehaviour
         rider = Draw("Moonlight rider", 5);
         hud = gameObject.AddComponent<MoonlightHud>();
         hud.Retry = ResetRound;
-        hud.TogglePause = TogglePause;
+        hud.TogglePause = PauseMenu.Open;
         ResetRound();
     }
 
@@ -111,7 +111,7 @@ public sealed class MoonlightCaveGame : MonoBehaviour
 
     void ResetRound()
     {
-        running = paused = dead = false;
+        running = dead = false;
         score = 0;
         velocity = distance = previousCenter = 0;
         height = .45f;
@@ -125,22 +125,14 @@ public sealed class MoonlightCaveGame : MonoBehaviour
         Render();
     }
 
-    void TogglePause()
-    {
-        if (!running) return;
-        paused = !paused;
-        hud.Pause(paused);
-    }
-
     void OnApplicationFocus(bool focused)
     {
-        if (!focused && running && !paused) TogglePause();
+        if (!focused && running) PauseMenu.Open();
     }
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape)) TogglePause();
-        if (dead || paused) return;
+        if (dead || PauseMenu.Blocked) return;
         bool flap = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W)
             || (Input.GetMouseButtonDown(0) && !hud.BlocksInput);
         if (flap) Flap();

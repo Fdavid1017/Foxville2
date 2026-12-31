@@ -88,14 +88,8 @@ namespace Hangman
 
         void Update()
         {
-            forest?.Tick(Time.unscaledTime);
-            if (Input.GetKeyDown(KeyCode.Escape))
-            {
-                if (state == State.Playing) ConfirmQuit();
-                else if (state == State.ConfirmQuit) Resume();
-                else if (state == State.Finished) Leave();
-                return;
-            }
+            if (PauseMenu.Blocked) return;
+            forest?.Tick(Time.time);
             if (state != State.Playing) return;
             foreach (char c in Input.inputString)
                 Guess(char.ToUpperInvariant(c));

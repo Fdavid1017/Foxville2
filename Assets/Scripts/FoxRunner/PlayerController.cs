@@ -48,6 +48,7 @@ namespace FoxRunner
 
         void Update()
         {
+            if (PauseMenu.Blocked) return;
             var game = GameManager.Instance;
             if (Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.W))
             {

@@ -8,11 +8,11 @@ public partial class FoxSortingGame
     static readonly Vector2[] Vines = { new(714,465), new(1427,474), new(1850,481), new(2305,477), new(2813,454) };
     Vector2 touched;
     float touchedAt = -10;
-    void TouchWorld(Vector2 point) { touched = point; touchedAt = Time.unscaledTime; }
+    void TouchWorld(Vector2 point) { touched = point; touchedAt = Time.time; }
 
     void DrawWorld()
     {
-        float time = Time.unscaledTime;
+        float time = Time.time;
         var matrix = GUI.matrix;
         Vector2 cursor = World(pointer);
         GUI.matrix = matrix * Matrix4x4.TRS(View(Vector2.zero), Quaternion.identity, Vector3.one * round.zoom);
@@ -189,10 +189,10 @@ public partial class FoxSortingGame
         for (int i = flights.Count - 1; i >= 0; i--)
         {
             Toy toy = flights[i];
-            if (Time.unscaledTime < toy.landingTime) continue;
+            if (Time.time < toy.landingTime) continue;
             toy.landingTime = 0;
             flash = toy.place;
-            flashUntil = Time.unscaledTime + .55f;
+            flashUntil = Time.time + .55f;
             flights.RemoveAt(i);
         }
         if (showWinAfterLanding && flights.Count == 0)
@@ -206,7 +206,7 @@ public partial class FoxSortingGame
     {
         foreach (var toy in flights)
         {
-            float t = Mathf.Clamp01(1 - (toy.landingTime - Time.unscaledTime) / FlightDuration);
+            float t = Mathf.Clamp01(1 - (toy.landingTime - Time.time) / FlightDuration);
             float arc = 4 * t * (1 - t);
             Vector2 end = View(Cell(toy.place));
             Vector2 p = Vector2.Lerp(toy.launchPoint, end, Mathf.SmoothStep(0, 1, t));

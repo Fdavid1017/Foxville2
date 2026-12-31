@@ -8,6 +8,7 @@ namespace UI.RoomControllers
 
         void Update()
         {
+            if (PauseMenu.Blocked) return;
             if (Input.GetKeyDown(KeyCode.Escape)) HideShopUI();
         }
 

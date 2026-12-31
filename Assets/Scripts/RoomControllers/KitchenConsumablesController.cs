@@ -157,6 +157,7 @@ namespace MainGame
 
         void LateUpdate()
         {
+            if (PauseMenu.Blocked) return;
             if (trackingFood)
             {
                 if (GameState.Instance.CurrentRoom == Room.Kitchen)

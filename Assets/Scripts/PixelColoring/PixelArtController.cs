@@ -52,6 +52,7 @@ namespace PixelColoring
 
         void Update()
         {
+            if (PauseMenu.Blocked) return;
             if (GameManager.Instance != null && GameManager.Instance.gameState == GameState.Game
                 && Camera.main != null && Camera.main.pixelRect.Contains(Input.mousePosition)
                 && (UnityEngine.EventSystems.EventSystem.current == null || !UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject())

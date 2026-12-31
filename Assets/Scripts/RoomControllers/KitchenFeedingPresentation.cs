@@ -59,7 +59,7 @@ namespace MainGame
             var start = rect.anchoredPosition;
             var startRotation = rect.localRotation;
             const float duration = .28f;
-            for (var elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+            for (var elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
             {
                 var progress = elapsed / duration;
                 var ease = Mathf.SmoothStep(0f, 1f, progress);
@@ -85,7 +85,7 @@ namespace MainGame
             var cuePlayed = false;
 
             mouth.SetFeedingPose(true);
-            for (var elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+            for (var elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
             {
                 if (mouth == null || !mouth.isActiveAndEnabled) break;
                 var center = anchor();
@@ -102,6 +102,7 @@ namespace MainGame
                 {
                     if (clip != null)
                     {
+                        sound.volume = FoxAudio.Effects;
                         sound.pitch = FoxAudio.RandomPitch();
                         sound.PlayOneShot(clip, drink ? 1f : .45f);
                     }
