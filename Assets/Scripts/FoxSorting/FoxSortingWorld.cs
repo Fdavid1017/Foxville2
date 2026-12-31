@@ -3,27 +3,6 @@ using UnityEngine;
 public partial class FoxSortingGame
 {
     Texture2D categoryIcons;
-    readonly Texture2D[] plaques = new Texture2D[4];
-
-    Texture2D CreatePlaque(Color trim)
-    {
-        var plaque = PixelTexture(96, 64);
-        var pixels = new Color32[96 * 64];
-        for (int x = 0; x < 96; x++)
-        {
-            float dx = (x - 47.5f) / 48;
-            int height = 16 + Mathf.RoundToInt(47 * Mathf.Sqrt(1 - dx * dx));
-            for (int y = 0; y < height; y++)
-            {
-                int edge = Mathf.Min(Mathf.Min(x, 95 - x), Mathf.Min(y, height - 1 - y));
-                pixels[y * 96 + x] = edge < 2 ? Ink : edge == 2 ? Color.Lerp(trim, Paper, .48f) :
-                    edge < 6 ? trim : edge == 6 ? Biscuit : Paper;
-            }
-        }
-        plaque.SetPixels32(pixels);
-        plaque.Apply(false, true);
-        return plaque;
-    }
     static Rect Around(Vector2 pos, float w, float h) => new(pos.x - w/2, pos.y - h/2, w, h);
     static readonly Vector2[] Lights = { new(635,227), new(1984,228), new(2784,227) };
     static readonly Vector2[] Vines = { new(714,465), new(1427,474), new(1850,481), new(2305,477), new(2813,454) };
@@ -64,20 +43,25 @@ public partial class FoxSortingGame
             float y = 266 + Mathf.Repeat(i*467-time*22,1350);
             Paint(new Rect(x,y,5,5),new Color(1,.96f,.71f,.4f+.35f*Mathf.Sin(2*time+i)));
         }
-        for (int i = 0; i < cabinets.Length; i++) DrawShelf(i,time);
+        int marked = MarkedRow;
+        int found = HighlightType;
+        for (int i = 0; i < cabinets.Length; i++) DrawShelf(i, marked);
         var hovered = held == null && !ModalOpen && !HoverHud(pointer) ? Pick(cursor) : null;
+        for (int layer = 0; layer <= (found >= 0 ? 1 : 0); layer++)
         foreach (var t in round.toys)
         {
-            if (t == held || t.place >= FirstSlot) continue;
+            if (t == held || t.place >= FirstSlot || t.landingTime > 0) continue;
             bool floor = t.place == Floor;
+            bool highlight = floor && t.type == found;
+            if (highlight != (layer == 1)) continue;
             Vector2 p = floor ? FloorPoint(t) : Cell(t.place);
             var view = View(p);
             if (view.x < -220 || view.x > 2140 || view.y < -200 || view.y > 1280) continue;
             bool wrong = !floor && !Fits(t.type, t.place / Columns);
             bool mixed = !floor && (mixedRows & (1 << (t.place / Columns))) != 0;
-            bool highlight = floor && t.type == found && time < foundUntil;
+
             if (floor) GUI.DrawTexture(Around(t.pos+new Vector2(0,39),96,25),shadow);
-            var border = mixed ? Color.yellow : wrong ? new Color(1,.065f,.08f) :
+            var border = wrong ? new Color(1,.065f,.08f) : mixed ? Color.yellow :
                 highlight ? Color.yellow : hovered == t ? Color.white : Color.clear;
             DrawToy(t.type,p,hovered == t ? 108 : 96,t.angle,border);
             if (wrong) InkText(Around(p+new Vector2(35,-33),30,30),"×",32,TextAnchor.MiddleCenter,Color.red);
@@ -99,7 +83,7 @@ public partial class FoxSortingGame
             }
         }
         GUI.matrix = matrix;
-        if (marked >= 0 && time < markedUntil)
+        if (marked >= 0)
         {
             Vector2 destination = View(Cell(marked * Columns+2));
             Vector2 limit = new(Mathf.Clamp(destination.x,70,1850),Mathf.Clamp(destination.y,163,884));
@@ -121,17 +105,21 @@ public partial class FoxSortingGame
 
     static readonly string[] ArrowPixels = { "    #   ","    ##  ","####### ","########","####### ","    ##  ","    #   " };
 
-    void DrawShelf(int i, float time)
+    void DrawShelf(int i, int marked)
     {
         var c = Cabinet(i);
-        GUI.DrawTexture(Around(c+new Vector2(0,235),730,115),shadow);
-        GUI.DrawTexture(Around(c,780,640),cabinets[i]);
+        GUI.DrawTexture(Around(c,780,768),cabinets[i]);
         int category = Category(i);
-        var center = c + new Vector2(56 * Slope(i), -265);
+        var center = c + new Vector2(42 * Slope(i), -278);
         var sign = Around(center, 192, 128);
-        GUI.DrawTexture(sign, plaques[category]);
+
         var uv = new Rect(category % 2 * .5f, category < 2 ? .5f : 0, .5f, .5f);
-        GUI.DrawTextureWithTexCoords(Around(center, 110, 110), categoryIcons, uv);
+        var matrix = GUI.matrix;
+        var shear = Matrix4x4.identity;
+        shear.m10 = .145f * Slope(i);
+        GUI.matrix = matrix * Matrix4x4.Translate(center) * shear * Matrix4x4.Translate(-center);
+        GUI.DrawTextureWithTexCoords(Around(center, 108, 108), categoryIcons, uv);
+        GUI.matrix = matrix;
         if (Complete(i))
         {
             DrawPixels(StarPixels, Around(center + new Vector2(75, -31), 64, 64), Ink);
@@ -146,7 +134,7 @@ public partial class FoxSortingGame
         for (int r = 0; r < Rows; r++)
         {
             int row = i * Rows + r;
-            if (marked == row && time < markedUntil)
+            if (marked == row)
             {
                 for (int k = 0; k < Columns; k++)
                 {
@@ -194,6 +182,39 @@ public partial class FoxSortingGame
         }
         GUI.DrawTexture(rect,tex);
         GUI.matrix = matrix;
+    }
+
+    void UpdateFlights()
+    {
+        for (int i = flights.Count - 1; i >= 0; i--)
+        {
+            Toy toy = flights[i];
+            if (Time.unscaledTime < toy.landingTime) continue;
+            toy.landingTime = 0;
+            flash = toy.place;
+            flashUntil = Time.unscaledTime + .55f;
+            flights.RemoveAt(i);
+        }
+        if (showWinAfterLanding && flights.Count == 0)
+        {
+            showWinAfterLanding = false;
+            ShowWin();
+        }
+    }
+
+    void DrawFlights()
+    {
+        foreach (var toy in flights)
+        {
+            float t = Mathf.Clamp01(1 - (toy.landingTime - Time.unscaledTime) / FlightDuration);
+            float arc = 4 * t * (1 - t);
+            Vector2 end = View(Cell(toy.place));
+            Vector2 p = Vector2.Lerp(toy.launchPoint, end, Mathf.SmoothStep(0, 1, t));
+            p.y -= arc * Mathf.Min(170, end.y * .45f + 70);
+            float size = Mathf.Lerp(66, 96 * round.zoom, t) + 32 * arc;
+            float tilt = Mathf.Sign(end.x - toy.launchPoint.x) * arc * 16;
+            DrawToy(toy.type, p, size, tilt, Color.Lerp(Color.clear, Color.white, arc));
+        }
     }
 
     void DrawHeld()

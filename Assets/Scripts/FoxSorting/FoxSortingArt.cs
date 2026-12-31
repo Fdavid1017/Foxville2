@@ -41,16 +41,17 @@ public partial class FoxSortingGame
     {
         foreach (var m in masks) Destroy(m);
         foreach (var m in cabinets) Destroy(m);
-        foreach (var plaque in plaques) Destroy(plaque);
+
         Destroy(glow);
         Destroy(shadow);
     }
 
     Texture2D BuildShelf(int id)
     {
-        const int width = 390, height = 320;
-        const int halfFace = 151, bayWidth = 57, depth = 22;
-        const int backTop = -112, frontTop = -39, frontBottom = 119, baseY = 133;
+        const int width = 390, height = 384;
+        const int halfFace = 148, depth = 23;
+        const int backTop = -114, frontTop = -39, baseY = 133;
+        const int frontRim = backTop + depth;
         var tex = PixelTexture(width, height);
         var data = new Color32[width * height];
         Color32 outline = new(70, 30, 34, 255), recess = new(84, 37, 45, 255),
@@ -61,8 +62,28 @@ public partial class FoxSortingGame
         Color32 trim = trims[id], trimShadow = Color.Lerp(trim, outline, .53f),
             trimLight = Color.Lerp(trim, glint, .36f), trimRim = Color.Lerp(trim, Color.white, .57f);
         int slope = Slope(id);
-        int back = 28 * slope;
+        int back = 35 * slope;
         var grain = new System.Random(680);
+
+        // Project the cabinet footprint onto the floor before painting the wood.
+        for (int x = -width / 2; x < width / 2; x++)
+        {
+            int skew = Mathf.RoundToInt(x * slope * .145f);
+            for (int y = -depth - 5; y <= 24; y++)
+            {
+                float rear = Mathf.Clamp01(-y / (float)depth);
+                float side = Mathf.Abs(x - rear * back) - halfFace;
+                float edge = Mathf.Max(side, y, -depth - y);
+                float contact = .36f * Mathf.Clamp01((9 - edge) / 12);
+                float cast = .19f * Mathf.Clamp01((22 - y) / 16) *
+                             Mathf.Clamp01((10 - side) / 11) * Mathf.Clamp01((y + depth) / 6f);
+                float foot = .32f * Mathf.Clamp01((14 - Mathf.Abs(Mathf.Abs(x) - halfFace)) / 6f) *
+                             Mathf.Clamp01((9 - Mathf.Abs(y - 1)) / 7f);
+                float alpha = Mathf.Round((contact + cast + foot) * 24) / 24;
+                int py = height / 2 - 1 - (baseY + skew + y);
+                data[py * width + x + width / 2] = new Color(.26f, .075f, .10f, alpha);
+            }
+        }
 
         void Face(int x0, int x1, int top0, int top1, int bottom0, int bottom1, Color32 color)
         {
@@ -97,118 +118,146 @@ public partial class FoxSortingGame
             }
         }
 
-        void FrontPost(int x)
+        void Post(int x, int top, int bottom)
         {
-            Box(x - 9, frontTop - 1, x + 9, baseY + 3, outline);
-            Box(x - 7, frontTop, x + 7, baseY + 1, darkWood);
-            Box(x - 6, frontTop + 1, x + 4, baseY - 2, honeyWood);
-            Box(x - 6, frontTop + 1, x - 3, baseY - 4, lightWood);
-            for (int i = 0; i < 13; i++)
+            Box(x-10, top, x+10, bottom, outline);
+            Box(x-8, top+1, x+8, bottom-2, darkWood);
+            Box(x-7, top+1, x+5, bottom-3, wood);
+            Box(x-6, top+1, x-2, bottom-4, honeyWood);
+            Box(x-7, top+1, x-6, bottom-4, lightWood);
+            for (int n = 0; n < 11; n++)
             {
-                int gx = grain.Next(x - 4, x + 3);
-                int gy = grain.Next(frontTop + 7, baseY - 21);
-                Box(gx, gy, gx + 1, gy + grain.Next(4, 14), i % 3 == 0 ? wood : lightWood);
+                int gx = grain.Next(x-4,x+5);
+                int gy = grain.Next(top+6,bottom-22);
+                Box(gx,gy,gx+1,gy+grain.Next(3,14),n%3 == 0 ? darkWood : honeyWood);
             }
-            Box(x - 8, frontTop - 1, x + 7, frontTop + 3, glint);
-            Box(x - 9, frontTop + 3, x + 8, frontTop + 7, lightWood);
-            Box(x - 4, frontTop + 11, x + 3, frontTop + 17, darkWood);
-            Box(x - 3, frontTop + 11, x + 2, frontTop + 15, gold);
-            Box(x - 2, frontTop + 11, x, frontTop + 13, glint);
-            Box(x - 9, baseY - 9, x + 9, baseY + 2, darkWood);
-            Box(x - 8, baseY - 8, x + 7, baseY - 5, gold);
-            Box(x - 8, baseY - 5, x + 5, baseY, honeyWood);
-            Box(x - 7, baseY - 8, x - 2, baseY - 6, glint);
-        }
-
-        Box(back - halfFace, backTop, back + halfFace, baseY - depth, outline);
-        Box(back - halfFace + 3, backTop + 3, back + halfFace - 3, baseY - depth - 3, backWood);
-        for (int row = 0; row < Rows; row++)
-        {
-            int y = Mathf.RoundToInt(frontTop + row * 52.5f);
-            int top = y - depth - 51;
-            int left = back - halfFace;
-            int right = back + halfFace;
-            Box(left, top, right, y - depth + 2, backWood);
-            int shade = row == 0 ? top + 10 : top + depth + 18;
-            Box(left, top, right, shade, recess);
-            Box(left, shade, right, shade + 4, Color.Lerp(recess, backWood, .38f));
-            for (int i = 0; i < 21; i++)
+            foreach (int y in new[] { top+3, bottom-11 })
             {
-                int x = grain.Next(left + 3, right - 32);
-                int grainY = grain.Next(shade + 4, y - depth);
-                Box(x, grainY, x + grain.Next(3, 30), grainY + 1,
-                    Color.Lerp(backWood, i % 3 == 0 ? honeyWood : recess, .25f));
+                Box(x-11,y-2,x+11,y+8,outline);
+                Box(x-10,y,x+10,y+6,honeyWood);
+                Box(x-9,y,x+7,y+3,gold);
+                Box(x-7,y,x-1,y+2,glint);
             }
         }
 
-        for (int row = Rows - 1; row >= 0; row--)
+        // The inner wall sits behind every plank. The outer wall covers their ends.
+        int inner = -slope * halfFace;
+        Face(inner+back,inner,backTop,frontRim,baseY-depth,baseY,outline);
+        Face(inner+back,inner,backTop+3,frontRim+3,baseY-depth-3,baseY-3,backWood);
+        Box(back-halfFace,backTop,back+halfFace,baseY-depth,outline);
+        Box(back-halfFace+2,backTop+2,back+halfFace-2,baseY-depth-2,backWood);
+        for (int row = Rows-1; row >= 0; row--)
         {
             int y = Mathf.RoundToInt(frontTop + row * 52.5f);
-            int top = y - depth - 51;
-            Color32 floorShade = Color.Lerp(wood, darkWood, .42f);
+            int rear = y-depth;
+            int left = back-halfFace, right = back+halfFace;
+            Box(left,rear-51,right,rear,recess);
+            Box(left,rear-29,right,rear,Color.Lerp(recess,backWood,.52f));
+            Box(left,rear-19,right,rear,backWood);
+            for (int x = left+12; x < right; x += 38)
+                Box(x,rear-48,x+1,rear,Color.Lerp(recess,outline,.4f));
             for (int d = 0; d < depth; d++)
             {
-                int offset = Mathf.RoundToInt(back * (1 - d / (float)depth));
-                Box(offset - halfFace, y - depth + d, offset + halfFace, y - depth + d + 1,
-                    d < 6 ? darkWood : d < 9 ? floorShade : wood);
+                int shift = Mathf.RoundToInt(back*(1-d/(float)depth));
+                var shade = d < 3 ? darkWood : d < 9 ? wood : d < 19 ? honeyWood : lightWood;
+                Box(shift-halfFace,rear+d,shift+halfFace,rear+d+1,shade);
             }
-            for (int i = 0; i < 17; i++)
+            for (int n = 0; n < 21; n++)
             {
-                int x = grain.Next(-halfFace + 18, halfFace - 46);
-                int grainY = grain.Next(y - depth + 10, y);
-                Box(x, grainY, x + grain.Next(4, 28), grainY + 1, Color.Lerp(wood, honeyWood, .43f));
+                int x = grain.Next(-halfFace+25,halfFace-49);
+                int gy = grain.Next(rear+6,y-2);
+                Box(x,gy,x+grain.Next(4,22),gy+1,grain.Next(2)==0 ? wood : lightWood);
             }
-
-            for (int divider = 1; divider < Columns; divider++)
+            Box(-halfFace,y-1,halfFace,y+13,outline);
+            Box(-halfFace,y,halfFace,y+10,darkWood);
+            Box(-halfFace,y,halfFace,y+7,wood);
+            Box(-halfFace,y,halfFace,y+2,glint);
+            Box(-halfFace,y+3,halfFace,y+8,trim);
+            Box(-halfFace,y+3,halfFace,y+4,trimLight);
+            Box(-halfFace,y+8,halfFace,y+10,trimShadow);
+            for (int col = 1; col < Columns; col++)
             {
-                int frontX = Mathf.RoundToInt((divider - Columns * .5f) * bayWidth);
-                int rearX = frontX + back;
-                Face(rearX, frontX, top + 2, top + depth + 2, y - depth, y, recess);
-                Face(rearX, frontX, top + 5, top + depth + 5, y - depth - 1, y - 1, darkWood);
-                Face(rearX, frontX, y - depth - 3, y - 3, y - depth, y, honeyWood);
-                Box(frontX - 1, top + depth + 4, frontX + 2, y, wood);
-                Box(frontX, top + depth + 6, frontX + 1, y - 1, lightWood);
+                int x = Mathf.RoundToInt((col-2.5f)*57);
+                Face(x+back,x,rear,rear+depth,rear+1,y+1,wood);
+                Box(x-1,y+4,x+1,y+7,trimShadow);
             }
         }
 
-        Rail(back - halfFace, back + halfFace, backTop);
-        for (int row = 0; row < Rows; row++)
-            Rail(-halfFace, halfFace, Mathf.RoundToInt(frontTop + row * 52.5f));
-
+        // One outer cheek and one shaded inner return join the rear rail to the front posts.
         foreach (int side in new[] { -1, 1 })
         {
-            int frontX = side * halfFace;
-            int rearX = frontX + back;
-            Face(rearX, frontX, backTop - 1, frontTop - 1, baseY - depth + 2, baseY + 2, outline);
-            Face(rearX, frontX, backTop + 3, frontTop + 3, frontBottom - depth + 13, frontBottom + 13, darkWood);
-            Face(rearX, frontX, backTop + 8, frontTop + 8, frontBottom - depth + 6, frontBottom + 6, wood);
-            Face(rearX, frontX, backTop + 17, frontTop + 17, frontBottom - depth + 2, frontBottom + 2, darkWood);
-            Face(rearX, frontX, backTop + 23, frontTop + 23, frontBottom - depth - 3, frontBottom - 3, wood);
-            for (int segment = 1; segment < 4; segment++)
+            int front = side * halfFace;
+            int rear = front + back;
+            int top = frontRim;
+            bool exterior = side == slope;
+            if (exterior)
             {
-                int x = rearX - slope * segment * 7;
-                Box(x, backTop + 16 + segment * 18, x + 1, frontBottom - depth - 5 + segment * 5, darkWood);
-                Box(x + 1, backTop + 16 + segment * 18, x + 2, frontBottom - depth - 5 + segment * 5, honeyWood);
+                Face(rear,front,backTop,top,baseY-depth,baseY,outline);
+                Face(rear,front,backTop+2,top+2,baseY-depth-3,baseY-3,darkWood);
+                Face(rear,front,backTop+5,top+5,baseY-depth-8,baseY-8,wood);
+                int x0 = rear-slope*7, x1 = front+slope*7;
+                int inset = Mathf.RoundToInt(7f * depth / Mathf.Abs(back));
+                Face(x0,x1,backTop+inset+13,top-inset+13,baseY-depth+inset-16,baseY-inset-16,outline);
+                Face(x0,x1,backTop+inset+15,top-inset+15,baseY-depth+inset-18,baseY-inset-18,honeyWood);
+                Face(x0,x1,backTop+inset+17,top-inset+17,baseY-depth+inset-20,baseY-inset-20,darkWood);
+                for (int a=0; a<3; a++)
+                {
+                    int x = x0-slope*(1+a*7);
+                    Box(x,top+14,x+1,baseY-depth-18,wood);
+                }
             }
-            Face(rearX, frontX, backTop + 1, frontTop + 1, backTop + 5, frontTop + 5, lightWood);
-            Face(rearX, frontX, backTop + 1, frontTop + 1, backTop + 2, frontTop + 2, glint);
+            Face(rear,front,backTop-1,top-1,backTop+12,top+12,outline);
+            Face(rear,front,backTop,top,backTop+9,top+9,wood);
+            for (int d = 0; d <= depth; d++)
+            {
+                int x = rear - Mathf.RoundToInt(back*d/(float)depth);
+                int y = backTop+d;
+                int left = exterior ? Mathf.Max(x-10,back-halfFace) : x-10;
+                int right = exterior ? Mathf.Min(x+10,back+halfFace) : x+10;
+                Box(left,y,right,y+1,outline);
+                Box(left+2,y,right-2,y+1,honeyWood);
+                Box(left+3,y,left+6,y+1,glint);
+                Box(left+6,y,right-3,y+1,lightWood);
+            }
+            Post(front,top-5,baseY+2);
         }
 
-        foreach (int side in new[] { -1, 1 })
+        // The arched crest grows out of the same sloping top rail.
+        int crest = 21*slope;
+        Box(crest-69,-121,crest+69,-106,outline);
+        Box(crest-67,-119,crest+67,-106,honeyWood);
+        for (int x = -61; x <= 61; x++)
         {
-            int x = side * halfFace + back;
-            Box(x - 7, backTop - 6, x + 8, backTop + 17, outline);
-            Box(x - 5, backTop - 7, x + 6, backTop + 15, honeyWood);
-            Box(x - 7, backTop - 9, x + 8, backTop, darkWood);
-            Box(x - 5, backTop - 11, x + 6, backTop - 5, gold);
-            Box(x - 3, backTop - 12, x + 4, backTop - 9, glint);
-            Box(x - 5, backTop + 5, x + 6, backTop + 8, gold);
-            Box(x - 5, backTop + 5, x, backTop + 6, glint);
-            FrontPost(side * halfFace);
+            int px = crest+x;
+            float u = x/61f;
+            int top = -108-Mathf.RoundToInt(65*Mathf.Sqrt(1-u*u));
+            int rear = px + slope*6;
+            Box(rear,top-4,rear+1,-103,outline);
+            Box(rear,top-2,rear+1,-104,darkWood);
         }
-
+        for (int x = -61; x <= 61; x++)
+        {
+            int px = crest+x;
+            float u = x/61f;
+            int top = -108-Mathf.RoundToInt(65*Mathf.Sqrt(1-u*u));
+            Box(px,top,px+1,-103,outline);
+            Box(px,top+2,px+1,-104,honeyWood);
+            Box(px,top+3,px+1,-105,lightWood);
+            Box(px,top+5,px+1,-106,trimShadow);
+            Box(px,top+7,px+1,-107,trim);
+            Box(px,top+10,px+1,-108,trimLight);
+            Box(px,top+12,px+1,-109,Paper);
+        }
+        Rail(back-halfFace,back+halfFace,backTop);
+        for (int side = -1; side <= 1; side+=2)
+        {
+            int pin = crest+side*45;
+            Box(pin-3,-112,pin+3,-106,outline);
+            Box(pin-2,-111,pin+2,-107,gold);
+            Box(pin-2,-111,pin,-109,glint);
+        }
         tex.SetPixels32(data);
-        tex.Apply(false, true);
+        tex.Apply(false,true);
         return tex;
     }
 }

@@ -44,13 +44,19 @@ public partial class FoxSortingGame
 
     Toy Pick(Vector2 p)
     {
+        int highlight = HighlightType;
+        Toy top = null;
         for (int i = Total - 1; i >= 0; i--)
         {
             Toy t = round.toys[i];
-            if (t.place == Floor && (FloorPoint(t) - p).sqrMagnitude <= 52 * 52) return t;
+            if (t.place != Floor || (FloorPoint(t) - p).sqrMagnitude > 52 * 52) continue;
+            if (highlight < 0 || t.type == highlight) return t;
+            top ??= t;
         }
+        if (top != null) return top;
         int cell = CellAt(p);
-        return cell >= 0 ? places[cell] : null;
+        var toy = cell >= 0 ? places[cell] : null;
+        return toy != null && toy.landingTime == 0 ? toy : null;
     }
 
     void BeginSlotDrag(int slot)
@@ -126,6 +132,7 @@ public partial class FoxSortingGame
 
     void Update()
     {
+        UpdateFlights();
         if (minigameCoins != round.coins) Changed();
         if (dirty && Time.unscaledTime >= saveAt) Save();
         float dt = Mathf.Min(.04f, Time.unscaledDeltaTime);
@@ -191,6 +198,7 @@ public partial class FoxSortingGame
         if (e.type == EventType.MouseUp && e.button == 1) panning = false;
         if (e.type == EventType.Repaint) DrawWorld();
         DrawHud();
+        if (!ModalOpen && e.type == EventType.Repaint) DrawFlights();
         if (!ModalOpen)
         {
             if (pressed != null && held == null && (Time.unscaledTime - pressedAt > .22f ||

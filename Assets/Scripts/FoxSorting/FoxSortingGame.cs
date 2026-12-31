@@ -10,15 +10,24 @@ public partial class FoxSortingGame : MonoBehaviour
     const string SaveKey = "FoxSorting.v1";
     static readonly Vector2 Center = new(960, 540);
     static readonly Vector2 WorldSize = new(3360, 1890);
+    static readonly Vector2[] PileCenters =
+    {
+        new(1045, 770), new(2280, 770),
+        new(1040, 1470), new(2280, 1470),
+        new(1100, 1090), new(2335, 1090)
+    };
 
     [Serializable]
     class Toy
     {
         public int type, place = Floor;
+        public bool paidPlacement;
         public Vector2 pos;
         public float angle;
         [NonSerialized] public Vector2 velocity;
         [NonSerialized] public float height, rise, spin;
+        [NonSerialized] public float landingTime;
+        [NonSerialized] public Vector2 launchPoint;
     }
 
     [Serializable]
@@ -27,10 +36,12 @@ public partial class FoxSortingGame : MonoBehaviour
         public List<Toy> toys = new();
         public int capacity = 3, coins, paidRows, paidCabinets, reward;
         public int[] charges = new int[4];
+        public long[] readyAt = new long[4];
         public int purchasedMask, shopVersion;
         public Vector2 camera = new(1680, 1055);
         public float zoom = .575f;
         public bool won;
+        public bool aislePiles;
     }
 
     Round round;
@@ -41,19 +52,33 @@ public partial class FoxSortingGame : MonoBehaviour
     int Coins => minigameCoins;
     bool Purchased(int index) => (round.purchasedMask & (1 << index)) != 0;
     int Capacity => round.capacity;
-    int[] Charges => round.charges;
     bool HasWon => round.won;
     int RewardAmount => round.reward;
     int SlotType(int slot) => slot >= 0 && slot < Capacity ? places[FirstSlot + slot]?.type ?? -1 : -1;
-    int HeldType => held?.type ?? -1;
     int TargetType => held?.type ?? SlotType(SelectedSlot);
+    int HighlightType => Time.unscaledTime < foundUntil ? TargetType : -1;
+    int MarkedRow
+    {
+        get
+        {
+            if (Time.unscaledTime >= markedUntil || TargetType < 0) return -1;
+            int cell = BestCell(TargetType);
+            return cell < 0 ? -1 : cell / Columns;
+        }
+    }
     Toy held, pressed;
     Vector2 pointer, origin, previous;
     bool panning, dirty;
     float tilt, tiltVelocity, saveAt, markedUntil, foundUntil, flashUntil, pressedAt;
-    int marked = -1, found = -1, flash = -1;
-    readonly int[] prices = { 4, 10, 5, 15 };
-    int Price(int index) => index == 4 ? (Capacity == 3 ? 35 : 60) : prices[index];
+    int flash = -1;
+    static readonly int[] prices = { 15, 35, 25, 55 };
+    static readonly int[] cooldownSeconds = { 20, 35, 25, 60 };
+    const float FlightDuration = .65f;
+    readonly List<Toy> flights = new(7);
+    bool showWinAfterLanding;
+    static long NowMs => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+    float Remaining(int index) => Mathf.Clamp((round.readyAt[index] - NowMs) / 1000f, 0, cooldownSeconds[index]);
+    int Price(int index) => index == 4 ? (Capacity == 3 ? 45 : 80) : prices[index];
 
     void Awake()
     {
@@ -61,8 +86,6 @@ public partial class FoxSortingGame : MonoBehaviour
         categoryIcons = Resources.Load<Texture2D>("FoxSorting/CategoryIcons");
         for (int i = 0; i < Types; i++) Foxes[i] = Resources.Load<Texture2D>($"FoxSorting/Fox{i:00}");
         PrepareWorld();
-        for (int i = 0; i < cabinets.Length; i++)
-            if (plaques[Category(i)] == null) plaques[Category(i)] = CreatePlaque(trims[i]);
         if (PlayerPrefs.HasKey(SaveKey))
         {
             try { round = JsonUtility.FromJson<Round>(PlayerPrefs.GetString(SaveKey)); }
@@ -72,15 +95,23 @@ public partial class FoxSortingGame : MonoBehaviour
         else
         {
             minigameCoins = round.coins;
+            if (!round.aislePiles) MoveLegacyPiles();
+            if (round.readyAt == null || round.readyAt.Length != prices.Length)
+                round.readyAt = new long[prices.Length];
             if (round.shopVersion == 0)
             {
                 int[] starterCharges = { 3, 2, 2, 1 };
                 for (int i = 0; i < starterCharges.Length; i++)
                 {
-                    Charges[i] = Mathf.Max(0, Charges[i] - starterCharges[i]);
-                    if (Charges[i] > 0) round.purchasedMask |= 1 << i;
+                    if (round.charges[i] > starterCharges[i]) round.purchasedMask |= 1 << i;
                 }
                 round.shopVersion = 1;
+                Changed();
+            }
+            if (round.shopVersion < 2)
+            {
+                foreach (var toy in round.toys) PayPlacement(toy);
+                round.shopVersion = 2;
                 Changed();
             }
             Recount(false);
@@ -90,23 +121,40 @@ public partial class FoxSortingGame : MonoBehaviour
 #endif
     }
 
+    void MoveLegacyPiles()
+    {
+        foreach (var toy in round.toys)
+        {
+            if (toy.place != Floor) continue;
+            int pile = toy.pos.x < 2300 ? 4 : 5;
+            Vector2 offset = toy.pos - new Vector2(pile == 4 ? 1630 : 2950, 1080);
+            if (Mathf.Abs(offset.x) > 236 || Mathf.Abs(offset.y) > 50) continue;
+            // Older layouts clamped whole groups to the same horizontal line.
+            float stagger = Mathf.Sin(offset.x * .21f + toy.angle) * 32;
+            toy.pos = PileCenters[pile] + new Vector2(offset.x * .58f, offset.y + stagger);
+        }
+        round.aislePiles = true;
+        Changed();
+    }
+
     void ResetGame()
     {
-        round = new Round { shopVersion = 1 };
+        round = new Round { shopVersion = 2, aislePiles = true };
+        flights.Clear();
+        showWinAfterLanding = false;
         minigameCoins = 0;
         held = pressed = null;
         panning = false;
-        SelectedSlot = marked = found = flash = -1;
-        var piles = new[] { new Vector2(1020, 822), new Vector2(2240, 830),
-            new Vector2(1020, 1490), new Vector2(2240, 1500), new Vector2(1630, 1080), new Vector2(2950, 1080) };
+        SelectedSlot = flash = -1;
+        markedUntil = foundUntil = 0;
         var bag = new List<int>();
         for (int i = 0; i < Total; i++) bag.Add(i / Columns);
         for (int i = 0; i < Total; i++)
         {
             int pick = Random.Range(0, bag.Count);
-            int pile = i % piles.Length;
-            var spread = pile < 4 ? new Vector2(181, 115) : new Vector2(236, 35);
-            var point = piles[pile] + Vector2.Scale(Random.insideUnitCircle, spread);
+            int pile = i % PileCenters.Length;
+            var spread = pile < 4 ? new Vector2(160, 105) : new Vector2(125, 72);
+            var point = PileCenters[pile] + Vector2.Scale(Random.insideUnitCircle, spread);
             round.toys.Add(new Toy { type = bag[pick], pos = SafeFloor(point), angle = Random.Range(-55f, 55f) });
             bag.RemoveAt(pick);
         }
@@ -164,10 +212,22 @@ public partial class FoxSortingGame : MonoBehaviour
         return best;
     }
 
+    void PayPlacement(Toy toy)
+    {
+        if (toy.paidPlacement || toy.place < 0 || toy.place >= Total ||
+            !Fits(toy.type, toy.place / Columns)) return;
+        toy.paidPlacement = true;
+        minigameCoins++;
+    }
+
     void Recount(bool pay = true)
     {
         Array.Clear(places, 0, places.Length);
-        foreach (var t in round.toys) if (t.place >= 0) places[t.place] = t;
+        foreach (var toy in round.toys)
+        {
+            if (toy.place >= 0) places[toy.place] = toy;
+            if (pay) PayPlacement(toy);
+        }
         CorrectCount = completeRows = mixedRows = 0;
         for (int row = 0; row < Types; row++)
         {
@@ -175,12 +235,12 @@ public partial class FoxSortingGame : MonoBehaviour
             for (int col = 0; col < Columns; col++)
             {
                 var toy = places[row * Columns + col];
-                if (toy == null) continue;
+                if (toy == null || !Fits(toy.type, row)) continue;
                 if (type >= 0 && toy.type != type) mixedRows |= 1 << row;
                 type = toy.type;
                 count++;
             }
-            if (count == 0 || !Fits(type,row) || (mixedRows & (1 << row)) != 0) continue;
+            if (count == 0 || (mixedRows & (1 << row)) != 0) continue;
             CorrectCount += count;
             if (count != Columns) continue;
             completeRows |= 1 << row;
@@ -200,7 +260,8 @@ public partial class FoxSortingGame : MonoBehaviour
             round.won = true;
             round.reward = FoxSortingBridge.Reward(Total);
             Save();
-            ShowWin();
+            if (flights.Count > 0) showWinAfterLanding = true;
+            else ShowWin();
         }
         Changed();
     }
@@ -228,20 +289,16 @@ public partial class FoxSortingGame : MonoBehaviour
 
     void Buy(int index)
     {
-        if (Coins < Price(index) || (index == 4 && Capacity >= 7)) return;
+        if (Coins < Price(index) || (index == 4 ? Capacity >= 7 : Purchased(index))) return;
         minigameCoins -= Price(index);
         if (index == 4) round.capacity += 2;
-        else
-        {
-            Charges[index]++;
-            round.purchasedMask |= 1 << index;
-        }
+        else round.purchasedMask |= 1 << index;
         Save();
     }
 
     bool CanUse(int index)
     {
-        if (!Purchased(index) || Charges[index] <= 0) return false;
+        if (!Purchased(index) || Remaining(index) > 0) return false;
         if (index == 3)
         {
             for (int i = 0; i < Capacity; i++)
@@ -253,7 +310,8 @@ public partial class FoxSortingGame : MonoBehaviour
         }
         int type = TargetType;
         if (type < 0) return false;
-        if (index == 0) return BestCell(type) >= 0;
+        if (index == 0) return Time.unscaledTime >= markedUntil && BestCell(type) >= 0;
+        if (index == 2 && Time.unscaledTime < foundUntil) return false;
         if (index == 1 && Empty(FirstSlot, Capacity) < 0) return false;
         foreach (var t in round.toys)
             if (t != held && t != pressed && t.place == Floor && t.type == type) return true;
@@ -264,11 +322,10 @@ public partial class FoxSortingGame : MonoBehaviour
     {
         if (!CanUse(index)) return;
         int type = TargetType;
-        Charges[index]--;
+        round.readyAt[index] = NowMs + cooldownSeconds[index] * 1000L;
         switch (index)
         {
             case 0:
-                marked = BestCell(type) / Columns;
                 markedUntil = Time.unscaledTime + 12;
                 break;
             case 1:
@@ -281,7 +338,6 @@ public partial class FoxSortingGame : MonoBehaviour
                 }
                 break;
             case 2:
-                found = type;
                 foundUntil = Time.unscaledTime + 10;
                 break;
             case 3:
@@ -290,7 +346,12 @@ public partial class FoxSortingGame : MonoBehaviour
                     var t = places[FirstSlot + i];
                     if (t == null || t == held || t == pressed) continue;
                     int dest = BestCell(t.type);
-                    if (dest >= 0) Put(t, dest);
+                    if (dest < 0) continue;
+                    t.launchPoint = TraySlot(i).center;
+                    t.landingTime = Time.unscaledTime + FlightDuration + flights.Count * .11f;
+                    flights.Add(t);
+                    Put(t, dest);
+                    flash = -1;
                 }
                 break;
         }

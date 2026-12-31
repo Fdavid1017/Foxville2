@@ -112,7 +112,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 986000000000025
-    m_Key: FoxSorting.ChargeCount
+    m_Key: FoxSorting.Cooldown
     m_Metadata:
       m_Items: []
   - m_Id: 986000000000026
@@ -285,6 +285,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 986000000000068
     m_Key: FoxSorting.Reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000069
+    m_Key: FoxSorting.Seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000070
+    m_Key: FoxSorting.Owned
     m_Metadata:
       m_Items: []
   m_Metadata:

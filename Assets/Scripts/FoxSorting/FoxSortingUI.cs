@@ -278,7 +278,15 @@ public partial class FoxSortingGame
             CutRect(key, 2, Ink);
             InkText(key, KeyLabels[index], 19, color: Paper);
             DrawPixels(PowerPixels[index], new Rect(box.center.x - 16, box.y + 9, 32, 29), PowerColors[index]);
-            InkText(new Rect(box.xMax - 38, box.y + 4, 31, 31), Charges[index].ToString(), 25);
+            float left = Remaining(index);
+            if (left > 0)
+            {
+                InkText(new Rect(box.xMax - 47, box.y + 5, 43, 31), Local("Seconds", Mathf.CeilToInt(left)), 21);
+                var bar = new Rect(box.x + 10, box.yMax - 10, box.width - 20, 4);
+                Paint(bar, Ink);
+                bar.width *= 1 - left / cooldownSeconds[index];
+                Paint(bar, Honey);
+            }
             InkText(new Rect(box.x + 3, box.y + 39, box.width - 6, 38), Local(PowerKeys[index]), 18, wrap: true);
 
             if (!ModalOpen && box.Contains(Event.current.mousePosition))
@@ -362,8 +370,14 @@ public partial class FoxSortingGame
         {
             float y = 244 + index * 112;
             DrawShopRow(y, PowerKeys[index], Local(PowerKeys[index] + "Desc"), PowerPixels[index], PowerColors[index]);
-            InkText(new Rect(1077, y + 12, 118, 45), Local("ChargeCount", Charges[index]), 23);
-            DrawPrice(y, index);
+            InkText(new Rect(1013, y + 6, 166, 37), Local("Cooldown", cooldownSeconds[index]), 22);
+            if (Purchased(index))
+            {
+                float left = Remaining(index);
+                string state = left > 0 ? Local("Seconds", Mathf.CeilToInt(left)) : Local("Owned");
+                InkText(new Rect(1200, y + 13, 175, 70), state, 29);
+            }
+            else DrawPrice(y, index);
         }
 
         const float upgradeY = 692;
@@ -458,7 +472,7 @@ public partial class FoxSortingGame
             uiTextStyles.Add(key, style);
         }
 
-        style.normal.textColor = color ?? Ink;
+        style.hover.textColor = style.normal.textColor = color ?? Ink;
         GUI.Label(rect, value, style);
     }
 

@@ -51,7 +51,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 986000000000009
-    m_Localized: "This permanently deletes all sorting progress, coins, power charges and tray upgrades."
+    m_Localized: "This permanently deletes all sorting progress, coins, unlocked powers and tray upgrades."
     m_Metadata:
       m_Items: []
   - m_Id: 986000000000010
@@ -115,7 +115,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 986000000000025
-    m_Localized: "Charges: {0}"
+    m_Localized: "Cooldown {0}s"
     m_Metadata:
       m_Items: []
   - m_Id: 986000000000026
@@ -159,7 +159,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 986000000000036
-    m_Localized: "Complete a row to earn 10 coins and a cabinet for 20 more. Buy powers in the shop. Select a fox in the tray and use purchased powers with 1–4."
+    m_Localized: "Earn 1 coin per fox the first time it reaches the right category. A full matching row gives 10 more and a cabinet gives 20. Buy powers once and reuse them after cooldown with keys 1–4."
     m_Metadata:
       m_Items: []
   - m_Id: 986000000000037
@@ -288,6 +288,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 986000000000068
     m_Localized: "Reward: {0} coins"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000069
+    m_Localized: "{0}s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000070
+    m_Localized: "Owned"
     m_Metadata:
       m_Items: []
   references:
