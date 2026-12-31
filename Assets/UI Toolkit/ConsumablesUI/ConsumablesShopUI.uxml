@@ -16,13 +16,6 @@
                 </engine:VisualElement>
             </engine:VisualElement>
             <engine:Label name="ShopTitle" class="shop-title" picking-mode="Ignore" />
-            <engine:VisualElement picking-mode="Ignore">
-                <engine:VisualElement class="shop-wallet shop-pill" picking-mode="Ignore">
-                    <engine:VisualElement class="shop-coin" picking-mode="Ignore" />
-                    <engine:Label name="Balance" class="shop-balance" picking-mode="Ignore" />
-                </engine:VisualElement>
-                <engine:Button name="CloseButton" class="shop-close" />
-            </engine:VisualElement>
             <engine:VisualElement class="shop-leaf shop-leaf-tabs-left" picking-mode="Ignore" />
             <engine:VisualElement class="shop-leaf shop-leaf-tabs-right" picking-mode="Ignore" />
             <engine:ScrollView name="CategoryList" class="shop-categories" mode="Horizontal" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" />
@@ -43,6 +36,17 @@
                 </engine:Button>
             </engine:VisualElement>
             <engine:Label name="Feedback" class="shop-feedback" picking-mode="Ignore" />
+        </engine:VisualElement>
+        <engine:VisualElement picking-mode="Ignore">
+            <engine:VisualElement name="WalletSlot" class="shop-wallet-slot" picking-mode="Ignore">
+                <engine:VisualElement class="hud-root money-row shop-wallet" picking-mode="Ignore">
+                    <engine:VisualElement class="hud-pill money-pill" picking-mode="Ignore">
+                        <engine:VisualElement class="money-icon" picking-mode="Ignore" />
+                        <engine:Label name="Balance" class="money-value" picking-mode="Ignore" />
+                    </engine:VisualElement>
+                </engine:VisualElement>
+            </engine:VisualElement>
+            <engine:Button name="CloseButton" class="shop-close" />
         </engine:VisualElement>
     </engine:VisualElement>
 </engine:UXML>

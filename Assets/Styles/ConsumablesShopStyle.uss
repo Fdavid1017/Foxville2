@@ -8,14 +8,10 @@
 
 .shop-hud {
     position: absolute;
-    left: 1.914%;
+    left: 7.25%;
     top: 2.019%;
     width: 18.5%;
     height: 9.033%;
-}
-
-.shop-wallet {
-    min-width: 218px;
 }
 
 .shop-categories {
@@ -192,20 +188,17 @@
     margin: 0;
 }
 
+.shop-wallet-slot {
+    justify-content: center;
+}
+
 .shop-wallet {
-    justify-content: space-evenly;
-    padding: 0 12px;
-}
-
-.shop-wallet .shop-coin {
-    width: 69px;
-    height: 100%;
-}
-
-.shop-balance {
-    font-size: 48px;
-    -unity-text-align: middle-center;
-    margin: 0;
+    position: relative;
+    top: auto;
+    right: auto;
+    flex-grow: 0;
+    flex-shrink: 0;
+    transform-origin: right center;
 }
 
 .shop-coin,

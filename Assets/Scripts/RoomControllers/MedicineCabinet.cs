@@ -157,6 +157,7 @@ namespace MainGame.RoomControllers
 
             foreach (var document in FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
             {
+                if (document.TryGetComponent<PauseMenu>(out _)) continue;
                 var root = document.rootVisualElement;
                 if (root == null) continue;
                 hiddenDocuments.Add((root, root.style.display));

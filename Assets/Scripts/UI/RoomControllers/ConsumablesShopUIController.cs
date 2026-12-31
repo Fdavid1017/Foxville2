@@ -27,7 +27,7 @@ namespace UI.RoomControllers
         readonly List<(VisualElement element, StyleEnum<DisplayStyle> display)> hiddenHud = new();
 
         UIDocument document;
-        VisualElement overlay, stage, wallet, detail, detailIcon;
+        VisualElement overlay, stage, walletSlot, detail, detailIcon;
         ScrollView categories, productList;
         Button closeButton, buyButton, selectedCategory;
         Label balance, detailName, buyPrice, feedback;
@@ -61,7 +61,7 @@ namespace UI.RoomControllers
             buyButton = Interactive(root.Q<Button>("BuyButton"));
             buyPrice = root.Q<Label>("BuyPrice");
             balance = root.Q<Label>("Balance");
-            wallet = balance.parent;
+            walletSlot = root.Q("WalletSlot");
             feedback = root.Q<Label>("Feedback");
             hungerIcon = root.Q("ShopHunger");
             moodIcon = root.Q("ShopMood");
@@ -182,7 +182,7 @@ namespace UI.RoomControllers
             if (scale > 0 && !float.IsInfinity(scale))
             {
                 stage.style.scale = new Scale(new Vector3(scale, scale, 1));
-                CloseButtonLayout.Apply(closeButton, CloseButtonLayout.ReferenceScale(area) / scale, wallet);
+                CloseButtonLayout.Apply(closeButton, CloseButtonLayout.ReferenceScale(area), walletSlot);
             }
             if (roomCamera == null) return;
 
@@ -374,7 +374,7 @@ namespace UI.RoomControllers
             StatsUIController.SetStatIconState(hungerIcon, stats.Hunger);
             StatsUIController.SetStatIconState(moodIcon, stats.Mood);
             StatsUIController.SetStatIconState(energyIcon, stats.Fatigue);
-            balance.text = stats.Money.ToString("N0", numberCulture);
+            balance.text = stats.Money.ToPrintFormat();
             if (selection != null)
             {
                 buyPrice.text = selection.Price.ToString("N0", numberCulture);
