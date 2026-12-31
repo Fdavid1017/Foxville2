@@ -384,6 +384,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   sky: {fileID: 2800000, guid: 90c71755fcac5fa673b51cf2aadc26b2, type: 3}
   sheet: {fileID: 2800000, guid: 497d6edc374e2077a507be57b8953341, type: 3}
+  orbitShader: {fileID: 4800000, guid: 6f7a16de01194bc3bda6937339641e32, type: 3}
   font: {fileID: 12800000, guid: 810a8391df9b8fd47b96bb5b91c9b50a, type: 3}
 --- !u!1001 &802174001
 PrefabInstance:

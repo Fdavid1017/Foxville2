@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -6,6 +7,18 @@ using Kind = MoonhoppGame.Kind;
 public sealed class MoonhoppView : MonoBehaviour
 {
     [SerializeField] Texture2D sky, sheet;
+    [SerializeField] Shader orbitShader;
+    Material orbit;
+    float previousClock, previousHeight;
+    readonly List<Shard> shards = new();
+    readonly List<(RectTransform part, Kind kind)> motors = new();
+
+    class Shard
+    {
+        public RawImage image;
+        public Vector2 velocity;
+        public float spin, age;
+    }
     [SerializeField] Font font;
 
     static readonly Color Ink = new Color32(27, 16, 69, 245);
@@ -83,7 +96,11 @@ public sealed class MoonhoppView : MonoBehaviour
         var background = Box(root, "Orbit", 0, 0, 0, 0);
         background.anchorMin = Vector2.zero;
         background.anchorMax = Vector2.one;
-        background.gameObject.AddComponent<RawImage>().texture = sky;
+        var space = background.gameObject.AddComponent<RawImage>();
+        orbit = new Material(orbitShader);
+        space.material = orbit;
+        space.texture = sky;
+        space.raycastTarget = false;
         field = Panel(root, new Color(.08f, .04f, .22f, .42f), 0, 0, 660, 900);
         field.gameObject.AddComponent<RectMask2D>();
         Panel(root, Lilac, -332, 0, 4, 900);
@@ -108,8 +125,8 @@ public sealed class MoonhoppView : MonoBehaviour
         Label(right, Local("Moonhopp.Move"), 145, 39);
         Key(right, -57, 57, "Moonhopp.A");
         Key(right, 57, 57, "Moonhopp.D");
-        Key(right, -57, -43, "Moonhopp.Left");
-        Key(right, 57, -43, "Moonhopp.Right");
+        Key(right, -57, -43);
+        Key(right, 57, -43);
         Panel(right, Lilac, 0, -123, 250, 3);
         Label(right, Local("Moonhopp.Pause"), -176, 36);
 
@@ -131,11 +148,19 @@ public sealed class MoonhoppView : MonoBehaviour
         return Label(frame, "", -17, 64, 300);
     }
 
-    void Key(Transform parent, float x, float y, string key)
+    void Key(Transform parent, float x, float y, string key = null)
     {
         Panel(parent, Lilac, x, y - 6, 90, 78);
         var face = Panel(parent, Cream, x, y, 90, 78);
-        Label(face, Local(key), 0, 53, 86).color = Ink;
+        if (key != null)
+        {
+            Label(face, Local(key), 0, 53, 86).color = Ink;
+            return;
+        }
+        float side = Mathf.Sign(x);
+        Panel(face, Ink, -5 * side, 0, 40, 10);
+        for (int i = 0; i < 5; i++)
+            Panel(face, Ink, side * (2.5f + 5 * i), 0, 5, 45 - i * 10);
     }
 
     RectTransform Sprite(Transform parent, Kind kind, float width, float height)
@@ -147,8 +172,98 @@ public sealed class MoonhoppView : MonoBehaviour
         var r = Regions[(int)kind];
         image.uvRect = new Rect(r.x / 380, 1 - r.yMax / 380, r.width / 380, r.height / 380);
         image.raycastTarget = false;
+        if (kind == Kind.Cap || kind == Kind.Jet)
+        {
+            bool flame = kind == Kind.Jet;
+            float split = flame ? .35f : .65f;
+            var moving = Slice(image, flame ? new Rect(0, 0, 1, split) : new Rect(0, split, 1, 1 - split));
+            var fixedPart = Slice(image, flame ? new Rect(0, split, 1, 1 - split) : new Rect(0, 0, 1, split));
+            image.enabled = false;
+            moving.name = flame ? "Exhaust" : "Rotor";
+            fixedPart.name = "Body";
+            if (flame)
+            {
+                moving.rectTransform.pivot = new Vector2(.5f, 1);
+                moving.rectTransform.anchoredPosition = new Vector2(0, height * (split - .5f) + 1);
+            }
+            motors.Add((moving.rectTransform, kind));
+        }
         return rect;
     }
+
+    static RawImage Slice(RawImage source, Rect region)
+    {
+        var parent = source.rectTransform;
+        Vector2 size = parent.sizeDelta * region.size;
+        Vector2 center = (region.center - parent.pivot) * parent.sizeDelta;
+        var part = Box(parent, "Shard", center.x, center.y, size.x, size.y);
+        part.anchorMin = part.anchorMax = parent.pivot;
+        var image = part.gameObject.AddComponent<RawImage>();
+        image.raycastTarget = false;
+        image.texture = source.texture;
+        var uv = source.uvRect;
+        image.uvRect = new Rect(uv.min + region.min * uv.size, uv.size * region.size);
+        return image;
+    }
+
+    public void Shatter(RectTransform platform)
+    {
+        var source = platform.GetComponent<RawImage>();
+        for (int row = 0; row < 2; row++)
+        for (int col = 0; col < 5; col++)
+        {
+            float offset = col - 2;
+            var piece = Slice(source, new Rect(col * .2f, row * .5f, .2f, .5f));
+            piece.transform.SetParent(objects, true);
+            shards.Add(new Shard
+            {
+                image = piece,
+                velocity = new Vector2(offset * 59 + (row == 0 ? -23 : 23), 55 + row * 96 - offset * offset * 16),
+                spin = (col % 2 == 0 ? 1 : -1) * (180 + row * 120 + col * 27)
+            });
+        }
+    }
+
+    public void Animate(float clock, float height)
+    {
+        float dt = clock - previousClock;
+        float scroll = height - previousHeight;
+        previousClock = clock;
+        previousHeight = height;
+        orbit.SetFloat("_Clock", clock);
+        orbit.SetFloat("_Drop", Mathf.Min(370, height * .11f));
+        for (int i = motors.Count - 1; i >= 0; i--)
+        {
+            var (part, kind) = motors[i];
+            if (!part)
+            {
+                motors.RemoveAt(i);
+                continue;
+            }
+            if (kind == Kind.Jet)
+                part.localScale = new Vector3(1, 1.08f + .3f * Mathf.Sin(clock * 33) + .17f * Mathf.Sin(clock * 51), 1);
+            else
+                part.localScale = new Vector3(Mathf.Cos(clock * 20), 1, 1);
+        }
+        for (int i = shards.Count - 1; i >= 0; i--)
+        {
+            var shard = shards[i];
+            shard.age += dt;
+            if (shard.age >= .8f)
+            {
+                Destroy(shard.image.gameObject);
+                shards.RemoveAt(i);
+                continue;
+            }
+            shard.velocity.y -= 1050 * dt;
+            var rect = shard.image.rectTransform;
+            rect.anchoredPosition += shard.velocity * dt - Vector2.up * scroll;
+            rect.Rotate(0, 0, shard.spin * dt);
+            shard.image.color = new Color(1, 1, 1, Mathf.Clamp01((.8f - shard.age) * 3));
+        }
+    }
+
+    void OnDestroy() => Destroy(orbit);
 
     public RectTransform Spawn(Kind kind)
     {
@@ -161,6 +276,9 @@ public sealed class MoonhoppView : MonoBehaviour
 
     public void ResetRound(int record)
     {
+        foreach (var shard in shards) Destroy(shard.image.gameObject);
+        shards.Clear();
+        previousClock = previousHeight = 0;
         shownScore = -1;
         best.text = record.ToString("D4");
         trail.Clear();

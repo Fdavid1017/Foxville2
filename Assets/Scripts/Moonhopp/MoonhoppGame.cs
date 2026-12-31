@@ -188,6 +188,7 @@ public sealed class MoonhoppGame : MonoBehaviour
                     return;
                 }
                 body.gone = body.kind == Kind.Broken || body.kind == Kind.Ice;
+                if (body.gone) view.Shatter(body.image);
                 if (body.kind == Kind.Broken) continue;
                 y = body.y;
                 velocity = body.kind == Kind.Spring ? 1330 : Jump;
@@ -210,6 +211,7 @@ public sealed class MoonhoppGame : MonoBehaviour
     {
         foreach (var body in bodies)
             body.image.anchoredPosition = new Vector2(PositionX(body), body.y - cameraBottom);
+        view.Animate(clock, cameraBottom);
         view.Draw(x, y - cameraBottom, direction, flight > 0, jet, score, cameraBottom - lastBottom);
         lastBottom = cameraBottom;
     }
