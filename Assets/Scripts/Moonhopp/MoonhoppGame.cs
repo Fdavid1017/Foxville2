@@ -176,6 +176,7 @@ public sealed class MoonhoppGame : MonoBehaviour
                 if (flight <= 0 && distance < 42 && Mathf.Abs(y + 32 - body.y) < 45)
                 {
                     jet = body.kind == Kind.Jet;
+                    FoxAudio.Play(FoxAudio.Cue.Boost);
                     flight = jet ? 1.65f : 2.15f;
                     body.gone = true;
                 }
@@ -188,9 +189,11 @@ public sealed class MoonhoppGame : MonoBehaviour
                     return;
                 }
                 body.gone = body.kind == Kind.Broken || body.kind == Kind.Ice;
+                if (body.gone) FoxAudio.Play(FoxAudio.Cue.Shatter, .38f);
                 if (body.gone) view.Shatter(body.image);
                 if (body.kind == Kind.Broken) continue;
                 y = body.y;
+                if (started) FoxAudio.Play(body.kind == Kind.Spring ? FoxAudio.Cue.Spring : FoxAudio.Cue.Bounce, .34f);
                 velocity = body.kind == Kind.Spring ? 1330 : Jump;
             }
         }
@@ -218,6 +221,7 @@ public sealed class MoonhoppGame : MonoBehaviour
 
     void Finish()
     {
+        FoxAudio.Play(FoxAudio.Cue.Lose);
         dead = true;
         if (score > record)
         {

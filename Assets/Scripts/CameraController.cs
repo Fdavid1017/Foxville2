@@ -49,6 +49,7 @@ namespace MainGame
 
         public void MoveToRoom(Room roomType)
         {
+            FoxAudio.Play(FoxAudio.Cue.Whoosh, .32f);
             GameState.Instance.CurrentRoom = roomType;
             if (LeanTween.isTweening(gameObject))
                 LeanTween.cancel(gameObject);

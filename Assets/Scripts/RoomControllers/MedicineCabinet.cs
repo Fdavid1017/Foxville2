@@ -139,6 +139,7 @@ namespace MainGame.RoomControllers
         {
             if (eventData.button != PointerEventData.InputButton.Left || !PetAwake || IsOpen) return;
 
+            FoxAudio.Play(FoxAudio.Cue.Latch);
             fox = PetController.Instance.transform;
             foxLocalPosition = fox.localPosition;
             foxLocalScale = fox.localScale;
@@ -272,6 +273,7 @@ namespace MainGame.RoomControllers
             pointer = eventData.position;
             source = index;
             dragging = true;
+            FoxAudio.Play(FoxAudio.Cue.Place);
             held.sprite = doses[index];
             held.preserveAspect = true;
             held.enabled = true;
@@ -298,6 +300,7 @@ namespace MainGame.RoomControllers
                 if (PetController.Instance.PetStats.TryCure())
                 {
                     held.enabled = false;
+                    FoxAudio.Play(FoxAudio.Cue.Cure);
                     packages[source].enabled = false;
                     source = -1;
                     closeAt = Time.unscaledTime + 2.5f;

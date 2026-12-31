@@ -246,6 +246,7 @@ public partial class FoxSortingGame : MonoBehaviour
             completeRows |= 1 << row;
             if (!pay || (round.paidRows & (1 << row)) != 0) continue;
             round.paidRows |= 1 << row;
+            FoxAudio.Play(FoxAudio.Cue.Point);
             minigameCoins += 10;
         }
         if (!pay) return;
@@ -253,6 +254,7 @@ public partial class FoxSortingGame : MonoBehaviour
         {
             if (!Complete(i) || (round.paidCabinets & (1 << i)) != 0) continue;
             round.paidCabinets |= 1 << i;
+            FoxAudio.Play(FoxAudio.Cue.Coin);
             minigameCoins += 20;
         }
         if (CorrectCount == Total && !round.won)
@@ -275,6 +277,7 @@ public partial class FoxSortingGame : MonoBehaviour
     void Put(Toy t, int dest)
     {
         if (t.place >= 0) places[t.place] = null;
+        FoxAudio.Play(FoxAudio.Cue.Place, .42f);
         t.place = dest;
         t.angle = t.height = t.rise = t.spin = 0;
         t.velocity = Vector2.zero;
@@ -290,6 +293,7 @@ public partial class FoxSortingGame : MonoBehaviour
     void Buy(int index)
     {
         if (Coins < Price(index) || (index == 4 ? Capacity >= 7 : Purchased(index))) return;
+        FoxAudio.Play(FoxAudio.Cue.Coin);
         minigameCoins -= Price(index);
         if (index == 4) round.capacity += 2;
         else round.purchasedMask |= 1 << index;
@@ -322,6 +326,7 @@ public partial class FoxSortingGame : MonoBehaviour
     {
         if (!CanUse(index)) return;
         int type = TargetType;
+        FoxAudio.Play(FoxAudio.Cue.Boost);
         round.readyAt[index] = NowMs + cooldownSeconds[index] * 1000L;
         switch (index)
         {

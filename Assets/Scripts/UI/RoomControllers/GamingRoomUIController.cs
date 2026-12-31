@@ -134,6 +134,7 @@ public class GamingRoomUIController : MonoBehaviour
     {
         if (launching) return;
         CancelInsertion();
+        FoxAudio.Play(FoxAudio.Cue.Latch);
         selected = index;
         foreach (var item in shelf.Children())
             item.EnableInClassList("selected", item == cartridge);

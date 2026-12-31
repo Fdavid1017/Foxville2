@@ -109,6 +109,7 @@ namespace MainGame
         {
             if (mouth == null) return;
             idle?.InterruptForInteraction();
+            FoxAudio.Play(FoxAudio.Cue.Wrong, .36f);
             refusal = RefusalDuration;
         }
 

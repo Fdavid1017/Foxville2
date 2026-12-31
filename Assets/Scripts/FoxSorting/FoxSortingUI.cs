@@ -36,6 +36,7 @@ public partial class FoxSortingGame
 
     void ShowWin()
     {
+        FoxAudio.Play(FoxAudio.Cue.Win);
         activePanel = SortingPanel.Complete;
     }
 
@@ -485,6 +486,7 @@ public partial class FoxSortingGame
         bool previousEnabled = GUI.enabled;
         GUI.enabled = active && previousEnabled;
         bool pressed = GUI.Button(rect, GUIContent.none, GUIStyle.none);
+        if (pressed) FoxAudio.Play(FoxAudio.Cue.Tap, .27f);
         GUI.enabled = previousEnabled;
         return pressed;
     }

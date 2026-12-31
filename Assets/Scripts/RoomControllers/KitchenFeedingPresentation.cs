@@ -100,7 +100,11 @@ namespace MainGame
 
                 if (!cuePlayed && elapsed >= .09f)
                 {
-                    if (clip != null) sound.PlayOneShot(clip, drink ? 1f : .45f);
+                    if (clip != null)
+                    {
+                        sound.pitch = FoxAudio.RandomPitch();
+                        sound.PlayOneShot(clip, drink ? 1f : .45f);
+                    }
                     cuePlayed = true;
                 }
 

@@ -37,6 +37,7 @@ namespace MainGame
         public void EnableLoveEffect()
         {
             if (TryGetComponent<FoxIdleActionController>(out var idle)) idle.InterruptForInteraction();
+            FoxAudio.Play(FoxAudio.Cue.Love, .36f);
             // Restore the normal eye pose before the heart eyes use it as their tracking reference.
             if (TryGetComponent<FoxIdleBlinkController>(out var blink)) blink.CancelBlink();
 

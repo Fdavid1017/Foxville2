@@ -28,6 +28,7 @@ namespace MainGame.RoomControllers
             if (eventData.button != PointerEventData.InputButton.Left) return;
             var camera = eventData.pressEventCamera != null ? eventData.pressEventCamera : Camera.main;
             if (camera == null) return;
+            FoxAudio.Play(FoxAudio.Cue.Cloth);
             bounceTime = 0;
             var screenPosition = camera.WorldToScreenPoint(transform.position);
             MainGame.ClothingUI.Instance?.Open(new Vector2(screenPosition.x, screenPosition.y));

@@ -56,6 +56,7 @@ namespace MainGame.RoomControllers
 
         public void OnPointerMove(PointerEventData eventData)
         {
+            if (Mathf.Abs(eventData.delta.x) > 4f) FoxAudio.Play(FoxAudio.Cue.Cloth, .14f, .32f);
             velocity = Mathf.Clamp(velocity + eventData.delta.x * impulseScale, -maxImpulse, maxImpulse);
         }
 

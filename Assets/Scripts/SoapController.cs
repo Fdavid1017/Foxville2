@@ -381,6 +381,7 @@ namespace MainGame
             reaction = 1f;
             if (Phase == BathPhase.Scrub)
             {
+                FoxAudio.Play(FoxAudio.Cue.Scrub, .24f, .16f);
                 scrubbed += distance;
                 if (!hasFoamPoint || Vector2.Distance(lastFoam, point) >= foamSpacing)
                 {
@@ -399,6 +400,7 @@ namespace MainGame
             else
             {
                 // A moving stream washes the nearest foam first. Over the whole rinse, all patches gradually dissolve.
+                FoxAudio.Play(FoxAudio.Cue.Splash, .23f, .35f);
                 rinsed += dt * Mathf.Clamp(distance / Mathf.Max(dt, .001f), .45f, 2f);
                 float progress = Progress;
                 Foam nearest = null;
@@ -462,6 +464,7 @@ namespace MainGame
         void BeginRinse()
         {
             if (Phase != BathPhase.Scrub) return;
+            FoxAudio.Play(FoxAudio.Cue.Bubble);
             Phase = BathPhase.Rinse;
             bubbleClock = 0f;
             SetTool(waterDrop);
@@ -485,6 +488,7 @@ namespace MainGame
             if (Phase != BathPhase.Rinse) return;
             rinsed = Mathf.Max(.1f, rinseSeconds);
             CommitCleanliness();
+            FoxAudio.Play(FoxAudio.Cue.Cure);
             Phase = BathPhase.Finish;
             elapsed = 0f;
             Release();

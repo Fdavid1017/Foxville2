@@ -275,6 +275,7 @@ namespace MainGame
                 eventData.button != PointerEventData.InputButton.Left) return;
             eventCamera = eventData.pressEventCamera;
             foodPointer = eventData.pointerId;
+            FoxAudio.Play(FoxAudio.Cue.Place, .32f);
             liftedItem = view;
             trackingFood = true;
             view.SetLifted(true);

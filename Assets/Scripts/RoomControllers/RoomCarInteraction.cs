@@ -14,6 +14,7 @@ namespace MainGame.RoomControllers
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData.button != PointerEventData.InputButton.Left) return;
+            FoxAudio.Play(FoxAudio.Cue.Horn, .36f);
             flashStart = Time.unscaledTime;
             flashing = true;
             headlights.enabled = true;

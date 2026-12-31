@@ -75,6 +75,7 @@ namespace FoxRunner
         public void StartGame()
         {
             ClearObstacles();
+            FoxAudio.Play(FoxAudio.Cue.Start);
             GameSpeed = initialGameSpeed;
             spawner.gameObject.SetActive(true);
             OnGameStarted?.Invoke();
@@ -91,6 +92,7 @@ namespace FoxRunner
             PlayerPrefs.Save();
             if (ClearedObstacle)
                 EarnedMoney = PetStatsHelper.AwardMoney(reward?.CoinsForScore(Score) ?? 0);
+            FoxAudio.Play(FoxAudio.Cue.Hit);
             OnGameOver?.Invoke();
         }
     }

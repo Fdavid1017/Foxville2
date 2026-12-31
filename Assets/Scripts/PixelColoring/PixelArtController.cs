@@ -82,6 +82,7 @@ namespace PixelColoring
                 "SetPixelColor", !measure);
 
             Pixel currentPixel = mapData[blockPosition];
+            FoxAudio.Play(FoxAudio.Cue.Paint, .24f, .07f);
             currentPixel.Colored = true;
 
             List<Vector2Int> coloredPixels = mapData.GetAllColoredPixel();
@@ -92,6 +93,7 @@ namespace PixelColoring
             if (mapData.Pixels.All(x => x.Value.All(y => y.Colored)))
             {
                 Debug.Log("Map completed!");
+                FoxAudio.Play(FoxAudio.Cue.Win);
                 mapData.Completed = true;
 
 
@@ -101,6 +103,7 @@ namespace PixelColoring
             else if (mapData[pixelColor].All(x => x.Colored))
             {
                 Debug.Log($"All pixels of this color ({pixelColor}) are filled.");
+                FoxAudio.Play(FoxAudio.Cue.Point);
                 OnColorCompleted?.Invoke(pixelColor);
             }
         }

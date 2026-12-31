@@ -166,6 +166,8 @@ namespace Hangman
 
             int revealed = tiles.Count(tile => tile.text != "_");
             bool won = revealed == tiles.Count;
+            FoxAudio.Play(won ? FoxAudio.Cue.Win : remaining <= 0 ? FoxAudio.Cue.Lose :
+                hit ? FoxAudio.Cue.Point : FoxAudio.Cue.Wrong);
             if (!won && remaining > 0) return;
 
             state = State.Finished;

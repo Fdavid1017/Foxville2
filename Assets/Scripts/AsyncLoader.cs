@@ -31,6 +31,7 @@ public class AsyncLoader : SingletonBehaviour<AsyncLoader>
             return;
         }
 
+        FoxAudio.Play(FoxAudio.Cue.Start);
         randomFactText.SetText(RandomFoxFacts.GetRandomFact());
         loadingLabel.SetText(LocalizationHelper.GetLocalizedString("Loading", "Loading.Status"));
         if (shape == null)

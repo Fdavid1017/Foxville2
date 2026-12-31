@@ -43,6 +43,7 @@ namespace MainGame.RoomControllers
                 MouthController.Instance.GetComponent<SickFoxVisuals>().Refuse();
                 return;
             }
+            FoxAudio.Play(stats.IsSleeping ? FoxAudio.Cue.Wake : FoxAudio.Cue.Sleep);
             pet.SetSleeping(!stats.IsSleeping);
         }
 

@@ -329,6 +329,7 @@ namespace UI.RoomControllers
             if (item == null || petStats.Money < item.Price) return;
 
             InventoryManager.AddItem(item.ID);
+            FoxAudio.Play(FoxAudio.Cue.Coin);
             petStats.Money -= item.Price;
             purchaseConfirmed = true;
             RefreshFeedback();

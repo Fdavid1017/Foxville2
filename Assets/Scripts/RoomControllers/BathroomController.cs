@@ -92,6 +92,7 @@ namespace MainGame.RoomControllers
 
         void SetTap(bool running)
         {
+            if (tapRunning != running) FoxAudio.TapWater(running);
             tapRunning = running;
             if (running && streams == null)
             {
@@ -200,6 +201,7 @@ namespace MainGame.RoomControllers
             if (isInTube && (bathtubFront == null || GameState.Instance.CurrentRoom != Room.Bathroom || PetController.Instance == null ||
                              PetController.Instance.PetStats == null || PetController.Instance.PetStats.IsSleeping ||
                              (medicineCabinet != null && medicineCabinet.IsOpen))) return;
+            if (isInTube) FoxAudio.Play(FoxAudio.Cue.Splash);
             InBathtub = isInTube;
             if (isInTube)
             {

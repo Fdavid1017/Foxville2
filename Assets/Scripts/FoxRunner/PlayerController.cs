@@ -61,6 +61,7 @@ namespace FoxRunner
             bool grounded = body.isGrounded || transform.position.y <= .055f;
             if (grounded && bufferedJump > 0)
             {
+                FoxAudio.Play(FoxAudio.Cue.Jump, .4f);
                 velocity = jumpForce;
                 bufferedJump = 0;
             }
@@ -74,7 +75,10 @@ namespace FoxRunner
             }
 
             if (!grounded)
+            {
                 landed = .06f;
+                FoxAudio.Play(FoxAudio.Cue.Land, .32f);
+            }
             velocity = -1;
             landed -= Time.deltaTime;
             stride += Time.deltaTime * Mathf.Min(18, game.GameSpeed * 2.4f);

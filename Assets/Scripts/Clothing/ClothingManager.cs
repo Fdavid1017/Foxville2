@@ -111,6 +111,7 @@ namespace MainGame
         public void Equip(string id)
         {
             if (!Owns(id) || IsEquipped(id) || !items.ContainsKey(id) || GetBlocker(id) != null) return;
+            FoxAudio.Play(FoxAudio.Cue.Cloth);
             AddEquipped(id);
             saveController.Save(state);
             Changed?.Invoke();
@@ -124,6 +125,7 @@ namespace MainGame
                 Equip(id);
                 return;
             }
+            FoxAudio.Play(FoxAudio.Cue.Cloth);
             state.Equipped.Remove(id);
             saveController.Save(state);
             Changed?.Invoke();
@@ -135,6 +137,7 @@ namespace MainGame
                 item.Price < 0 || Stats == null || Balance < item.Price) return false;
 
             state.Owned.Add(id);
+            FoxAudio.Play(FoxAudio.Cue.Coin);
             Stats.Money -= item.Price;
             saveController.Save(state);
             Changed?.Invoke();

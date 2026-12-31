@@ -164,6 +164,7 @@ public sealed class MoonlightCaveGame : MonoBehaviour
     {
         if (!running) hud.Playing(0);
         running = true;
+        FoxAudio.Play(FoxAudio.Cue.Flap, .38f);
         velocity = 6.6f;
         wingTime = 0;
     }
@@ -223,12 +224,14 @@ public sealed class MoonlightCaveGame : MonoBehaviour
             if (!gate.Passed && gate.X < PlayerX - ColumnWidth * .5f - Radius)
             {
                 gate.Passed = true;
+                FoxAudio.Play(FoxAudio.Cue.Point, .36f);
                 hud.Playing(++score);
             }
             if (gate.X < -Edge - ColumnWidth) Place(gate, gate.X + gates.Count * Spacing);
         }
         if (!hit) return;
         running = false;
+        FoxAudio.Play(height - Radius <= Water ? FoxAudio.Cue.Splash : FoxAudio.Cue.Hit);
         dead = true;
         hud.Dead(score);
     }

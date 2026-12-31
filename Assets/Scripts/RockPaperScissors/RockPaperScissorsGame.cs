@@ -130,6 +130,7 @@ public sealed partial class RockPaperScissorsGame : MonoBehaviour
             hp[i].sizeDelta = new Vector2(446, 24);
         }
 
+        FoxAudio.Play(FoxAudio.Cue.Whoosh);
         versus.SetActive(true);
         yield return Animate(.95f, t =>
         {
@@ -168,6 +169,7 @@ public sealed partial class RockPaperScissorsGame : MonoBehaviour
         });
 
         float hit = draw ? 0 : 320 * direction;
+        FoxAudio.Play(FoxAudio.Cue.Hit);
         sparks.SetActive(true);
         yield return Animate(.84f, t =>
         {
@@ -204,6 +206,7 @@ public sealed partial class RockPaperScissorsGame : MonoBehaviour
         headline.text = Local(draw ? "Draw" : outcome > 0 ? "Win" : "Loss");
         headline.color = outcome < 0 ? Coral : Gold;
         payout.text = coins > 0 ? Local("Coins", coins) : string.Empty;
+        FoxAudio.Play(draw ? FoxAudio.Cue.Draw : outcome > 0 ? FoxAudio.Cue.Win : FoxAudio.Cue.Lose);
         result.SetActive(true);
         phase = Phase.Result;
         while (phase == Phase.Result)

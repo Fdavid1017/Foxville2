@@ -67,6 +67,9 @@ public sealed class PawCursor : MonoBehaviour
 
     void LateUpdate()
     {
+        if (Input.GetMouseButtonDown(0) && IsOverInteraction(Input.mousePosition))
+            FoxAudio.Play(FoxAudio.Cue.Tap, .27f);
+
         if (pencil != null)
         {
             Show(pencil, new Vector2(1, pencil.height - 2));

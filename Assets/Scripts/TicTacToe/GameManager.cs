@@ -61,6 +61,7 @@ namespace TicTacToe
             }
 
             if (boardController.Board[x, y] != CellValue.Empty) return;
+            FoxAudio.Play(CurrentPlayer == PlayerValue ? FoxAudio.Cue.Mark : FoxAudio.Cue.Place);
             boardController.Board[x, y] = CurrentPlayer;
             onCellChange?.Invoke((x, y, CurrentPlayer));
             CurrentPlayer = CurrentPlayer == CellValue.X ? CellValue.O : CellValue.X;
@@ -82,6 +83,8 @@ namespace TicTacToe
 
         void GameEnded(GameState result)
         {
+            FoxAudio.Play(!result.Position.HasValue ? FoxAudio.Cue.Draw :
+                result.Winner == PlayerValue ? FoxAudio.Cue.Win : FoxAudio.Cue.Lose);
             onGameEnded?.Invoke(result);
             float reward = 0;
             if (result.Position.HasValue)

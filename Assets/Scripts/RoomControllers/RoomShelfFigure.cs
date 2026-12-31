@@ -23,6 +23,7 @@ namespace MainGame.RoomControllers
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData.button != PointerEventData.InputButton.Left || hopping) return;
+            FoxAudio.Play(FoxAudio.Cue.Bounce);
             hopStart = Time.unscaledTime;
             hopping = true;
             figure.enabled = true;

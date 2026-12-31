@@ -35,6 +35,7 @@ namespace MainGame.RoomControllers
         {
             if (!isActiveAndEnabled) return;
             if (flicker != null) StopCoroutine(flicker);
+            FoxAudio.Play(FoxAudio.Cue.Switch);
             flicker = StartCoroutine(FlashThenFlicker());
         }
 

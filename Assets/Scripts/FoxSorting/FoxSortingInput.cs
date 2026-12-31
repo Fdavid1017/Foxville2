@@ -204,6 +204,7 @@ public partial class FoxSortingGame
             if (pressed != null && held == null && (Time.unscaledTime - pressedAt > .22f ||
                 (e.type == EventType.MouseDrag && (pointer - origin).sqrMagnitude > 25)))
             {
+                FoxAudio.Play(FoxAudio.Cue.Slide, .32f);
                 held = pressed;
                 tilt = tiltVelocity = 0;
                 previous = pointer;
