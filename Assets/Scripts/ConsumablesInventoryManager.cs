@@ -28,8 +28,8 @@ namespace MainGame
             itemManager = new InventoryItemManager<ConsumableItem>(ConsumableItem.ConsumableItemJsonPath);
             SaveController = new SaveController<Dictionary<string, int>>(SavePath());
 
-            var loaded = SaveController.Load(out var consumables);
-            if (loaded) consumablesInventory = new SerializedDictionary<string, int>(consumables);
+            if (SaveController.Load(out var consumables, warnIfMissing: false) && consumables != null)
+                consumablesInventory = new SerializedDictionary<string, int>(consumables);
 
             onItemAdded.AddListener(Save);
             onItemRemoved.AddListener(Save);

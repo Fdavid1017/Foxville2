@@ -37,7 +37,7 @@ public class SaveController<T>
         await Task.Run(() => Save(item));
     }
 
-    public bool Load(out T item)
+    public bool Load(out T item, bool warnIfMissing = true)
     {
         item = default;
 
@@ -48,7 +48,7 @@ public class SaveController<T>
             return true;
         }
 
-        Debug.LogWarning($"File {_path} not found!");
+        if (warnIfMissing) Debug.LogWarning($"File {_path} not found!");
         return false;
     }
 

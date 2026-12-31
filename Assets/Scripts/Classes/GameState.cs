@@ -4,26 +4,33 @@ using UnityEngine.Events;
 
 namespace MainGame
 {
-    [Serializable]
-    public class GameState : Singleton<GameState>
+    public class GameState
     {
         public const string SaveName = "GameState.json";
 
         public UnityEvent onStateChanged = new();
 
-        [SerializeField]
-        Room _currentRoom = 0;
+        static GameState instance;
 
-        SaveController<GameStateSaveWrapper> SaveController;
+        public static GameState Instance => instance ??= Load();
 
-        public GameState()
+        Room _currentRoom;
+        readonly SaveController<GameStateSaveWrapper> saveController;
+
+        GameState(SaveController<GameStateSaveWrapper> saveController, Room currentRoom)
         {
-            SaveController = new SaveController<GameStateSaveWrapper>(GetSaveLocation());
-            var loaded = SaveController.Load(out var save);
+            this.saveController = saveController;
+            _currentRoom = currentRoom;
+        }
 
-            CurrentRoom = loaded ? save._currentRoom : 0;
+        static GameState Load()
+        {
+            var saveController = new SaveController<GameStateSaveWrapper>(GetSaveLocation());
+            saveController.Load(out var save, warnIfMissing: false);
 
-            onStateChanged.AddListener(Save);
+            var state = new GameState(saveController, save?._currentRoom ?? Room.GamingRoom);
+            state.onStateChanged.AddListener(state.Save);
+            return state;
         }
 
         public Room CurrentRoom
@@ -38,7 +45,7 @@ namespace MainGame
 
         public void Save()
         {
-            SaveController.Save((GameStateSaveWrapper)this);
+            saveController.Save((GameStateSaveWrapper)this);
         }
 
         public static string GetSaveLocation()
