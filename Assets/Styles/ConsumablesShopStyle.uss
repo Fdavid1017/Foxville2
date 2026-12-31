@@ -104,7 +104,7 @@
     height: 100%;
     flex-shrink: 0;
     color: var(--ink);
-    -unity-font-definition: url("../Fonts/LilitaOne-Regular.ttf");
+    -unity-font-definition: url("../Fonts/Baloo2-Bold.ttf");
 }
 
 .shop-booth {
@@ -501,3 +501,9 @@
 .shop-feedback.is-error {
     color: #8b2f20;
 }
+
+.shop-title, .shop-detail-name { -unity-font-definition: url("../Fonts/Baloo2-ExtraBold.ttf"); }
+
+.shop-wallet, .shop-product-price, .shop-buy-price, .shop-effect-value, .shop-detail-effect-value { -unity-font-definition: url("../Fonts/Nunito-ExtraBold.ttf"); }
+
+.shop-feedback, .shop-detail-effect-name { -unity-font-definition: url("../Fonts/Nunito-SemiBold.ttf"); }

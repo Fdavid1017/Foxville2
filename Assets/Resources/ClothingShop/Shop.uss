@@ -4,13 +4,13 @@
     align-items: center;
     justify-content: center;
     background-color: rgba(37, 16, 10, .31);
-    -unity-font-definition: url("../../Fonts/LilitaOne-Regular.ttf");
+    -unity-font-definition: url("../../Fonts/Baloo2-Bold.ttf");
     color: #522714;
     font-size: 32px;
 }
 .clothes Button {
     background-image: none;
-    -unity-font-definition: url("../../Fonts/LilitaOne-Regular.ttf");
+    -unity-font-definition: url("../../Fonts/Baloo2-Bold.ttf");
     color: #522714;
     margin: 0;
     padding: 0;
@@ -169,3 +169,6 @@
 .paw { width: 24px; height: 23px; background-image: url("Paw.png"); }
 .ring { position: absolute; top: 12px; left: 12px; opacity: 0; }
 
+.title { -unity-font-definition: url("../../Fonts/Baloo2-ExtraBold.ttf"); }
+
+.number, .color-count { -unity-font-definition: url("../../Fonts/Nunito-ExtraBold.ttf"); }

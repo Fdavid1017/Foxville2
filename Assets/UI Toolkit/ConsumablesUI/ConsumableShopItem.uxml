@@ -5,7 +5,7 @@
         <engine:VisualElement name="ItemIcon" class="shop-item-icon" style="flex-grow: 1; background-image: resource(&apos;ConsumableArt/Avocado&apos;); height: initial;" />
         <engine:VisualElement name="ItemStats" class="item-stats-container" style="flex-grow: 1; position: absolute; left: 50%; flex-direction: row; align-items: center; justify-content: center; align-content: auto; translate: -50% -100%;" />
         <engine:VisualElement name="PriceTag" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Graphics/UI/ShopBackground/ShopLabel.png?fileID=2800000&amp;guid=0befff34f6b940946ba4b09b50de8f9d&amp;type=3#ShopLabel&quot;); -unity-background-scale-mode: scale-to-fit; justify-content: center; align-items: center; position: absolute; bottom: -145px; left: 0; right: 0; height: 100px;">
-            <engine:Label text="9 999" name="PriceLabel" style="position: relative; width: 150px; -unity-font-style: bold; -unity-text-align: middle-center; font-size: 45px; height: 60px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Nunito-VariableFont_wght.ttf?fileID=12800000&amp;guid=ddf379908ef614c4db976167c81cbb3a&amp;type=3#Nunito-VariableFont_wght&quot;);" />
+            <engine:Label text="9 999" name="PriceLabel" style="position: relative; width: 150px; -unity-text-align: middle-center; font-size: 45px; height: 60px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Nunito-ExtraBold.ttf?fileID=12800000&amp;guid=eda50bb9cfb6b994fbbb012491de4ad5&amp;type=3#Nunito-ExtraBold&quot;);" />
         </engine:VisualElement>
     </engine:VisualElement>
 </engine:UXML>

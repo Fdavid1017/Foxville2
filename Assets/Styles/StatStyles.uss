@@ -1,7 +1,7 @@
 .hud-root {
     flex-grow: 1;
     color: #67351f;
-    -unity-font-definition: url("../Fonts/LilitaOne-Regular.ttf");
+    -unity-font-definition: url("../Fonts/Nunito-ExtraBold.ttf");
 }
 
 .hud-pill {

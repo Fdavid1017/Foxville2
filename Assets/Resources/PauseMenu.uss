@@ -1,4 +1,4 @@
-.home Label { -unity-font-definition: url("../Fonts/LilitaOne-Regular.ttf"); }
+.home Label { -unity-font-definition: url("../Fonts/Baloo2-Bold.ttf"); }
 .arcade Label { -unity-font-definition: url("../Fonts/Jersey15-Regular.ttf"); }
 #shade {
     position: absolute; left: 0; top: 0; right: 0; bottom: 0;
@@ -55,3 +55,5 @@
 .home #actions .option Label { font-size: 18px; }
 #actions .option > #setting { width: 178px; -unity-text-align: middle-left; }
 #actions .option Button { width: 41px; height: 43px; }
+
+.home #actions #title { -unity-font-definition: url("../Fonts/Baloo2-ExtraBold.ttf"); }
