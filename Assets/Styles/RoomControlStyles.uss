@@ -5,6 +5,8 @@
 
 .room-pill {
     height: 103px;
+    scale: 0.75;
+    transform-origin: center top;
     -unity-slice-scale: 0.64px;
     padding: 4px 20px 13px;
 }
