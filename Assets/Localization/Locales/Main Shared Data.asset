@@ -255,6 +255,10 @@ MonoBehaviour:
     m_Key: RockPaperScissors.Coins
     m_Metadata:
       m_Items: []
+  - m_Id: 986000000000000
+    m_Key: Minigames.FoxSorting
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -258,6 +258,10 @@ MonoBehaviour:
     m_Localized: "+{0} coins"
     m_Metadata:
       m_Items: []
+  - m_Id: 986000000000000
+    m_Localized: Fox Sorting
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
