@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a9b517c94f5f3f4182700469a93fe62, type: 3}
+  m_Name: FoxSorting
+  m_EditorClassIdentifier: Assembly-CSharp::MiniGame
+  scene:
+    m_SceneAsset: {fileID: 102900000, guid: 8ef0e2742a624841adeba0516849e156, type: 3}
+    m_SceneName: FoxSorting
+  gameName: Fox Sorting
+  cover: {fileID: 21300000, guid: 8b4cd6f8092e4ade82b8e3ccdb7f7b65, type: 3}
+  cartridgeIcon: {fileID: 21300000, guid: 22e379dcf86c4bbe93e8c9683536fd4a, type: 3}

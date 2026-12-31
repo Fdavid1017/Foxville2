@@ -77,6 +77,13 @@ MonoBehaviour:
     - Locale-en
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ce0af102ba234c83ac1966611d6dbdd8
+    m_Address: FoxSorting_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: da6b209a9fb2a7f4f9a2e88e0312d80d, type: 2}
   m_SchemaSet:

@@ -1,0 +1,308 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: FoxSorting Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: FoxSorting
+  m_TableCollectionNameGuidString: c65af374f77b42deb7d281f3b1a91082
+  m_Entries:
+  - m_Id: 986000000000001
+    m_Key: FoxSorting.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000002
+    m_Key: FoxSorting.Progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000003
+    m_Key: FoxSorting.Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000004
+    m_Key: FoxSorting.Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000005
+    m_Key: FoxSorting.Help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000006
+    m_Key: FoxSorting.Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000007
+    m_Key: FoxSorting.Exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000008
+    m_Key: FoxSorting.Reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000009
+    m_Key: FoxSorting.ResetBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000010
+    m_Key: FoxSorting.Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000011
+    m_Key: FoxSorting.ResetConfirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000012
+    m_Key: FoxSorting.Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000013
+    m_Key: FoxSorting.Done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000014
+    m_Key: FoxSorting.DoneBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000015
+    m_Key: FoxSorting.ViewRoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000016
+    m_Key: FoxSorting.Tray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000017
+    m_Key: FoxSorting.Highlight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000018
+    m_Key: FoxSorting.Collect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000019
+    m_Key: FoxSorting.Find
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000020
+    m_Key: FoxSorting.Auto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000021
+    m_Key: FoxSorting.HighlightDesc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000022
+    m_Key: FoxSorting.CollectDesc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000023
+    m_Key: FoxSorting.FindDesc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000024
+    m_Key: FoxSorting.AutoDesc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000025
+    m_Key: FoxSorting.Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000026
+    m_Key: FoxSorting.Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000027
+    m_Key: FoxSorting.TrayUpgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000028
+    m_Key: FoxSorting.TrayUpgradeDesc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000029
+    m_Key: FoxSorting.TrayFullUpgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000030
+    m_Key: FoxSorting.Max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000031
+    m_Key: FoxSorting.HelpSortTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000032
+    m_Key: FoxSorting.HelpSortBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000033
+    m_Key: FoxSorting.HelpCameraTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000034
+    m_Key: FoxSorting.HelpCameraBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000035
+    m_Key: FoxSorting.HelpPowerTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000036
+    m_Key: FoxSorting.HelpPowerBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000037
+    m_Key: FoxSorting.Category0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000038
+    m_Key: FoxSorting.Category1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000039
+    m_Key: FoxSorting.Category2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000040
+    m_Key: FoxSorting.Category3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000041
+    m_Key: FoxSorting.Category4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000042
+    m_Key: FoxSorting.Category5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000043
+    m_Key: FoxSorting.Type0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000044
+    m_Key: FoxSorting.Type1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000045
+    m_Key: FoxSorting.Type2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000046
+    m_Key: FoxSorting.Type3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000047
+    m_Key: FoxSorting.Type4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000048
+    m_Key: FoxSorting.Type5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000049
+    m_Key: FoxSorting.Type6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000050
+    m_Key: FoxSorting.Type7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000051
+    m_Key: FoxSorting.Type8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000052
+    m_Key: FoxSorting.Type9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000053
+    m_Key: FoxSorting.Type10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000054
+    m_Key: FoxSorting.Type11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000055
+    m_Key: FoxSorting.Type12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000056
+    m_Key: FoxSorting.Type13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000057
+    m_Key: FoxSorting.Type14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000058
+    m_Key: FoxSorting.Type15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000059
+    m_Key: FoxSorting.Type16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000060
+    m_Key: FoxSorting.Type17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000061
+    m_Key: FoxSorting.Type18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000062
+    m_Key: FoxSorting.Type19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000063
+    m_Key: FoxSorting.Type20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000064
+    m_Key: FoxSorting.Type21
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000065
+    m_Key: FoxSorting.Type22
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000066
+    m_Key: FoxSorting.Type23
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000067
+    m_Key: FoxSorting.Full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000068
+    m_Key: FoxSorting.Reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000069
+    m_Key: FoxSorting.Seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000070
+    m_Key: FoxSorting.Owned
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2385461443065807104
+  references:
+    version: 2
+    RefIds:
+    - rid: 2385461443065807104
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1753523006107

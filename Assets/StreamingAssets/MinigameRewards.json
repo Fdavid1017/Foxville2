@@ -41,6 +41,10 @@
     "PointsPerPayout": 8,
     "CoinsPerPayout": 1
   },
+  "FoxSorting": {
+    "PointsPerPayout": 5,
+    "CoinsPerPayout": 1
+  },
   "Moonhopp": {
     "PointsPerPayout": 40,
     "CoinsPerPayout": 1

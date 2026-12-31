@@ -22,6 +22,7 @@ public class MinigameRewardConfig
     public ScoreReward FoxRunner;
     public ScoreReward MoonlightCave;
     public ScoreReward Moonhopp;
+    public ScoreReward FoxSorting;
     public int RockPaperScissorsWin;
 
     public static string ConfigLocation => $"{Application.streamingAssetsPath}/MinigameRewards.json";
@@ -37,6 +38,7 @@ public class MinigameRewardConfig
         FoxRunner = config.FoxRunner;
         MoonlightCave = config.MoonlightCave;
         Moonhopp = config.Moonhopp;
+        FoxSorting = config.FoxSorting;
         RockPaperScissorsWin = config.RockPaperScissorsWin;
     }
 }

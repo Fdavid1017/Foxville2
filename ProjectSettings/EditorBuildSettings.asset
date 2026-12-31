@@ -29,6 +29,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Minigames/Moonhopp.unity
     guid: 781e992f8f9e96f87e9b8a96fb8d30d6
+  - enabled: 1
+    path: Assets/Scenes/Minigames/FoxSorting.unity
+    guid: 8ef0e2742a624841adeba0516849e156
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 344424f9e67cf064da2b704407e2f0f3, type: 2}
     com.unity.localization.settings: {fileID: 11400000, guid: ce503baa65c332b4494813efc910cccb, type: 2}

@@ -1,0 +1,303 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: FoxSorting_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: c65af374f77b42deb7d281f3b1a91082, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 986000000000001
+    m_Localized: "Fox Sorting"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000002
+    m_Localized: "{0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000003
+    m_Localized: "Menu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000004
+    m_Localized: "Shop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000005
+    m_Localized: "How to play"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000006
+    m_Localized: "Keep sorting"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000007
+    m_Localized: "Back to the room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000008
+    m_Localized: "Reset progress"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000009
+    m_Localized: "This permanently deletes all sorting progress, coins, unlocked powers and tray upgrades."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000010
+    m_Localized: "Cancel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000011
+    m_Localized: "Delete progress"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000012
+    m_Localized: "Back"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000013
+    m_Localized: "All foxes sorted!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000014
+    m_Localized: "All {0} foxes found their places in {1} cabinets."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000015
+    m_Localized: "View collection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000016
+    m_Localized: "Sorting tray"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000017
+    m_Localized: "Show shelf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000018
+    m_Localized: "Gather matches"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000019
+    m_Localized: "Find matches"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000020
+    m_Localized: "Sort tray"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000021
+    m_Localized: "Highlight where the selected fox can go."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000022
+    m_Localized: "Bring foxes of the selected type into free tray slots."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000023
+    m_Localized: "Highlight matching foxes on the floor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000024
+    m_Localized: "Place the foxes from your tray on their shelves."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000025
+    m_Localized: "Cooldown {0}s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000026
+    m_Localized: "Buy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000027
+    m_Localized: "Expand the tray"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000028
+    m_Localized: "Increase the tray from {0} to {1} slots."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000029
+    m_Localized: "The tray already has {0} slots."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000030
+    m_Localized: "Full size"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000031
+    m_Localized: "Sort by costume"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000032
+    m_Localized: "Use any row in a matching cabinet. Fill it with five identical foxes to complete it. Yellow marks mixed rows and red marks a wrong category. Click a fox to move it to the tray."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000033
+    m_Localized: "Look around the room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000034
+    m_Localized: "Hold the right mouse button and drag, or use WASD to move. Scroll to zoom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000035
+    m_Localized: "Use powers and earn coins"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000036
+    m_Localized: "Earn 1 coin per fox the first time it reaches the right category. A full matching row gives 10 more and a cabinet gives 20. Buy powers once and reuse them after cooldown with keys 1–4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000037
+    m_Localized: "Animals"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000038
+    m_Localized: "Animals"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000039
+    m_Localized: "Fruits"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000040
+    m_Localized: "Heroes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000041
+    m_Localized: "Heroes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000042
+    m_Localized: "Jobs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000043
+    m_Localized: "Cat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000044
+    m_Localized: "Raccoon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000045
+    m_Localized: "Rabbit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000046
+    m_Localized: "Hedgehog"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000047
+    m_Localized: "Frog"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000048
+    m_Localized: "Duck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000049
+    m_Localized: "Otter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000050
+    m_Localized: "Ladybird"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000051
+    m_Localized: "Strawberry"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000052
+    m_Localized: "Apple"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000053
+    m_Localized: "Watermelon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000054
+    m_Localized: "Grapes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000055
+    m_Localized: "IronFox"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000056
+    m_Localized: "Captain Fox"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000057
+    m_Localized: "SpiderFox"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000058
+    m_Localized: "Claw Fox"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000059
+    m_Localized: "HulkFox"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000060
+    m_Localized: "ThorFox"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000061
+    m_Localized: "Bat Fox"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000062
+    m_Localized: "ArrowFox"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000063
+    m_Localized: "Police officer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000064
+    m_Localized: "Firefighter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000065
+    m_Localized: "Doctor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000066
+    m_Localized: "Pilot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000067
+    m_Localized: "The tray is full."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000068
+    m_Localized: "Reward: {0} coins"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000069
+    m_Localized: "{0}s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986000000000070
+    m_Localized: "Owned"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
