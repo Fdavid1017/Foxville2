@@ -22,7 +22,7 @@ public partial class FoxSortingGame
     static readonly Rect ProgressPanel = new(134, 24, 404, 84);
     static readonly Rect ShopButton = new(1434, 24, 252, 76);
     static readonly Rect HelpButton = new(1700, 24, 86, 76);
-    static readonly Rect MenuButton = new(0, 0, 130, 130);
+    static readonly Rect MenuButton = new(24, 24, 86, 84);
     const float PowerWidth = 129, PowerGap = 9, PowerPadding = 12;
 
     readonly Dictionary<string, string> uiTranslations = new();
@@ -194,6 +194,11 @@ public partial class FoxSortingGame
 
     void DrawTopButtons()
     {
+        if (ActionPlate(MenuButton, string.Empty, PlateTone.Cream))
+            PauseMenu.Open();
+        CutRect(new Rect(51, 48, 11, 33), 2, Ink);
+        CutRect(new Rect(72, 48, 11, 33), 2, Ink);
+
         bool shopPressed = ActionPlate(ShopButton, string.Empty, PlateTone.Cream);
         InkText(new Rect(1448, 24, 100, 76), Local("Shop"), 32);
         Paint(new Rect(1553, 43, 2, 38), new Color32(182, 124, 81, 255));

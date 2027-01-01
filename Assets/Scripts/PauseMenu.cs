@@ -43,10 +43,13 @@ public sealed class PauseMenu : MonoBehaviour
         root.AddToClassList(tile == 0 ? "home" : "arcade");
         counter = new Label { name = "counter", pickingMode = PickingMode.Ignore };
         root.Add(counter);
-        launcher = new Button(Open) { name = "pause" };
-        launcher.Add(Paint(Part.Pause));
-        launcher.RegisterCallback<PointerDownEvent>(_ => Open());
-        root.Add(launcher);
+        if (!sorting)
+        {
+            launcher = new Button(Open) { name = "pause" };
+            launcher.Add(Paint(Part.Pause));
+            launcher.RegisterCallback<PointerDownEvent>(_ => Open());
+            root.Add(launcher);
+        }
     }
 
     internal static bool PointerOverLauncher
