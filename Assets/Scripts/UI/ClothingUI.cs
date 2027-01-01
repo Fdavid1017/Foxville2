@@ -26,6 +26,7 @@ namespace MainGame
         IVisualElementScheduledItem hideTip;
         ScrollView grid;
         Label balance, amount;
+        ShopSaleTag priceTag;
         Button action;
         SpriteRenderer blur;
         Vector2 origin;
@@ -72,6 +73,7 @@ namespace MainGame
         public void Open(Vector2 screenPosition)
         {
             if (document || !isActiveAndEnabled) return;
+            manager.OpenShop();
             var hud = FindFirstObjectByType<RoomChangeUIController>().GetComponent<UIDocument>();
             foreach (var ui in FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
             {
@@ -134,6 +136,8 @@ namespace MainGame
             var footer = Box(right, "footer");
             amount = Money(footer, "price");
             price = amount.parent;
+            priceTag = new ShopSaleTag();
+            price.Insert(0, priceTag);
             actionArea = Box(footer, "action-area");
             actionArea.style.flexGrow = 1;
             actionArea.style.height = 80;
@@ -170,7 +174,7 @@ namespace MainGame
                     shadow.style.width = icon.rect.width * scale * .96f;
                     shadow.style.top = (size.y + icon.rect.height * scale) / 2 - 13;
                 });
-                Money(card, "cost");
+                Money(card, "cost").parent.Insert(0, new ShopSaleTag());
                 Add(card, new Label("✓"), "tick");
                 if (variants.Length > 1)
                 {
@@ -215,7 +219,8 @@ namespace MainGame
         }
 
         ClothingItem Preferred(ClothingItem[] variants) =>
-            variants.FirstOrDefault(item => manager.IsEquipped(item.ID))
+            variants.FirstOrDefault(item => manager.OfferFor(item) != null)
+            ?? variants.FirstOrDefault(item => manager.IsEquipped(item.ID))
             ?? variants.FirstOrDefault(item => manager.Owns(item.ID))
             ?? variants[0];
 
@@ -290,9 +295,11 @@ namespace MainGame
                     int count = variants.Count(variant => manager.Owns(variant.ID));
                     card.Q<Label>(className: "color-count").text = count == 0 ? "" : $"{count}/{variants.Length}";
                 }
+                var offer = manager.OfferFor(item);
+                card.Q<ShopSaleTag>().Show(offer, item.Price);
                 card.Q(className: "coin").style.display = manager.Owns(item.ID) ? DisplayStyle.None : DisplayStyle.Flex;
                 card.Q<Label>(className: "number").text = manager.IsEquipped(item.ID) ? Text("Clothing.Equipped")
-                    : manager.Owns(item.ID) ? Text("Clothing.Equip") : item.Price.ToString();
+                    : manager.Owns(item.ID) ? Text("Clothing.Equip") : (offer?.Price(item.Price) ?? item.Price).ToString();
             }
             foreach (var (variant, button) in swatches)
             {
@@ -303,11 +310,14 @@ namespace MainGame
             actionArea.style.visibility = selection == null ? Visibility.Hidden : Visibility.Visible;
             if (selection == null) return;
             var owned = manager.Owns(selection.ID);
-            var affordable = owned || manager.Balance >= selection.Price;
+            var selectedOffer = manager.OfferFor(selection);
+            int cost = selectedOffer?.Price(selection.Price) ?? selection.Price;
+            priceTag.Show(selectedOffer, selection.Price);
+            var affordable = owned || manager.Balance >= cost;
             var blockingItem = manager.IsEquipped(selection.ID) ? null : manager.GetBlocker(selection.ID);
             bool blocked = owned && blockingItem != null;
             price.style.display = owned ? DisplayStyle.None : DisplayStyle.Flex;
-            amount.text = selection.Price.ToString();
+            amount.text = cost.ToString();
             action.text = Text(manager.IsEquipped(selection.ID) ? "Clothing.Remove" :
                 owned ? "Clothing.Equip" : "Clothing.Buy");
             action.SetEnabled(affordable && !blocked);

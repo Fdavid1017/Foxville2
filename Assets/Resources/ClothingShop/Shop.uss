@@ -172,3 +172,21 @@
 .title { -unity-font-definition: url("../../Fonts/Baloo2-ExtraBold.ttf"); }
 
 .number, .color-count { -unity-font-definition: url("../../Fonts/Nunito-ExtraBold.ttf"); }
+
+.sale-tag {
+    flex-direction: row; align-items: center; flex-shrink: 0;
+    background-color: #a63453; color: #fff7e9;
+    border-radius: 10px; border-width: 2px 2px 4px 2px;
+    border-color: #dd6981 #b63a58 #79213e #b63a58;
+    margin-right: 6px; padding: 4px 7px; font-size: 21px;
+    -unity-font-definition: url("../../Fonts/Nunito-ExtraBold.ttf");
+}
+.sale-tag > Label { flex-shrink: 0; margin: 0; padding: 0; }
+.sale-tag .sale-original {
+    width: 40px; -unity-text-align: middle-center;
+    color: #ffd7cb; margin-left: 7px;
+}
+.sale-strike {
+    position: absolute; top: 50%; left: 0; right: 0;
+    height: 2px; background-color: #fff7e9;
+}

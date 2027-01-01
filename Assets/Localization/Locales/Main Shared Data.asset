@@ -367,6 +367,14 @@ MonoBehaviour:
     m_Key: Pause.FPS
     m_Metadata:
       m_Items: []
+  - m_Id: 989550000000215
+    m_Key: Shop.Discount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 989550000000216
+    m_Key: Shop.DiscountRemaining
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

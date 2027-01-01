@@ -16,10 +16,12 @@ namespace MainGame
         {
             public List<string> Owned = new();
             public List<string> Equipped = new();
+            public DailyOffers Sales = new();
         }
 
         readonly Dictionary<string, ClothingItem> items = new();
         readonly Dictionary<string, ClothingItem[]> products = new();
+        readonly Dictionary<string, string> modelById = new();
         ClothingSave state = new();
         SaveController<ClothingSave> saveController;
         PetStatsBase Stats => PetController.Instance != null ? PetController.Instance.PetStats : null;
@@ -44,6 +46,7 @@ namespace MainGame
             }
             state.Owned ??= new List<string>();
             state.Equipped ??= new List<string>();
+            state.Sales ??= new DailyOffers();
 
             var path = Path.Combine(Application.streamingAssetsPath, "Clothes.json");
             var url = path.Contains("://") ? path : new Uri(path).AbsoluteUri;
@@ -61,7 +64,11 @@ namespace MainGame
                     foreach (var (key, product) in catalog)
                     {
                         var variants = product.Variants(key).ToArray();
-                        foreach (var variant in variants) items.Add(variant.ID, variant);
+                        foreach (var variant in variants)
+                        {
+                            items.Add(variant.ID, variant);
+                            modelById.Add(variant.ID, key);
+                        }
                         products.Add(key, variants);
                     }
                 }
@@ -131,14 +138,29 @@ namespace MainGame
             Changed?.Invoke();
         }
 
+        public void OpenShop()
+        {
+            var eligible = products.Where(pair => pair.Value.Any(item => !Owns(item.ID)));
+            if (state.Sales.Refresh(DateTime.UtcNow, eligible.Select(pair => pair.Key), 2, 1))
+                saveController.Save(state);
+        }
+
+        public DailyOffers.Offer OfferFor(ClothingItem item) =>
+            Owns(item.ID) ? null : state.Sales.Find(modelById[item.ID]);
+
         public bool Buy(string id)
         {
             if (id == null || Owns(id) || !items.TryGetValue(id, out var item) ||
-                item.Price < 0 || Stats == null || Balance < item.Price) return false;
+                item.Price < 0 || Stats == null) return false;
+
+            var offer = OfferFor(item);
+            int price = offer?.Price(item.Price) ?? item.Price;
+            if (Balance < price) return false;
 
             state.Owned.Add(id);
+            if (offer != null) offer.Remaining--;
             FoxAudio.Play(FoxAudio.Cue.Coin);
-            Stats.Money -= item.Price;
+            Stats.Money -= price;
             saveController.Save(state);
             Changed?.Invoke();
             return true;

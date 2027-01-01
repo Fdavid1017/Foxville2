@@ -22,7 +22,10 @@ namespace UI.RoomControllers
         public ConsumablesInventoryManager InventoryManager;
         [SerializeField] UIDocument[] roomHud = Array.Empty<UIDocument>();
 
-        readonly List<(ConsumableItem item, Button button, Label name, Label price, Label[] effects)> products = new();
+        readonly List<(ConsumableItem item, Button button, Label name, Label price, ShopSaleTag tag, Label[] effects)> products = new();
+        SaveController<DailyOffers> saleSave;
+        DailyOffers sales;
+        ShopSaleTag detailTag;
         readonly List<(VisualElement row, Label value)> detailEffects = new();
         readonly List<(VisualElement element, StyleEnum<DisplayStyle> display)> hiddenHud = new();
 
@@ -97,6 +100,21 @@ namespace UI.RoomControllers
             }
 
             var manager = new InventoryItemManager<ConsumableItem>(ConsumableItem.ConsumableItemJsonPath);
+            saleSave = new SaveController<DailyOffers>($"{Application.persistentDataPath}/ConsumableOffers.json");
+            try
+            {
+                saleSave.Load(out sales, warnIfMissing: false);
+            }
+            catch (Newtonsoft.Json.JsonException exception)
+            {
+                Debug.LogWarning($"Consumable offers: {exception.Message}");
+                sales = null;
+            }
+            sales ??= new DailyOffers();
+            if (sales.Refresh(DateTime.UtcNow, manager.Items.Keys, 3, 2))
+                saleSave.Save(sales);
+            detailTag = new ShopSaleTag(true);
+            detail.Add(detailTag);
             foreach (var item in manager.Items.Values.OrderBy(InitialOrder))
                 CreateProduct(item);
 
@@ -247,7 +265,11 @@ namespace UI.RoomControllers
             button.Add(info);
             button.Add(price);
             productList.Add(button);
-            products.Add((item, button, name, value, values));
+            var tag = new ShopSaleTag(true);
+            if (effects.childCount == 3 && sales.Find(item.ID) != null)
+                button.AddToClassList("compact-effects");
+            button.Add(tag);
+            products.Add((item, button, name, value, tag, values));
             Bind(ConsumablesTable, $"Item.{item.ID}", text =>
             {
                 name.text = text;
@@ -323,14 +345,29 @@ namespace UI.RoomControllers
             RefreshStats(petStats);
         }
 
+        int Price(ConsumableItem item) => sales.Find(item.ID)?.Price(item.Price) ?? item.Price;
+
         void BuySelection()
         {
             var item = selection;
-            if (item == null || petStats.Money < item.Price) return;
+            if (item == null) return;
+            int price = Price(item);
+            if (petStats.Money < price) return;
 
             InventoryManager.AddItem(item.ID);
+            var offer = sales.Find(item.ID);
+            if (offer != null)
+            {
+                offer.Remaining--;
+                saleSave.Save(sales);
+                var row = products.Find(product => product.item == item);
+                row.price.text = Price(item).ToString("N0", numberCulture);
+                row.tag.Show(sales.Find(item.ID), item.Price);
+                if (offer.Remaining == 0) row.button.RemoveFromClassList("compact-effects");
+                RefreshDetail();
+            }
             FoxAudio.Play(FoxAudio.Cue.Coin);
-            petStats.Money -= item.Price;
+            petStats.Money -= price;
             purchaseConfirmed = true;
             RefreshFeedback();
             feedbackTimer?.Pause();
@@ -353,7 +390,8 @@ namespace UI.RoomControllers
             numberCulture = locale?.Identifier.CultureInfo ?? CultureInfo.InvariantCulture;
             foreach (var row in products)
             {
-                row.price.text = row.item.Price.ToString("N0", numberCulture);
+                row.price.text = Price(row.item).ToString("N0", numberCulture);
+                row.tag.Show(sales.Find(row.item.ID), row.item.Price);
                 SetEffect(row.effects[0], row.item.HungerModifier);
                 SetEffect(row.effects[1], row.item.MoodModifier);
                 SetEffect(row.effects[2], row.item.FatigueModifier);
@@ -377,8 +415,9 @@ namespace UI.RoomControllers
             balance.text = stats.Money.ToPrintFormat();
             if (selection != null)
             {
-                buyPrice.text = selection.Price.ToString("N0", numberCulture);
-                buyButton.SetEnabled(stats.Money >= selection.Price);
+                int price = Price(selection);
+                buyPrice.text = price.ToString("N0", numberCulture);
+                buyButton.SetEnabled(stats.Money >= price);
             }
             RefreshFeedback();
         }
@@ -387,6 +426,7 @@ namespace UI.RoomControllers
         {
             if (selection == null) return;
 
+            detailTag.Show(sales.Find(selection.ID), selection.Price);
             UpdateDetailEffect(detailEffects[0], selection.HungerModifier);
             UpdateDetailEffect(detailEffects[1], selection.MoodModifier);
             UpdateDetailEffect(detailEffects[2], selection.FatigueModifier);
@@ -403,7 +443,7 @@ namespace UI.RoomControllers
 
         void RefreshFeedback()
         {
-            var unaffordable = selection != null && petStats != null && petStats.Money < selection.Price;
+            var unaffordable = selection != null && petStats != null && petStats.Money < Price(selection);
             feedback.text = selection == null ? emptyText : purchaseConfirmed ? purchasedText :
                 unaffordable ? unaffordableText : string.Empty;
             feedback.style.display = string.IsNullOrEmpty(feedback.text) ? DisplayStyle.None : DisplayStyle.Flex;
