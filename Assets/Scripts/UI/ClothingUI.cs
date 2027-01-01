@@ -282,7 +282,7 @@ namespace MainGame
         void Refresh()
         {
             if (action == null) return;
-            wallet ??= new ShopMoneyDisplay(balance, manager.Balance);
+            wallet ??= new ShopMoneyDisplay(balance, manager.Balance, compact: true);
             wallet.Set(manager.Balance);
             foreach (var (variants, card) in cards)
             {

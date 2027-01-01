@@ -12,7 +12,7 @@ public sealed class ShopMoneyDisplay
     int start;
     float started;
 
-    public ShopMoneyDisplay(Label value, int initial)
+    public ShopMoneyDisplay(Label value, int initial, bool compact = false)
     {
         this.value = value;
         target = shown = initial;
@@ -27,6 +27,14 @@ public sealed class ShopMoneyDisplay
         style.paddingTop = style.paddingBottom = 3;
         style.borderTopLeftRadius = style.borderTopRightRadius = 14;
         style.borderBottomLeftRadius = style.borderBottomRightRadius = 14;
+        if (compact)
+        {
+            style.height = 24;
+            style.fontSize = 22;
+            style.marginTop = style.marginBottom = 0;
+            style.paddingTop = style.paddingBottom = 0;
+            style.unityTextAlign = TextAnchor.MiddleCenter;
+        }
         style.display = DisplayStyle.None;
         value.parent.Add(delta);
     }
