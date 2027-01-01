@@ -33,6 +33,8 @@
 
 ## Assetek és biztonságos módosítás
 
+- Ha a vizuális javításhoz új assetre vagy meglévő asset újragenerálására van szükség, kérj előzetes jóváhagyást a felhasználótól. A már kifejezetten kért assetkészítéshez vagy újrageneráláshoz nem kell újra rákérdezni. Jóváhagyás után az art direction alapján készítsd el és integráld a végleges assetet. Ne pótold az asset javítását futásidőben generált háttérrel vagy más, az eredeti grafika hibáját elfedő megoldással.
+
 - A minijátékok vizuális stílusa alapértelmezés szerint pixel art; ettől csak külön kérésre térj el. A részleteket az art-direction.md tartalmazza.
 - Az assetek .meta fájljai és GUID-jai szükségesek a Unity-hivatkozásokhoz. Áthelyezéshez és átnevezéshez lehetőség szerint Unity eszközt használj; ha fájlszinten dolgozol, a megfelelő .meta fájlt is kezeld. Ne generálj új GUID-ot meglévő assethez.
 - Ne törölj generált, felhasználói vagy projektfájlokat és ne módosíts package-verziókat a feladat szükséglete nélkül. Library, Temp, obj, Logs, UserSettings és generált .csproj/.sln tartalom nem a játékkód elsődleges forrása.
