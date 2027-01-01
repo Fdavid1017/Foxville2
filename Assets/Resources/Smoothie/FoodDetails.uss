@@ -1,0 +1,114 @@
+.food-notebook {
+    position: absolute;
+    left: 18px;
+    top: 24%;
+    width: 257px;
+    height: 306px;
+    padding: 27px 19px 24px 39px;
+    color: #472e1c;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.food-notebook.has-recipe {
+    width: 303px;
+    height: 386px;
+    padding-left: 46px;
+    padding-right: 24px;
+}
+
+.food-notebook Label {
+    margin: 0;
+    padding: 0;
+    -unity-font-definition: url("../../Fonts/Nunito-SemiBold.ttf");
+}
+
+.food-notebook .food-name {
+    margin-top: 5px;
+    font-size: 26px;
+    white-space: normal;
+    -unity-text-align: upper-center;
+    -unity-font-definition: url("../../Fonts/Baloo2-ExtraBold.ttf");
+}
+
+.food-image {
+    width: 83px;
+    height: 77px;
+    align-self: center;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.food-stats {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 14px 0 7px;
+}
+
+.food-effect {
+    width: 56px;
+    align-items: center;
+}
+
+.food-stat-icon {
+    width: 30px;
+    height: 28px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.food-stat-hunger {
+    background-image: url("../../Graphics/UI/FoxHud/hunger-high.png");
+}
+
+.food-stat-mood {
+    background-image: url("../../Graphics/UI/FoxHud/mood-high.png");
+}
+
+.food-stat-fatigue {
+    background-image: url("../../Graphics/UI/FoxHud/energy-high.png");
+}
+
+.food-effect Label {
+    color: #365921;
+    font-size: 19px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.food-effect Label.food-negative {
+    color: #a4352f;
+}
+
+.food-effect Label.food-zero {
+    color: #776859;
+}
+
+.food-recipe {
+    margin-top: 9px;
+}
+
+.food-notebook .food-recipe-title {
+    margin-bottom: 4px;
+    font-size: 23px;
+    -unity-font-definition: url("../../Fonts/Baloo2-Bold.ttf");
+}
+
+.food-ingredient {
+    flex-direction: row;
+    align-items: center;
+    min-height: 29px;
+}
+
+.food-ingredient-icon {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    margin-right: 7px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.food-ingredient Label {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: 18px;
+    white-space: normal;
+}

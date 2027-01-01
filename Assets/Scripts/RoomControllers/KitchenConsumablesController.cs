@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -32,8 +31,8 @@ namespace MainGame
         float targetRotation;
         bool stockChanged;
         bool trackingFood;
-        TextMeshProUGUI smoothieCaption;
-        ConsumableTableItemController describedCup;
+        KitchenFoodDetails foodDetails;
+        ConsumableTableItemController describedItem;
         string spotlightId;
 
         internal bool HasDraggedItem => trackingFood;
@@ -67,17 +66,7 @@ namespace MainGame
 
             left = CreateTurnButton(-1);
             right = CreateTurnButton(1);
-            var caption = new GameObject("Smoothie recipe", typeof(RectTransform), typeof(TextMeshProUGUI));
-            caption.layer = gameObject.layer;
-            caption.transform.SetParent(transform, false);
-            smoothieCaption = caption.GetComponent<TextMeshProUGUI>();
-            smoothieCaption.rectTransform.anchoredPosition = tray.anchoredPosition + Vector2.down * 27f;
-            smoothieCaption.rectTransform.sizeDelta = new Vector2(245f, 19f);
-            smoothieCaption.fontSize = 10f;
-            smoothieCaption.color = new Color(.30f, .18f, .10f);
-            smoothieCaption.alignment = TextAlignmentOptions.Center;
-            smoothieCaption.raycastTarget = false;
-            smoothieCaption.enabled = false;
+            foodDetails = new KitchenFoodDetails(transform, inventory);
             presentation = new KitchenFeedingPresentation((RectTransform)transform, disc,
                 gameObject.AddComponent<AudioSource>());
             inventory.onItemAdded.AddListener(StockChanged);
@@ -92,7 +81,8 @@ namespace MainGame
             presentation.Clear();
             if (liftedItem != null) ClearInteraction();
             LookTarget = null;
-            DescribeCup(null);
+            HideFoodDetails();
+            foodDetails.Reset();
             swipePointer = null;
             rotation = targetRotation = Mathf.Round(targetRotation);
             ArrangeItems();
@@ -101,6 +91,7 @@ namespace MainGame
         void OnApplicationFocus(bool focused)
         {
             if (focused || presentation == null) return;
+            HideFoodDetails();
             if (trackingFood)
             {
                 presentation.Clear();
@@ -115,6 +106,7 @@ namespace MainGame
 
         void OnDestroy()
         {
+            foodDetails?.Dispose();
             if (inventory != null)
             {
                 inventory.onItemAdded.RemoveListener(StockChanged);
@@ -141,18 +133,23 @@ namespace MainGame
             SpawnItems();
         }
 
-        internal void DescribeCup(ConsumableTableItemController view)
+        internal void DescribeItem(ConsumableTableItemController view)
         {
-            if (smoothieCaption == null) return;
-            describedCup = view;
-            smoothieCaption.enabled = view != null && view.Item is SmoothieItem;
-            if (smoothieCaption.enabled)
-                smoothieCaption.text = ((SmoothieItem)view.Item).Recipe.Description();
+            if (PauseMenu.Blocked || swipePointer.HasValue || liftedItem != null ||
+                GameState.Instance.CurrentRoom != Room.Kitchen) return;
+            describedItem = view;
+            foodDetails.Show(view.Item);
         }
 
-        internal void ClearCupDescription(ConsumableTableItemController view)
+        internal void ClearItemDescription(ConsumableTableItemController view)
         {
-            if (describedCup == view) DescribeCup(null);
+            if (describedItem == view) HideFoodDetails();
+        }
+
+        internal void HideFoodDetails()
+        {
+            describedItem = null;
+            foodDetails?.Show(null);
         }
 
         public void SpawnItems()
@@ -165,7 +162,7 @@ namespace MainGame
             {
                 var view = items[index];
                 if (inventory.ConsumablesInventory.TryGetValue(view.Item.ID, out var remaining) && remaining > 0) continue;
-                ClearCupDescription(view);
+                ClearItemDescription(view);
                 items.RemoveAt(index);
                 view.gameObject.SetActive(false);
                 Destroy(view.gameObject);
@@ -192,15 +189,18 @@ namespace MainGame
             right.gameObject.SetActive(items.Count > 3);
             stockChanged = false;
             ArrangeItems();
-            if (spotlight != null) DescribeCup(spotlight);
         }
 
         void LateUpdate()
         {
-            if (PauseMenu.Blocked) return;
+            var paused = PauseMenu.Blocked;
+            var inKitchen = GameState.Instance.CurrentRoom == Room.Kitchen;
+            if (paused || !inKitchen) HideFoodDetails();
+            foodDetails.Tick();
+            if (paused) return;
             if (trackingFood)
             {
-                if (GameState.Instance.CurrentRoom == Room.Kitchen)
+                if (inKitchen)
                 {
                     UpdateDrag(false);
                 }
@@ -271,7 +271,7 @@ namespace MainGame
         void Turn(int direction)
         {
             if (items.Count <= 3 || liftedItem != null || swipePointer.HasValue) return;
-            DescribeCup(null);
+            HideFoodDetails();
             targetRotation = Mathf.Clamp(targetRotation + direction, rotation - 2f, rotation + 2f);
             targetRotation = Mathf.Round(targetRotation);
             ArrangeItems();
@@ -288,7 +288,7 @@ namespace MainGame
         {
             if (items.Count <= 3 || liftedItem != null || swipePointer.HasValue ||
                 eventData.button != PointerEventData.InputButton.Left) return;
-            DescribeCup(null);
+            HideFoodDetails();
             swipePointer = eventData.pointerId;
             swipeStart = ToLocal(eventData.pressPosition, eventData.pressEventCamera);
             targetRotation = rotation;
@@ -319,7 +319,7 @@ namespace MainGame
             eventCamera = eventData.pressEventCamera;
             foodPointer = eventData.pointerId;
             FoxAudio.Play(FoxAudio.Cue.Place, .32f);
-            DescribeCup(view.Item is SmoothieItem ? view : null);
+            HideFoodDetails();
             liftedItem = view;
             trackingFood = true;
             view.SetLifted(true);

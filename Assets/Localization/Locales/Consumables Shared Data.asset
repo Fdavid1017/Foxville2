@@ -255,6 +255,14 @@ MonoBehaviour:
     m_Key: Smoothie.Separator
     m_Metadata:
       m_Items: []
+  - m_Id: 4647779069747253
+    m_Key: Item.smoothie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747254
+    m_Key: Smoothie.IngredientQuantity
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

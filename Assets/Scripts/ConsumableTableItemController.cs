@@ -58,11 +58,7 @@ namespace MainGame
         public void OnBeginDrag(PointerEventData eventData) => kitchen?.BeginItemDrag(this, eventData);
         public void OnDrag(PointerEventData eventData) => kitchen?.MoveItemDrag(this, eventData);
         public void OnEndDrag(PointerEventData eventData) => kitchen?.ReleaseItemDrag(this, eventData);
-        public void OnPointerEnter(PointerEventData eventData)
-        {
-            if (Item is SmoothieItem) kitchen?.DescribeCup(this);
-        }
-
-        public void OnPointerExit(PointerEventData eventData) => kitchen?.ClearCupDescription(this);
+        public void OnPointerEnter(PointerEventData eventData) => kitchen?.DescribeItem(this);
+        public void OnPointerExit(PointerEventData eventData) => kitchen?.ClearItemDescription(this);
     }
 }

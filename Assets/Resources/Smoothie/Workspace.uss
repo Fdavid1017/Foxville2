@@ -1,3 +1,5 @@
+@import url("../../Styles/InteractionFeedback.uss");
+
 .smoothie-shade {
     position: absolute;
     left: 0;
@@ -6,7 +8,7 @@
     bottom: 0;
     align-items: center;
     justify-content: center;
-    background-color: rgba(43, 28, 17, 0.15);
+    background-color: rgba(43, 28, 17, 0.08);
     color: #422917;
 }
 
@@ -14,7 +16,7 @@
     -unity-font-definition: url("../../Fonts/Nunito-SemiBold.ttf");
 }
 
-.smoothie-shade .smoothie-title, .smoothie-shade .smoothie-heading {
+.smoothie-shade .smoothie-heading {
     -unity-font-definition: url("../../Fonts/Baloo2-ExtraBold.ttf");
 }
 
@@ -28,38 +30,16 @@
     align-items: flex-start;
 }
 
-.smoothie-header {
-    width: 100%;
-    flex-direction: row;
-    justify-content: flex-end;
-    align-items: center;
-    margin-bottom: 5px;
-    padding-right: 12px;
-}
-
-.smoothie-title {
-    margin-right: 10px;
-    padding: 2px 15px;
-    border-radius: 22px;
-    background-color: #ffecd0;
-    font-size: 28px;
-    -unity-font-style: bold;
-}
-
 .smoothie-close {
-    width: 43px;
-    height: 43px;
-    border-width: 1px;
-    border-color: #d6a467;
-    border-radius: 24px;
-    background-color: #f9dfae;
-    color: #51321b;
-    font-size: 30px;
-    -unity-font-style: bold;
-}
-
-.smoothie-close:hover {
-    background-color: #ffe8c7;
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: transparent;
+    background-image: url("../ClothingShop/Close.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .smoothie-pantry {
@@ -68,13 +48,8 @@
     max-width: 294px;
     height: 364px;
     margin-top: 57px;
-    padding: 12px 13px;
-    border-width: 2px;
-    border-color: #ce995c;
-    border-bottom-width: 5px;
-    border-bottom-color: #ae7642;
-    border-radius: 23px;
-    background-color: #f3dbb2;
+    padding: 28px 20px 24px 41px;
+    -unity-background-scale-mode: stretch-to-fill;
 }
 
 .smoothie-heading {
@@ -101,7 +76,7 @@
     border-width: 1px;
     border-color: #efd0a0;
     border-radius: 15px;
-    background-color: #fff7e6;
+    background-color: rgba(255, 249, 232, 0.75);
 }
 
 .smoothie-ingredient:hover {
@@ -144,6 +119,8 @@
 .smoothie-stage {
     width: 408px;
     height: 424px;
+    margin-top: 48px;
+    align-items: center;
     flex-shrink: 0;
 }
 
@@ -159,11 +136,25 @@
 
 .smoothie-machine {
     position: absolute;
-    left: 131px;
+    left: 92px;
     top: 4px;
     width: 224px;
     height: 354px;
     -unity-background-scale-mode: scale-to-fit;
+}
+
+.smoothie-outline {
+    position: absolute;
+    left: -7px;
+    top: -7px;
+    right: -7px;
+    bottom: -7px;
+    -unity-background-scale-mode: scale-to-fit;
+    display: none;
+}
+
+.smoothie-drop-target {
+    display: flex;
 }
 
 .smoothie-jar {
@@ -172,15 +163,8 @@
     top: 64px;
     width: 161px;
     height: 159px;
-    border-width: 2px;
-    border-color: rgba(94, 129, 59, 0);
     border-radius: 25px;
     overflow: hidden;
-}
-
-.smoothie-drop-target {
-    border-color: #759b47;
-    background-color: rgba(204, 230, 149, 0.25);
 }
 
 .smoothie-piece {
@@ -227,8 +211,8 @@
 
 .smoothie-count {
     position: absolute;
-    top: 91px;
-    right: 16px;
+    top: 43px;
+    right: 0;
     padding: 4px 13px;
     border-width: 1px;
     border-color: #d8b27a;
@@ -242,8 +226,7 @@
 .smoothie-mix-label {
     position: absolute;
     align-self: center;
-    top: 416px;
-    margin-left: 78px;
+    top: 368px;
     padding: 0 8px;
     border-radius: 9px;
     background-color: #fff1d2;
@@ -258,7 +241,7 @@
 
 .smoothie-glass {
     position: absolute;
-    left: 51px;
+    left: 20px;
     top: 246px;
     width: 104px;
     height: 110px;

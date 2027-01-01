@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UI.RoomControllers;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Localization;
@@ -12,16 +13,18 @@ namespace MainGame
     {
         [SerializeField] GameObject shop;
         [SerializeField] UIDocument roomControls;
+        [SerializeField] UIDocument statsUI;
         readonly List<string> selection = new();
         readonly List<(VisualElement icon, Vector2 rest, float start)> drops = new();
         readonly List<(VisualElement element, StyleEnum<DisplayStyle> display)> hiddenNavigation = new();
         ConsumablesInventoryManager inventory;
         SpriteRenderer worldBlender;
+        SpriteRenderer backgroundBlur;
         Coroutine entrance;
         PanelSettings panel;
-        VisualElement root, shade, stage, machine, jar, ghost, stream, glass, glassFill, filledGlass;
+        VisualElement root, shade, stage, machine, outline, jar, ghost, stream, glass, glassFill, filledGlass;
         ScrollView ingredients;
-        Label title, heading, count, status, mixLabel;
+        Label heading, count, status, mixLabel;
         Button close, power;
         bool opened, blending, failed, dragged;
         int pointer = -1;
@@ -43,7 +46,11 @@ namespace MainGame
             if (root == null) Build();
             opened = true;
             shade.style.display = DisplayStyle.Flex;
+            KitchenConsumablesController.Instance?.HideFoodDetails();
+            backgroundBlur = ConsumablesShopUIController.CreateBackgroundBlur(Camera.main);
+            FrameOverlay(shade.layout.size);
             if (roomControls != null) HideNavigation(roomControls.rootVisualElement);
+            if (statsUI != null) HideNavigation(statsUI.rootVisualElement.Q(className: "money-row"));
             var pauseMenu = FindFirstObjectByType<PauseMenu>();
             if (pauseMenu != null && pauseMenu.TryGetComponent<UIDocument>(out var pauseDocument))
                 HideNavigation(pauseDocument.rootVisualElement.Q("pause"));
@@ -111,24 +118,27 @@ namespace MainGame
             shade.style.display = DisplayStyle.None;
             var card = Element(shade, "smoothie-card");
             var pantry = Element(card, "smoothie-pantry");
+            pantry.style.backgroundImage = new StyleBackground(Resources.Load<Texture2D>("Smoothie/Notebook"));
             heading = Label(pantry, "smoothie-heading");
             ingredients = new ScrollView();
             ingredients.AddToClassList("smoothie-ingredients");
             pantry.Add(ingredients);
             var worktop = Element(card, "smoothie-worktop");
-            var header = Element(worktop, "smoothie-header");
-            title = Label(header, "smoothie-title");
             close = new Button(Close);
             close.AddToClassList("smoothie-close");
-            header.Add(close);
+            close.AddToClassList(PawCursor.InteractableUssClassName);
+            shade.Add(close);
             stage = Element(worktop, "smoothie-stage");
             Element(stage, "smoothie-counter", false);
             machine = Element(stage, "smoothie-machine", false);
             machine.style.backgroundImage = new StyleBackground(worldBlender.sprite);
+            outline = Element(machine, "smoothie-outline", false);
+            outline.style.backgroundImage = new StyleBackground(Resources.Load<Texture2D>("Smoothie/BlenderOutline"));
             jar = Element(machine, "smoothie-jar");
             jar.generateVisualContent += DrawLiquid;
             power = new Button(BeginBlend);
             power.AddToClassList("smoothie-power");
+            power.AddToClassList(PawCursor.InteractableUssClassName);
             machine.Add(power);
             glass = Element(stage, "smoothie-glass", false);
             glass.style.backgroundImage = new StyleBackground(Resources.Load<Sprite>("Smoothie/Glass"));
@@ -136,11 +146,12 @@ namespace MainGame
             filledGlass = Element(glassFill, "smoothie-filled-glass", false);
             stream = Element(stage, "smoothie-stream", false);
             stream.generateVisualContent += DrawStream;
-            count = Label(worktop, "smoothie-count");
-            mixLabel = Label(worktop, "smoothie-mix-label");
+            count = Label(stage, "smoothie-count");
+            mixLabel = Label(stage, "smoothie-mix-label");
             status = Label(worktop, "smoothie-status");
             ghost = Element(shade, "smoothie-ghost", false);
             ghost.style.display = DisplayStyle.None;
+            shade.RegisterCallback<GeometryChangedEvent>(evt => FrameOverlay(evt.newRect.size));
             root.RegisterCallback<PointerMoveEvent>(MoveDrag);
             root.RegisterCallback<PointerUpEvent>(EndDrag);
             root.RegisterCallback<PointerCancelEvent>(_ => CancelDrag());
@@ -148,6 +159,16 @@ namespace MainGame
             {
                 if (evt.pointerId == pointer) CancelDrag();
             });
+        }
+
+        void FrameOverlay(Vector2 size)
+        {
+            if (size.x > 0f && size.y > 0f)
+                CloseButtonLayout.Apply(close, CloseButtonLayout.ReferenceScale(size));
+            if (backgroundBlur == null) return;
+            var camera = backgroundBlur.GetComponentInParent<Camera>();
+            var height = 2f * camera.orthographicSize;
+            backgroundBlur.transform.localScale = new Vector3(height * camera.aspect, height, 1f);
         }
 
         static VisualElement Element(VisualElement parent, string css, bool pickable = true)
@@ -175,9 +196,7 @@ namespace MainGame
 
         void UpdateLocale(Locale _)
         {
-            title.text = T("Title");
             heading.text = T("Ingredients");
-            close.text = "×";
             close.tooltip = T("Close");
             power.tooltip = T("Blend");
             mixLabel.text = power.tooltip;
@@ -213,6 +232,7 @@ namespace MainGame
                 var canAdd = !blending && SmoothieRecipe.CanAdd(item, entry.Value, selection);
                 var row = new Button(() => TakeIngredient(item.ID));
                 row.AddToClassList("smoothie-ingredient");
+                row.AddToClassList(PawCursor.InteractableUssClassName);
                 row.SetEnabled(canAdd);
                 ingredients.Add(row);
                 SetIcon(Element(row, "smoothie-ingredient-icon", false), item.Icon);
@@ -228,6 +248,7 @@ namespace MainGame
                 var slot = index;
                 var piece = new Button(() => ReturnIngredient(slot));
                 piece.AddToClassList("smoothie-piece");
+                piece.AddToClassList(PawCursor.InteractableUssClassName);
                 piece.style.translate = new Translate(PiecePosition(slot).x, PiecePosition(slot).y);
                 var item = inventory.GetItem(selection[slot]);
                 SetIcon(piece, item.Icon);
@@ -295,7 +316,7 @@ namespace MainGame
             ghost.style.display = DisplayStyle.Flex;
             ghost.style.left = local.x - 26f;
             ghost.style.top = local.y - 26f;
-            jar.EnableInClassList("smoothie-drop-target", sourceSlot < 0 && jar.worldBound.Contains(evt.position));
+            outline.EnableInClassList("smoothie-drop-target", sourceSlot < 0 && jar.worldBound.Contains(evt.position));
             evt.StopPropagation();
         }
 
@@ -319,7 +340,7 @@ namespace MainGame
             pointer = -1;
             root.ReleasePointer(previous);
             ghost.style.display = DisplayStyle.None;
-            jar.RemoveFromClassList("smoothie-drop-target");
+            outline.RemoveFromClassList("smoothie-drop-target");
         }
 
         void BeginBlend()
@@ -486,6 +507,14 @@ namespace MainGame
             inventory.onItemRemoved.RemoveListener(StockChanged);
             inventory.onItemModified.RemoveListener(StockChanged);
             shade.style.display = DisplayStyle.None;
+            if (backgroundBlur != null)
+            {
+                backgroundBlur.enabled = false;
+                Destroy(backgroundBlur.sprite);
+                Destroy(backgroundBlur.sharedMaterial);
+                Destroy(backgroundBlur.gameObject);
+                backgroundBlur = null;
+            }
             foreach (var (element, display) in hiddenNavigation) element.style.display = display;
             hiddenNavigation.Clear();
             machine.style.rotate = new Rotate(0);

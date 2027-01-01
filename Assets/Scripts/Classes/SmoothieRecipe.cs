@@ -40,13 +40,6 @@ namespace MainGame
             result.color = "#" + ColorUtility.ToHtmlStringRGB(Color.Lerp(blended, new Color(1f, .92f, .75f), .10f));
             return result;
         }
-
-        internal string Description()
-        {
-            var names = string.Join(LocalizationHelper.GetLocalizedString("Consumables", "Smoothie.Separator"),
-                ingredients.Select(id => LocalizationHelper.GetLocalizedString("Consumables", "Item." + id)));
-            return LocalizationHelper.GetLocalizedString("Consumables", "Smoothie.Recipe", names);
-        }
     }
 
     internal sealed class SmoothieItem : ConsumableItem

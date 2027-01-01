@@ -3730,6 +3730,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   shop: {fileID: 1353839891}
   roomControls: {fileID: 2011073276}
+  statsUI: {fileID: 1443921921}
 --- !u!114 &1109902106
 MonoBehaviour:
   m_ObjectHideFlags: 0
