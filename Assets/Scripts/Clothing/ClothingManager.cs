@@ -160,6 +160,7 @@ namespace MainGame
             state.Owned.Add(id);
             if (offer != null) offer.Remaining--;
             FoxAudio.Play(FoxAudio.Cue.Coin);
+            MoneyFeedback.MarkShopTransaction(Stats.Money, Stats.Money - price);
             Stats.Money -= price;
             saveController.Save(state);
             Changed?.Invoke();

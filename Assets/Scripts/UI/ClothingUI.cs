@@ -26,6 +26,7 @@ namespace MainGame
         IVisualElementScheduledItem hideTip;
         ScrollView grid;
         Label balance, amount;
+        ShopMoneyDisplay wallet;
         ShopSaleTag priceTag;
         Button action;
         SpriteRenderer blur;
@@ -281,7 +282,8 @@ namespace MainGame
         void Refresh()
         {
             if (action == null) return;
-            balance.text = manager.Balance.ToString();
+            wallet ??= new ShopMoneyDisplay(balance, manager.Balance);
+            wallet.Set(manager.Balance);
             foreach (var (variants, card) in cards)
             {
                 var item = variants == selectedProduct ? selection : Preferred(variants);
@@ -395,6 +397,8 @@ namespace MainGame
             if (!document) return;
             GameState.Instance.onStateChanged.RemoveListener(Close);
             manager.Changed -= Refresh;
+            wallet?.Dispose();
+            wallet = null;
             foreach (var (element, display) in hidden) element.style.display = display;
             hidden.Clear();
             if (blur)

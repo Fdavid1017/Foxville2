@@ -34,6 +34,7 @@ namespace UI.RoomControllers
         ScrollView categories, productList;
         Button closeButton, buyButton, selectedCategory;
         Label balance, detailName, buyPrice, feedback;
+        ShopMoneyDisplay wallet;
         VisualElement hungerIcon, moodIcon, energyIcon;
         PetStatsBase petStats;
         GameState gameState;
@@ -138,6 +139,8 @@ namespace UI.RoomControllers
         {
             gameState?.onStateChanged.RemoveListener(CloseWhenLeavingKitchen);
             petStats?.onStatChanged.RemoveListener(RefreshStats);
+            wallet?.Dispose();
+            wallet = null;
             if (overlay != null) overlay.UnregisterCallback<GeometryChangedEvent>(Resize);
             if (closeButton != null) closeButton.clicked -= CloseShop;
             if (buyButton != null) buyButton.clicked -= BuySelection;
@@ -367,6 +370,7 @@ namespace UI.RoomControllers
                 RefreshDetail();
             }
             FoxAudio.Play(FoxAudio.Cue.Coin);
+            MoneyFeedback.MarkShopTransaction(petStats.Money, petStats.Money - price);
             petStats.Money -= price;
             purchaseConfirmed = true;
             RefreshFeedback();
@@ -412,7 +416,8 @@ namespace UI.RoomControllers
             StatsUIController.SetStatIconState(hungerIcon, stats.Hunger);
             StatsUIController.SetStatIconState(moodIcon, stats.Mood);
             StatsUIController.SetStatIconState(energyIcon, stats.Fatigue);
-            balance.text = stats.Money.ToPrintFormat();
+            wallet ??= new ShopMoneyDisplay(balance, stats.Money);
+            wallet.Set(stats.Money);
             if (selection != null)
             {
                 int price = Price(selection);

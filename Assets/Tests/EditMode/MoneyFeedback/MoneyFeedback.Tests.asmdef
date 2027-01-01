@@ -1,0 +1,5 @@
+{
+    "name": "MoneyFeedback.Tests",
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

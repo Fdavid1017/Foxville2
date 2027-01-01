@@ -74,7 +74,7 @@
     border-radius: 16px;
     background-color: #ffecd4;
     color: #743b1c;
-    font-size: 22px;
+    font-size: 30px;
     opacity: 0;
     transition-property: opacity;
     transition-duration: 150ms;
@@ -173,3 +173,16 @@
 .energy.low .stat-icon { background-image: url("../Graphics/UI/FoxHud/energy-low.png"); }
 .energy.middle .stat-icon { background-image: url("../Graphics/UI/FoxHud/energy-middle.png"); }
 .energy.high .stat-icon { background-image: url("../Graphics/UI/FoxHud/energy-high.png"); }
+
+.money-gain.expense {
+    background-color: #ffe1ce;
+    color: #a44229;
+}
+
+.flying-coin {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background-image: url("../Graphics/UI/FoxHud/Coin.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
