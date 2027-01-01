@@ -8,6 +8,7 @@ using UnityEngine.Events;
 
 namespace MainGame
 {
+    [DefaultExecutionOrder(-1)]
     public class ConsumablesInventoryManager : SingletonBehaviour<ConsumablesInventoryManager>
     {
         [SerializedDictionary("ItemID", "Items Count")]
@@ -34,7 +35,12 @@ namespace MainGame
             var loader = new SaveController<JObject>(SavePath(), canSave: false);
             if (loader.Load(out var data, warnIfMissing: false) && data != null)
                 Apply(ConsumablesInventorySave.Read(data));
+            else if (!HasSave(SavePath()) && !HasSave(PetStats.GetSaveLocation()) &&
+                     !HasSave(GameState.GetSaveLocation()))
+                AddItem("carrot");
         }
+
+        static bool HasSave(string path) => File.Exists(path) || File.Exists(Path.ChangeExtension(path, ".bak"));
 
         void OnDestroy() => smoothieArt.Dispose();
 

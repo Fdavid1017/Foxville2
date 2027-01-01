@@ -19,7 +19,7 @@ public class PetStatsBase
     [ReadOnly]
     [SerializeField]
     [HideInInspector]
-    protected string _formatedMoney = "1000";
+    protected string _formatedMoney = "0";
 
     [ReadOnly]
     [SerializeField]
@@ -39,7 +39,7 @@ public class PetStatsBase
 
     [ReadOnly]
     [SerializeField]
-    protected int _money = 1000;
+    protected int _money;
 
     [ReadOnly]
     [SerializeField]
