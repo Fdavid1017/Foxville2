@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -15,7 +16,7 @@ namespace MainGame.RoomControllers
         SpriteRenderer bed;
         Transform pose, head;
         Sprite blanket;
-        Vector3 awakePosition;
+        readonly List<Renderer> hiddenPetRenderers = new();
         float elapsed;
 
         void Start()
@@ -53,15 +54,30 @@ namespace MainGame.RoomControllers
             if (stats.IsSleeping)
             {
                 if (pose == null) BuildPose();
-                awakePosition = pet.transform.localPosition;
-                // The live, dressed fox is parented to the camera. Keep its controllers running behind it.
-                pet.transform.localPosition = new Vector3(awakePosition.x, awakePosition.y, -1);
+                HideAwakeFox();
                 elapsed = 0;
             }
-            else pet.transform.localPosition = awakePosition;
+            else ShowAwakeFox();
 
             pose.gameObject.SetActive(stats.IsSleeping);
             GetComponent<InteractableShineController>().enabled = !stats.IsSleeping;
+        }
+
+        void HideAwakeFox()
+        {
+            foreach (var renderer in pet.GetComponentsInChildren<Renderer>(true))
+            {
+                if (renderer.forceRenderingOff) continue;
+                renderer.forceRenderingOff = true;
+                hiddenPetRenderers.Add(renderer);
+            }
+        }
+
+        void ShowAwakeFox()
+        {
+            foreach (var renderer in hiddenPetRenderers)
+                if (renderer != null) renderer.forceRenderingOff = false;
+            hiddenPetRenderers.Clear();
         }
 
         void BuildPose()
@@ -153,6 +169,7 @@ namespace MainGame.RoomControllers
 
         void OnDestroy()
         {
+            ShowAwakeFox();
             GameState.Instance.onStateChanged.RemoveListener(RoomChanged);
             if (pet != null) pet.PetStats.onStatChanged.RemoveListener(Refresh);
             if (blanket != null) Destroy(blanket);

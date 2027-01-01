@@ -16,7 +16,7 @@ namespace MainGame.RoomControllers
         Camera mainCamera;
         Vector3 ogCameraPosition;
         Transform bathingPet;
-        Vector3 ogPetPosition;
+        Vector3 ogPetLocalPosition;
         float ogCameraSize;
         bool subscribed;
         SpriteRenderer background;
@@ -208,7 +208,8 @@ namespace MainGame.RoomControllers
                 ogCameraSize = mainCamera.orthographicSize;
                 var tubPosition = bathtubFront.transform.position;
                 bathingPet = PetController.Instance.transform;
-                ogPetPosition = bathingPet.position;
+                ogPetLocalPosition = bathingPet.localPosition;
+                float petDepth = bathingPet.position.z;
                 mainCamera.orthographicSize = bathtubCameraZoomedSize;
                 float cameraX = tubPosition.x + bathtubCameraOffset.x;
                 if (background != null)
@@ -219,7 +220,7 @@ namespace MainGame.RoomControllers
                 }
                 mainCamera.transform.position = new Vector3(cameraX, tubPosition.y + bathtubCameraOffset.y, ogCameraPosition.z);
                 bathingPet.position = new Vector3(tubPosition.x + bathtubSeatOffset.x,
-                    tubPosition.y + bathtubSeatOffset.y, ogPetPosition.z);
+                    tubPosition.y + bathtubSeatOffset.y, petDepth);
                 soapController.enabled = true;
                 ShowBathExit();
                 soapController.BeginBath();
@@ -235,8 +236,8 @@ namespace MainGame.RoomControllers
                 soapController.enabled = false;
                 mainCamera.transform.position = ogCameraPosition;
                 mainCamera.orthographicSize = ogCameraSize;
-                if (bathingPet != null && GameState.Instance.CurrentRoom == Room.Bathroom)
-                    bathingPet.position = ogPetPosition;
+                if (bathingPet != null)
+                    bathingPet.localPosition = ogPetLocalPosition;
                 bathingPet = null;
             }
 
