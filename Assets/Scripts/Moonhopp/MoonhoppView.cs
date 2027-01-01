@@ -101,6 +101,7 @@ public sealed class MoonhoppView : MonoBehaviour
         space.material = orbit;
         space.texture = sky;
         space.raycastTarget = false;
+        SceneVignette.Add(background, new Color(.04f, .02f, .14f, .48f));
         field = Panel(root, new Color(.08f, .04f, .22f, .42f), 0, 0, 660, 900);
         field.gameObject.AddComponent<RectMask2D>();
         Panel(root, Lilac, -332, 0, 4, 900);

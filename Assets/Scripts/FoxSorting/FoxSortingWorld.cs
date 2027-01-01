@@ -83,6 +83,7 @@ public partial class FoxSortingGame
             }
         }
         GUI.matrix = matrix;
+        SceneVignette.Draw(new Color(.20f, .08f, .06f, .31f));
         if (marked >= 0)
         {
             Vector2 destination = View(Cell(marked * Columns+2));

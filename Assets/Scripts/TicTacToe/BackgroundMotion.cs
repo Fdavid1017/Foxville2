@@ -19,6 +19,7 @@ namespace TicTacToe
             beetle.AddToClassList("forest-beetle");
             beetle.style.visibility = Visibility.Hidden;
             main.Insert(1, beetle);
+            SceneVignette.Insert(main, 2, new Color(.07f, .10f, .03f, .42f));
 
             float nextCrossing = Time.unscaledTime + 4f;
             float crossingStart = 0f;

@@ -69,7 +69,9 @@ namespace PixelColoring
             Wall(root, 1450, 160, 150, 605);
             Wall(root, 0, 765, 1600, 135);
             pages = Group(root, "Pages");
-            Art(pages, "GalleryRoom", 0, 0, 1600, 900).preserveAspect = false;
+            var gallery = Art(pages, "GalleryRoom", 0, 0, 1600, 900);
+            gallery.preserveAspect = false;
+            SceneVignette.Add(gallery.rectTransform, new Color(.18f, .08f, .04f, .30f));
             Panel(pages, "Oak frame", 130, 131, 1340, 751, "brown");
             Panel(pages, "Paper", 150, 151, 1300, 711);
             var trim = Panel(pages, "Inner trim", 163, 165, 1274, 578, "cream");

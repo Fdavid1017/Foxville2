@@ -87,6 +87,7 @@ public sealed partial class RockPaperScissorsGame
         fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
         fit.aspectRatio = 16f / 9;
         BuildScenery(sky.rectTransform);
+        SceneVignette.Add(sky.rectTransform, new Color(.14f, .04f, .16f, .43f));
         var menu = Box(root, "Selection");
         selection = menu.gameObject;
         Label(menu, Local("ChooseFighter"), 0, 278, 86, Gold);

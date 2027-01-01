@@ -1,6 +1,8 @@
 using System;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
 public static class FoxGraphics
 {
@@ -13,6 +15,7 @@ public static class FoxGraphics
     public static Vector2Int Size { get; private set; }
     public static FullScreenMode Mode { get; private set; }
     public static event Action EffectsChanged;
+    static UniversalAdditionalCameraData effectsCamera;
 
     public static Vector2Int[] Sizes => Screen.resolutions
         .Select(r => new Vector2Int(r.width, r.height))
@@ -24,7 +27,10 @@ public static class FoxGraphics
     static void Load()
     {
         EffectsChanged = null;
+        effectsCamera = null;
         Effects = PlayerPrefs.GetInt(Prefix + "Effects", 1) != 0;
+        SceneManager.sceneLoaded -= BindEffectsCamera;
+        SceneManager.sceneLoaded += BindEffectsCamera;
         Shake = PlayerPrefs.GetInt(Prefix + "Shake", 1) != 0;
         Counter = PlayerPrefs.GetInt(Prefix + "Counter") != 0;
         Size = new Vector2Int(Screen.width, Screen.height);
@@ -36,6 +42,22 @@ public static class FoxGraphics
         }
         if (PlayerPrefs.HasKey(Prefix + "Limit"))
             FrameRate(PlayerPrefs.GetInt(Prefix + "Limit"), PlayerPrefs.GetInt(Prefix + "Sync") != 0);
+    }
+
+    static void BindEffectsCamera(Scene scene, LoadSceneMode mode)
+    {
+        var camera = Camera.main;
+        effectsCamera = null;
+        if (camera != null && camera.TryGetComponent(out UniversalAdditionalCameraData data) &&
+            data.renderPostProcessing)
+            effectsCamera = data;
+        ApplyCameraEffects();
+    }
+
+    static void ApplyCameraEffects()
+    {
+        if (effectsCamera != null)
+            effectsCamera.renderPostProcessing = Effects;
     }
 
     public static void Display(Vector2Int size, FullScreenMode mode)
@@ -60,6 +82,8 @@ public static class FoxGraphics
     {
         Effects = !Effects;
         PlayerPrefs.SetInt(Prefix + "Effects", Effects ? 1 : 0);
+        PlayerPrefs.Save();
+        ApplyCameraEffects();
         EffectsChanged?.Invoke();
     }
 
