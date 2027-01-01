@@ -36,8 +36,9 @@ namespace MainGame
             icon.sprite = item.Icon;
             icon.preserveAspect = true;
             icon.raycastTarget = true;
-            icon.rectTransform.sizeDelta = new Vector2(29f, 32f);
-            icon.rectTransform.anchoredPosition = new Vector2(0f, 9.5f);
+            bool smoothie = item is SmoothieItem;
+            icon.rectTransform.sizeDelta = smoothie ? new Vector2(22f, 24f) : new Vector2(29f, 32f);
+            icon.rectTransform.anchoredPosition = new Vector2(0f, smoothie ? 5.5f : 9.5f);
 
             var contact = KitchenConsumablesController.CreateImage("Contact shadow", plate,
                 new Vector2(0f, -2.5f), new Vector2(27f, 6f), shadow,
