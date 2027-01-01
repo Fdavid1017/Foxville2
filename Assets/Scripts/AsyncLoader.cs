@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MainGame;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -18,7 +19,15 @@ public class AsyncLoader : SingletonBehaviour<AsyncLoader>
     readonly RawImage[] leaves = new RawImage[4];
     Texture2D shape;
     Sprite cardSprite;
-    bool loading;
+    static AsyncLoader activeTransition;
+
+    new void Awake()
+    {
+        if (Instance != null && Instance == activeTransition)
+            Instance = this;
+        else
+            base.Awake();
+    }
 
     void Start()
     {
@@ -27,7 +36,7 @@ public class AsyncLoader : SingletonBehaviour<AsyncLoader>
 
     public void LoadLevel(string levelName)
     {
-        if (loading)
+        if (activeTransition != null)
             return;
 
         if (!Application.CanStreamedLevelBeLoaded(levelName))
@@ -42,7 +51,7 @@ public class AsyncLoader : SingletonBehaviour<AsyncLoader>
         if (shape == null)
             BuildArtwork();
 
-        loading = true;
+        activeTransition = this;
         PauseMenu.HideForLoading();
         loadingScreen.SetActive(true);
         foreach (var target in objectsToDisable)
@@ -63,17 +72,27 @@ public class AsyncLoader : SingletonBehaviour<AsyncLoader>
         {
             operation.allowSceneActivation = false;
             yield return new WaitForSecondsRealtime(MinimumVisibleSeconds);
+            DontDestroyOnLoad(gameObject);
             operation.allowSceneActivation = true;
             yield return operation;
+
+            if (SceneManager.GetActiveScene().name == SceneNames.MainScene)
+            {
+                var clothing = FindFirstObjectByType<ClothingManager>();
+                while (clothing != null && !clothing.InitializationComplete)
+                    yield return null;
+            }
+
+            Destroy(gameObject);
         }
 
         loadingScreen.SetActive(false);
-        loading = false;
+        activeTransition = null;
     }
 
     void Update()
     {
-        if (!loading)
+        if (activeTransition != this)
             return;
 
         for (int i = 0; i < paws.Length; i++)
@@ -201,5 +220,7 @@ public class AsyncLoader : SingletonBehaviour<AsyncLoader>
 
         if (Instance == this)
             Instance = null;
+        if (activeTransition == this)
+            activeTransition = null;
     }
 }

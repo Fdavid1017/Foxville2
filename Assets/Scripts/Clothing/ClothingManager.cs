@@ -29,69 +29,77 @@ namespace MainGame
         public IEnumerable<ClothingItem> Items => items.Values;
         public IReadOnlyDictionary<string, ClothingItem[]> Products => products;
         public int Balance => Stats?.Money ?? 0;
+        public bool InitializationComplete { get; private set; }
         public event Action Changed;
 
         IEnumerator Start()
         {
-            saveController = new SaveController<ClothingSave>(Path.Combine(Application.persistentDataPath, "Clothing.json"));
             try
             {
-                if (File.Exists(Path.Combine(Application.persistentDataPath, "Clothing.json")) &&
-                    saveController.Load(out var loaded) && loaded != null)
-                    state = loaded;
-            }
-            catch (Exception exception)
-            {
-                Debug.LogWarning($"Clothing save: {exception.Message}");
-            }
-            state.Owned ??= new List<string>();
-            state.Equipped ??= new List<string>();
-            state.Sales ??= new DailyOffers();
-
-            var path = Path.Combine(Application.streamingAssetsPath, "Clothes.json");
-            var url = path.Contains("://") ? path : new Uri(path).AbsoluteUri;
-            using (var request = UnityWebRequest.Get(url))
-            {
-                yield return request.SendWebRequest();
-                if (request.result != UnityWebRequest.Result.Success)
-                {
-                    Debug.LogError($"Clothes.json: {request.error}");
-                    yield break;
-                }
+                saveController = new SaveController<ClothingSave>(Path.Combine(Application.persistentDataPath, "Clothing.json"));
                 try
                 {
-                    var catalog = JsonConvert.DeserializeObject<Dictionary<string, ClothingItem>>(request.downloadHandler.text);
-                    foreach (var (key, product) in catalog)
-                    {
-                        var variants = product.Variants(key).ToArray();
-                        foreach (var variant in variants)
-                        {
-                            items.Add(variant.ID, variant);
-                            modelById.Add(variant.ID, key);
-                        }
-                        products.Add(key, variants);
-                    }
+                    if (File.Exists(Path.Combine(Application.persistentDataPath, "Clothing.json")) &&
+                        saveController.Load(out var loaded) && loaded != null)
+                        state = loaded;
                 }
                 catch (Exception exception)
                 {
-                    Debug.LogError($"Clothes.json: {exception.Message}");
-                    yield break;
+                    Debug.LogWarning($"Clothing save: {exception.Message}");
                 }
+                state.Owned ??= new List<string>();
+                state.Equipped ??= new List<string>();
+                state.Sales ??= new DailyOffers();
+
+                var path = Path.Combine(Application.streamingAssetsPath, "Clothes.json");
+                var url = path.Contains("://") ? path : new Uri(path).AbsoluteUri;
+                using (var request = UnityWebRequest.Get(url))
+                {
+                    yield return request.SendWebRequest();
+                    if (request.result != UnityWebRequest.Result.Success)
+                    {
+                        Debug.LogError($"Clothes.json: {request.error}");
+                        yield break;
+                    }
+                    try
+                    {
+                        var catalog = JsonConvert.DeserializeObject<Dictionary<string, ClothingItem>>(request.downloadHandler.text);
+                        foreach (var (key, product) in catalog)
+                        {
+                            var variants = product.Variants(key).ToArray();
+                            foreach (var variant in variants)
+                            {
+                                items.Add(variant.ID, variant);
+                                modelById.Add(variant.ID, key);
+                            }
+                            products.Add(key, variants);
+                        }
+                    }
+                    catch (Exception exception)
+                    {
+                        Debug.LogError($"Clothes.json: {exception.Message}");
+                        yield break;
+                    }
+                }
+
+                state.Owned = state.Owned.Where(id => !string.IsNullOrEmpty(id)).Distinct().ToList();
+                var categories = new HashSet<ClothingCategory>();
+                state.Equipped = state.Equipped.Where(id => id != null && items.ContainsKey(id) && state.Owned.Contains(id) &&
+                    categories.Add(items[id].Category)).Distinct().ToList();
+                var savedEquipped = state.Equipped;
+                state.Equipped = new List<string>();
+                foreach (var id in savedEquipped)
+                    if (GetBlocker(id) == null) AddEquipped(id);
+
+                gameObject.AddComponent<ClothingRenderer>();
+                gameObject.AddComponent<ClothingUI>();
+                gameObject.AddComponent<WardrobeUI>();
+                Changed?.Invoke();
             }
-
-            state.Owned = state.Owned.Where(id => !string.IsNullOrEmpty(id)).Distinct().ToList();
-            var categories = new HashSet<ClothingCategory>();
-            state.Equipped = state.Equipped.Where(id => id != null && items.ContainsKey(id) && state.Owned.Contains(id) &&
-                categories.Add(items[id].Category)).Distinct().ToList();
-            var savedEquipped = state.Equipped;
-            state.Equipped = new List<string>();
-            foreach (var id in savedEquipped)
-                if (GetBlocker(id) == null) AddEquipped(id);
-
-            gameObject.AddComponent<ClothingRenderer>();
-            gameObject.AddComponent<ClothingUI>();
-            gameObject.AddComponent<WardrobeUI>();
-            Changed?.Invoke();
+            finally
+            {
+                InitializationComplete = true;
+            }
         }
 
         public bool Owns(string id) => id != null && state.Owned.Contains(id);
