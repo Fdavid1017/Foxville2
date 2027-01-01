@@ -4,6 +4,7 @@ namespace FoxRunner
 {
     public class PlayerController : MonoBehaviour
     {
+        const float SpriteWidth = 1.65f;
         public float gravity = 19.62f;
         public float jumpForce = 8f;
 
@@ -23,18 +24,11 @@ namespace FoxRunner
         {
             view = GetComponent<SpriteRenderer>();
             body = GetComponent<CharacterController>();
-            idle = Load("idle");
+            idle = OrchardSprites.Load("idle", SpriteWidth);
             for (int i = 0; i < run.Length; i++)
-                run[i] = Load("fox" + i);
+                run[i] = OrchardSprites.Load("fox" + i, SpriteWidth);
             for (int i = 0; i < jump.Length; i++)
-                jump[i] = Load("jump" + i);
-        }
-
-        static Sprite Load(string key)
-        {
-            var texture = Resources.Load<Texture2D>("Orchard/" + key);
-            return Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
-                new Vector2(.5f, 0), texture.width / 1.65f);
+                jump[i] = OrchardSprites.Load("jump" + i, SpriteWidth);
         }
 
         void OnEnable()

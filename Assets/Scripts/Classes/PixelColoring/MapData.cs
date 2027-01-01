@@ -50,7 +50,7 @@ namespace PixelColoring
         [JsonProperty]
         public bool Completed { get; set; }
 
-        internal MapData CreateSaveSnapshot()
+        internal MapData CreateSnapshot()
         {
             var pixels = new Dictionary<Color32, List<Pixel>>(Pixels.Count);
             foreach (var group in Pixels)

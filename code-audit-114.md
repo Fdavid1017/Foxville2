@@ -19,6 +19,22 @@
 | Magas (editor) | `SpriteToAnimation` | Generálj kétszer azonos névre vagy több kiválasztott textúrából ugyanazzal a névvel. A generátor ugyanazt az `.anim` útvonalat használta, így az előző klip lecserélődhetett. | Egyedi kimeneti útvonal, valamint a célmappa, fájlnév és képkockasebesség ellenőrzése. |
 | Közepes (editor) | `Snapshot.SavePNG` | Adj a kamerának saját RenderTexture-t, majd exportálj a Snapshot másik RenderTexture-jéből. Sikeres export után a kamera célja törlődött. Íráshiba esetén a cél és az aktív textúra is beragadhatott. | Az eredeti kamera- és renderállapot `finally` ágban áll vissza, az ideiglenes textúra felszabadul. |
 
+## Ismétlődő kód
+
+| Összevont rész | Korábbi ismétlés | Megőrzött viselkedés |
+|---|---|---|
+| `CameraController.GetAdjacentRoom` | A bal és jobb irány külön gyűjtötte ki a szobákat és külön kereste az aktuális szobát. | Az Inspector sorrendje, a végállomáson megállás, a nyilvános metódusok és az egyszeri szobaesemény. |
+| `MapData.CreateSnapshot` | A kép megnyitása JSON-írásból és -visszaolvasásból készített másolatot, a mentés közvetlenül másolta a képpontokat. | A megnyitás és a mentés külön pixelpéldányokkal dolgozik. Az azonosító, név, paletta, méret és elkészültség átkerül. A megnyitás a saját megjelenítési cellaméretét állítja be. |
+| `FoxRunner.OrchardSprites.Load` | A játékos és az akadálykezelő ugyanazzal a képlettel készített sprite-ot az Orchard textúráiból. | Az erőforrásútvonalak, a méretek, az alsó középső pivot és a sprite-ok felszabadítása. |
+
+| Sorrend | További jelölt | Összevonható rész és ellenőrzés |
+|---|---|---|
+| 1 | `MoonhoppView.Box`, `RockPaperScissorsGame.Box` | Azonos RectTransform-építés. A szülő, méret és pozíció egy közös uGUI-függvénybe tehető. A feliratok tördelése, a raycast és a hátsó rétegek szabályai eltérnek. Ellenőrzés mindkét minijátékban több képarányon. |
+| 2 | `MinigameRewardConfig.Load` és nyolc hívója | A konstruktor után minden hívó külön tölti be a jutalomkonfigurációt, a betöltő kézzel átmásolja a mezőket. Egyetlen betöltő visszaadhatja a beolvasott példányt. A hiányzó konfiguráció és a jutalomtáblák kezelése minijátékonként ellenőrizendő. |
+| 3 | `ClothingUI.Close`, `WardrobeUI.Close` | Ismétlődik a HUD visszaállítása, az események leiratkozása és a dokumentum megsemmisítése. A közös életciklus kezeléséhez előbb a bolti blur, pénzjelzés és a külön felületi állapot sorrendjét kell rögzíteni. Ellenőrzés újranyitással és szobaváltással. |
+| 4 | Minijátékok `Exit` és `Leave` metódusai | Ismétlődik a duplakattintás kivédése és a főjáték betöltése. A Pixel Coloring megvárja a mentést, a Fox Sorting menti a körét, a Rock Paper Scissors leállítja a coroutine-jait. Közös kilépés csak az eltérő előfeltételek és UI-állapot sorrendjének megőrzésével. |
+| 5 | Konyhai és ruhabolti vásárlás | A fedezet, kedvezmény és egyenleg frissítése közös. A külön mentett állapotok miatt az összevonás a vásárlási tranzakció javításával együtt érdemes, megszakításos teszttel. |
+
 ## Fennmaradó konkrét tételek
 
 | Súlyosság | Hely | Reprodukció és következmény | Következő módosítás |
@@ -32,4 +48,5 @@
 - Kézi smoke másolt mentéssel. Indítsd a főjátékot két egymást követő, eltérő mentés után, majd sérült elsődleges PetStats- és GameState-fájllal. A szoba és az egyenleg az ép backupból álljon helyre. Lépj balra, majd jobbra. Nyiss minijátékot, térj vissza, és figyeld a rókás töltőképernyőt.
 - A festőműhelyben fess, amíg az automentés fut, majd térj vissza a galériába. A visszanyitott képen és a főjáték egyenlegén ellenőrizd a mentett eredményt. Külön próbáld meg a kilépést átmeneti íráshiba után.
 - Szerkesztői smoke. Generálj két azonos nevű sprite-klipet, majd exportálj PNG-t olyan kamerával, amelynek másik RenderTexture van beállítva.
+- Az összevonás EditMode esetei ellenőrzik a szobasorrendet és a két határt, a festmény másolatának mezőit és elkülönített képpontjait, valamint a Fox Runner játékosának, madarának és két akadálytípusának méretét és pivotját. Kézi smoke a Fox Runner indítása és egy kör, valamint gyári és saját festmény megnyitása, mentése és újranyitása.
 - Igazolt teljesítményjavítást ez a változáscsomag nem tartalmaz. A kameraesemény hívásszáma kód szerint kettőről egyre csökkent. A `MethodMeasure` által naplózható festőműhelyi rácsrajzolás és a kvantálás előtt–után összehasonlításához Unity-futásból származó mérés szükséges.

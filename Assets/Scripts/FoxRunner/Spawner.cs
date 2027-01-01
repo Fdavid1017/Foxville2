@@ -13,16 +13,9 @@ namespace FoxRunner
         void Awake()
         {
             for (int i = 0; i < obstacles.Length; i++)
-                obstacles[i] = Load("obstacle" + i, i < 9 ? .9f : 1.05f);
+                obstacles[i] = OrchardSprites.Load("obstacle" + i, i < 9 ? .9f : 1.05f);
             for (int i = 0; i < birds.Length; i++)
-                birds[i] = Load("bird" + i, 1f);
-        }
-
-        static Sprite Load(string key, float width)
-        {
-            var texture = Resources.Load<Texture2D>("Orchard/" + key);
-            return Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
-                new Vector2(.5f, 0), texture.width / width);
+                birds[i] = OrchardSprites.Load("bird" + i, 1f);
         }
 
         void OnEnable() => Schedule();

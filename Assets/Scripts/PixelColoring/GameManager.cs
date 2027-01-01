@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using Newtonsoft.Json;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -230,7 +229,7 @@ namespace PixelColoring
                 int cellSize = pixelArt.upscaledCellSize;
                 var prepared = await Task.Run(() =>
                 {
-                    var copy = JsonConvert.DeserializeObject<MapData>(JsonConvert.SerializeObject(selectedMap));
+                    var copy = selectedMap.CreateSnapshot();
                     copy.CellSize = cellSize;
                     return (Map: copy, Pixels: copy.ReconstructPixels());
                 });

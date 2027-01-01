@@ -29,17 +29,15 @@ namespace MainGame
             if (Input.GetKeyDown(KeyCode.RightArrow)) MoveToNextRoom();
         }
 
-        public void MoveToPreviousRoom()
-        {
-            var previousRoom = GetPreviousRoom();
-            if (previousRoom == GameState.Instance.CurrentRoom) return;
-            MoveToRoom(previousRoom);
-        }
+        public void MoveToPreviousRoom() => MoveToAdjacentRoom(-1);
 
-        public void MoveToNextRoom()
+        public void MoveToNextRoom() => MoveToAdjacentRoom(1);
+
+        void MoveToAdjacentRoom(int direction)
         {
-            var nextRoom = GetNextRoom();
-            if (nextRoom != GameState.Instance.CurrentRoom) MoveToRoom(nextRoom);
+            var currentRoom = GameState.Instance.CurrentRoom;
+            var destination = GetAdjacentRoom(currentRoom, direction);
+            if (destination != currentRoom) MoveToRoom(destination);
         }
 
         void MoveToRoom(byte roomIndex)
@@ -62,24 +60,13 @@ namespace MainGame
             return rooms[roomType].position.x;
         }
 
-        Room GetPreviousRoom()
+        Room GetAdjacentRoom(Room currentRoom, int direction)
         {
             var roomKeys = rooms.Keys.ToList();
-            var currentRoomIndex = roomKeys.IndexOf(GameState.Instance.CurrentRoom);
-
+            var currentRoomIndex = roomKeys.IndexOf(currentRoom);
             if (currentRoomIndex == -1) throw new IndexOutOfRangeException();
 
-            return currentRoomIndex == 0 ? roomKeys[currentRoomIndex] : roomKeys[currentRoomIndex - 1];
-        }
-
-        Room GetNextRoom()
-        {
-            var roomKeys = rooms.Keys.ToList();
-            var currentRoomIndex = roomKeys.IndexOf(GameState.Instance.CurrentRoom);
-
-            if (currentRoomIndex == -1) throw new IndexOutOfRangeException();
-
-            return currentRoomIndex == roomKeys.Count - 1 ? roomKeys[currentRoomIndex] : roomKeys[currentRoomIndex + 1];
+            return roomKeys[Mathf.Clamp(currentRoomIndex + direction, 0, roomKeys.Count - 1)];
         }
     }
 }

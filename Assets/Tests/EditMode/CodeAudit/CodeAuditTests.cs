@@ -97,18 +97,78 @@ namespace Tests.EditMode
             var pixels = (IList)Activator.CreateInstance(pixelsProperty.PropertyType.GetGenericArguments()[1]);
             var color = new Color32(45, 59, 90, 255);
             object pixel = Activator.CreateInstance(pixelType, new Vector2Int(0, 0), false);
+            mapType.GetProperty("MapName").SetValue(map, "Test picture");
+            mapType.GetProperty("Width").SetValue(map, 1);
+            mapType.GetProperty("Height").SetValue(map, 1);
+            mapType.GetProperty("CellSize").SetValue(map, 8);
+            mapType.GetProperty("Completed").SetValue(map, true);
             pixels.Add(pixel);
             groups.Add(color, pixels);
             pixelsProperty.SetValue(map, groups);
 
-            object snapshot = mapType.GetMethod("CreateSaveSnapshot", PrivateInstance).Invoke(map, null);
+            object snapshot = mapType.GetMethod("CreateSnapshot", PrivateInstance).Invoke(map, null);
             pixelType.GetProperty("Colored").SetValue(pixel, true);
             pixels.Add(Activator.CreateInstance(pixelType, new Vector2Int(1, 0), true));
+            mapType.GetProperty("Completed").SetValue(map, false);
             var savedPixels = (IList)((IDictionary)pixelsProperty.GetValue(snapshot))[color];
 
             Assert.That(savedPixels, Has.Count.EqualTo(1));
             Assert.That(pixelType.GetProperty("Colored").GetValue(savedPixels[0]), Is.EqualTo(false));
             Assert.That(mapType.GetProperty("Id").GetValue(snapshot), Is.EqualTo(mapType.GetProperty("Id").GetValue(map)));
+            Assert.That(mapType.GetProperty("MapName").GetValue(snapshot), Is.EqualTo("Test picture"));
+            Assert.That(mapType.GetProperty("Width").GetValue(snapshot), Is.EqualTo(1));
+            Assert.That(mapType.GetProperty("Height").GetValue(snapshot), Is.EqualTo(1));
+            Assert.That(mapType.GetProperty("CellSize").GetValue(snapshot), Is.EqualTo(8));
+            Assert.That(mapType.GetProperty("Completed").GetValue(snapshot), Is.EqualTo(true));
+        }
+
+        [TestCase("Kitchen", -1, "Kitchen")]
+        [TestCase("Kitchen", 1, "Bedroom")]
+        [TestCase("Bedroom", -1, "Kitchen")]
+        [TestCase("Bedroom", 1, "GamingRoom")]
+        [TestCase("GamingRoom", 1, "GamingRoom")]
+        public void AdjacentRoomFollowsConfiguredOrderAndStopsAtTheEnds(string current, int direction, string expected)
+        {
+            var cameraObject = new GameObject("Camera test");
+            try
+            {
+                var roomType = RuntimeType("MainGame.Room");
+                var cameraType = RuntimeType("MainGame.CameraController");
+                var camera = cameraObject.AddComponent(cameraType);
+                var rooms = (IDictionary)cameraType.GetField("rooms").GetValue(camera);
+                foreach (string room in new[] { "Kitchen", "Bedroom", "GamingRoom" })
+                    rooms.Add(Enum.Parse(roomType, room), cameraObject.transform);
+
+                var arguments = new object[] { Enum.Parse(roomType, current), direction };
+                object destination = cameraType.GetMethod("GetAdjacentRoom", PrivateInstance).Invoke(camera, arguments);
+
+                Assert.That(destination, Is.EqualTo(Enum.Parse(roomType, expected)));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(cameraObject);
+            }
+        }
+
+        [TestCase("idle", 1.65f)]
+        [TestCase("obstacle0", .9f)]
+        [TestCase("obstacle9", 1.05f)]
+        [TestCase("bird0", 1f)]
+        public void FoxRunnerSpriteRetainsItsScaleAndBottomCenterPivot(string key, float width)
+        {
+            var type = RuntimeType("FoxRunner.OrchardSprites");
+            var load = type.GetMethod("Load", BindingFlags.Static | BindingFlags.NonPublic);
+            var sprite = (Sprite)load.Invoke(null, new object[] { key, width });
+            try
+            {
+                Assert.That(sprite.rect.width / sprite.pixelsPerUnit, Is.EqualTo(width).Within(.0001f));
+                Assert.That(sprite.pivot.x, Is.EqualTo(sprite.rect.width / 2f));
+                Assert.That(sprite.pivot.y, Is.Zero);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(sprite);
+            }
         }
 
         [Test]

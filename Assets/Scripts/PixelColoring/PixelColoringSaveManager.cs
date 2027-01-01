@@ -112,7 +112,7 @@ namespace PixelColoring
             float mood = pendingMood;
             if (coloredPixelsNow == _coloredPixelsCount && money == 0 && mood == 0) return;
 
-            await _saveController.SaveAsync(_mapData.CreateSaveSnapshot());
+            await _saveController.SaveAsync(_mapData.CreateSnapshot());
             int pixelsPerCoin = config.PixelColoring.PixelsPerCoin;
             int pixelMoney = 0;
             if (pixelsPerCoin > 0)
