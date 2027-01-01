@@ -16,8 +16,7 @@ namespace MainGame
         ConsumablesInventoryManager inventory;
         KitchenFeedingPresentation presentation;
         RectTransform tray;
-        RectTransform left;
-        RectTransform right;
+        CanvasGroup navigation;
         Sprite disc;
         Sprite shadow;
         Camera worldCamera;
@@ -64,8 +63,12 @@ namespace MainGame
                     disc, new Color(.99f, .91f, .76f));
             }
 
-            left = CreateTurnButton(-1);
-            right = CreateTurnButton(1);
+            var navigationHost = new GameObject("Platter navigation", typeof(RectTransform), typeof(CanvasGroup));
+            navigationHost.layer = gameObject.layer;
+            navigationHost.transform.SetParent(transform, false);
+            navigation = navigationHost.GetComponent<CanvasGroup>();
+            CreateTurnButton(-1);
+            CreateTurnButton(1);
             foodDetails = new KitchenFoodDetails(transform, inventory);
             presentation = new KitchenFeedingPresentation((RectTransform)transform, disc,
                 gameObject.AddComponent<AudioSource>());
@@ -185,8 +188,7 @@ namespace MainGame
             rotation = targetRotation = items.Count <= 3 ? 0f :
                 selectedIndex >= 0 ? selectedIndex : Wrap(previousIndex, items.Count);
             spotlightId = null;
-            left.gameObject.SetActive(items.Count > 3);
-            right.gameObject.SetActive(items.Count > 3);
+            RefreshNavigation(!PauseMenu.Blocked && GameState.Instance.CurrentRoom == Room.Kitchen);
             stockChanged = false;
             ArrangeItems();
         }
@@ -197,6 +199,7 @@ namespace MainGame
             var inKitchen = GameState.Instance.CurrentRoom == Room.Kitchen;
             if (paused || !inKitchen) HideFoodDetails();
             foodDetails.Tick();
+            RefreshNavigation(inKitchen && !paused);
             if (paused) return;
             if (trackingFood)
             {
@@ -246,31 +249,41 @@ namespace MainGame
             }
         }
 
-        RectTransform CreateTurnButton(int direction)
+        void RefreshNavigation(bool active)
         {
-            var button = CreateImage(direction < 0 ? "Turn left" : "Turn right", transform,
-                tray.anchoredPosition + new Vector2(direction * 138f, -2f), new Vector2(26f, 26f),
-                disc, new Color(.39f, .48f, .30f), true);
-            CreateImage("Inset", button.transform, Vector2.up * 1.3f, new Vector2(25f, 25f),
-                disc, new Color(.70f, .76f, .52f));
-            CreateImage("Glaze highlight", button.transform, Vector2.up * 8f, new Vector2(12f, 2.4f),
+            bool available = active && items.Count > 3 && liftedItem == null && !swipePointer.HasValue;
+            navigation.interactable = navigation.blocksRaycasts = available;
+            navigation.alpha = available ? 1f : .45f;
+        }
+
+        void CreateTurnButton(int direction)
+        {
+            var button = CreateImage(direction < 0 ? "Turn left" : "Turn right", navigation.transform,
+                tray.anchoredPosition + new Vector2(direction * 140f, 1f), new Vector2(30f, 30f),
+                disc, new Color(.36f, .44f, .27f));
+            var inset = CreateImage("Inset", button.transform, Vector2.up * 1.8f, new Vector2(27f, 26f),
+                disc, new Color(.81f, .87f, .63f));
+            CreateImage("Glaze highlight", inset.transform, Vector2.up * 8f, new Vector2(12f, 2.4f),
                 shadow, new Color(1f, .96f, .78f, .54f));
             for (var arm = -1; arm <= 1; arm += 2)
             {
-                var stroke = CreateImage("Chevron", button.transform, new Vector2(0f, arm * 2.8f + 1f),
-                    new Vector2(9f, 2.4f), null, new Color(.22f, .30f, .17f));
+                var stroke = CreateImage("Chevron", inset.transform, new Vector2(0f, arm * 3.3f),
+                    new Vector2(10f, 2.7f), null, new Color(.22f, .30f, .17f));
                 stroke.rectTransform.localEulerAngles = Vector3.forward * (-direction * arm * 42f);
             }
 
-            var control = button.gameObject.AddComponent<Button>();
-            control.targetGraphic = button;
+            var control = UI.FeedbackButton.AddTo(inset);
+            var colors = control.colors;
+            colors.highlightedColor = new Color(1f, 1f, .8f);
+            colors.normalColor = new Color(.82f, .87f, .79f);
+            control.colors = colors;
             control.onClick.AddListener(() => Turn(direction));
-            return button.rectTransform;
         }
 
         void Turn(int direction)
         {
-            if (items.Count <= 3 || liftedItem != null || swipePointer.HasValue) return;
+            if (PauseMenu.Blocked || GameState.Instance.CurrentRoom != Room.Kitchen ||
+                items.Count <= 3 || liftedItem != null || swipePointer.HasValue) return;
             HideFoodDetails();
             targetRotation = Mathf.Clamp(targetRotation + direction, rotation - 2f, rotation + 2f);
             targetRotation = Mathf.Round(targetRotation);
