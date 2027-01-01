@@ -49,6 +49,18 @@ public sealed class PauseMenu : MonoBehaviour
         root.Add(launcher);
     }
 
+    internal static bool PointerOverLauncher
+    {
+        get
+        {
+            var panel = current ? current.launcher?.panel : null;
+            if (panel == null) return false;
+            Vector2 position = Input.mousePosition;
+            position.y = Screen.height - position.y;
+            return panel.Pick(RuntimePanelUtils.ScreenToPanel(panel, position)) == current.launcher;
+        }
+    }
+
     public static bool TakeEscape()
     {
         if (!Input.GetKeyDown(KeyCode.Escape) || Blocked) return false;

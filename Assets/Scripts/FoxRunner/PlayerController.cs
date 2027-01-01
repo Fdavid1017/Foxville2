@@ -44,7 +44,8 @@ namespace FoxRunner
         {
             if (PauseMenu.Blocked) return;
             var game = GameManager.Instance;
-            if (Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.W))
+            bool mouseJump = game.GameSpeed > 0 && Input.GetMouseButtonDown(0) && !PauseMenu.PointerOverLauncher;
+            if (mouseJump || Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.W))
             {
                 if (game.GameSpeed == 0)
                     game.StartGame();
