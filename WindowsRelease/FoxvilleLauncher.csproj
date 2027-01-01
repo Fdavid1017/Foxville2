@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <SelfContained>true</SelfContained>
+    <DefineConstants Condition="'$(FoxvilleLocalTest)' == 'true'">$(DefineConstants);FOXVILLE_LOCAL_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <EmbeddedResource Include="$(PublisherKeyFile)" LogicalName="Foxville.PublisherKey.pem" Condition="'$(PublisherKeyFile)' != ''" />
+    <AssemblyMetadata Include="UpdateRepository" Value="$(UpdateRepository)" />
+  </ItemGroup>
+  <Target Name="ValidateReleaseSettings" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(PublisherKeyFile)')" Text="A Foxville publisher public key is required." />
+    <Error Condition="'$(FoxvilleLocalTest)' != 'true' And '$(UpdateRepository)' == ''" Text="The public release repository URL is required." />
+  </Target>
+</Project>
