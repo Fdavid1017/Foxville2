@@ -152,11 +152,16 @@
 #Main .cell.filled:disabled { opacity: 1; }
 .playable .cell:hover:enabled .piece, .playable .cell:focus:enabled .piece { opacity: 0.42; }
 #Main .cell.filled .piece { opacity: 1; scale: 1 1; }
-#Main .cell.winner {
-    border-width: 8px;
-    border-color: #ffb620;
-    background-color: rgba(255,214,44,0.28);
+#Main .cell.winner { background-color: rgba(255,214,44,0.28); }
+.winner-frame {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
 }
+.winner .winner-frame { display: flex; }
 #Main .cell.dim { background-color: rgba(52,21,6,0.24); }
 .player { width: 246px; opacity: 0.55; }
 .player.current { opacity: 1; color: #ffca48; }
