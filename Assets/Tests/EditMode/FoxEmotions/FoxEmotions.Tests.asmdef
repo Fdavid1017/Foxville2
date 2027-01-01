@@ -1,0 +1,5 @@
+{
+    "name": "FoxEmotions.Tests",
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

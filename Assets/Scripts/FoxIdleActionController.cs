@@ -36,6 +36,8 @@ namespace MainGame
         bool actionEntered;
         float pendingActionWait;
         bool swatTriggered;
+        bool emotionYawn;
+        public bool IsActionActive => activeAction != 0;
 
         void Awake()
         {
@@ -104,7 +106,7 @@ namespace MainGame
 
             if (activeAction != 0)
             {
-                if (!ActionAllowed(activeAction))
+                if (!ActionAllowed(activeAction) && !(activeAction == Yawn && emotionYawn))
                 {
                     InterruptForInteraction();
                     return;
@@ -179,25 +181,32 @@ namespace MainGame
 
         public bool TryPlayCurious() => TryStartAction(Curious);
         public bool TryPlayYawn() => TryStartAction(Yawn);
+        public bool TryPlayEmotionYawn()
+        {
+            if (!TryStartAction(Yawn, true)) return false;
+            emotionYawn = true;
+            return true;
+        }
         public bool TryPlaySniff() => TryStartAction(Sniff);
         public bool TryPlayDirtySniff() => TryStartAction(DirtySniff);
         public bool TryPlayGrimace() => TryStartAction(Grimace);
         public bool TryPlaySneeze() => TryStartAction(Sneeze);
         public bool TryPlaySwat() => TryStartAction(Swat);
 
-        bool CanStartAction(int action)
+        bool CanStartAction(int action, bool emotion = false)
         {
             if (!isActiveAndEnabled || animator == null || !animator.isActiveAndEnabled || !animator.isInitialized ||
                 activeAction != 0 || InteractionActive || !animator.HasState(0, action) ||
                 animator.IsInTransition(0) || animator.GetCurrentAnimatorStateInfo(0).fullPathHash != Idle ||
-                !ActionAllowed(action)) return false;
+                !ActionAllowed(action) && !(emotion && action == Yawn)) return false;
 
             return true;
         }
 
-        internal bool TryStartAction(int action)
+        internal bool TryStartAction(int action, bool emotion = false)
         {
-            if (!CanStartAction(action)) return false;
+            if (!CanStartAction(action, emotion)) return false;
+            emotionYawn = false;
             activeAction = lastAction = action;
             actionEntered = false;
             pendingActionWait = 0f;
@@ -260,6 +269,7 @@ namespace MainGame
         {
             if (activeAction == 0) return;
             activeAction = 0;
+            emotionYawn = false;
             actionEntered = false;
             pendingActionWait = 0f;
             if (mouth != null) mouth.SetYawnPose(0f);

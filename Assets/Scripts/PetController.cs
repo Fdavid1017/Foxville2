@@ -48,6 +48,8 @@ public class PetController : SingletonBehaviour<PetController>
         }
 
         if (PetStats.IsSleeping) MainGame.GameState.Instance.CurrentRoom = MainGame.Room.Bedroom;
+        if (GetComponent<MainGame.FoxEmotionController>() == null)
+            gameObject.AddComponent<MainGame.FoxEmotionController>();
         lastRest = Time.realtimeSinceStartupAsDouble;
         SaveStats();
         PetStats.onStatChanged.AddListener(_ => SaveStats());

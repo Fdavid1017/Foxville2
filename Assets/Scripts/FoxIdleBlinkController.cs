@@ -23,6 +23,8 @@ namespace MainGame
         bool blinking;
         bool doubleBlink;
         bool expressionActive;
+        float restingOpenness = 1f;
+        float appliedRestingOpenness = 1f;
 
         class Eye
         {
@@ -89,8 +91,9 @@ namespace MainGame
         {
             if (left == null || right == null) return;
             expressionActive = false;
-            left.SetPose(1f, false);
-            right.SetPose(1f, false);
+            left.SetPose(restingOpenness, false);
+            right.SetPose(restingOpenness, false);
+            appliedRestingOpenness = restingOpenness;
             blinking = false;
             doubleBlink = false;
             elapsed = 0f;
@@ -115,6 +118,11 @@ namespace MainGame
             if (expressionActive) CancelBlink();
         }
 
+        public void SetRestingOpenness(float openness)
+        {
+            restingOpenness = Mathf.Clamp(openness, .14f, 1f);
+        }
+
         internal void Tick(float deltaTime)
         {
             if (left == null || right == null) return;
@@ -129,7 +137,16 @@ namespace MainGame
             if (!blinking)
             {
                 wait -= deltaTime;
-                if (wait > 0f) return;
+                if (wait > 0f)
+                {
+                    if (!Mathf.Approximately(appliedRestingOpenness, restingOpenness))
+                    {
+                        left.SetPose(restingOpenness, false);
+                        right.SetPose(restingOpenness, false);
+                        appliedRestingOpenness = restingOpenness;
+                    }
+                    return;
+                }
                 blinking = true;
                 elapsed = -wait;
             }
@@ -140,8 +157,9 @@ namespace MainGame
 
             if (elapsed >= BlinkDuration)
             {
-                left.SetPose(1f, false);
-                right.SetPose(1f, false);
+                left.SetPose(restingOpenness, false);
+                right.SetPose(restingOpenness, false);
+                appliedRestingOpenness = restingOpenness;
                 blinking = false;
                 if (!doubleBlink && Random.value < .14f)
                 {
@@ -158,8 +176,8 @@ namespace MainGame
 
             var shut = elapsed >= CloseTime && elapsed < CloseTime + HoldTime;
             var openness = elapsed < CloseTime
-                ? Mathf.SmoothStep(1f, .13f, elapsed / CloseTime)
-                : Mathf.SmoothStep(.13f, 1f, (elapsed - CloseTime - HoldTime) / OpenTime);
+                ? Mathf.SmoothStep(restingOpenness, .13f, elapsed / CloseTime)
+                : Mathf.SmoothStep(.13f, restingOpenness, (elapsed - CloseTime - HoldTime) / OpenTime);
             left.SetPose(openness, shut);
             right.SetPose(openness, shut);
         }
