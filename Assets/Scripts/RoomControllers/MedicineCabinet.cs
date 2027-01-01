@@ -93,8 +93,8 @@ namespace MainGame.RoomControllers
         internal void SetAvailable(bool available)
         {
             if (!available) Close();
-            cabinet.enabled = available && !IsOpen;
-            hitbox.enabled = cabinet.enabled && PetAwake;
+            cabinet.enabled = !IsOpen;
+            hitbox.enabled = available && cabinet.enabled && PetAwake;
             if (!hitbox.enabled && hovering) SetHovered(false);
         }
 
