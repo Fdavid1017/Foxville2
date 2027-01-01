@@ -6,17 +6,13 @@ namespace MainGame.RoomControllers
     [RequireComponent(typeof(BoxCollider2D), typeof(SpriteRenderer))]
     public sealed class RoomShelfFigure : MonoBehaviour, IPointerClickHandler
     {
-        [SerializeField] SpriteRenderer wallBehindFigure;
-
         const float Duration = .64f;
-        SpriteRenderer figure;
         Vector3 restPosition;
         float hopStart;
         bool hopping;
 
         void Awake()
         {
-            figure = GetComponent<SpriteRenderer>();
             restPosition = transform.localPosition;
         }
 
@@ -26,8 +22,6 @@ namespace MainGame.RoomControllers
             FoxAudio.Play(FoxAudio.Cue.Bounce);
             hopStart = Time.unscaledTime;
             hopping = true;
-            figure.enabled = true;
-            wallBehindFigure.enabled = true;
         }
 
         void Update()
@@ -41,7 +35,7 @@ namespace MainGame.RoomControllers
             }
 
             float lift = Mathf.Sin(progress * Mathf.PI);
-            transform.localPosition = restPosition + new Vector3(.075f * lift, .26f * lift, 0f);
+            transform.localPosition = restPosition + Vector3.up * (.22f * lift);
         }
 
         void OnDisable()
@@ -52,8 +46,6 @@ namespace MainGame.RoomControllers
         void Restore()
         {
             hopping = false;
-            figure.enabled = false;
-            wallBehindFigure.enabled = false;
             transform.localPosition = restPosition;
         }
     }
