@@ -39,7 +39,7 @@ namespace Hangman
         string GetRandomWord()
         {
             if (words == null || words.Length == 0) SetWordsList();
-            return words![new Random().Next(0, words.Length)].ToUpper();
+            return words![new Random().Next(0, words.Length)].ToUpperInvariant();
         }
 
         public bool LetterInWord(char letter)
@@ -47,7 +47,7 @@ namespace Hangman
             if (string.IsNullOrEmpty(CurrentWord))
                 throw new Exception("Current word is not set.");
 
-            return CurrentWord.Contains(letter.ToString().ToUpper());
+            return CurrentWord.Contains(char.ToUpperInvariant(letter));
         }
     }
 }

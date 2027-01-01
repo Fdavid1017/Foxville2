@@ -19,26 +19,26 @@ public class Snapshot : MonoBehaviour
             return;
         }
 
-        // Bind camera to RT
-        captureCamera.targetTexture = renderTexture;
-
-        // Force camera to render
-        captureCamera.Render();
-
-        // Read backpixels
-        RenderTexture prev = RenderTexture.active;
-        RenderTexture.active = renderTexture;
-
-        Texture2D tex = new Texture2D(renderTexture.width, renderTexture.height, TextureFormat.RGBA32, false);
-        tex.ReadPixels(new Rect(0, 0, renderTexture.width, renderTexture.height), 0, 0);
-        tex.Apply();
-
-        byte[] bytes = tex.EncodeToPNG();
-        System.IO.File.WriteAllBytes(path, bytes);
-
-        // Cleanup
-        RenderTexture.active = prev;
-        captureCamera.targetTexture = null;
+        var previousTarget = captureCamera.targetTexture;
+        var previousActive = RenderTexture.active;
+        Texture2D texture = null;
+        try
+        {
+            captureCamera.targetTexture = renderTexture;
+            captureCamera.Render();
+            RenderTexture.active = renderTexture;
+            texture = new Texture2D(renderTexture.width, renderTexture.height, TextureFormat.RGBA32, false);
+            texture.ReadPixels(new Rect(0, 0, renderTexture.width, renderTexture.height), 0, 0);
+            texture.Apply();
+            System.IO.File.WriteAllBytes(path, texture.EncodeToPNG());
+        }
+        finally
+        {
+            RenderTexture.active = previousActive;
+            captureCamera.targetTexture = previousTarget;
+            if (Application.isPlaying) Destroy(texture);
+            else DestroyImmediate(texture);
+        }
 
         Debug.Log("Saved: " + path);
     }

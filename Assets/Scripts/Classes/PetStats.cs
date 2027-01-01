@@ -56,6 +56,15 @@ public class PetStats : PetStatsBase
         return $"{Application.persistentDataPath}/{SaveName}";
     }
 
+    internal static SaveController<SaveData<PetStatsSaveWrapper>> CreateSaveController() =>
+        new(GetSaveLocation(), atomic: true);
+
+    internal static bool IsUsableSave(SaveData<PetStatsSaveWrapper> save) =>
+        save.HasValidSaveTime && save.data is { } stats && IsFinite(stats._hunger) && IsFinite(stats._mood) &&
+        IsFinite(stats._fatigue) && IsFinite(stats._cleanliness);
+
+    static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+
     public void UpdateFromSave(SaveData<PetStatsSaveWrapper> stats, StatsConfig modifiers)
     {
         SetConfig(modifiers);

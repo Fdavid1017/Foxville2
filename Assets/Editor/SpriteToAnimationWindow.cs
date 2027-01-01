@@ -1,4 +1,6 @@
 ﻿using UnityEditor;
+using System;
+using System.IO;
 using UnityEngine;
 
 public class SpriteToAnimationWindow : EditorWindow
@@ -31,14 +33,26 @@ public class SpriteToAnimationWindow : EditorWindow
 
         if (GUILayout.Button("Generate Animation"))
         {
-            if (selectedFolder == null)
+            var folderPath = selectedFolder ? AssetDatabase.GetAssetPath(selectedFolder) : string.Empty;
+            if (!AssetDatabase.IsValidFolder(folderPath) ||
+                (folderPath != "Assets" && !folderPath.StartsWith("Assets/", StringComparison.Ordinal)))
             {
-                EditorUtility.DisplayDialog("Missing Folder", "Please select a folder for the generated animation.",
+                EditorUtility.DisplayDialog("Invalid Folder", "Please select a folder under Assets.", "OK");
+                return;
+            }
+            if (frameRate <= 0f || float.IsNaN(frameRate) || float.IsInfinity(frameRate))
+            {
+                EditorUtility.DisplayDialog("Invalid Frame Rate", "Enter a finite, positive frame rate.", "OK");
+                return;
+            }
+            if (customName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ||
+                customName.Contains('/') || customName.Contains('\\'))
+            {
+                EditorUtility.DisplayDialog("Invalid Name", "Enter a valid animation file name.",
                     "OK");
                 return;
             }
 
-            var folderPath = AssetDatabase.GetAssetPath(selectedFolder);
             SpriteToAnimation.CreateAnimation(folderPath, frameRate, customName, targetType);
             Close();
         }

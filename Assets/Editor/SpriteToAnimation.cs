@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
@@ -77,7 +76,8 @@ public class SpriteToAnimation
         var animationName = string.IsNullOrEmpty(customName)
             ? texture.name
             : customName;
-        AssetDatabase.CreateAsset(clip, Path.Combine(animationPath, $"{animationName}.anim"));
+        var assetPath = AssetDatabase.GenerateUniqueAssetPath($"{animationPath}/{animationName}.anim");
+        AssetDatabase.CreateAsset(clip, assetPath);
     }
 
     static void GuidToList(string guid, List<Texture2D> assetList)

@@ -50,6 +50,29 @@ namespace PixelColoring
         [JsonProperty]
         public bool Completed { get; set; }
 
+        internal MapData CreateSaveSnapshot()
+        {
+            var pixels = new Dictionary<Color32, List<Pixel>>(Pixels.Count);
+            foreach (var group in Pixels)
+            {
+                var copy = new List<Pixel>(group.Value.Count);
+                foreach (var pixel in group.Value)
+                    copy.Add(new Pixel(pixel.Position, pixel.Colored));
+                pixels.Add(group.Key, copy);
+            }
+
+            return new MapData
+            {
+                Id = Id,
+                MapName = MapName,
+                Height = Height,
+                Width = Width,
+                CellSize = CellSize,
+                Pixels = pixels,
+                Completed = Completed
+            };
+        }
+
         public Texture2D ReconstructTexture()
         {
             return CreateTexture(ReconstructPixels());

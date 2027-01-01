@@ -1,4 +1,5 @@
 ﻿using System.Threading.Tasks;
+using System;
 using JetBrains.Annotations;
 using SaintsField;
 using UnityEngine;
@@ -13,6 +14,8 @@ namespace PixelColoring
         public float timer;
 
         int _coloredPixelsCount = 0;
+        int pendingMoney;
+        float pendingMood;
 
         [CanBeNull]
         MapData _mapData;
@@ -29,7 +32,7 @@ namespace PixelColoring
             set
             {
                 _mapData = value;
-                _saveController = new SaveController<MapData>(_mapData!.SavePath);
+                _saveController = new SaveController<MapData>(_mapData!.SavePath, atomic: true);
                 _coloredPixelsCount = _mapData.GetAllColoredPixel().Count;
             }
         }
@@ -58,17 +61,17 @@ namespace PixelColoring
 
         void ColorCompleted(Color32 color)
         {
-            petStatsHelper.PetStatValues.Mood += config.PixelColoring.CompletedColorMood;
+            pendingMood += config.PixelColoring.CompletedColorMood;
             if (_mapData[color].Count >= config.PixelColoring.MinimumColorPixels)
-                petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedColorReward;
-            TriggerAutoSave();
+                pendingMoney += config.PixelColoring.CompletedColorReward;
+            SaveInBackground();
         }
 
         void ImageCompleted(Color32 lastColor)
         {
-            petStatsHelper.PetStatValues.Mood += config.PixelColoring.CompletedImageMood;
+            pendingMood += config.PixelColoring.CompletedImageMood;
             if (_mapData.Width * _mapData.Height >= config.PixelColoring.MinimumImagePixels)
-                petStatsHelper.PetStatValues.Money += config.PixelColoring.CompletedImageReward;
+                pendingMoney += config.PixelColoring.CompletedImageReward;
 
             ColorCompleted(lastColor);
         }
@@ -79,36 +82,58 @@ namespace PixelColoring
             if (timer >= saveIntervalSecs)
             {
                 timer = 0;
-                TriggerAutoSave();
+                SaveInBackground();
             }
         }
 
         Task pending = Task.CompletedTask;
 
-        public Task Flush() => TriggerAutoSave();
-
-        Task TriggerAutoSave()
+        public Task Flush()
         {
             pending = SaveAfter(pending);
             return pending;
         }
 
+        async void SaveInBackground()
+        {
+            try { await Flush(); }
+            catch (Exception exception) { Debug.LogWarning($"Pixel Coloring save: {exception.Message}", this); }
+        }
+
         async Task SaveAfter(Task previous)
         {
-            await previous;
-            if (_saveController == null || _mapData == null) return;
+            try { await previous; }
+            catch (Exception) { }
+
+            if (!this || _saveController == null || _mapData == null) return;
 
             int coloredPixelsNow = _mapData.GetAllColoredPixel().Count;
+            int money = pendingMoney;
+            float mood = pendingMood;
+            if (coloredPixelsNow == _coloredPixelsCount && money == 0 && mood == 0) return;
 
-            if (coloredPixelsNow == _coloredPixelsCount) return;
-
+            await _saveController.SaveAsync(_mapData.CreateSaveSnapshot());
             int pixelsPerCoin = config.PixelColoring.PixelsPerCoin;
+            int pixelMoney = 0;
             if (pixelsPerCoin > 0)
-                petStatsHelper.PetStatValues.Money += coloredPixelsNow / pixelsPerCoin - _coloredPixelsCount / pixelsPerCoin;
-            petStatsHelper.Save();
+                pixelMoney = coloredPixelsNow / pixelsPerCoin - _coloredPixelsCount / pixelsPerCoin;
+
+            var stats = petStatsHelper.PetStatValues;
+            int oldMoney = stats.Money;
+            float oldMood = stats.Mood;
+            stats.Money += money + pixelMoney;
+            stats.Mood += mood;
+            try { petStatsHelper.Save(); }
+            catch (Exception)
+            {
+                stats.Money = oldMoney;
+                stats.Mood = oldMood;
+                throw;
+            }
 
             _coloredPixelsCount = coloredPixelsNow;
-            await _saveController.SaveAsync(_mapData);
+            pendingMoney -= money;
+            pendingMood -= mood;
         }
     }
 }

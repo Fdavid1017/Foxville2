@@ -23,10 +23,9 @@ public class PetController : SingletonBehaviour<PetController>
     {
         base.Awake();
         statsConfigController = new SaveController<StatsConfig>(StatsConfig.ConfigLocation, false);
-        statsSaveController =
-            new SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>>(PetStats.GetSaveLocation());
+        statsSaveController = PetStats.CreateSaveController();
         var statsConfigLoaded = statsConfigController.Load(out var statsConfig);
-        var statsLoaded = statsSaveController.Load(out var saveData);
+        var statsLoaded = statsSaveController.LoadRecoverable(out var saveData, PetStats.IsUsableSave);
 
         if (!statsConfigLoaded) throw new FileNotFoundException("Stats config cannot be loaded!");
 

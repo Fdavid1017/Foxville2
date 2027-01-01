@@ -25,8 +25,8 @@ namespace MainGame
 
         static GameState Load()
         {
-            var saveController = new SaveController<GameStateSaveWrapper>(GetSaveLocation());
-            saveController.Load(out var save, warnIfMissing: false);
+            var saveController = new SaveController<GameStateSaveWrapper>(GetSaveLocation(), atomic: true);
+            saveController.LoadRecoverable(out var save, data => Enum.IsDefined(typeof(Room), data._currentRoom));
 
             var state = new GameState(saveController, save?._currentRoom ?? Room.GamingRoom);
             state.onStateChanged.AddListener(state.Save);

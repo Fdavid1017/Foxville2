@@ -14,6 +14,9 @@ public class SaveData<T> : SaveableItem where T : new()
     public DateTime SaveTime => DateTime.FromFileTime(_saveTime);
 
     [JsonIgnore]
+    internal bool HasValidSaveTime => _saveTime > 0 && _saveTime <= DateTime.MaxValue.ToFileTimeUtc();
+
+    [JsonIgnore]
     public DateTime LoadTime { get; private set; }
 
     [OnSerializing]

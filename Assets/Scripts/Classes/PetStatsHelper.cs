@@ -10,14 +10,10 @@ public class PetStatsHelper
 
     public PetStatsHelper()
     {
-        statsSaveController =
-            new SaveController<SaveData<PetStatsBase.PetStatsSaveWrapper>>(PetStats.GetSaveLocation());
-
-        var statsLoaded = statsSaveController.Load(out var saveData);
-
-        if (!statsLoaded) throw new Exception("Pet stats cannot be loaded!");
-
-        PetStatValues = (PetStatsBase)saveData.data;
+        statsSaveController = PetStats.CreateSaveController();
+        PetStatValues = statsSaveController.LoadRecoverable(out var saveData, PetStats.IsUsableSave)
+            ? (PetStatsBase)saveData.data
+            : new PetStatsBase();
         savedMoney = PetStatValues.Money;
     }
 

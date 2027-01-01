@@ -33,7 +33,6 @@ namespace MainGame
         {
             var previousRoom = GetPreviousRoom();
             if (previousRoom == GameState.Instance.CurrentRoom) return;
-            GameState.Instance.CurrentRoom = previousRoom;
             MoveToRoom(previousRoom);
         }
 

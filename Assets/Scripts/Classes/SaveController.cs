@@ -1,3 +1,4 @@
+using System;
 using System.Data;
 using System.IO;
 using System.Threading.Tasks;
@@ -9,6 +10,9 @@ public class SaveController<T>
     readonly bool _canSave;
     readonly string _path;
     readonly bool _atomic;
+    bool _preserveBackup;
+
+    string BackupPath => Path.ChangeExtension(_path, ".bak");
 
     public SaveController(string path, bool canSave = true, bool atomic = false)
     {
@@ -27,16 +31,12 @@ public class SaveController<T>
             return;
         }
 
-        // Backup készítése
-        if (File.Exists(_path))
-        {
-            string backup = $"{Path.GetDirectoryName(_path)}/{Path.GetFileNameWithoutExtension(_path)}.bak";
-            File.Copy(_path, backup, true);
-        }
-
         var output = JsonConvert.SerializeObject(item, Formatting.Indented);
         new FileInfo(_path).Directory?.Create();
+        if (!_preserveBackup && File.Exists(_path))
+            File.Copy(_path, BackupPath, true);
         File.WriteAllText(_path, output);
+        _preserveBackup = false;
         Debug.Log($"{typeof(T).Name} saved to:\n {_path}");
     }
 
@@ -49,9 +49,10 @@ public class SaveController<T>
         {
             File.WriteAllText(temporaryPath, output);
             if (File.Exists(_path))
-                File.Replace(temporaryPath, _path, Path.ChangeExtension(_path, ".bak"));
+                File.Replace(temporaryPath, _path, _preserveBackup ? null : BackupPath);
             else
                 File.Move(temporaryPath, _path);
+            _preserveBackup = false;
         }
         finally
         {
@@ -79,6 +80,37 @@ public class SaveController<T>
         return false;
     }
 
+
+    public bool LoadRecoverable(out T item, Func<T, bool> isValid = null)
+    {
+        if (TryRead(_path, isValid, out item)) return true;
+        if (!TryRead(BackupPath, isValid, out item)) return false;
+
+        _preserveBackup = true;
+        Debug.LogWarning($"Recovered save from {BackupPath}");
+        return true;
+    }
+
+    static bool TryRead(string path, Func<T, bool> isValid, out T item)
+    {
+        item = default;
+        try
+        {
+            var data = JsonConvert.DeserializeObject<T>(File.ReadAllText(path));
+            if (data is not null && (isValid == null || isValid(data)))
+            {
+                item = data;
+                return true;
+            }
+            Debug.LogWarning($"Invalid save: {path}");
+        }
+        catch (Exception exception) when (exception is FileNotFoundException or DirectoryNotFoundException) { }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException)
+        {
+            Debug.LogWarning($"Could not load {path}: {exception.Message}");
+        }
+        return false;
+    }
 
     public async Task<(bool loaded, T data)> LoadAsync()
     {
