@@ -94,6 +94,8 @@ namespace TicTacToe
             if (gameManager.CurrentPlayer == CellValue.Empty) return;
             bool human = gameManager.IsPlayersTurn;
             root.EnableInClassList("playable", human);
+            foreach (var cell in cells)
+                cell.SetEnabled(human && !cell.ClassListContains("filled"));
             root.Q("YouPanel").EnableInClassList("current", human);
             root.Q("CPUPanel").EnableInClassList("current", !human);
             ShowStatus(human ? "Turn" : "Thinking");

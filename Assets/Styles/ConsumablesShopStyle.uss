@@ -1,3 +1,5 @@
+@import url("InteractionFeedback.uss");
+
 .shop-title {
     position: absolute;
     left: 27.273%;
@@ -303,7 +305,7 @@
     border-bottom-color: #eaa576;
 }
 
-.shop-product:hover {
+.shop-product:hover:enabled {
     background-color: #ffe4c5;
 }
 
@@ -465,21 +467,8 @@
     font-size: 42px;
 }
 
-.shop-category:hover,
-.shop-buy:hover {
-    -unity-background-image-tint-color: #ffeece;
-}
-
-.shop-category:active,
-.shop-product:active,
-.shop-buy:active {
-    translate: 0 2px;
-}
-
-.shop-category:focus,
-.shop-product:focus,
-.shop-buy:focus {
-    -unity-background-image-tint-color: #fff3c1;
+.shop-product:focus:enabled {
+    border-color: #bf7133;
 }
 
 .shop-buy:disabled {

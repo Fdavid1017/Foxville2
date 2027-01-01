@@ -1,3 +1,5 @@
+@import url("InteractionFeedback.uss");
+
 #Main {
     flex-grow: 1;
     align-items: center;
@@ -97,14 +99,8 @@
     color: #ffebc1;
     -unity-font-definition: url("../Fonts/Jersey15-Regular.ttf");
     font-size: 48px;
-    transition-property: scale, translate;
-    transition-duration: 100ms;
 }
-#Main Button:hover, #Main Button:focus {
-    scale: 1.045 1.045;
-    color: white;
-}
-#Main Button:active { scale: 0.96 0.96; }
+#Main Button:focus:enabled { border-color: #fff1a4; }
 #Main .wood {
     background-image: url("../Graphics/TicTacToe/Wood.png");
     -unity-slice-left: 21;
@@ -153,10 +149,9 @@
 .X { background-image: url("../Graphics/TicTacToe/Cross.png"); }
 .O { background-image: url("../Graphics/TicTacToe/Ring.png"); }
 .piece { opacity: 0; scale: 0.72 0.72; }
-#Main .cell:disabled { opacity: 1; }
-.playable .cell:hover .piece, .playable .cell:focus .piece { opacity: 0.42; }
+#Main .cell.filled:disabled { opacity: 1; }
+.playable .cell:hover:enabled .piece, .playable .cell:focus:enabled .piece { opacity: 0.42; }
 #Main .cell.filled .piece { opacity: 1; scale: 1 1; }
-#Main .cell:disabled:hover { scale: 1 1; }
 #Main .cell.winner {
     border-width: 8px;
     border-color: #ffb620;

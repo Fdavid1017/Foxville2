@@ -56,10 +56,7 @@ public sealed partial class RockPaperScissorsGame
 
     static void Click(Image image, UnityEngine.Events.UnityAction action)
     {
-        image.raycastTarget = true;
-        var button = image.gameObject.AddComponent<Button>();
-        button.targetGraphic = image;
-        button.navigation = new Navigation { mode = Navigation.Mode.None };
+        var button = UI.FeedbackButton.AddTo(image, Gold);
         button.onClick.AddListener(action);
     }
 
@@ -103,7 +100,11 @@ public sealed partial class RockPaperScissorsGame
             Click(card, () => Choose(index));
             var enter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
             enter.callback.AddListener(_ => Preview(index));
-            card.gameObject.AddComponent<EventTrigger>().triggers.Add(enter);
+            var trigger = card.gameObject.AddComponent<EventTrigger>();
+            trigger.triggers.Add(enter);
+            var select = new EventTrigger.Entry { eventID = EventTriggerType.Select };
+            select.callback.AddListener(_ => Preview(index));
+            trigger.triggers.Add(select);
         }
         var fight = Box(root, "Fight");
         arena = fight.gameObject;

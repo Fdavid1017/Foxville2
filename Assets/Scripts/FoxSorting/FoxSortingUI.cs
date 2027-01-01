@@ -27,6 +27,7 @@ public partial class FoxSortingGame
 
     readonly Dictionary<string, string> uiTranslations = new();
     readonly Dictionary<(int size, TextAnchor anchor, bool wrap), GUIStyle> uiTextStyles = new();
+    readonly Dictionary<Rect, float> plateFeedback = new();
     Locale uiLocale;
     SortingPanel activePanel, helpReturnPanel, shopReturnPanel;
     string noticeText;
@@ -230,7 +231,9 @@ public partial class FoxSortingGame
             int type = SlotType(slot);
             bool selected = slot == SelectedSlot;
             bool hovered = slot == hoveredSlot;
-            DrawPlate(rect, selected ? PlateTone.Leaf : PlateTone.Cream, hovered);
+            bool dropTarget = held != null && hovered && type < 0;
+            bool pickedUp = pressed != null && pressed.place == FirstSlot + slot;
+            DrawPlate(rect, selected || dropTarget ? PlateTone.Leaf : PlateTone.Cream, pickedUp ? -1f : hovered ? 1f : 0f);
 
             if (type >= 0 && (held == null || held != places[FirstSlot + slot]))
                 DrawFoxThumbnail(type, Inset(rect, 5));
@@ -477,13 +480,25 @@ public partial class FoxSortingGame
 
     bool ActionPlate(Rect rect, string caption, PlateTone tone, bool active = true)
     {
-        bool hovered = active && GUI.enabled && rect.Contains(Event.current.mousePosition);
-        DrawPlate(rect, tone, hovered);
-        if (!string.IsNullOrEmpty(caption))
-            InkText(Inset(rect, 7), caption, 33, wrap: true);
         bool previousEnabled = GUI.enabled;
         GUI.enabled = active && previousEnabled;
+        bool hovered = GUI.enabled && rect.Contains(Event.current.mousePosition);
+        bool heldDown = hovered && pressedPlate == rect && GUIUtility.hotControl != 0;
+        float target = heldDown ? -1f : hovered ? 1f : 0f;
+        if (Event.current.type == EventType.Repaint)
+        {
+            plateFeedback.TryGetValue(rect, out float feedback);
+            float blend = 1f - Mathf.Exp(-4f * Time.unscaledDeltaTime / UI.FeedbackButton.Duration);
+            feedback = Mathf.Lerp(feedback, target, blend);
+            plateFeedback[rect] = feedback;
+            DrawPlate(rect, active ? tone : PlateTone.Disabled, GUI.enabled ? feedback : 0f);
+        }
+        if (!string.IsNullOrEmpty(caption))
+            InkText(Inset(rect, 7), caption, 33, wrap: true);
+        bool pointerDown = Event.current.type == EventType.MouseDown && Event.current.button == 0;
         bool pressed = GUI.Button(rect, GUIContent.none, GUIStyle.none);
+        if (pointerDown && hovered && GUIUtility.hotControl != 0)
+            pressedPlate = rect;
         if (pressed) FoxAudio.Play(FoxAudio.Cue.Tap, .27f);
         GUI.enabled = previousEnabled;
         return pressed;
@@ -497,7 +512,9 @@ public partial class FoxSortingGame
         GUI.DrawTexture(rect, Foxes[type], ScaleMode.ScaleToFit, true);
     }
 
-    static void DrawPlate(Rect rect, PlateTone tone, bool hovered = false)
+    Rect pressedPlate;
+
+    static void DrawPlate(Rect rect, PlateTone tone, float feedback = 0f)
     {
         Color fill = tone switch
         {
@@ -507,14 +524,14 @@ public partial class FoxSortingGame
             PlateTone.Disabled => new Color32(212, 175, 130, 255),
             _ => Biscuit
         };
-        Color highlight = Color.Lerp(fill, Paper, hovered ? .72f : .45f);
+        Color highlight = Color.Lerp(fill, Paper, .45f + Mathf.Max(0f, feedback) * .27f);
         Color edge = Color.Lerp(fill, Ink, .36f);
         CutRect(new Rect(rect.x + 2, rect.y + 6, rect.width, rect.height), 8, new Color32(52, 26, 23, 140));
         CutRect(rect, 8, Ink);
         CutRect(Inset(rect, 3), 6, highlight);
         CutRect(Inset(rect, 6), 5, edge);
         CutRect(new Rect(rect.x + 8, rect.y + 7, rect.width - 16, rect.height - 17), 3,
-            hovered ? Color.Lerp(fill, Paper, .24f) : fill);
+            feedback < 0f ? Color.Lerp(fill, Ink, -.22f * feedback) : Color.Lerp(fill, Paper, .24f * feedback));
 
         if (rect.height >= 48)
         {

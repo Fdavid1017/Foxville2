@@ -20,4 +20,3 @@
     border-color: #ffb525;
     border-radius: 22px;
 }
-#Main .selected { scale: 1.04 1.04; }

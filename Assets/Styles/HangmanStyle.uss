@@ -1,3 +1,5 @@
+@import url("InteractionFeedback.uss");
+
 #Main, #Overlay, #Card, #Board, #Keyboard, .row, #Word, #Lights {
     align-items: center;
     justify-content: center;
@@ -36,7 +38,7 @@
     background-color: #50291c;
     border-color: #ffd581 #b56b30 #72391d #e19243;
 }
-#Stage .plaque, #Stage #Quit:hover, #Stage #Quit:focus {
+#Stage .plaque {
     position: absolute;
     top: 20px;
     height: 82px;
@@ -84,21 +86,12 @@
 }
 #Stage .revealed { scale: 1.06 1.06; }
 #Keyboard { height: 316px; }
-#Stage Button {
-    transition-property: scale, background-color;
-    transition-duration: 0.1s;
-}
 #Stage .key { width: 70px; height: 78px; margin: 4px; font-size: 52px; }
-#Stage .key:disabled { opacity: 1; }
+#Stage .key.hit:disabled, #Stage .key.miss:disabled { opacity: 1; }
 #Stage .hit, #Stage #Primary { background-color: #327137; border-color: #9bcc60 #638e37 #194424 #73a542; }
 #Stage .miss { background-color: #8e3530; border-color: #e27554 #af4a35 #561e22 #c45a3d; }
 #Stage .mark { position: absolute; bottom: 0; right: 3px; font-size: 24px; }
-#Stage Button:hover:enabled, #Stage Button:focus:enabled {
-    scale: 1.06 1.06;
-    background-color: #775127;
-    border-color: #ffd47c;
-}
-#Stage Button:active:enabled { scale: 0.96 0.96; }
+#Stage Button:focus:enabled { border-color: #ffd47c; }
 #Stage #Hint { height: 76px; font-size: 36px; }
 #Overlay {
     position: absolute;

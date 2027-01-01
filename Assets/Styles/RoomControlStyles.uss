@@ -1,3 +1,5 @@
+@import url("InteractionFeedback.uss");
+
 .room-row {
     align-items: center;
     padding-top: 16px;
@@ -25,8 +27,6 @@
     border-width: 0;
     background-color: transparent;
     -unity-background-scale-mode: scale-to-fit;
-    transition-property: -unity-background-image-tint-color, translate;
-    transition-duration: 120ms;
 }
 
 .room-arrow-previous {
@@ -35,13 +35,4 @@
 
 .room-arrow-next {
     background-image: url("../Graphics/UI/FoxHud/RoomNext.png");
-}
-
-.room-arrow:hover, .room-arrow:focus {
-    -unity-background-image-tint-color: #ffeece;
-}
-
-.room-arrow:active {
-    translate: 0 3px;
-    -unity-background-image-tint-color: #f5d0ba;
 }

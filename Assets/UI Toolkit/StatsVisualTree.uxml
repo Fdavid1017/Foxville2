@@ -1,4 +1,5 @@
 <engine:UXML xmlns:engine="UnityEngine.UIElements" xmlns:hud="UI" editor-extension-mode="False">
+    <Style src="../Styles/InteractionFeedback.uss" />
     <Style src="../Styles/StatStyles.uss" />
     <engine:VisualElement class="hud-root" picking-mode="Ignore">
         <engine:VisualElement class="money-row" picking-mode="Ignore">

@@ -96,6 +96,7 @@ public sealed class PauseMenu : MonoBehaviour
         root.Add(shade);
         var card = new VisualElement { name = "card" };
         shade.Add(card);
+        UI.InteractionAppearance.Play(card);
         actions = new VisualElement { name = "actions" };
         card.Add(actions);
         Menu();
@@ -219,6 +220,8 @@ public sealed class PauseMenu : MonoBehaviour
             Draw(evt.newValue);
             if (!music) FoxAudio.Play(FoxAudio.Cue.Tap, .55f, .15f);
         });
+        slider.RegisterCallback<FocusInEvent>(_ => bar.AddToClassList("volume-focused"));
+        slider.RegisterCallback<FocusOutEvent>(_ => bar.RemoveFromClassList("volume-focused"));
         actions.Add(caption);
         bar.Add(slider);
         actions.Add(bar);

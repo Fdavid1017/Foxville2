@@ -1,3 +1,5 @@
+@import url("InteractionFeedback.uss");
+
 #Backdrop {
     flex-grow: 1;
     align-items: center;
@@ -41,8 +43,6 @@
     border-bottom-width: 8px;
     border-color: #494a63;
     border-bottom-color: #151526;
-    transition-property: translate, scale, background-color;
-    transition-duration: 120ms;
 }
 #Desk #Play {
     width: 300px;
@@ -70,7 +70,7 @@
     overflow: hidden;
 }
 .grip { width: 74px; height: 4px; background-color: #74778f; margin-top: 7px; }
-#Desk .selected { border-color: #77f6d2; translate: 0 -9px; }
+#Desk .selected { border-color: #77f6d2; background-color: #3e4362; }
 #Desk .arrow {
     width: 74px;
     height: 74px;
@@ -88,6 +88,4 @@
     border-width: 0;
     border-bottom-width: 0;
 }
-#Desk Button:hover { scale: 1.06 1.06; }
-#Desk .cartridge:hover { translate: 0 -16px; }
-#Desk Button:active { scale: 0.96 0.96; }
+#Desk Button:focus:enabled { border-color: #ffcf78; }

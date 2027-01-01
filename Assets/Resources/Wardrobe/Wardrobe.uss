@@ -1,3 +1,5 @@
+@import url("../../Styles/InteractionFeedback.uss");
+
 .wardrobe {
     position: absolute; left: 0; right: 0; top: 0; bottom: 0;
     align-items: center; justify-content: center;
@@ -12,10 +14,7 @@
 .wardrobe Button {
     margin: 0; padding: 0; border-width: 0;
     background-image: none; background-color: transparent;
-    transition-property: scale; transition-duration: 100ms;
 }
-.wardrobe Button:hover { scale: 1.04 1.04; }
-.wardrobe Button:active { scale: .96 .96; }
 .title {
     position: absolute; left: 651px; top: 14px; width: 370px; height: 92px;
     color: #522705; text-shadow: 0 2px 1px #fff3cd;
@@ -25,7 +24,6 @@
     background-image: url("../ClothingShop/Close.png");
     -unity-background-scale-mode: scale-to-fit;
 }
-.wardrobe .close:hover, .wardrobe .close:active { scale: 1 1; }
 .tabs {
     position: absolute; left: 206px; top: 163px;
     width: 547px; flex-direction: row; justify-content: space-between;
@@ -42,7 +40,7 @@
     border-radius: 34px; border-width: 5px; border-color: transparent;
     align-items: center; justify-content: center;
 }
-.wardrobe .card:hover { background-color: rgba(255,232,154,.16); }
+.wardrobe .card:hover:enabled { background-color: rgba(255,232,154,.16); }
 .wardrobe .worn { border-color: #fff59a; background-color: rgba(154,141,39,.45); }
 .art { width: 222px; height: 177px; }
 .check, .pipette {
@@ -61,7 +59,7 @@
     border-width: 5px; border-color: #ffda7a; border-radius: 38px;
     background-color: #756126; align-items: center; justify-content: center;
 }
-.wardrobe .arrow-holder:hover .arrow { opacity: 1; background-color: #756126; }
+.wardrobe .arrow-holder:hover .arrow, .wardrobe .arrow:focus:enabled { opacity: 1; background-color: #756126; }
 .chevron { width: 26px; height: 26px; border-left-width: 8px; border-bottom-width: 8px; border-color: #fff5cd; }
 .empty {
     position: absolute; top: 350px; left: 220px; width: 520px; height: 90px;

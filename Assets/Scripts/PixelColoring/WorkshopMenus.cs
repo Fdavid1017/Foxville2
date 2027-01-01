@@ -101,9 +101,7 @@ namespace PixelColoring
                 int y = 193 + i / 4 * 272;
                 var card = WorkshopUI.Panel(page.transform, "Artwork", x, y, 262, 245, map.Completed ? "gold" : "cream");
                 Picture(card.transform, map.PixelatedImage, 12, 12, 238, 172);
-                card.raycastTarget = true;
-                var button = card.gameObject.AddComponent<Button>();
-                button.targetGraphic = card;
+                var button = UI.FeedbackButton.AddTo(card);
                 button.onClick.AddListener(() => {
                     if (map.Completed) ShowCompleted(map);
                     else StartMap(map);
@@ -169,9 +167,7 @@ namespace PixelColoring
                 var panel = WorkshopUI.Panel(page.transform, "Variant", x, y, 369, 258, i < variants.Count && selected == i ? "green" : "cream");
                 if (i < variants.Count)
                     Picture(panel.transform, variants[i].PixelatedImage, 12, 12, 345, 234);
-                panel.raycastTarget = true;
-                var button = panel.gameObject.AddComponent<Button>();
-                button.targetGraphic = panel;
+                var button = UI.FeedbackButton.AddTo(panel);
                 button.onClick.AddListener(() => { if (index < variants.Count) { selected = index; ShowGenerator(); } });
             }
             WorkshopUI.GalleryButton(page.transform, 160, manager.ReturnToGallery);

@@ -73,9 +73,7 @@ public sealed class MoonhoppView : MonoBehaviour
     Text Action(Transform parent, float x, float y, string title, UnityAction handler)
     {
         var rect = Panel(parent, Cream, x, y, 192, 62);
-        var button = rect.gameObject.AddComponent<Button>();
-        button.targetGraphic = rect.GetComponent<Image>();
-        button.navigation = new Navigation { mode = Navigation.Mode.None };
+        var button = UI.FeedbackButton.AddTo(rect.GetComponent<Image>(), Lilac);
         button.onClick.AddListener(handler);
         var label = Label(rect, title, 0, 37, 184);
         label.color = Ink;

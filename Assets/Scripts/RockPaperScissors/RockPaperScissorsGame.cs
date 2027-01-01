@@ -49,7 +49,6 @@ public sealed partial class RockPaperScissorsGame : MonoBehaviour
         for (int i = 0; i < cards.Length; i++)
         {
             cards[i].color = i == index ? Gold : Ink;
-            cards[i].rectTransform.localScale = Vector3.one * (i == index ? 1.09f : 1);
         }
     }
 
@@ -57,14 +56,15 @@ public sealed partial class RockPaperScissorsGame : MonoBehaviour
     {
         if (phase == Phase.Loading || phase == Phase.Exit) return;
         if (PauseMenu.Blocked) return;
+        bool hasSelection = UI.FeedbackButton.HasSelection;
         if (phase == Phase.Select)
         {
-            if (Input.GetKeyDown(KeyCode.LeftArrow)) Preview((selected + 2) % 3);
-            if (Input.GetKeyDown(KeyCode.RightArrow)) Preview((selected + 1) % 3);
+            if (!hasSelection && Input.GetKeyDown(KeyCode.LeftArrow)) Preview((selected + 2) % 3);
+            if (!hasSelection && Input.GetKeyDown(KeyCode.RightArrow)) Preview((selected + 1) % 3);
             Idle(portrait, selected, 0, 76);
-            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space)) Choose(selected);
+            if (!hasSelection && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))) Choose(selected);
         }
-        else if (phase == Phase.Result && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space)))
+        else if (phase == Phase.Result && !hasSelection && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space)))
             Select();
     }
 

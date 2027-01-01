@@ -40,11 +40,6 @@ namespace FoxRunner
             _root.RegisterCallback<KeyDownEvent>(OnKeyDown);
             _root.focusable = true;
             _root.Focus();
-            foreach (var button in _root.Query<Button>().ToList())
-            {
-                button.RegisterCallback<PointerEnterEvent>(_ => button.style.scale = new Scale(Vector3.one * 1.05f));
-                button.RegisterCallback<PointerLeaveEvent>(_ => button.style.scale = new Scale(Vector3.one));
-            }
 
             _gameOverPanel.style.display = DisplayStyle.None;
             _gameStartPanel.style.display = DisplayStyle.Flex;
@@ -84,7 +79,7 @@ namespace FoxRunner
 
         void OnKeyDown(KeyDownEvent evt)
         {
-            if (PauseMenu.Blocked) return;
+            if (PauseMenu.Blocked || evt.target is Button) return;
             if (evt.keyCode == KeyCode.Return || evt.keyCode == KeyCode.KeypadEnter)
             {
                 if (_gameOverPanel != null && _gameOverPanel.resolvedStyle.display == DisplayStyle.Flex)
@@ -164,7 +159,10 @@ namespace FoxRunner
                 _result.text = $"{Caption("Points", game.Score)}  ·  {coins}";
             }
             if (_gameOverPanel != null)
+            {
                 _gameOverPanel.style.display = DisplayStyle.Flex;
+                UI.InteractionAppearance.Play(_gameOverPanel.Q("GameOverCard"));
+            }
         }
     }
 }

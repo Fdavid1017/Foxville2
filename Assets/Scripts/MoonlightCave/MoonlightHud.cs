@@ -130,6 +130,7 @@ public sealed class MoonlightHud : MonoBehaviour
         rewardLabel.text = LocalizationHelper.GetLocalizedString("Main", "Minigames.CoinsEarned", coins);
         Show(ready, false);
         Show(results, true);
+        UI.InteractionAppearance.Play(results);
     }
 
     public void Exit()
@@ -183,7 +184,7 @@ public sealed class MoonlightHud : MonoBehaviour
 
     static Button ActionButton(VisualElement parent, string text, Action action, string className = null)
     {
-        var button = new Button(action) { text = text, focusable = false };
+        var button = new Button(action) { text = text };
         button.AddToClassList("moonlight-action");
         if (className != null)
             button.AddToClassList(className);

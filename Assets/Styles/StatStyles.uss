@@ -105,10 +105,6 @@
     -unity-background-scale-mode: scale-to-fit;
 }
 
-.sickness-button:hover {
-    scale: 1.08 1.08;
-}
-
 .sickness-help {
     display: none;
     position: absolute;
@@ -131,16 +127,6 @@
     margin: 0 3px;
     padding: 4px 50px 20px 34px;
     color: #67351f;
-    transition-property: -unity-background-image-tint-color, translate;
-    transition-duration: 120ms;
-}
-
-.stat-pill:hover, .stat-pill:focus {
-    -unity-background-image-tint-color: #fff5e7;
-}
-
-.stat-pill:active {
-    translate: 0 3px;
 }
 
 .stat-icon {

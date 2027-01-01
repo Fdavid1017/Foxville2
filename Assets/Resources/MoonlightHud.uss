@@ -1,3 +1,5 @@
+@import url("../Styles/InteractionFeedback.uss");
+
 .moonlight-hud {
     -unity-font-definition: url("../Fonts/Jersey15-Regular.ttf");
     align-items: center;
@@ -71,7 +73,7 @@
     margin: 5px 5px 0;
     font-size: 23px;
 }
-.moonlight-action:hover {
+.moonlight-action:hover:enabled {
     background-color: #ffe2ff;
 }
 .moonlight-secondary {
@@ -79,7 +81,7 @@
     color: #f0d7f0;
     border-color: #9872ae;
 }
-.moonlight-secondary:hover {
+.moonlight-secondary:hover:enabled {
     background-color: #54386d;
 }
 .moonlight-pause {

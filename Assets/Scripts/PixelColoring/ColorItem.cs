@@ -1,12 +1,11 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace PixelColoring
 {
-    public class ColorItem : MonoBehaviour, IPointerClickHandler
+    public class ColorItem : MonoBehaviour
     {
         public UnityEvent<Color32> OnSelect = new();
         public Color32 color;
@@ -14,6 +13,7 @@ namespace PixelColoring
         [SerializeField] TextMeshProUGUI text;
         [SerializeField] Image image;
         RectTransform checkmark;
+        UI.FeedbackButton control;
         public bool IsDisabled { get; private set; }
 
         public static GameObject Create(Transform parent)
@@ -24,9 +24,8 @@ namespace PixelColoring
             rect.sizeDelta = new Vector2(62, 62);
             ColorItem component = item.GetComponent<ColorItem>();
             component.image = item.GetComponent<Image>();
-            var edge = item.AddComponent<Outline>();
-            edge.effectColor = new Color(1f, .72f, .2f);
-            edge.effectDistance = new Vector2(4, 4);
+            component.control = UI.FeedbackButton.AddTo(component.image, new Color32(255, 243, 219, 255));
+            component.control.onClick.AddListener(() => component.OnSelect.Invoke(component.color));
             GameObject caption = new GameObject("Number", typeof(RectTransform), typeof(TextMeshProUGUI));
             caption.transform.SetParent(item.transform, false);
             RectTransform label = caption.GetComponent<RectTransform>();
@@ -57,15 +56,11 @@ namespace PixelColoring
             stroke.gameObject.AddComponent<Image>().raycastTarget = false;
         }
 
-        public void OnPointerClick(PointerEventData eventData)
-        {
-            if (!IsDisabled) OnSelect.Invoke(color);
-        }
-
         public void Setup(int index, Color32 color)
         {
             this.color = color;
             IsDisabled = false;
+            control.interactable = true;
             text.gameObject.SetActive(true);
             text.text = index.ToString();
             text.color = (color.r * .299f + color.g * .587f + color.b * .114f) > 145f
@@ -78,17 +73,18 @@ namespace PixelColoring
 
         public void Select()
         {
-            GetComponent<Outline>().enabled = true;
+            control.SetMarked(true);
         }
 
         public void Deselect()
         {
-            GetComponent<Outline>().enabled = false;
+            control.SetMarked(false);
         }
 
         public void Disable()
         {
             IsDisabled = true;
+            control.interactable = false;
             Deselect();
             text.gameObject.SetActive(false);
             checkmark.gameObject.SetActive(true);

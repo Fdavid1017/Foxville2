@@ -100,7 +100,7 @@ public sealed class MoonhoppGame : MonoBehaviour
         if (PauseMenu.Blocked) return;
         if (dead)
         {
-            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
+            if (!UI.FeedbackButton.HasSelection && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space)))
                 Continue();
             return;
         }

@@ -4,7 +4,6 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
 using Image = UnityEngine.UI.Image;
-using Button = UnityEngine.UI.Button;
 
 namespace MainGame.RoomControllers
 {
@@ -13,6 +12,8 @@ namespace MainGame.RoomControllers
         const float OpenBodyCenter = .636f;
         static readonly Vector2[] ShelfCenters = { new(OpenBodyCenter, .51f), new(OpenBodyCenter, .24f) };
         static readonly Vector2[] PackageSizes = { new(.15f, .19f), new(.18f, .15f) };
+        static readonly Color HoverTint = new Color32(255, 232, 179, 255);
+        static readonly Color DropTint = new Color32(202, 255, 164, 255);
         readonly List<(VisualElement root, StyleEnum<DisplayStyle> display)> hiddenDocuments = new();
         readonly Image[] packages = new Image[2];
         readonly SpriteRenderer[] shelfPackages = new SpriteRenderer[2];
@@ -36,6 +37,7 @@ namespace MainGame.RoomControllers
         float returnElapsed;
         float closeAt;
         bool hovering, dragging, returning;
+        bool aiming;
 
         internal bool IsOpen => overlay != null && overlay.activeSelf;
         bool PetAwake => PetController.Instance != null &&
@@ -201,9 +203,7 @@ namespace MainGame.RoomControllers
             held = ImageOn("Held dose", panel, null, Color.white);
             held.enabled = false;
             closeButton = ImageOn("Close cabinet", panel, Resources.Load<Sprite>("ClothingShop/Close"), Color.white, true);
-            var button = closeButton.gameObject.AddComponent<Button>();
-            button.targetGraphic = closeButton;
-            button.transition = Selectable.Transition.None;
+            var button = UI.FeedbackButton.AddTo(closeButton);
             button.onClick.AddListener(Close);
             overlay.SetActive(false);
         }
@@ -212,6 +212,8 @@ namespace MainGame.RoomControllers
         {
             var image = ImageOn(name, panel, sprite, Color.white, true);
             var trigger = image.gameObject.AddComponent<EventTrigger>();
+            AddDragEvent(trigger, EventTriggerType.PointerEnter, _ => Tint(image, HoverTint));
+            AddDragEvent(trigger, EventTriggerType.PointerExit, _ => Tint(image, Color.white));
             AddDragEvent(trigger, EventTriggerType.BeginDrag, data => BeginDrag(index, (PointerEventData)data));
             AddDragEvent(trigger, EventTriggerType.Drag, data => Drag((PointerEventData)data));
             AddDragEvent(trigger, EventTriggerType.EndDrag, data => EndDrag((PointerEventData)data));
@@ -224,6 +226,9 @@ namespace MainGame.RoomControllers
             entry.callback.AddListener(callback);
             trigger.triggers.Add(entry);
         }
+
+        static void Tint(Image image, Color color, float duration = UI.FeedbackButton.Duration) =>
+            image.CrossFadeColor(color, duration, true, true);
 
         static Image ImageOn(string name, RectTransform parent, Sprite sprite, Color color, bool input = false)
         {
@@ -278,6 +283,8 @@ namespace MainGame.RoomControllers
             held.sprite = doses[index];
             held.preserveAspect = true;
             held.enabled = true;
+            Tint(packages[index], Color.white);
+            Tint(held, Color.white, 0f);
             held.rectTransform.anchoredPosition = packages[index].rectTransform.anchoredPosition;
         }
 
@@ -291,6 +298,8 @@ namespace MainGame.RoomControllers
             if (!dragging || pointerId != eventData.pointerId) return;
             pointer = eventData.position;
             dragging = false;
+            aiming = false;
+            Tint(held, Color.white);
             bool touchesMouth = AimAtMouth(out _, out _);
             foreach (var touch in Input.touches)
                 if (touch.fingerId == pointerId && touch.phase == TouchPhase.Canceled) touchesMouth = false;
@@ -352,7 +361,14 @@ namespace MainGame.RoomControllers
             {
                 var intended = ToLocal(pointer);
                 bool inReach = AimAtMouth(out var anchor, out var magnet);
-                if (PetController.Instance.PetStats.IsSick && (magnet > .09f || inReach))
+                bool sick = PetController.Instance.PetStats.IsSick;
+                bool valid = sick && inReach;
+                if (aiming != valid)
+                {
+                    aiming = valid;
+                    Tint(held, valid ? DropTint : Color.white);
+                }
+                if (sick && (magnet > .09f || inReach))
                 {
                     feedingMouth = MouthController.Instance;
                     feedingMouth?.SetFeedingPose(true);
@@ -396,7 +412,9 @@ namespace MainGame.RoomControllers
             hiddenDocuments.Clear();
             closeAt = 0f;
             dragging = returning = false;
+            aiming = false;
             source = -1;
+            foreach (var package in packages) Tint(package, Color.white, 0f);
             held.enabled = false;
             dim.enabled = false;
             overlay.SetActive(false);

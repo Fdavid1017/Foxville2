@@ -132,7 +132,7 @@ public partial class FoxSortingGame
 
     void Update()
     {
-        if (PauseMenu.Blocked) { held = pressed = null; panning = false; return; }
+        if (PauseMenu.Blocked) { held = pressed = null; panning = false; plateFeedback.Clear(); return; }
         if ((pressed != null || ModalOpen) && PauseMenu.TakeEscape())
         {
             if (pressed != null) held = pressed = null;

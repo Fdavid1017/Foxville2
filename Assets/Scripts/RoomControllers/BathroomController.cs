@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
-using Button = UnityEngine.UI.Button;
 using HudButton = UnityEngine.UIElements.Button;
 
 namespace MainGame.RoomControllers
@@ -172,9 +171,7 @@ namespace MainGame.RoomControllers
                     Vector2.zero, Vector2.zero, Resources.Load<Sprite>("ClothingShop/Close"), Color.white, true);
                 image.preserveAspect = true;
                 bathExitButton = image.rectTransform;
-                var button = image.gameObject.AddComponent<Button>();
-                button.targetGraphic = image;
-                button.transition = Selectable.Transition.None;
+                var button = UI.FeedbackButton.AddTo(image);
                 button.onClick.AddListener(() => OnBathtubClick(false));
             }
 

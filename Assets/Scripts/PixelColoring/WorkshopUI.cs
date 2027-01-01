@@ -90,15 +90,7 @@ namespace PixelColoring
         {
             string faceStyle = "action" + char.ToUpperInvariant(style[0]) + style.Substring(1);
             var face = Panel(parent, text, x, y, w, h, faceStyle);
-            face.raycastTarget = true;
-            var button = face.gameObject.AddComponent<Button>();
-            button.targetGraphic = face;
-            var colors = button.colors;
-            colors.normalColor = Color.white;
-            colors.disabledColor = new Color(.9f, .9f, .9f, 1);
-            colors.highlightedColor = new Color(1.2f,1.15f,1.05f);
-            colors.pressedColor = new Color(.75f,.7f,.65f);
-            button.colors = colors;
+            var button = UI.FeedbackButton.AddTo(face);
             button.onClick.AddListener(click);
             bool light = style == "brown" || style == "green";
             float iconSize = Mathf.Min(48, h * .56f) * iconScale;

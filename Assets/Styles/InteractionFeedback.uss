@@ -1,0 +1,39 @@
+:root {
+    --interaction-duration: 120ms;
+    --interaction-focus: #ffd070;
+}
+
+.unity-button,
+.interaction-appearance {
+    transition-property: opacity, background-color, border-color, -unity-background-image-tint-color;
+    transition-duration: var(--interaction-duration);
+    transition-timing-function: ease-out;
+}
+
+.unity-button:hover:enabled {
+    opacity: 0.9;
+    -unity-background-image-tint-color: #fff1d9;
+}
+
+.unity-button:focus:enabled {
+    border-color: var(--interaction-focus);
+    opacity: 0.84;
+    -unity-background-image-tint-color: #ffda87;
+}
+
+.unity-button:active:enabled {
+    opacity: 0.68;
+    -unity-background-image-tint-color: #d3b99e;
+}
+
+.unity-button:disabled {
+    opacity: 0.48;
+}
+
+.interaction-appearance {
+    opacity: 1;
+}
+
+.interaction-appearance.interaction-entering {
+    opacity: 0.55;
+}
