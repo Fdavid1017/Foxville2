@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -8,10 +9,16 @@ public sealed class PauseMenu : MonoBehaviour
     static readonly string[] Scenes = { "MainScene", "Hangman", "TicTacToe", "PixelColoring",
         "FoxRunner", "MoonlightCave", "RockPaperScissors", "Moonhopp", "FoxSorting" };
 
+    static readonly int BlurDirection = Shader.PropertyToID("_Direction");
     static PauseMenu current;
     public static bool Blocked => current && (current.open || current.loading || current.closedFrame == Time.frameCount);
 
+    internal static bool CapturingBackdrop => current && current.capture != null;
+
     PanelSettings panel;
+    Coroutine capture;
+    RenderTexture backdrop;
+    Material blur;
     VisualElement root, shade, actions;
     Button launcher;
     FoxSortingGame sorting;
@@ -107,8 +114,66 @@ public sealed class PauseMenu : MonoBehaviour
         Time.timeScale = 0;
         if (launcher != null) launcher.style.display = DisplayStyle.None;
         FoxAudio.Play(FoxAudio.Cue.Switch);
+        back = Resume;
+        capture = StartCoroutine(CaptureBackdrop());
+    }
+
+    IEnumerator CaptureBackdrop()
+    {
+        yield return new WaitForEndOfFrame();
+        capture = null;
+        var shader = Resources.Load<Shader>("PauseBackdropBlur");
+        if (shader != null && shader.isSupported)
+        {
+            blur ??= new Material(shader);
+            int width = Screen.width;
+            int height = Screen.height;
+            int reducedWidth = Mathf.Max(1, width / 4);
+            int reducedHeight = Mathf.Max(1, height / 4);
+            var screen = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32);
+            var pass = RenderTexture.GetTemporary(reducedWidth, reducedHeight, 0, RenderTextureFormat.ARGB32);
+            var previous = RenderTexture.active;
+            try
+            {
+                backdrop = new RenderTexture(reducedWidth, reducedHeight, 0, RenderTextureFormat.ARGB32)
+                {
+                    filterMode = FilterMode.Bilinear,
+                    wrapMode = TextureWrapMode.Clamp
+                };
+                screen.filterMode = pass.filterMode = FilterMode.Bilinear;
+                screen.wrapMode = pass.wrapMode = TextureWrapMode.Clamp;
+                ScreenCapture.CaptureScreenshotIntoRenderTexture(screen);
+                blur.SetVector(BlurDirection, new Vector4(.012f * height / width, 0, 0, 0));
+                Graphics.Blit(screen, pass, blur);
+                blur.SetVector(BlurDirection, new Vector4(0, .012f, 0, 0));
+                Graphics.Blit(pass, backdrop, blur);
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(pass);
+                RenderTexture.ReleaseTemporary(screen);
+            }
+        }
+        ShowMenu();
+    }
+
+    void ShowMenu()
+    {
         shade = new VisualElement { name = "shade", focusable = true };
         root.Add(shade);
+        if (backdrop != null)
+        {
+            var image = new Image
+            {
+                image = backdrop,
+                scaleMode = ScaleMode.StretchToFill,
+                tintColor = new Color(.68f, .65f, .72f),
+                pickingMode = PickingMode.Ignore
+            };
+            image.AddToClassList("pause-backdrop");
+            shade.Add(image);
+        }
         var card = new VisualElement { name = "card" };
         shade.Add(card);
         UI.InteractionAppearance.Play(card);
@@ -308,8 +373,23 @@ public sealed class PauseMenu : MonoBehaviour
         Time.timeScale = speed;
         open = false;
         closedFrame = Time.frameCount;
-        shade.RemoveFromHierarchy();
+        ClearBackdrop();
         if (launcher != null) launcher.style.display = DisplayStyle.Flex;
+    }
+
+    void ClearBackdrop()
+    {
+        if (capture != null)
+        {
+            StopCoroutine(capture);
+            capture = null;
+        }
+        shade?.RemoveFromHierarchy();
+        shade = null;
+        if (backdrop == null) return;
+        backdrop.Release();
+        Destroy(backdrop);
+        backdrop = null;
     }
 
     public static void HideForLoading()
@@ -324,6 +404,8 @@ public sealed class PauseMenu : MonoBehaviour
         if (current != this) return;
         if (open) Time.timeScale = speed;
         current = null;
+        ClearBackdrop();
+        Destroy(blur);
         Destroy(panel);
     }
 }

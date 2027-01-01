@@ -7,6 +7,9 @@
     align-items: center; justify-content: center;
     background-color: rgba(15, 10, 31, 0.78);
 }
+.pause-backdrop {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+}
 #card {
     align-items: center;
     padding: 46px 42px 44px;

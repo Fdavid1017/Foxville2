@@ -185,12 +185,21 @@ public partial class FoxSortingGame
 
     void OnGUI()
     {
-        if (PauseMenu.Blocked) return;
         var e = Event.current;
+        bool repaintForPause = PauseMenu.CapturingBackdrop && e.type == EventType.Repaint;
+        if (PauseMenu.Blocked && !repaintForPause) return;
         Matrix4x4 old = GUI.matrix;
         float scale = Mathf.Min(Screen.width / 1920f, Screen.height / 1080f);
         Vector2 margin = (new Vector2(Screen.width, Screen.height) - Center * (2 * scale)) * .5f;
         GUI.matrix = Matrix4x4.TRS(margin, Quaternion.identity, new Vector3(scale, scale, 1));
+        if (repaintForPause)
+        {
+            DrawWorld();
+            DrawHud();
+            if (!ModalOpen) DrawFlights();
+            GUI.matrix = old;
+            return;
+        }
         pointer = e.mousePosition;
         if (e.type == EventType.MouseUp && e.button == 0 && pressed != null)
         {
