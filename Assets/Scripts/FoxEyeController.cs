@@ -13,6 +13,7 @@ namespace MainGame
         Vector2 currentOffset;
         bool initialized;
         Camera mainCamera;
+        public float VerticalGazeBias { get; set; }
 
         void OnEnable()
         {
@@ -50,6 +51,7 @@ namespace MainGame
 
             var target = reference.InverseTransformPoint(ray.GetPoint(distance));
             var direction = new Vector2(target.x - center.x, target.y - center.y) * factor;
+            direction.y += VerticalGazeBias;
             var offset = Vector2.ClampMagnitude(direction, limit);
             currentOffset = Vector2.Lerp(currentOffset, offset, 1f - Mathf.Exp(-followSpeed * deltaTime));
             transform.position = reference.TransformPoint(center + new Vector3(currentOffset.x, currentOffset.y, 0f));

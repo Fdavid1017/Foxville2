@@ -20,6 +20,8 @@ namespace MainGame
         Vector3 feedingPosition;
         Vector3 feedingScale;
         bool feedingPoseInitialized;
+        bool sadPose;
+        SpriteRenderer sadMouth;
 
         new void Awake()
         {
@@ -79,10 +81,38 @@ namespace MainGame
             RefreshPose();
         }
 
+        public void SetSadPose(bool sad)
+        {
+            if (sadPose == sad) return;
+            sadPose = sad;
+            if (sad && sadMouth == null && smile != null && smile.sprite != null)
+            {
+                var sprite = Resources.Load<Sprite>("FoxExpressions/SadMouth");
+                if (sprite != null)
+                {
+                    sadMouth = new GameObject("Sad Mouth").AddComponent<SpriteRenderer>();
+                    var target = sadMouth.transform;
+                    target.SetParent(smile.transform.parent, false);
+                    target.localPosition = smile.transform.localPosition;
+                    target.localRotation = smile.transform.localRotation;
+                    var size = smile.sprite.bounds.size;
+                    var sourceScale = smile.transform.localScale;
+                    target.localScale = new Vector3(sourceScale.x * size.x * .82f / sprite.bounds.size.x,
+                        sourceScale.y * size.y * .66f / sprite.bounds.size.y, sourceScale.z);
+                    sadMouth.sprite = sprite;
+                    sadMouth.sortingLayerID = smile.sortingLayerID;
+                    sadMouth.sortingOrder = smile.sortingOrder;
+                }
+            }
+            RefreshPose();
+        }
+
         void RefreshPose()
         {
             var yawning = !IsFeeding && yawnMouth != null && yawnAmount > .02f;
-            if (smile != null) smile.enabled = !IsFeeding && !yawning;
+            var showSad = sadPose && sadMouth != null && !IsFeeding && !yawning;
+            if (smile != null) smile.enabled = !IsFeeding && !yawning && !showSad;
+            if (sadMouth != null) sadMouth.enabled = showSad;
             if (feedingMouth != null) feedingMouth.enabled = IsFeeding;
             if (yawnMouth == null) return;
             if (!yawnScaleInitialized)

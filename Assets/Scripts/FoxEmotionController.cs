@@ -18,8 +18,9 @@ namespace MainGame
         PetLoveDisplayController love;
         Transform leftBrow, rightBrow;
         Quaternion leftRest, rightRest;
-        SpriteRenderer leftEye, rightEye, leftTear, rightTear;
-        Sprite leftOpen, rightOpen;
+        SpriteRenderer leftEye, rightEye, rightTear;
+        Sprite rightOpen;
+        FoxEyeController[] gaze;
         FoxEmotion current, pending;
         float reactionTime, expression;
         bool browsApplied, reactionFace;
@@ -34,8 +35,9 @@ namespace MainGame
             if (love == null) return;
             leftEye = love.FoxEyeParts.leftEye.GetComponent<SpriteRenderer>();
             rightEye = love.FoxEyeParts.rightEye.GetComponent<SpriteRenderer>();
-            leftOpen = leftEye.sprite;
             rightOpen = rightEye.sprite;
+            gaze = new[] { love.FoxEyeParts.leftEyePupil.GetComponent<FoxEyeController>(),
+                love.FoxEyeParts.rightEyePupil.GetComponent<FoxEyeController>() };
             var head = leftEye.transform.parent;
             leftBrow = head.Find("Eyebrow_L");
             rightBrow = head.Find("Eyebrow_R");
@@ -45,7 +47,6 @@ namespace MainGame
             if (tear != null)
             {
                 var side = leftEye.transform.position.x < rightEye.transform.position.x ? -1f : 1f;
-                leftTear = CreateTear(leftEye, tear, side);
                 rightTear = CreateTear(rightEye, tear, -side);
             }
         }
@@ -57,7 +58,7 @@ namespace MainGame
             tear.sprite = sprite;
             var bounds = eye.sprite.bounds;
             tear.transform.localPosition = bounds.center + new Vector3(side * bounds.size.x * .34f, -bounds.size.y * .32f, 0f);
-            var scale = bounds.size.y * .25f / sprite.bounds.size.y;
+            var scale = bounds.size.y * .52f / sprite.bounds.size.y;
             tear.transform.localScale = Vector3.one * scale;
             tear.sortingLayerID = eye.sortingLayerID;
             tear.sortingOrder = eye.sortingOrder + 3;
@@ -112,7 +113,7 @@ namespace MainGame
             if (current == FoxEmotion.Hungry)
                 pulse *= .45f + .55f * Mathf.Abs(Mathf.Sin(progress * Mathf.PI * 2f));
             blink.SetExpression(current == FoxEmotion.Hungry ? 1f - .5f * pulse : 1f - .65f * pulse);
-            mouth?.SetYawnPose(current == FoxEmotion.Hungry ? .24f * pulse : .09f * pulse);
+            if (current == FoxEmotion.Hungry) mouth?.SetYawnPose(.24f * pulse);
             reactionFace = true;
             if (reactionTime <= 0f) EndReaction();
         }
@@ -120,8 +121,13 @@ namespace MainGame
         void ApplyRest(FoxEmotion emotion, float amount)
         {
             if (emotion == FoxEmotion.None) expression = 0f;
-            blink.SetRestingOpenness(emotion == FoxEmotion.Tired ? Mathf.Lerp(1f, .52f, amount) : 1f);
+            blink.SetRestingOpenness(emotion == FoxEmotion.Tired ? Mathf.Lerp(1f, .52f, amount) :
+                emotion == FoxEmotion.Sad ? Mathf.Lerp(1f, .88f, amount) : 1f);
             var sad = emotion == FoxEmotion.Sad ? amount : 0f;
+            mouth?.SetSadPose(sad > .05f);
+            if (gaze != null)
+                foreach (var eye in gaze)
+                    if (eye != null) eye.VerticalGazeBias = -.12f * sad;
             if (leftBrow != null && rightBrow != null)
             {
                 if (sad > 0f)
@@ -138,9 +144,7 @@ namespace MainGame
                     browsApplied = false;
                 }
             }
-            if (leftTear != null) leftTear.enabled = sad > .05f && leftEye.sprite == leftOpen;
             if (rightTear != null) rightTear.enabled = sad > .05f && rightEye.sprite == rightOpen;
-            if (leftTear != null) leftTear.color = new Color(1f, 1f, 1f, sad);
             if (rightTear != null) rightTear.color = new Color(1f, 1f, 1f, sad);
         }
 
