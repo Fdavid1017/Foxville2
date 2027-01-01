@@ -1,6 +1,7 @@
 {
   "salad": {
     "_id": "salad",
+    "_smoothieColor": "#78AA49",
     "_iconPath": "ConsumableArt/Salad",
     "_price": 17,
     "_category": "Vegetable",
@@ -10,6 +11,7 @@
   },
   "cucumber": {
     "_id": "cucumber",
+    "_smoothieColor": "#5F9A4E",
     "_iconPath": "ConsumableArt/Cucumber",
     "_price": 7,
     "_category": "Vegetable",
@@ -19,6 +21,7 @@
   },
   "carrot": {
     "_id": "carrot",
+    "_smoothieColor": "#E97029",
     "_iconPath": "ConsumableArt/Carrot",
     "_price": 10,
     "_category": "Vegetable",
@@ -28,6 +31,7 @@
   },
   "chili": {
     "_id": "chili",
+    "_smoothieColor": "#C43227",
     "_iconPath": "ConsumableArt/Chili",
     "_price": 8,
     "_category": "Vegetable",
@@ -37,6 +41,7 @@
   },
   "broccoli": {
     "_id": "broccoli",
+    "_smoothieColor": "#4F893D",
     "_iconPath": "ConsumableArt/Broccoli",
     "_price": 12,
     "_category": "Vegetable",
@@ -136,6 +141,7 @@
   },
   "strawberry": {
     "_id": "strawberry",
+    "_smoothieColor": "#DF3E57",
     "_iconPath": "ConsumableArt/Strawberry",
     "_price": 10,
     "_category": "Fruit",
@@ -145,6 +151,7 @@
   },
   "cherry": {
     "_id": "cherry",
+    "_smoothieColor": "#B82849",
     "_iconPath": "ConsumableArt/Cherries",
     "_price": 8,
     "_category": "Fruit",
@@ -154,6 +161,7 @@
   },
   "kiwi": {
     "_id": "kiwi",
+    "_smoothieColor": "#8CB34D",
     "_iconPath": "ConsumableArt/Kiwi",
     "_price": 11,
     "_category": "Fruit",
@@ -163,6 +171,7 @@
   },
   "orange": {
     "_id": "orange",
+    "_smoothieColor": "#EE8B24",
     "_iconPath": "ConsumableArt/Orange",
     "_price": 12,
     "_category": "Fruit",
@@ -172,6 +181,7 @@
   },
   "banana": {
     "_id": "banana",
+    "_smoothieColor": "#F3D568",
     "_iconPath": "ConsumableArt/Banana",
     "_price": 13,
     "_category": "Fruit",
@@ -181,6 +191,7 @@
   },
   "watermelon": {
     "_id": "watermelon",
+    "_smoothieColor": "#ED6073",
     "_iconPath": "ConsumableArt/Watermelon",
     "_price": 15,
     "_category": "Fruit",
@@ -190,6 +201,7 @@
   },
   "apple": {
     "_id": "apple",
+    "_smoothieColor": "#C43F3A",
     "_iconPath": "ConsumableArt/Apple",
     "_price": 11,
     "_category": "Fruit",
@@ -199,6 +211,7 @@
   },
   "avocado": {
     "_id": "avocado",
+    "_smoothieColor": "#A6B857",
     "_iconPath": "ConsumableArt/Avocado",
     "_price": 16,
     "_category": "Fruit",

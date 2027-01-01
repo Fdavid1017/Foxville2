@@ -16,6 +16,7 @@ namespace MainGame
         public int _hungerModifier;
         public int _fatigueModifier;
         public bool _loved;
+        public string _smoothieColor;
 
         [NonSerialized]
         Sprite _icon;
@@ -38,7 +39,7 @@ namespace MainGame
 
         public bool Loved => _loved;
 
-        public Sprite Icon
+        public virtual Sprite Icon
         {
             get
             {

@@ -4,7 +4,8 @@ using UnityEngine.UI;
 
 namespace MainGame
 {
-    public class ConsumableTableItemController : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+    public class ConsumableTableItemController : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler,
+        IPointerEnterHandler, IPointerExitHandler
     {
         public Image icon;
 
@@ -57,5 +58,11 @@ namespace MainGame
         public void OnBeginDrag(PointerEventData eventData) => kitchen?.BeginItemDrag(this, eventData);
         public void OnDrag(PointerEventData eventData) => kitchen?.MoveItemDrag(this, eventData);
         public void OnEndDrag(PointerEventData eventData) => kitchen?.ReleaseItemDrag(this, eventData);
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            if (Item is SmoothieItem) kitchen?.DescribeCup(this);
+        }
+
+        public void OnPointerExit(PointerEventData eventData) => kitchen?.ClearCupDescription(this);
     }
 }

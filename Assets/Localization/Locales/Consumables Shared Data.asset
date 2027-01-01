@@ -195,6 +195,66 @@ MonoBehaviour:
     m_Key: Item.coffee
     m_Metadata:
       m_Items: []
+  - m_Id: 4647779069747238
+    m_Key: Smoothie.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747239
+    m_Key: Smoothie.Ingredients
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747240
+    m_Key: Smoothie.Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747241
+    m_Key: Smoothie.Blend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747242
+    m_Key: Smoothie.Count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747243
+    m_Key: Smoothie.Quantity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747244
+    m_Key: Smoothie.Remove
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747245
+    m_Key: Smoothie.Hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747246
+    m_Key: Smoothie.Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747247
+    m_Key: Smoothie.Failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747248
+    m_Key: Smoothie.Blending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747249
+    m_Key: Smoothie.Pouring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747250
+    m_Key: Smoothie.Ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747251
+    m_Key: Smoothie.Recipe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747252
+    m_Key: Smoothie.Separator
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

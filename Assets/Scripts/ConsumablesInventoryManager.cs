@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using AYellowpaper.SerializedCollections;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -15,9 +17,10 @@ namespace MainGame
         public UnityEvent<string> onItemAdded = new();
         public UnityEvent<string> onItemRemoved = new();
         public UnityEvent<string> onItemModified = new();
-        InventoryItemManager<ConsumableItem> itemManager;
-
-        SaveController<Dictionary<string, int>> SaveController;
+        Dictionary<string, ConsumableItem> catalog;
+        Dictionary<string, SmoothieRecipe> smoothies = new();
+        SaveController<ConsumablesInventorySave> saveController;
+        readonly SmoothieArt smoothieArt = new();
 
         public SerializedDictionary<string, int> ConsumablesInventory => consumablesInventory;
 
@@ -25,16 +28,15 @@ namespace MainGame
         new void Awake()
         {
             base.Awake();
-            itemManager = new InventoryItemManager<ConsumableItem>(ConsumableItem.ConsumableItemJsonPath);
-            SaveController = new SaveController<Dictionary<string, int>>(SavePath());
+            catalog = new InventoryItemManager<ConsumableItem>(ConsumableItem.ConsumableItemJsonPath).Items;
+            saveController = new SaveController<ConsumablesInventorySave>(SavePath(), atomic: true);
 
-            if (SaveController.Load(out var consumables, warnIfMissing: false) && consumables != null)
-                consumablesInventory = new SerializedDictionary<string, int>(consumables);
-
-            onItemAdded.AddListener(Save);
-            onItemRemoved.AddListener(Save);
-            onItemModified.AddListener(Save);
+            var loader = new SaveController<JObject>(SavePath(), canSave: false);
+            if (loader.Load(out var data, warnIfMissing: false) && data != null)
+                Apply(ConsumablesInventorySave.Read(data));
         }
+
+        void OnDestroy() => smoothieArt.Dispose();
 
         public static string SavePath()
         {
@@ -43,45 +45,83 @@ namespace MainGame
 
         public int GetItemCount(string itemID)
         {
-            return consumablesInventory[itemID];
+            return consumablesInventory.GetValueOrDefault(itemID);
         }
 
         public ConsumableItem GetItem(string itemID)
         {
-            return itemManager.GetItem(itemID);
+            return smoothies.TryGetValue(itemID, out var recipe)
+                ? new SmoothieItem(itemID, recipe, smoothieArt.GetCup)
+                : catalog[itemID];
+        }
+
+        internal bool TryGetIngredient(string id, out ConsumableItem item) =>
+            catalog.TryGetValue(id, out item) && SmoothieRecipe.IsIngredient(item);
+
+        internal Sprite GetSmoothieCup(string color) => smoothieArt.GetCup(color);
+
+        internal bool TryBlend(IReadOnlyList<string> ingredients, out string id, out SmoothieRecipe recipe)
+        {
+            var next = Snapshot();
+            if (!next.TryBlend(ingredients, catalog, out id, out recipe)) return false;
+            try
+            {
+                saveController.Save(next);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"Could not save smoothie: {exception.Message}");
+                return false;
+            }
+
+            Apply(next);
+            var notified = new HashSet<string>();
+            foreach (var ingredient in ingredients)
+            {
+                if (!notified.Add(ingredient)) continue;
+                var change = GetItemCount(ingredient) == 0 ? onItemRemoved : onItemModified;
+                change.Invoke(ingredient);
+            }
+            onItemAdded.Invoke(id);
+            return true;
         }
 
         public int AddItem(string itemId, int itemCount = 1)
         {
-            if (consumablesInventory.ContainsKey(itemId))
+            var exists = consumablesInventory.TryGetValue(itemId, out var previous);
+            if (!exists && itemCount < 0)
+                throw new ArgumentException($"{nameof(itemCount)} cannot be negative");
+
+            var next = Snapshot();
+            var quantity = previous + itemCount;
+            if (exists && quantity < 1)
             {
-                consumablesInventory[itemId] += itemCount;
-
-                if (consumablesInventory[itemId] < 1)
-                {
-                    consumablesInventory.Remove(itemId);
-                    onItemRemoved.Invoke(itemId);
-                    return 0;
-                }
-
-                onItemModified.Invoke(itemId);
+                next.stock.Remove(itemId);
+                next.smoothies.Remove(itemId);
+                quantity = 0;
             }
             else
             {
-                if (itemCount < 0)
-                    throw new ArgumentException($"{nameof(itemCount)} cannot be negative");
-
-                consumablesInventory.Add(itemId, itemCount);
-                onItemAdded.Invoke(itemId);
+                next.stock[itemId] = quantity;
             }
 
-            return consumablesInventory[itemId];
+            saveController.Save(next);
+            Apply(next);
+            var change = !exists ? onItemAdded : quantity < 1 ? onItemRemoved : onItemModified;
+            change.Invoke(itemId);
+            return quantity;
         }
 
-
-        void Save(string _)
+        ConsumablesInventorySave Snapshot() => new()
         {
-            SaveController.Save(consumablesInventory);
+            stock = new Dictionary<string, int>(consumablesInventory),
+            smoothies = new Dictionary<string, SmoothieRecipe>(smoothies)
+        };
+
+        void Apply(ConsumablesInventorySave save)
+        {
+            consumablesInventory = new SerializedDictionary<string, int>(save.stock);
+            smoothies = save.smoothies;
         }
     }
 }

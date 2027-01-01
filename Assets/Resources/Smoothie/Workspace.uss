@@ -1,0 +1,313 @@
+.smoothie-shade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(43, 28, 17, 0.15);
+    color: #422917;
+}
+
+.smoothie-shade Label, .smoothie-shade Button {
+    -unity-font-definition: url("../../Fonts/Nunito-SemiBold.ttf");
+}
+
+.smoothie-shade .smoothie-title, .smoothie-shade .smoothie-heading {
+    -unity-font-definition: url("../../Fonts/Baloo2-ExtraBold.ttf");
+}
+
+.smoothie-card {
+    width: 91%;
+    max-width: 1250px;
+    height: 554px;
+    margin-top: 20px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.smoothie-header {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 5px;
+    padding-right: 12px;
+}
+
+.smoothie-title {
+    margin-right: 10px;
+    padding: 2px 15px;
+    border-radius: 22px;
+    background-color: #ffecd0;
+    font-size: 28px;
+    -unity-font-style: bold;
+}
+
+.smoothie-close {
+    width: 43px;
+    height: 43px;
+    border-width: 1px;
+    border-color: #d6a467;
+    border-radius: 24px;
+    background-color: #f9dfae;
+    color: #51321b;
+    font-size: 30px;
+    -unity-font-style: bold;
+}
+
+.smoothie-close:hover {
+    background-color: #ffe8c7;
+}
+
+.smoothie-pantry {
+    width: 24%;
+    min-width: 220px;
+    max-width: 294px;
+    height: 364px;
+    margin-top: 57px;
+    padding: 12px 13px;
+    border-width: 2px;
+    border-color: #ce995c;
+    border-bottom-width: 5px;
+    border-bottom-color: #ae7642;
+    border-radius: 23px;
+    background-color: #f3dbb2;
+}
+
+.smoothie-heading {
+    margin: 0 0 7px 4px;
+    color: #594023;
+    font-size: 21px;
+    -unity-font-style: bold;
+}
+
+.smoothie-ingredients {
+    flex-grow: 1;
+}
+
+.smoothie-ingredients .unity-scroller--vertical {
+    width: 14px;
+}
+
+.smoothie-ingredient {
+    min-height: 55px;
+    flex-direction: row;
+    align-items: center;
+    margin: 3px 4px 3px 0;
+    padding: 3px 9px;
+    border-width: 1px;
+    border-color: #efd0a0;
+    border-radius: 15px;
+    background-color: #fff7e6;
+}
+
+.smoothie-ingredient:hover {
+    background-color: #fffdf6;
+    border-color: #ca884d;
+}
+
+.smoothie-ingredient:disabled {
+    opacity: 0.55;
+}
+
+.smoothie-ingredient-icon {
+    width: 41px;
+    height: 41px;
+    flex-shrink: 0;
+    margin-right: 7px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.smoothie-ingredient-name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: 17px;
+    white-space: normal;
+}
+
+.smoothie-ingredient-amount {
+    flex-shrink: 0;
+    color: #6a4528;
+    font-size: 17px;
+    -unity-font-style: bold;
+}
+
+.smoothie-worktop {
+    position: relative;
+    width: 476px;
+    align-items: center;
+}
+
+.smoothie-stage {
+    width: 408px;
+    height: 424px;
+    flex-shrink: 0;
+}
+
+.smoothie-counter {
+    position: absolute;
+    top: 312px;
+    left: -34px;
+    right: -34px;
+    height: 134px;
+    background-image: url("Counter.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.smoothie-machine {
+    position: absolute;
+    left: 131px;
+    top: 4px;
+    width: 224px;
+    height: 354px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.smoothie-jar {
+    position: absolute;
+    left: 21px;
+    top: 64px;
+    width: 161px;
+    height: 159px;
+    border-width: 2px;
+    border-color: rgba(94, 129, 59, 0);
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.smoothie-drop-target {
+    border-color: #759b47;
+    background-color: rgba(204, 230, 149, 0.25);
+}
+
+.smoothie-piece {
+    position: absolute;
+    left: 51px;
+    bottom: 7px;
+    width: 55px;
+    height: 55px;
+    padding: 0;
+    margin: 0;
+    border-width: 0;
+    background-color: rgba(255, 255, 255, 0);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.smoothie-piece:hover {
+    scale: 1.08 1.08;
+}
+
+.smoothie-power {
+    position: absolute;
+    top: 256px;
+    left: 66px;
+    width: 67px;
+    height: 65px;
+    margin: 0;
+    padding: 0;
+    border-width: 2px;
+    border-color: rgba(255, 242, 167, 0);
+    border-radius: 40px;
+    background-color: rgba(255, 214, 87, 0);
+}
+
+.smoothie-power:hover, .smoothie-power:focus {
+    background-color: rgba(255, 221, 110, 0.21);
+    border-color: rgba(255, 242, 167, 0.82);
+}
+
+.smoothie-power:disabled {
+    background-color: rgba(89, 62, 42, 0.46);
+    border-color: rgba(89, 62, 42, 0.05);
+    opacity: 1;
+}
+
+.smoothie-count {
+    position: absolute;
+    top: 91px;
+    right: 16px;
+    padding: 4px 13px;
+    border-width: 1px;
+    border-color: #d8b27a;
+    border-radius: 14px;
+    background-color: #fff3d4;
+    color: #51321b;
+    font-size: 19px;
+    -unity-font-style: bold;
+}
+
+.smoothie-mix-label {
+    position: absolute;
+    align-self: center;
+    top: 416px;
+    margin-left: 78px;
+    padding: 0 8px;
+    border-radius: 9px;
+    background-color: #fff1d2;
+    color: #684023;
+    font-size: 17px;
+    -unity-font-style: bold;
+}
+
+.smoothie-ready {
+    color: #3d521f;
+}
+
+.smoothie-glass {
+    position: absolute;
+    left: 51px;
+    top: 246px;
+    width: 104px;
+    height: 110px;
+    opacity: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.smoothie-glass-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.smoothie-filled-glass {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 110px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.smoothie-stream {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.smoothie-status {
+    min-height: 29px;
+    max-width: 444px;
+    margin-top: 5px;
+    padding: 4px 14px;
+    border-radius: 14px;
+    background-color: #fff0d6;
+    color: #57391f;
+    font-size: 17px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.smoothie-ghost {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    -unity-background-scale-mode: scale-to-fit;
+}

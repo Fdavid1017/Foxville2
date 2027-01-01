@@ -198,6 +198,66 @@ MonoBehaviour:
     m_Localized: Coffee
     m_Metadata:
       m_Items: []
+  - m_Id: 4647779069747238
+    m_Localized: "Blender"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747239
+    m_Localized: "Ingredients"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747240
+    m_Localized: "Close blender"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747241
+    m_Localized: "Blend"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747242
+    m_Localized: "{0}/{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747243
+    m_Localized: "×{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747244
+    m_Localized: "Remove {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747245
+    m_Localized: "Drag 2 or 3 ingredients into the blender."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747246
+    m_Localized: "Buy fruit or vegetables from the fridge to make a smoothie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747247
+    m_Localized: "Could not make a smoothie. Check your ingredients and try again."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747248
+    m_Localized: "Blending…"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747249
+    m_Localized: "Pouring…"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747250
+    m_Localized: "Smoothie ready!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747251
+    m_Localized: "Smoothie ({0})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4647779069747252
+    m_Localized: ", "
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

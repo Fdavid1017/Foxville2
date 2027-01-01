@@ -118,10 +118,10 @@ public class PetStatsBase
 
     public void UpdateByConsumable(ConsumableItem consumable)
     {
-        _mood += consumable.MoodModifier;
-        _hunger += consumable.HungerModifier;
-        _fatigue += consumable.FatigueModifier;
-        _cleanliness += ConsumableItem.CleanlinessIncrease;
+        _mood = Mathf.Clamp(_mood + consumable.MoodModifier, 0f, 100f);
+        _hunger = Mathf.Clamp(_hunger + consumable.HungerModifier, 0f, 100f);
+        _fatigue = Mathf.Clamp(_fatigue + consumable.FatigueModifier, 0f, 100f);
+        _cleanliness = Mathf.Clamp(_cleanliness + ConsumableItem.CleanlinessIncrease, 0f, 100f);
         onStatChanged?.Invoke(this);
     }
 
