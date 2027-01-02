@@ -82,6 +82,7 @@ public partial class FoxSortingGame : MonoBehaviour
 
     void Awake()
     {
+        BindLayout();
         int editorBalance = minigameCoins;
         categoryIcons = Resources.Load<Texture2D>("FoxSorting/CategoryIcons");
         for (int i = 0; i < Types; i++) Foxes[i] = Resources.Load<Texture2D>($"FoxSorting/Fox{i:00}");

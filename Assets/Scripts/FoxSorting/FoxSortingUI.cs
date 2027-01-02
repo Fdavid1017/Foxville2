@@ -6,6 +6,27 @@ using UnityEngine.Localization.Settings;
 public partial class FoxSortingGame
 {
     [SerializeField] Font sortingUiFont;
+    [SerializeField] RectTransform sortingLayout;
+    [SerializeField, Min(0)] float traySlotGap = 8;
+    [SerializeField, Min(0)] float powerGap = 9;
+
+    readonly Dictionary<string, RectTransform> regions = new();
+
+    void BindLayout()
+    {
+        foreach (RectTransform group in sortingLayout)
+        foreach (RectTransform region in group)
+            regions.Add(region.name, region);
+    }
+
+    Rect Bounds(string name)
+    {
+        var region = regions[name];
+        var corner = sortingLayout.InverseTransformPoint(region.TransformPoint(region.rect.min));
+        var opposite = sortingLayout.InverseTransformPoint(region.TransformPoint(region.rect.max));
+        return new Rect(corner.x - sortingLayout.rect.xMin, sortingLayout.rect.yMax - opposite.y,
+            opposite.x - corner.x, opposite.y - corner.y);
+    }
 
     enum SortingPanel { None, Menu, Help, Shop, Reset, Complete }
     enum PlateTone { Cream, Wood, Leaf, Rose, Disabled }
@@ -19,11 +40,6 @@ public partial class FoxSortingGame
     static readonly Color[] PowerColors = { Honey, Moss, new Color32(81, 135, 166, 255), Grape };
     static readonly string[] PowerKeys = { "Highlight", "Collect", "Find", "Auto" };
     static readonly string[] KeyLabels = { "1", "2", "3", "4" };
-    static readonly Rect ProgressPanel = new(134, 24, 404, 84);
-    static readonly Rect ShopButton = new(1434, 24, 252, 76);
-    static readonly Rect HelpButton = new(1700, 24, 86, 76);
-    static readonly Rect MenuButton = new(24, 24, 86, 84);
-    const float PowerWidth = 129, PowerGap = 9, PowerPadding = 12;
 
     readonly Dictionary<string, string> uiTranslations = new();
     readonly Dictionary<(int size, TextAnchor anchor, bool wrap), GUIStyle> uiTextStyles = new();
@@ -85,7 +101,15 @@ public partial class FoxSortingGame
     string TypeLabel(int type) => Local("Type" + type);
     string CategoryLabel(int cabinet) => Local("Category" + cabinet);
 
-    Rect TrayRect => new(960 - (Capacity * 92 + 28) * .5f, 960, Capacity * 92 + 28, 91);
+    Rect TrayRect
+    {
+        get
+        {
+            var plate = Bounds("Tray plate");
+            float extra = (Capacity - 3) * (Bounds("Tray first slot").width + traySlotGap);
+            return new Rect(plate.x - extra * .5f, plate.y, plate.width + extra, plate.height);
+        }
+    }
 
     Rect PowerPanelRect
     {
@@ -95,14 +119,18 @@ public partial class FoxSortingGame
             for (int index = 0; index < PowerKeys.Length; index++)
                 if (Purchased(index)) count++;
 
-            float width = count == 0 ? 0 : count * (PowerWidth + PowerGap) - PowerGap + 2 * PowerPadding;
-            return new Rect(24, 949, width, 102);
+            var strip = Bounds("Power strip");
+            float step = Bounds("Power first button").width + powerGap;
+            strip.width = count == 0 ? 0 : strip.width + (count - 1) * step;
+            return strip;
         }
     }
 
     Rect TraySlot(int slot)
     {
-        return new Rect(TrayRect.x + 14 + slot * 92, 969, 84, 72);
+        var rect = Bounds("Tray first slot");
+        rect.x += TrayRect.x - Bounds("Tray plate").x + slot * (rect.width + traySlotGap);
+        return rect;
     }
 
     int HoverSlot(Vector2 point)
@@ -118,8 +146,8 @@ public partial class FoxSortingGame
 
     bool HoverHud(Vector2 point)
     {
-        return ProgressPanel.Contains(point) || ShopButton.Contains(point) ||
-            HelpButton.Contains(point) || MenuButton.Contains(point) ||
+        return Bounds("Progress").Contains(point) || Bounds("Shop button").Contains(point) ||
+            Bounds("Help button").Contains(point) || Bounds("Pause button").Contains(point) ||
             PowerPanelRect.Contains(point) || TrayRect.Contains(point);
     }
 
@@ -142,7 +170,7 @@ public partial class FoxSortingGame
 
         if (!ModalOpen && noticeEnd > Time.time && !string.IsNullOrEmpty(noticeText))
         {
-            var box = new Rect(641, 846, 638, 54);
+            var box = Bounds("Notice");
             DrawPlate(box, PlateTone.Wood);
             InkText(box, noticeText, 29, color: Paper);
         }
@@ -176,11 +204,11 @@ public partial class FoxSortingGame
 
     void DrawProgress()
     {
-        DrawPlate(ProgressPanel, PlateTone.Cream);
-        DrawPixels(PawPixels, new Rect(153, 40, 54, 51), new Color32(171, 83, 44, 255));
-        InkText(new Rect(214, 35, 155, 61), Local("Progress", CorrectCount, Total), 39);
+        DrawPlate(Bounds("Progress"), PlateTone.Cream);
+        DrawPixels(PawPixels, Bounds("Progress paw"), new Color32(171, 83, 44, 255));
+        InkText(Bounds("Progress label"), Local("Progress", CorrectCount, Total), 39);
 
-        var progress = new Rect(380, 56, 128, 22);
+        var progress = Bounds("Progress meter");
         CutRect(progress, 5, Ink);
         var track = Inset(progress, 4);
         CutRect(track, 2, new Color32(180, 122, 91, 255));
@@ -194,19 +222,19 @@ public partial class FoxSortingGame
 
     void DrawTopButtons()
     {
-        if (ActionPlate(MenuButton, string.Empty, PlateTone.Cream))
+        if (ActionPlate(Bounds("Pause button"), string.Empty, PlateTone.Cream))
             PauseMenu.Open();
-        CutRect(new Rect(51, 48, 11, 33), 2, Ink);
-        CutRect(new Rect(72, 48, 11, 33), 2, Ink);
+        CutRect(Bounds("Pause bar left"), 2, Ink);
+        CutRect(Bounds("Pause bar right"), 2, Ink);
 
-        bool shopPressed = ActionPlate(ShopButton, string.Empty, PlateTone.Cream);
-        InkText(new Rect(1448, 24, 100, 76), Local("Shop"), 32);
-        Paint(new Rect(1553, 43, 2, 38), new Color32(182, 124, 81, 255));
-        DrawPixels(CoinPixels, new Rect(1570, 43, 35, 35), new Color32(166, 92, 32, 255));
-        InkText(new Rect(1611, 24, 63, 76), Coins.ToString(), 33, TextAnchor.MiddleLeft);
+        bool shopPressed = ActionPlate(Bounds("Shop button"), string.Empty, PlateTone.Cream);
+        InkText(Bounds("Shop label"), Local("Shop"), 32);
+        Paint(Bounds("Shop divider"), new Color32(182, 124, 81, 255));
+        DrawPixels(CoinPixels, Bounds("Shop coin"), new Color32(166, 92, 32, 255));
+        InkText(Bounds("Balance label"), Coins.ToString(), 33, TextAnchor.MiddleLeft);
 
-        bool helpPressed = ActionPlate(HelpButton, string.Empty, PlateTone.Cream);
-        DrawPixels(HelpPixels, Inset(HelpButton, 21), Ink);
+        bool helpPressed = ActionPlate(Bounds("Help button"), string.Empty, PlateTone.Cream);
+        DrawPixels(HelpPixels, Bounds("Help icon"), Ink);
 
         if (shopPressed)
             OpenShop(SortingPanel.None);
@@ -258,7 +286,7 @@ public partial class FoxSortingGame
 
         int labelType = hoveredSlot >= 0 ? SlotType(hoveredSlot) : TargetType;
         string title = labelType >= 0 ? TypeLabel(labelType) : Local("Tray");
-        var tag = new Rect(803, 917, 314, 38);
+        var tag = Bounds("Tray label");
         DrawPlate(tag, PlateTone.Wood);
         InkText(tag, title, 26, color: Paper);
     }
@@ -270,15 +298,14 @@ public partial class FoxSortingGame
             return;
 
         DrawPlate(panel, PlateTone.Wood);
-        float x = panel.x + PowerPadding;
+        var box = Bounds("Power first button");
         int hoveredPower = -1;
         for (int index = 0; index < PowerKeys.Length; index++)
         {
             if (!Purchased(index))
                 continue;
 
-            var box = new Rect(x, 959, PowerWidth, 81);
-            x += PowerWidth + PowerGap;
+
             bool ready = CanUse(index);
             bool pressed = ActionPlate(box, string.Empty, ready ? PlateTone.Cream : PlateTone.Disabled, ready);
             var key = new Rect(box.x + 9, box.y + 9, 24, 23);
@@ -300,11 +327,12 @@ public partial class FoxSortingGame
                 hoveredPower = index;
             if (pressed)
                 UsePower(index);
+            box.x += box.width + powerGap;
         }
 
         if (hoveredPower >= 0)
         {
-            var tip = new Rect(24, 881, 567, 58);
+            var tip = Bounds("Power tooltip");
             DrawPlate(tip, PlateTone.Wood);
             InkText(Inset(tip, 12), Local(PowerKeys[hoveredPower] + "Desc"), 26, color: Paper, wrap: true);
         }
@@ -312,7 +340,7 @@ public partial class FoxSortingGame
 
     void DrawSortingModal(SortingPanel panel)
     {
-        Paint(new Rect(0, 0, 1920, 1080), new Color32(32, 18, 19, 170));
+        Paint(Bounds("Shade"), new Color32(32, 18, 19, 170));
         switch (panel)
         {
             case SortingPanel.Menu:
@@ -335,87 +363,86 @@ public partial class FoxSortingGame
 
     void DrawMenu()
     {
-        DrawDialog(new Rect(673, 243, 574, 594), Local("Title"));
-        InkText(new Rect(689, 355, 542, 40), Local("Menu"), 33);
-        if (ActionPlate(new Rect(727, 412, 466, 67), Local(HasWon ? "ViewRoom" : "Continue"), PlateTone.Leaf))
+        DrawDialog("Menu", Local("Title"));
+        InkText(Bounds("Menu subtitle"), Local("Menu"), 33);
+        if (ActionPlate(Bounds("Menu continue"), Local(HasWon ? "ViewRoom" : "Continue"), PlateTone.Leaf))
             activePanel = SortingPanel.None;
-        if (ActionPlate(new Rect(727, 492, 225, 65), Local("Shop"), PlateTone.Cream))
+        if (ActionPlate(Bounds("Menu shop"), Local("Shop"), PlateTone.Cream))
             OpenShop(SortingPanel.Menu);
-        if (ActionPlate(new Rect(968, 492, 225, 65), Local("Help"), PlateTone.Cream))
+        if (ActionPlate(Bounds("Menu help"), Local("Help"), PlateTone.Cream))
             OpenHelp(SortingPanel.Menu);
-        if (ActionPlate(new Rect(727, 591, 466, 65), Local("Exit"), PlateTone.Cream))
+        if (ActionPlate(Bounds("Menu exit"), Local("Exit"), PlateTone.Cream))
             Leave();
-        if (ActionPlate(new Rect(727, 672, 466, 65), Local("Reset"), PlateTone.Rose))
+        if (ActionPlate(Bounds("Menu reset"), Local("Reset"), PlateTone.Rose))
             activePanel = SortingPanel.Reset;
     }
 
     void DrawHelp()
     {
-        DrawDialog(new Rect(515, 181, 890, 718), Local("Help"));
-        HelpSection(292, "HelpSort", PawPixels, Honey);
-        HelpSection(467, "HelpCamera", FindPixels, Moss);
-        HelpSection(626, "HelpPower", CoinPixels, Grape);
+        DrawDialog("Help", Local("Help"));
+        HelpSection("HelpSort", PawPixels, Honey);
+        HelpSection("HelpCamera", FindPixels, Moss);
+        HelpSection("HelpPower", CoinPixels, Grape);
 
-        if (ActionPlate(new Rect(808, 798, 304, 64), Local("Back"), PlateTone.Cream))
+        if (ActionPlate(Bounds("Help back"), Local("Back"), PlateTone.Cream))
             activePanel = helpReturnPanel;
     }
 
-    void HelpSection(float y, string key, string[] pixels, Color accent)
+    void HelpSection(string key, string[] pixels, Color accent)
     {
-        DrawPixels(pixels, new Rect(564, y + 28, 67, 64), accent);
-        InkText(new Rect(658, y, 675, 46), Local(key + "Title"), 34, TextAnchor.MiddleLeft);
-        InkText(new Rect(658, y + 46, 686, 116), Local(key + "Body"), 27, TextAnchor.UpperLeft, wrap: true);
+        DrawPixels(pixels, Bounds(key + " icon"), accent);
+        InkText(Bounds(key + " title"), Local(key + "Title"), 34, TextAnchor.MiddleLeft);
+        InkText(Bounds(key + " body"), Local(key + "Body"), 27, TextAnchor.UpperLeft, wrap: true);
     }
 
     void DrawShop()
     {
-        DrawDialog(new Rect(479, 128, 962, 824), Local("Shop"));
-        DrawPixels(CoinPixels, new Rect(1237, 159, 36, 36), Honey);
-        InkText(new Rect(1285, 151, 92, 53), Coins.ToString(), 35, TextAnchor.MiddleLeft, Paper);
+        DrawDialog("Shop", Local("Shop"));
+        DrawPixels(CoinPixels, Bounds("Shop heading coin"), Honey);
+        InkText(Bounds("Shop heading balance"), Coins.ToString(), 35, TextAnchor.MiddleLeft, Paper);
 
         for (int index = 0; index < PowerKeys.Length; index++)
         {
-            float y = 244 + index * 112;
-            DrawShopRow(y, PowerKeys[index], Local(PowerKeys[index] + "Desc"), PowerPixels[index], PowerColors[index]);
-            InkText(new Rect(1013, y + 6, 166, 37), Local("Cooldown", cooldownSeconds[index]), 22);
+            string key = PowerKeys[index];
+            DrawShopRow(key, Local(key + "Desc"), PowerPixels[index], PowerColors[index]);
+            InkText(Bounds(key + " cooldown"), Local("Cooldown", cooldownSeconds[index]), 22);
             if (Purchased(index))
             {
                 float left = Remaining(index);
                 string state = left > 0 ? Local("Seconds", Mathf.CeilToInt(left)) : Local("Owned");
-                InkText(new Rect(1200, y + 13, 175, 70), state, 29);
+                InkText(Bounds(key + " price"), state, 29);
             }
-            else DrawPrice(y, index);
+            else DrawPrice(key, index);
         }
 
-        const float upgradeY = 692;
         bool canExpand = Capacity < 7;
         string description = canExpand
             ? Local("TrayUpgradeDesc", Capacity, Capacity + 2)
             : Local("TrayFullUpgrade", Capacity);
-        DrawShopRow(upgradeY, "TrayUpgrade", description, TrayPixels, new Color32(172, 102, 52, 255));
+        DrawShopRow("TrayUpgrade", description, TrayPixels, new Color32(172, 102, 52, 255));
         if (canExpand)
-            DrawPrice(upgradeY, 4);
+            DrawPrice("TrayUpgrade", 4);
         else
-            InkText(new Rect(1201, upgradeY + 10, 177, 64), Local("Max"), 30);
+            InkText(Bounds("Tray upgrade max"), Local("Max"), 30);
 
-        if (ActionPlate(new Rect(808, 839, 304, 66), Local("Back"), PlateTone.Cream))
+        if (ActionPlate(Bounds("Shop back"), Local("Back"), PlateTone.Cream))
             activePanel = shopReturnPanel;
     }
 
-    void DrawShopRow(float y, string key, string description, string[] pixels, Color accent)
+    void DrawShopRow(string key, string description, string[] pixels, Color accent)
     {
-        var line = new Rect(524, y, 872, 96);
+        var line = Bounds(key + " row");
         CutRect(line, 7, new Color32(245, 204, 139, 255));
-        DrawPixels(pixels, new Rect(545, y + 19, 52, 52), accent);
-        InkText(new Rect(619, y + 6, 447, 37), Local(key), 34, TextAnchor.MiddleLeft);
-        InkText(new Rect(619, y + 42, 551, 45), description, 23, TextAnchor.MiddleLeft, wrap: true);
+        DrawPixels(pixels, Bounds(key + " icon"), accent);
+        InkText(Bounds(key + " title"), Local(key), 34, TextAnchor.MiddleLeft);
+        InkText(Bounds(key + " body"), description, 23, TextAnchor.MiddleLeft, wrap: true);
     }
 
-    void DrawPrice(float y, int index)
+    void DrawPrice(string key, int index)
     {
         int price = Price(index);
         bool affordable = Coins >= price;
-        var rect = new Rect(1200, y + 13, 175, 70);
+        var rect = Bounds(key + " price");
         bool pressed = ActionPlate(rect, string.Empty, affordable ? PlateTone.Leaf : PlateTone.Disabled, affordable);
         InkText(new Rect(rect.x + 9, rect.y, 68, 70), Local("Buy"), 30);
         DrawPixels(CoinPixels, new Rect(rect.x + 84, rect.y + 24, 22, 22), Ink);
@@ -426,11 +453,11 @@ public partial class FoxSortingGame
 
     void DrawReset()
     {
-        DrawDialog(new Rect(574, 310, 772, 460), Local("Reset"));
-        InkText(new Rect(639, 427, 642, 135), Local("ResetBody"), 36, wrap: true);
-        if (ActionPlate(new Rect(637, 626, 303, 74), Local("Cancel"), PlateTone.Cream))
+        DrawDialog("Reset", Local("Reset"));
+        InkText(Bounds("Reset message"), Local("ResetBody"), 36, wrap: true);
+        if (ActionPlate(Bounds("Reset cancel"), Local("Cancel"), PlateTone.Cream))
             activePanel = SortingPanel.Menu;
-        if (ActionPlate(new Rect(980, 626, 303, 74), Local("ResetConfirm"), PlateTone.Rose))
+        if (ActionPlate(Bounds("Reset confirm"), Local("ResetConfirm"), PlateTone.Rose))
         {
             activePanel = SortingPanel.None;
             ResetGame();
@@ -439,24 +466,24 @@ public partial class FoxSortingGame
 
     void DrawComplete()
     {
-        DrawDialog(new Rect(553, 229, 814, 622), Local("Done"));
-        DrawPixels(StarPixels, new Rect(835, 362, 58, 58), Honey);
-        DrawPixels(StarPixels, new Rect(911, 330, 98, 98), Honey);
-        DrawPixels(StarPixels, new Rect(1027, 362, 58, 58), Honey);
-        InkText(new Rect(601, 447, 718, 82), Local("DoneBody", Total, Types / Rows), 37, wrap: true);
-        var reward = new Rect(748, 553, 424, 67);
+        DrawDialog("Complete", Local("Done"));
+        DrawPixels(StarPixels, Bounds("Complete star left"), Honey);
+        DrawPixels(StarPixels, Bounds("Complete star center"), Honey);
+        DrawPixels(StarPixels, Bounds("Complete star right"), Honey);
+        InkText(Bounds("Complete message"), Local("DoneBody", Total, Types / Rows), 37, wrap: true);
+        var reward = Bounds("Complete reward");
         DrawPlate(reward, PlateTone.Leaf);
         InkText(reward, Local("Reward", RewardAmount), 34);
-        if (ActionPlate(new Rect(593, 708, 355, 72), Local("ViewRoom"), PlateTone.Cream))
+        if (ActionPlate(Bounds("Complete view"), Local("ViewRoom"), PlateTone.Cream))
             activePanel = SortingPanel.None;
-        if (ActionPlate(new Rect(972, 708, 355, 72), Local("Exit"), PlateTone.Cream))
+        if (ActionPlate(Bounds("Complete exit"), Local("Exit"), PlateTone.Cream))
             Leave();
     }
 
-    void DrawDialog(Rect bounds, string title)
+    void DrawDialog(string page, string title)
     {
-        DrawPlate(bounds, PlateTone.Cream);
-        var heading = new Rect(bounds.x + 21, bounds.y + 20, bounds.width - 42, 73);
+        DrawPlate(Bounds(page + " panel"), PlateTone.Cream);
+        var heading = Bounds(page + " heading");
         DrawPlate(heading, PlateTone.Wood);
         InkText(heading, title, 48, color: Paper);
     }
