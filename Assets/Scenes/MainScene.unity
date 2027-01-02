@@ -249,7 +249,6 @@ GameObject:
   m_Component:
   - component: {fileID: 168211026}
   - component: {fileID: 168211027}
-  - component: {fileID: 2010983210}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -865,7 +864,16 @@ MonoBehaviour:
   closedOffset: {x: 0, y: 4}
   openSize: {x: 7.5, y: 8.1}
   openOffset: {x: 1.45, y: 4}
-  closeReactionShader: {fileID: 4800000, guid: 04e5b6bca16b4b939620fb9fffee3b2b, type: 3}
+  magnets:
+  - sprite: {fileID: 21300000, guid: cb2fe0f57d423d3b797926f77fafec51, type: 3}
+    position: {x: -0.1853, y: 6.4595}
+    movement: {x: -1, y: -0.35}
+  - sprite: {fileID: 21300000, guid: 934c68c0bf310a8d902bfa7a1f6b35ba, type: 3}
+    position: {x: 0.6947, y: 5.3095}
+    movement: {x: 0.75, y: -0.35}
+  - sprite: {fileID: 21300000, guid: 978c4eace77a4686b32ac0c6d047711a, type: 3}
+    position: {x: -0.2753, y: 4.0295}
+    movement: {x: -0.5, y: 0.35}
 --- !u!114 &326727607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2680,7 +2688,7 @@ MonoBehaviour:
   closedOffset: {x: 0, y: 4.1}
   openSize: {x: 8.1, y: 8.2}
   openOffset: {x: 0, y: 4.1}
-  closeReactionShader: {fileID: 0}
+  magnets: []
 --- !u!61 &1491392165
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3184,6 +3192,7 @@ MonoBehaviour:
   headTemplate: {fileID: 8046239255993798531, guid: 98203c53d0f32e54ab73137a2f9ecb8d, type: 3}
   leftClosed: {fileID: 21300000, guid: ee6d45242798fe541b42780637ef9cf2, type: 3}
   rightClosed: {fileID: 21300000, guid: bfe879af0b652ea45ab8fe75b1c0d571, type: 3}
+  blanket: {fileID: 21300000, guid: c41183e91cc603e020b41e1f426ab9c2, type: 3}
 --- !u!4 &1817349778
 Transform:
   m_ObjectHideFlags: 0
@@ -4293,20 +4302,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f53cdbc2d4c43e6b8fde0daaf9e94ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &2010983210
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 168211025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df62154ac2c4298bdb6f8648c98c5d31, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cloudShader: {fileID: 4800000, guid: fc151a0dae3a4b9f82b4e56ac56f4c20, type: 3}
-  windowRegion: {x: 0.322, y: 0.748, z: 0.511, w: 0.922}
 --- !u!114 &2010983211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4320,7 +4315,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cloudShader: {fileID: 4800000, guid: fc151a0dae3a4b9f82b4e56ac56f4c20, type: 3}
-  windowRegion: {x: 0.384, y: 0.65, z: 0.557, w: 0.925}
+  windowMask: {fileID: 21300000, guid: f526008cdf243ba6473790fd66320144, type: 3}
+  cloud: {fileID: 2800000, guid: 88503b25b548341b939315d453c4fa39, type: 3}
+  windowOffset: {x: -0.495, y: 2.705}
 --- !u!114 &2010983212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4334,7 +4331,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cloudShader: {fileID: 4800000, guid: fc151a0dae3a4b9f82b4e56ac56f4c20, type: 3}
-  windowRegion: {x: 0.389, y: 0.55, z: 0.612, w: 0.913}
+  windowMask: {fileID: 21300000, guid: ddc998e6e63985dae733aeabbc7d03ba, type: 3}
+  cloud: {fileID: 2800000, guid: 88503b25b548341b939315d453c4fa39, type: 3}
+  windowOffset: {x: 0.005, y: 2.18}
 --- !u!1 &2010983300
 GameObject:
   m_ObjectHideFlags: 0

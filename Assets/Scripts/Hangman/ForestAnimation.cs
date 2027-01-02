@@ -8,7 +8,11 @@ namespace Hangman
         readonly VisualElement stage;
         readonly VisualElement[] lights;
         readonly VisualElement fireflies = new() { pickingMode = PickingMode.Ignore };
-        readonly Material material;
+        readonly Image[] foliage;
+        static readonly Rect[] FoliageBounds =
+        {
+            new(-8, 739, 272, 208), new(56, 713, 152, 84), new(523, 29, 208, 120)
+        };
         readonly Vector2[] centers =
         {
             new(100, 484), new(200, 530), new(182, 650), new(590, 434),
@@ -29,47 +33,48 @@ namespace Hangman
         readonly Image fox;
         int currentFrame = -1;
         float nextPose;
-        Texture source;
-        RenderTexture frame;
         float time;
         float nextFrame;
 
-        public ForestAnimation(VisualElement stage, VisualElement[] lights, Shader shader, Texture2D foxSheet)
+        public ForestAnimation(VisualElement stage, VisualElement[] lights, Sprite[] foliageSprites, Texture2D foxSheet)
         {
             this.stage = stage;
             fox = stage.Q<Image>("Fox");
             fox.image = foxSheet;
             AdvancePose(0);
             this.lights = lights;
-            material = new Material(shader);
+            foliage = new Image[foliageSprites.Length];
+            for (int i = 0; i < foliage.Length; i++)
+            {
+                var bounds = FoliageBounds[i];
+                var leaves = new Image { sprite = foliageSprites[i], scaleMode = ScaleMode.StretchToFill, pickingMode = PickingMode.Ignore };
+                leaves.style.position = Position.Absolute;
+                leaves.style.left = bounds.x;
+                leaves.style.top = bounds.y;
+                leaves.style.width = bounds.width;
+                leaves.style.height = bounds.height;
+                leaves.style.transformOrigin = new TransformOrigin(Length.Percent(50), Length.Percent(i == 2 ? 0 : 100));
+                stage.Insert(i, leaves);
+                foliage[i] = leaves;
+            }
 
             fireflies.style.position = Position.Absolute;
             fireflies.style.width = 750;
             fireflies.style.height = 941;
             fireflies.generateVisualContent += DrawFireflies;
-            stage.Insert(1, fireflies);
+            stage.Insert(foliage.Length + 1, fireflies);
         }
 
         public void Tick(float seconds)
         {
             if (seconds < nextFrame || lights[^1] == null) return;
-            if (frame == null)
-            {
-                var background = stage.resolvedStyle.backgroundImage;
-                source = background.sprite != null ? background.sprite.texture : background.texture;
-                if (source == null) return;
-                frame = new RenderTexture(source.width, source.height, 0);
-                frame.Create();
-                stage.style.backgroundImage = Background.FromRenderTexture(frame);
-            }
-
             if (seconds >= nextPose) AdvancePose(seconds);
             time = seconds;
             nextFrame = seconds + 1f / 30;
-            material.SetFloat("_Seconds", time);
-            var previous = RenderTexture.active;
-            Graphics.Blit(source, frame, material);
-            RenderTexture.active = previous;
+            float wind = Mathf.Sin(time * 1.6f) + .4f * Mathf.Sin(time * 2.7f);
+            foliage[0].style.rotate = new Rotate(Angle.Degrees(-wind * 1.35f));
+            foliage[1].style.rotate = new Rotate(Angle.Degrees(-Mathf.Sin(time * 1.8f + 1) * 1.5f));
+            foliage[2].style.rotate = new Rotate(Angle.Degrees(wind * 1.1f));
             fireflies.MarkDirtyRepaint();
 
             for (int i = 0; i < lights.Length; i++)
@@ -117,9 +122,7 @@ namespace Hangman
         public void Dispose()
         {
             fireflies.generateVisualContent -= DrawFireflies;
-
-            Object.Destroy(frame);
-            Object.Destroy(material);
+            foreach (var leaves in foliage) leaves.RemoveFromHierarchy();
         }
     }
 }

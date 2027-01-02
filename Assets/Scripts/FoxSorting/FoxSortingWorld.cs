@@ -3,6 +3,9 @@ using UnityEngine;
 public partial class FoxSortingGame
 {
     Texture2D categoryIcons;
+    readonly Texture2D[] vines = new Texture2D[Vines.Length];
+    readonly bool[] cursorOnVine = new bool[Vines.Length];
+    readonly (float time, float direction)[] vineNudges = new (float time, float direction)[Vines.Length];
     static Rect Around(Vector2 pos, float w, float h) => new(pos.x - w/2, pos.y - h/2, w, h);
     static readonly Vector2[] Lights = { new(635,227), new(1984,228), new(2784,227) };
     static readonly Vector2[] Vines = { new(714,465), new(1427,474), new(1850,481), new(2305,477), new(2813,454) };
@@ -26,17 +29,17 @@ public partial class FoxSortingGame
             GUI.DrawTexture(Around(light,290,295),glow);
         }
         GUI.color = Color.white;
-        foreach (var vine in Vines)
+        var worldMatrix = GUI.matrix;
+        for (int i = 0; i < Vines.Length; i++)
         {
-            float sway = Vector2.Distance(cursor,vine) < 92 ? 9 : 3;
-            for (int i = 0; i < 10; i++)
-            {
-                var rect = new Rect(vine.x-36,vine.y-40+i*10,72,10);
-                var uv = new Rect(rect.x/3360,1-rect.yMax/1890,rect.width/3360,rect.height/1890);
-                rect.x += Mathf.Round(Mathf.Sin(time*2.7f+vine.x+i*.13f) * sway * i/10);
-                GUI.DrawTextureWithTexCoords(rect,shop,uv);
-            }
+            Vector2 root = Vines[i] - new Vector2(0, 40);
+            var bounds = new Rect(root.x - 36, root.y, 72, 100);
+            float angle = VineAngle(i, bounds, cursor, time);
+            GUI.matrix = worldMatrix * Matrix4x4.TRS(root, Quaternion.Euler(0, 0, angle), Vector3.one)
+                                     * Matrix4x4.Translate(-root);
+            GUI.DrawTexture(bounds, vines[i]);
         }
+        GUI.matrix = worldMatrix;
         for (int i = 0; i < 55; i++)
         {
             float x = 120 + (i*787)%3080 + Mathf.Sin(time+i)*23;
@@ -102,6 +105,19 @@ public partial class FoxSortingGame
             CutRect(tooltip,7,Ink);
             InkText(tooltip,TypeLabel(hovered.type),28,TextAnchor.MiddleCenter,Paper);
         }
+    }
+
+    float VineAngle(int index, Rect bounds, Vector2 cursor, float time)
+    {
+        bool touching = bounds.Contains(cursor);
+        if (touching && !cursorOnVine[index])
+            vineNudges[index] = (time, cursor.x <= bounds.center.x ? -1 : 1);
+        cursorOnVine[index] = touching;
+
+        var (startedAt, direction) = vineNudges[index];
+        float age = time - startedAt;
+        float nudge = direction * 5 * Mathf.Exp(-3.2f * age) * Mathf.Sin(7 * age);
+        return 1.35f * Mathf.Sin(1.65f * time + .9f * index) + nudge;
     }
 
     static readonly string[] ArrowPixels = { "    #   ","    ##  ","####### ","########","####### ","    ##  ","    #   " };

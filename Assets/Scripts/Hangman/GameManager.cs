@@ -21,7 +21,7 @@ namespace Hangman
         Button primary;
         State state;
         int remaining;
-        [SerializeField] Shader forestShader;
+        [SerializeField] Sprite[] foliage;
         [SerializeField] Texture2D foxSheet;
         ForestAnimation forest;
 
@@ -33,8 +33,8 @@ namespace Hangman
             words = new WordController();
             var main = GetComponent<UIDocument>().rootVisualElement.Q("Main");
             stage = main.Q("Stage");
-            forest = new ForestAnimation(stage, lights, forestShader, foxSheet);
-            SceneVignette.Insert(stage, 0, new Color(.02f, .04f, .09f, .44f));
+            forest = new ForestAnimation(stage, lights, foliage, foxSheet);
+            SceneVignette.Insert(stage, foliage.Length, new Color(.02f, .04f, .09f, .44f));
             main.RegisterCallback<GeometryChangedEvent>(evt =>
             {
                 var size = evt.newRect.size;

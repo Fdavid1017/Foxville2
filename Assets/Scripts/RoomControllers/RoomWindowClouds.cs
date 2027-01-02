@@ -4,27 +4,26 @@ using UnityEngine;
 public sealed class RoomWindowClouds : MonoBehaviour
 {
     [SerializeField] private Shader cloudShader;
-    [SerializeField] private Vector4 windowRegion;
+    [SerializeField] private Sprite windowMask;
+    [SerializeField] private Texture2D cloud;
+    [SerializeField] private Vector2 windowOffset;
 
     private Material cloudMaterial;
-    private GameObject overlay;
 
     private void Awake()
     {
-        SpriteRenderer background = GetComponent<SpriteRenderer>();
-        if (cloudShader == null || background.sprite == null)
-            return;
+        if (!cloudShader || !windowMask || !cloud) return;
 
+        var background = GetComponent<SpriteRenderer>();
         cloudMaterial = new Material(cloudShader);
-        cloudMaterial.SetVector("_Window", windowRegion);
-        Vector3 spriteSize = background.sprite.bounds.size;
-        cloudMaterial.SetVector("_SpriteSize", new Vector4(spriteSize.x, spriteSize.y, 0f, 0f));
+        cloudMaterial.SetTexture("_CloudTex", cloud);
 
-        overlay = new GameObject("Window Clouds");
+        var overlay = new GameObject("Window Clouds");
         overlay.transform.SetParent(transform, false);
+        overlay.transform.localPosition = windowOffset;
 
-        SpriteRenderer clouds = overlay.AddComponent<SpriteRenderer>();
-        clouds.sprite = background.sprite;
+        var clouds = overlay.AddComponent<SpriteRenderer>();
+        clouds.sprite = windowMask;
         clouds.sharedMaterial = cloudMaterial;
         clouds.sortingLayerID = background.sortingLayerID;
         clouds.sortingOrder = background.sortingOrder + 1;
@@ -32,9 +31,6 @@ public sealed class RoomWindowClouds : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (overlay != null)
-            Destroy(overlay);
-        if (cloudMaterial != null)
-            Destroy(cloudMaterial);
+        if (cloudMaterial) Destroy(cloudMaterial);
     }
 }

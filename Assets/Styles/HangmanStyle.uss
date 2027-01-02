@@ -11,6 +11,7 @@
 }
 #Stage {
     flex-shrink: 0;
+    overflow: hidden;
     width: 1672px;
     height: 941px;
     background-image: url("../Graphics/Hangman/Forest.png");

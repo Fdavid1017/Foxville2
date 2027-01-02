@@ -7,14 +7,21 @@ namespace MainGame.RoomControllers
     [RequireComponent(typeof(SpriteRenderer), typeof(BoxCollider2D))]
     public class RoomFurnitureHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
+        [System.Serializable]
+        struct Magnet
+        {
+            public Sprite sprite;
+            public Vector2 position;
+            public Vector2 movement;
+        }
+
         [SerializeField] Sprite closedSprite;
         [SerializeField] Sprite openSprite;
         [SerializeField] Vector2 closedSize, closedOffset, openSize, openOffset;
+        [SerializeField] Magnet[] magnets;
         SpriteRenderer spriteRenderer;
         BoxCollider2D hitbox;
-        [SerializeField] Shader closeReactionShader;
-        Material normalMaterial;
-        Material reactionMaterial;
+        Transform[] magnetLayers;
         Coroutine shake;
         bool isOpen;
 
@@ -22,7 +29,17 @@ namespace MainGame.RoomControllers
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
             hitbox = GetComponent<BoxCollider2D>();
-            normalMaterial = spriteRenderer.sharedMaterial;
+            magnetLayers = new Transform[magnets?.Length ?? 0];
+            for (int i = 0; i < magnetLayers.Length; i++)
+            {
+                var layer = new GameObject(magnets[i].sprite.name).AddComponent<SpriteRenderer>();
+                layer.transform.SetParent(transform, false);
+                layer.sprite = magnets[i].sprite;
+                layer.sharedMaterial = spriteRenderer.sharedMaterial;
+                layer.sortingLayerID = spriteRenderer.sortingLayerID;
+                layer.sortingOrder = spriteRenderer.sortingOrder + 1;
+                magnetLayers[i] = layer.transform;
+            }
             SetOpen(false);
         }
 
@@ -38,49 +55,42 @@ namespace MainGame.RoomControllers
 
         void OnDisable()
         {
-            if (shake != null) StopCoroutine(shake);
-            shake = null;
-            if (spriteRenderer != null) spriteRenderer.sharedMaterial = normalMaterial;
             SetOpen(false);
-        }
-
-        void OnDestroy()
-        {
-            if (reactionMaterial != null) Destroy(reactionMaterial);
         }
 
         void SetOpen(bool open)
         {
             if (spriteRenderer == null || hitbox == null) return;
-            if (isOpen && !open && closeReactionShader != null && isActiveAndEnabled)
-            {
-                if (shake != null) StopCoroutine(shake);
-                shake = StartCoroutine(ShakeFridge());
-            }
-            if (open && shake != null)
-            {
-                StopCoroutine(shake);
-                shake = null;
-                spriteRenderer.sharedMaterial = normalMaterial;
-            }
+            if (shake != null) StopCoroutine(shake);
+            shake = null;
+
+            bool closing = isOpen && !open;
             isOpen = open;
             spriteRenderer.sprite = open ? openSprite : closedSprite;
             hitbox.size = open ? openSize : closedSize;
             hitbox.offset = open ? openOffset : closedOffset;
+            for (int i = 0; i < magnetLayers.Length; i++)
+            {
+                magnetLayers[i].localPosition = magnets[i].position;
+                magnetLayers[i].gameObject.SetActive(!open);
+            }
+            if (closing && isActiveAndEnabled && magnetLayers.Length > 0)
+                shake = StartCoroutine(ShakeFridge());
         }
 
         IEnumerator ShakeFridge()
         {
-            if (reactionMaterial == null) reactionMaterial = new Material(closeReactionShader);
-            spriteRenderer.sharedMaterial = reactionMaterial;
             const float duration = .32f;
+            Vector2 spriteSize = closedSprite.bounds.size;
             for (float elapsed = 0; elapsed < duration; elapsed += Time.deltaTime)
             {
-                float strength = 1 - elapsed / duration;
-                reactionMaterial.SetFloat("_Shake", Mathf.Sin(elapsed * 65f) * .007f * strength);
+                float amount = Mathf.Sin(elapsed * 65f) * .007f * (1 - elapsed / duration);
+                for (int i = 0; i < magnetLayers.Length; i++)
+                    magnetLayers[i].localPosition = magnets[i].position + amount * Vector2.Scale(spriteSize, magnets[i].movement);
                 yield return null;
             }
-            if (spriteRenderer != null) spriteRenderer.sharedMaterial = normalMaterial;
+            for (int i = 0; i < magnetLayers.Length; i++)
+                magnetLayers[i].localPosition = magnets[i].position;
             shake = null;
         }
     }

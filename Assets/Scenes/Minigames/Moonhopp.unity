@@ -385,6 +385,17 @@ MonoBehaviour:
   sky: {fileID: 2800000, guid: 90c71755fcac5fa673b51cf2aadc26b2, type: 3}
   sheet: {fileID: 2800000, guid: 497d6edc374e2077a507be57b8953341, type: 3}
   orbitShader: {fileID: 4800000, guid: 6f7a16de01194bc3bda6937339641e32, type: 3}
+  surface: {fileID: 2800000, guid: 0ef0e14c622559f0e710e897944423a7, type: 3}
+  jetBody: {fileID: 2800000, guid: 1159a19fcc2a88642e862a3f87663be7, type: 3}
+  exhaust: {fileID: 2800000, guid: f6035b0bf45bc81fb0ce169b59b807a2, type: 3}
+  capBody: {fileID: 2800000, guid: 98704938b468d9de2bde1c4fb91d8afc, type: 3}
+  rotor: {fileID: 2800000, guid: b4fc73636136050dd211fdc44f227c12, type: 3}
+  cloudTextures:
+  - {fileID: 2800000, guid: e3b6e82b6b83d1cda016c1c7939c33e9, type: 3}
+  - {fileID: 2800000, guid: 55e3c17d553865401edd1fa1ca380f40, type: 3}
+  - {fileID: 2800000, guid: 5f5732c692c74a395f03497fa71df51a, type: 3}
+  - {fileID: 2800000, guid: 0d40abbfa57a6f81901516af2c6809e3, type: 3}
+  - {fileID: 2800000, guid: 3e257e25ce283c57901873d2e411aba7, type: 3}
   font: {fileID: 12800000, guid: 810a8391df9b8fd47b96bb5b91c9b50a, type: 3}
 --- !u!1001 &802174001
 PrefabInstance:

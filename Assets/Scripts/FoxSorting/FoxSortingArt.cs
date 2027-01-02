@@ -14,6 +14,8 @@ public partial class FoxSortingGame
     {
         shop = Resources.Load<Texture2D>("FoxSorting/Shop");
         shop.filterMode = FilterMode.Point;
+        for (int i = 0; i < vines.Length; i++)
+            vines[i] = Resources.Load<Texture2D>($"FoxSorting/Vine{i + 1}");
         glow = PixelTexture(64,64);
         shadow = PixelTexture(64,64);
         for (int y = 0; y < 64; y++)

@@ -10,12 +10,13 @@ namespace MainGame.RoomControllers
     {
         [SerializeField] Transform headTemplate;
         [SerializeField] Sprite leftClosed, rightClosed;
+        [SerializeField] Sprite blanket;
 
         readonly TextMeshPro[] symbols = new TextMeshPro[3];
         PetController pet;
         SpriteRenderer bed;
         Transform pose, head;
-        Sprite blanket;
+        SpriteRenderer blanketFront;
         readonly List<Renderer> hiddenPetRenderers = new();
         float elapsed;
 
@@ -25,6 +26,7 @@ namespace MainGame.RoomControllers
             bed = GetComponent<SpriteRenderer>();
             GameState.Instance.onStateChanged.AddListener(RoomChanged);
             pet.PetStats.onStatChanged.AddListener(Refresh);
+            blanketFront = AddSprite(transform, blanket, bed.sortingOrder + 1);
             Refresh(pet.PetStats);
         }
 
@@ -60,6 +62,7 @@ namespace MainGame.RoomControllers
             else ShowAwakeFox();
 
             pose.gameObject.SetActive(stats.IsSleeping);
+            blanketFront.sortingOrder = stats.IsSleeping ? 44 : bed.sortingOrder + 1;
             GetComponent<InteractableShineController>().enabled = !stats.IsSleeping;
         }
 
@@ -105,17 +108,6 @@ namespace MainGame.RoomControllers
                 part.flipX = source.flipX;
                 part.flipY = source.flipY;
             }
-
-            // Trace the upper fold of BedNew in sprite pixels, reusing the original texture.
-            var original = bed.sprite;
-            blanket = Sprite.Create(original.texture, original.rect, new Vector2(.5f, .5f),
-                original.pixelsPerUnit, 0, SpriteMeshType.FullRect);
-            blanket.OverrideGeometry(new Vector2[]
-            {
-                new(360, 300), new(360, 565), new(510, 529), new(660, 559),
-                new(768, 566), new(865, 559), new(954, 533), new(1170, 572), new(1170, 300)
-            }, new ushort[] { 0,1,2, 0,2,3, 0,3,4, 0,4,8, 8,4,5, 8,5,6, 8,6,7 });
-            AddSprite(pose, blanket, 44);
 
             for (int i = 0; i < symbols.Length; i++)
             {
@@ -172,7 +164,6 @@ namespace MainGame.RoomControllers
             ShowAwakeFox();
             GameState.Instance.onStateChanged.RemoveListener(RoomChanged);
             if (pet != null) pet.PetStats.onStatChanged.RemoveListener(Refresh);
-            if (blanket != null) Destroy(blanket);
         }
     }
 }
