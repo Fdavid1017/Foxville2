@@ -35,7 +35,6 @@ namespace TicTacToe
                 cells[i] = root.Q<Button>("Cell" + i);
                 var frame = new VisualElement { pickingMode = PickingMode.Ignore };
                 frame.AddToClassList("winner-frame");
-                frame.generateVisualContent += DrawWinnerFrame;
                 cells[i].Add(frame);
                 cells[i].clicked += () =>
                 {
@@ -48,43 +47,6 @@ namespace TicTacToe
             gameManager.onMoveEnded.AddListener(UpdateTurn);
             gameManager.onGameEnded.AddListener(Finish);
             ResetBoard();
-        }
-
-        static void DrawWinnerFrame(MeshGenerationContext context)
-        {
-            var size = context.visualElement.contentRect.size;
-            const float pixel = 6f;
-            Color color = new Color32(255, 202, 65, 255);
-            var mesh = context.Allocate(48, 72);
-            ushort first = 0;
-
-            void DrawBlock(float left, float top, float width, float height)
-            {
-                mesh.SetNextVertex(new Vertex { position = new Vector3(left, top, Vertex.nearZ), tint = color });
-                mesh.SetNextVertex(new Vertex { position = new Vector3(left + width, top, Vertex.nearZ), tint = color });
-                mesh.SetNextVertex(new Vertex { position = new Vector3(left + width, top + height, Vertex.nearZ), tint = color });
-                mesh.SetNextVertex(new Vertex { position = new Vector3(left, top + height, Vertex.nearZ), tint = color });
-                mesh.SetNextIndex(first);
-                mesh.SetNextIndex((ushort)(first + 1));
-                mesh.SetNextIndex((ushort)(first + 2));
-                mesh.SetNextIndex((ushort)(first + 2));
-                mesh.SetNextIndex((ushort)(first + 3));
-                mesh.SetNextIndex(first);
-                first += 4;
-            }
-
-            for (int corner = 0; corner < 4; corner++)
-            {
-                bool right = (corner & 1) != 0;
-                bool bottom = corner >= 2;
-                void Block(float x, float y, float w, float h) => DrawBlock(
-                    right ? size.x - (x + w) * pixel : x * pixel,
-                    bottom ? size.y - (y + h) * pixel : y * pixel, w * pixel, h * pixel);
-
-                Block(3, 1, 5, 1);
-                Block(2, 2, 1, 1);
-                Block(1, 3, 1, 5);
-            }
         }
 
         void OnDisable()

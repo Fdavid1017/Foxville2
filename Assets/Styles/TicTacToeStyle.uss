@@ -152,7 +152,6 @@
 #Main .cell.filled:disabled { opacity: 1; }
 .playable .cell:hover:enabled .piece, .playable .cell:focus:enabled .piece { opacity: 0.42; }
 #Main .cell.filled .piece { opacity: 1; scale: 1 1; }
-#Main .cell.winner { background-color: rgba(255,214,44,0.28); }
 .winner-frame {
     display: none;
     position: absolute;
@@ -160,6 +159,8 @@
     right: 0;
     top: 0;
     bottom: 0;
+    background-image: url("../Graphics/TicTacToe/WinnerFrame.png");
+    background-size: 100% 100%;
 }
 .winner .winner-frame { display: flex; }
 #Main .cell.dim { background-color: rgba(52,21,6,0.24); }
