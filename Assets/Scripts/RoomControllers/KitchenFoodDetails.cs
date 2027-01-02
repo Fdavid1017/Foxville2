@@ -10,42 +10,25 @@ namespace MainGame
     internal sealed class KitchenFoodDetails
     {
         readonly ConsumablesInventoryManager inventory;
-        readonly GameObject host;
-        readonly PanelSettings panel;
         readonly VisualElement notebook, icon, recipe, ingredientList;
         readonly Label name, recipeTitle;
         readonly Label[] effects;
         ConsumableItem hoveredItem;
         float progress;
 
-        internal KitchenFoodDetails(Transform parent, ConsumablesInventoryManager inventory)
+        internal KitchenFoodDetails(UIDocument document, ConsumablesInventoryManager inventory)
         {
             this.inventory = inventory;
-            host = new GameObject("Food hover details");
-            host.SetActive(false);
-            host.transform.SetParent(parent, false);
-            panel = Object.Instantiate(Resources.Load<PanelSettings>("MoonlightHudPanel"));
-            panel.sortingOrder = 8;
-            var document = host.AddComponent<UIDocument>();
-            document.panelSettings = panel;
-            host.SetActive(true);
             var root = document.rootVisualElement;
             root.pickingMode = PickingMode.Ignore;
-            root.styleSheets.Add(Resources.Load<StyleSheet>("Smoothie/FoodDetails"));
-
-            notebook = Add(root, new VisualElement(), "food-notebook");
+            notebook = root.Q("notebook");
             notebook.style.backgroundImage = new StyleBackground(Resources.Load<Texture2D>("Smoothie/Notebook"));
-            notebook.style.display = DisplayStyle.None;
-            icon = Add(notebook, new VisualElement(), "food-image");
-            name = Add(notebook, new Label(), "food-name");
-            var stats = Add(notebook, new VisualElement(), "food-stats");
-            effects = new[]
-            {
-                AddEffect(stats, "Hunger"), AddEffect(stats, "Mood"), AddEffect(stats, "Fatigue")
-            };
-            recipe = Add(notebook, new VisualElement(), "food-recipe");
-            recipeTitle = Add(recipe, new Label(), "food-recipe-title");
-            ingredientList = Add(recipe, new VisualElement(), "food-ingredients");
+            icon = root.Q("icon");
+            name = root.Q<Label>("food-name");
+            effects = new[] { root.Q<Label>("Hunger"), root.Q<Label>("Mood"), root.Q<Label>("Fatigue") };
+            recipe = root.Q("recipe");
+            recipeTitle = root.Q<Label>("recipe-title");
+            ingredientList = root.Q("ingredients");
             LocalizationSettings.SelectedLocaleChanged += LocaleChanged;
         }
 
@@ -55,14 +38,6 @@ namespace MainGame
             item.AddToClassList(className);
             parent.Add(item);
             return item;
-        }
-
-        static Label AddEffect(VisualElement parent, string stat)
-        {
-            var effect = Add(parent, new VisualElement(), "food-effect");
-            var statIcon = Add(effect, new VisualElement(), "food-stat-icon");
-            statIcon.AddToClassList("food-stat-" + stat.ToLowerInvariant());
-            return Add(effect, new Label { name = stat }, "food-effect-value");
         }
 
         internal void Show(ConsumableItem item)
@@ -146,12 +121,6 @@ namespace MainGame
         internal void Dispose()
         {
             LocalizationSettings.SelectedLocaleChanged -= LocaleChanged;
-            if (host != null)
-            {
-                host.SetActive(false);
-                Object.Destroy(host);
-            }
-            Object.Destroy(panel);
         }
     }
 }

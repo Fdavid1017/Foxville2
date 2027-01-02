@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 [DefaultExecutionOrder(10000)]
+[RequireComponent(typeof(UIDocument))]
 public sealed class PauseMenu : MonoBehaviour
 {
     static readonly string[] Scenes = { "MainScene", "Hangman", "TicTacToe", "PixelColoring",
@@ -15,11 +16,11 @@ public sealed class PauseMenu : MonoBehaviour
 
     internal static bool CapturingBackdrop => current && current.capture != null;
 
-    PanelSettings panel;
     Coroutine capture;
     RenderTexture backdrop;
     Material blur;
-    VisualElement root, shade, actions;
+    VisualElement root, shade, actions, menuPage, confirmPage, settingsPage, audioPage, graphicsPage;
+    Image backdropImage;
     Button launcher;
     FoxSortingGame sorting;
     Texture2D controls;
@@ -33,29 +34,57 @@ public sealed class PauseMenu : MonoBehaviour
 
     static string T(string key) => LocalizationHelper.GetLocalizedString("Main", "Pause." + key);
 
-    void Awake()
+    void Start()
     {
         tile = Array.IndexOf(Scenes, gameObject.scene.name);
         if (tile < 0) { enabled = false; return; }
         current = this;
         sorting = FindFirstObjectByType<FoxSortingGame>();
         controls = Resources.Load<Texture2D>("PauseControls");
-        panel = Instantiate(Resources.Load<PanelSettings>("MoonlightHudPanel"));
-        panel.sortingOrder = 900;
-        var document = gameObject.AddComponent<UIDocument>();
-        document.panelSettings = panel;
-        root = document.rootVisualElement;
+        root = GetComponent<UIDocument>().rootVisualElement;
         root.pickingMode = PickingMode.Ignore;
-        root.styleSheets.Add(Resources.Load<StyleSheet>("PauseMenu"));
         root.AddToClassList(tile == 0 ? "home" : "arcade");
-        counter = new Label { name = "counter", pickingMode = PickingMode.Ignore };
-        root.Add(counter);
-        if (!sorting)
+        counter = root.Q<Label>("counter");
+        shade = root.Q("shade");
+        actions = root.Q("actions");
+        backdropImage = shade.Q<Image>("backdrop");
+        backdropImage.tintColor = new Color(.68f, .65f, .72f);
+        backdropImage.uv = new Rect(0, 1, 1, -1);
+
+        var pauseButton = root.Q<Button>("pause");
+        if (sorting) pauseButton.style.display = DisplayStyle.None;
+        else
         {
-            launcher = new Button(Open) { name = "pause" };
-            launcher.Add(Paint(Part.Pause));
+            launcher = pauseButton;
+            SetPaint(launcher.Q<Image>(), Part.Pause);
+            launcher.clicked += Open;
             launcher.RegisterCallback<PointerDownEvent>(_ => Open());
-            root.Add(launcher);
+        }
+
+        menuPage = actions.Q("menu");
+        confirmPage = actions.Q("confirm");
+        settingsPage = actions.Q("settings");
+        audioPage = settingsPage.Q("audio");
+        graphicsPage = settingsPage.Q("graphics");
+        BindChoice("menu-Resume", "Resume", Part.Gold, Resume);
+        BindChoice("menu-Settings", "Settings", Part.Cream, () => Settings(false));
+        BindChoice("menu-More", "More", Part.Cream, () => { Resume(); sorting.OpenOptions(); });
+        BindChoice("menu-Home", "Home", Part.Cream, () => Leave(false));
+        BindChoice("menu-Exit", "Exit", Part.Red, Confirm);
+        if (!sorting) Hide(actions.Q("menu-More"));
+        if (tile == 0) Hide(actions.Q("menu-Home"));
+        BindChoice("confirm-Cancel", "Cancel", Part.Gold, Menu);
+        BindChoice("confirm-Exit", "Exit", Part.Red, () => Leave(true));
+        BindChoice("audio-tab", "Audio", Part.Cream, () => Settings(false));
+        BindChoice("graphics-tab", "Graphics", Part.Cream, () => Settings(true));
+        BindChoice("settings-back", "Back", Part.Gold, Menu);
+        BindVolume(true);
+        BindVolume(false);
+        foreach (var key in new[] { "Resolution", "Mode", "Limit", "Sync", "Visuals", "Shake", "Counter" })
+        {
+            var row = graphicsPage.Q(key);
+            BindArrow(row.Q<Button>("previous"), -1, () => ChangeGraphics(key, -1));
+            BindArrow(row.Q<Button>("next"), 1, () => ChangeGraphics(key, 1));
         }
     }
 
@@ -161,59 +190,58 @@ public sealed class PauseMenu : MonoBehaviour
 
     void ShowMenu()
     {
-        shade = new VisualElement { name = "shade", focusable = true };
-        root.Add(shade);
-        if (backdrop != null)
-        {
-            var image = new Image
-            {
-                image = backdrop,
-                scaleMode = ScaleMode.StretchToFill,
-                uv = new Rect(0, 1, 1, -1),
-                tintColor = new Color(.68f, .65f, .72f),
-                pickingMode = PickingMode.Ignore
-            };
-            image.AddToClassList("pause-backdrop");
-            shade.Add(image);
-        }
-        var card = new VisualElement { name = "card" };
-        shade.Add(card);
-        UI.InteractionAppearance.Play(card);
-        actions = new VisualElement { name = "actions" };
-        card.Add(actions);
+        backdropImage.image = backdrop;
+        backdropImage.style.display = backdrop == null ? DisplayStyle.None : DisplayStyle.Flex;
+        Show(shade);
+        UI.InteractionAppearance.Play(shade.Q("card"));
         Menu();
         shade.Focus();
     }
 
-    void Page(string title, Action goBack)
+    static void Show(VisualElement element) => element.style.display = DisplayStyle.Flex;
+    static void Hide(VisualElement element) => element.style.display = DisplayStyle.None;
+
+    void Page(string title, VisualElement page, Action goBack)
     {
         back = goBack;
-        actions.Clear();
-        actions.Add(new Label(T(title)) { name = "title" });
+        Hide(menuPage);
+        Hide(confirmPage);
+        Hide(settingsPage);
+        Show(page);
+        actions.Q<Label>("title").text = T(title);
     }
 
-    Button Choice(string key, Action callback, bool primary = false)
+    void BindChoice(string name, string key, Part part, Action callback)
     {
-        var button = PaintedButton(T(key), key == "Exit" ? Part.Red : primary ? Part.Gold : Part.Cream, callback);
-        actions.Add(button);
-        return button;
+        var button = actions.Q<Button>(name);
+        var skin = button.Q<Image>();
+        SetPaint(skin, part);
+        button.RegisterCallback<GeometryChangedEvent>(evt =>
+            skin.style.height = evt.newRect.width * Regions[(int)part].height / Regions[(int)part].width);
+        button.clicked += () => Click(callback);
     }
+
+    void Click(Action callback)
+    {
+        if (loading || saving) return;
+        FoxAudio.Play(FoxAudio.Cue.Tap);
+        callback();
+    }
+
+    void TranslateChoice(string name, string key) => actions.Q<Button>(name).Q<Label>().text = T(key);
 
     void Menu()
     {
-        Page("Title", Resume);
-        Choice("Resume", Resume, true);
-        Choice("Settings", Settings);
-        if (sorting) Choice("More", () => { Resume(); sorting.OpenOptions(); });
-        if (tile != 0) Choice("Home", () => Leave(false));
-        Choice("Exit", Confirm);
+        Page("Title", menuPage, Resume);
+        foreach (var key in new[] { "Resume", "Settings", "More", "Home", "Exit" })
+            TranslateChoice("menu-" + key, key);
     }
 
     void Confirm()
     {
-        Page("Confirm", Menu);
-        Choice("Cancel", Menu, true);
-        Choice("Exit", () => Leave(true));
+        Page("Confirm", confirmPage, Menu);
+        TranslateChoice("confirm-Cancel", "Cancel");
+        TranslateChoice("confirm-Exit", "Exit");
     }
 
     enum Part { Gold, Cream, Red, Mint, Track, Fill, Pause, Paw, Arrow }
@@ -224,127 +252,117 @@ public sealed class PauseMenu : MonoBehaviour
         new(873, 89, 368, 370), new(893, 478, 320, 333), new(879, 823, 350, 367)
     };
 
-    Image Paint(Part part)
+    void SetPaint(Image image, Part part)
     {
         Rect r = Regions[(int)part];
-        var image = new Image
-        {
-            image = controls, pickingMode = PickingMode.Ignore, scaleMode = ScaleMode.StretchToFill,
-            uv = new Rect(r.x / controls.width, 1 - r.yMax / controls.height, r.width / controls.width, r.height / controls.height)
-        };
-        image.AddToClassList("paint");
-        return image;
+        image.image = controls;
+        image.scaleMode = ScaleMode.StretchToFill;
+        image.uv = new Rect(r.x / controls.width, 1 - r.yMax / controls.height, r.width / controls.width, r.height / controls.height);
     }
-
-    Button PaintedButton(string text, Part part, Action click)
-    {
-        var b = new Button(() =>
-        {
-            if (loading || saving) return;
-            FoxAudio.Play(FoxAudio.Cue.Tap);
-            click();
-        });
-        var skin = Paint(part);
-        if (text != null)
-            b.RegisterCallback<GeometryChangedEvent>(evt =>
-                skin.style.height = evt.newRect.width * Regions[(int)part].height / Regions[(int)part].width);
-        b.Add(skin);
-        if (text != null) b.Add(new Label(text) { pickingMode = PickingMode.Ignore });
-        return b;
-    }
-
-    void Settings() => Settings(false);
 
     void Settings(bool graphics)
     {
-        Page("Settings", Menu);
-        var tabs = new VisualElement { name = "tabs" };
-        tabs.Add(PaintedButton(T("Audio"), graphics ? Part.Cream : Part.Mint, Settings));
-        tabs.Add(PaintedButton(T("Graphics"), graphics ? Part.Mint : Part.Cream, () => Settings(true)));
-        actions.Add(tabs);
+        Page("Settings", settingsPage, Menu);
+        TranslateChoice("audio-tab", "Audio");
+        TranslateChoice("graphics-tab", "Graphics");
+        TranslateChoice("settings-back", "Back");
+        SetPaint(settingsPage.Q<Button>("audio-tab").Q<Image>(), graphics ? Part.Cream : Part.Mint);
+        SetPaint(settingsPage.Q<Button>("graphics-tab").Q<Image>(), graphics ? Part.Mint : Part.Cream);
+        audioPage.style.display = graphics ? DisplayStyle.None : DisplayStyle.Flex;
+        graphicsPage.style.display = graphics ? DisplayStyle.Flex : DisplayStyle.None;
         if (graphics) GraphicsPage();
         else
         {
-            Volume(true);
-            Volume(false);
+            UpdateVolume(true);
+            UpdateVolume(false);
         }
-        Choice("Back", Menu, true);
     }
 
-    void Volume(bool music)
+    VisualElement VolumeBar(bool music) => audioPage.Q(className: music ? "music-volume" : "effects-volume");
+
+    void UpdateVolume(bool music)
     {
-        var caption = new Label();
-        var slider = new SliderInt(0, 100);
-        string label = T(music ? "Music" : "Effects");
-        slider.value = Mathf.RoundToInt((music ? FoxAudio.Music : FoxAudio.Effects) * 100);
-        var bar = new VisualElement { name = "volume" };
-        bar.Add(Paint(Part.Track));
-        var lane = new VisualElement { name = "lane", pickingMode = PickingMode.Ignore };
-        bar.Add(lane);
-        var fill = new VisualElement { name = "fill", pickingMode = PickingMode.Ignore };
-        var strip = Paint(Part.Fill);
-        strip.name = "strip";
-        fill.Add(strip);
-        lane.Add(fill);
-        var thumb = Paint(Part.Paw);
-        thumb.name = "paw";
-        lane.Add(thumb);
-        void Draw(int value)
-        {
-            caption.text = $"{label}   {value}%";
-            fill.style.width = Length.Percent(value);
-            thumb.style.left = Length.Percent(value);
-        }
-        Draw(slider.value);
+        int value = Mathf.RoundToInt((music ? FoxAudio.Music : FoxAudio.Effects) * 100);
+        VolumeBar(music).Q<SliderInt>().SetValueWithoutNotify(value);
+        DrawVolume(music, value);
+    }
+
+    void DrawVolume(bool music, int value)
+    {
+        var bar = VolumeBar(music);
+        audioPage.Q<Label>(music ? "music-caption" : "effects-caption").text = $"{T(music ? "Music" : "Effects")}   {value}%";
+        bar.Q("fill").style.width = Length.Percent(value);
+        bar.Q("paw").style.left = Length.Percent(value);
+    }
+
+    void BindVolume(bool music)
+    {
+        var bar = VolumeBar(music);
+        var slider = bar.Q<SliderInt>();
+        SetPaint(bar.Q<Image>(className: "track"), Part.Track);
+        SetPaint(bar.Q<Image>("strip"), Part.Fill);
+        SetPaint(bar.Q<Image>("paw"), Part.Paw);
         slider.RegisterValueChangedCallback(evt =>
         {
             FoxAudio.SetVolume(music, evt.newValue / 100f);
-            Draw(evt.newValue);
+            DrawVolume(music, evt.newValue);
             if (!music) FoxAudio.Play(FoxAudio.Cue.Tap, .55f, .15f);
         });
         slider.RegisterCallback<FocusInEvent>(_ => bar.AddToClassList("volume-focused"));
         slider.RegisterCallback<FocusOutEvent>(_ => bar.RemoveFromClassList("volume-focused"));
-        actions.Add(caption);
-        bar.Add(slider);
-        actions.Add(bar);
     }
+
+    void BindArrow(Button button, int direction, Action callback)
+    {
+        var skin = button.Q<Image>();
+        SetPaint(skin, Part.Arrow);
+        if (direction < 0) skin.style.scale = new Scale(new Vector3(-1, 1, 1));
+        button.clicked += () => Click(callback);
+    }
+
+    static readonly FullScreenMode[] Modes = { FullScreenMode.Windowed, FullScreenMode.FullScreenWindow, FullScreenMode.ExclusiveFullScreen };
+    static readonly string[] ModeNames = { "Window", "Borderless", "Full" };
+    static readonly int[] Limits = { -1, 30, 60, 120 };
 
     void GraphicsPage()
     {
-        var sizes = FoxGraphics.Sizes;
         var size = FoxGraphics.Size;
-        var modes = new[] { FullScreenMode.Windowed, FullScreenMode.FullScreenWindow, FullScreenMode.ExclusiveFullScreen };
-        var names = new[] { "Window", "Borderless", "Full" };
-        int mode = Mathf.Max(0, Array.IndexOf(modes, FoxGraphics.Mode));
-        int[] limits = { -1, 30, 60, 120 };
+        int mode = Mathf.Max(0, Array.IndexOf(Modes, FoxGraphics.Mode));
         int limit = FoxGraphics.Limit;
         string State(bool on) => T(on ? "On" : "Off");
-        void Row(string key, string value, Action<int> change)
+        void Row(string key, string value)
         {
-            var row = new VisualElement();
-            row.AddToClassList("option");
-            row.Add(new Label(T(key)) { name = "setting" });
-            Button Arrow(int direction)
-            {
-                var b = PaintedButton(null, Part.Arrow, () => { change(direction); Settings(true); });
-                if (direction < 0) b[0].style.scale = new Scale(new Vector3(-1, 1, 1));
-                return b;
-            }
-            row.Add(Arrow(-1));
-            row.Add(new Label(value));
-            row.Add(Arrow(1));
-            actions.Add(row);
+            var row = graphicsPage.Q(key);
+            row.Q<Label>("setting").text = T(key);
+            row.Q<Label>("value").text = value;
         }
-        static int Next(int index, int delta, int count) => (index + delta + count) % count;
-        Row("Resolution", $"{size.x} × {size.y}", d =>
-            FoxGraphics.Display(sizes[Next(Array.IndexOf(sizes, size), d, sizes.Length)], modes[mode]));
-        Row("Mode", T(names[mode]), d => FoxGraphics.Display(size, modes[Next(mode, d, modes.Length)]));
-        Row("Limit", FoxGraphics.Sync ? T("Sync") : limit < 0 ? T("Unlimited") : limit.ToString(), d =>
-            FoxGraphics.FrameRate(limits[Next(Array.IndexOf(limits, limit), d, limits.Length)], false));
-        Row("Sync", State(FoxGraphics.Sync), _ => FoxGraphics.FrameRate(limit, !FoxGraphics.Sync));
-        Row("Visuals", State(FoxGraphics.Effects), _ => FoxGraphics.ToggleEffects());
-        Row("Shake", State(FoxGraphics.Shake), _ => FoxGraphics.ToggleShake());
-        Row("Counter", State(FoxGraphics.Counter), _ => FoxGraphics.ToggleCounter());
+        Row("Resolution", $"{size.x} × {size.y}");
+        Row("Mode", T(ModeNames[mode]));
+        Row("Limit", FoxGraphics.Sync ? T("Sync") : limit < 0 ? T("Unlimited") : limit.ToString());
+        Row("Sync", State(FoxGraphics.Sync));
+        Row("Visuals", State(FoxGraphics.Effects));
+        Row("Shake", State(FoxGraphics.Shake));
+        Row("Counter", State(FoxGraphics.Counter));
+    }
+
+    void ChangeGraphics(string key, int delta)
+    {
+        var size = FoxGraphics.Size;
+        var sizes = FoxGraphics.Sizes;
+        int mode = Mathf.Max(0, Array.IndexOf(Modes, FoxGraphics.Mode));
+        int limit = FoxGraphics.Limit;
+        int Next(int index, int count) => (index + delta + count) % count;
+        switch (key)
+        {
+            case "Resolution": FoxGraphics.Display(sizes[Next(Array.IndexOf(sizes, size), sizes.Length)], Modes[mode]); break;
+            case "Mode": FoxGraphics.Display(size, Modes[Next(mode, Modes.Length)]); break;
+            case "Limit": FoxGraphics.FrameRate(Limits[Next(Array.IndexOf(Limits, limit), Limits.Length)], false); break;
+            case "Sync": FoxGraphics.FrameRate(limit, !FoxGraphics.Sync); break;
+            case "Visuals": FoxGraphics.ToggleEffects(); break;
+            case "Shake": FoxGraphics.ToggleShake(); break;
+            case "Counter": FoxGraphics.ToggleCounter(); break;
+        }
+        GraphicsPage();
     }
 
     async void Leave(bool quit)
@@ -386,8 +404,8 @@ public sealed class PauseMenu : MonoBehaviour
             StopCoroutine(capture);
             capture = null;
         }
-        shade?.RemoveFromHierarchy();
-        shade = null;
+        if (shade != null) Hide(shade);
+        if (backdropImage != null) backdropImage.image = null;
         if (backdrop == null) return;
         backdrop.Release();
         Destroy(backdrop);
@@ -398,16 +416,23 @@ public sealed class PauseMenu : MonoBehaviour
     {
         if (!current) return;
         current.loading = true;
+        if (current.open)
+        {
+            Time.timeScale = current.speed;
+            current.open = false;
+            current.ClearBackdrop();
+        }
         current.root.style.display = DisplayStyle.None;
     }
 
     void OnDestroy()
     {
-        if (current != this) return;
-        if (open) Time.timeScale = speed;
-        current = null;
+        if (current == this)
+        {
+            if (open) Time.timeScale = speed;
+            current = null;
+        }
         ClearBackdrop();
         Destroy(blur);
-        Destroy(panel);
     }
 }

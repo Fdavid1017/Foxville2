@@ -3,54 +3,15 @@ using UnityEngine.UI;
 
 public sealed partial class RockPaperScissorsGame
 {
-    [SerializeField] Sprite lantern, cloud, cloudBank, petal;
-
-    RectTransform scenery;
-    readonly Image[] lights = new Image[2], petals = new Image[30];
-    readonly RectTransform[] shadows = new RectTransform[2];
-    readonly (float x, float y, float width, float speed)[] wind =
+    [SerializeField] RectTransform scenery;
+    [SerializeField] Image[] lights, petals;
+    [SerializeField] RectTransform[] shadows;
+    readonly (float x, float y, float speed)[] wind =
     {
-        (-410, 98, 194, 7), (-232, 147, 221, 9), (24, 116, 150, 7),
-        (212, 185, 164, 5), (275, 102, 210, 7), (-60, 211, 121, 5)
+        (-410, 98, 7), (-232, 147, 9), (24, 116, 7),
+        (212, 185, 5), (275, 102, 7), (-60, 211, 5)
     };
-    Image[] clouds;
-
-    void BuildScenery(RectTransform sky)
-    {
-        scenery = Box(sky, "Breeze");
-        var opening = Box(scenery, "Sky", -53, 0, 952, 720);
-        opening.gameObject.AddComponent<RectMask2D>();
-        clouds = new Image[wind.Length];
-        for (int i = 0; i < clouds.Length; i++)
-        {
-            var art = i % 2 == 0 ? cloudBank : cloud;
-            float w = wind[i].width;
-            clouds[i] = Tile(opening, "Cloud", 0, 0, w, w * art.rect.height / art.rect.width, Color.white, art);
-        }
-        for (int i = 0; i < lights.Length; i++)
-        {
-            var lamp = Tile(scenery, "Lantern", 0, 0, 93, 169, Color.white, lantern);
-            lamp.rectTransform.pivot = new Vector2(.5f, 1);
-            lamp.rectTransform.anchoredPosition = new Vector2(i == 0 ? -602 : 602, 239);
-            lights[i] = lamp;
-        }
-        for (int i = 0; i < petals.Length; i++)
-        {
-            float size = 8 + i % 5 * 2;
-            petals[i] = Tile(scenery, "Blossom", 0, 0, size, size, Color.white, petal);
-        }
-    }
-
-    void BuildShadows()
-    {
-        var shade = new Color32(42, 8, 48, 132);
-        for (int i = 0; i < shadows.Length; i++)
-        {
-            var shadow = shadows[i] = Box(stage, "Foot shadow", 0, 0, 220, 22);
-            for (int row = -2; row <= 2; row++)
-                Tile(shadow, "Shade", 0, row * 5, 224 - 23 * row * row, 5, shade);
-        }
-    }
+    [SerializeField] Image[] clouds;
 
     void LateUpdate()
     {

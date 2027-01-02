@@ -2,15 +2,60 @@
     <Style src="../../Styles/HangmanStyle.uss" />
     <ui:VisualElement name="Main">
         <ui:VisualElement name="Stage">
+            <ui:Image name="Foliage0" picking-mode="Ignore" scale-mode="StretchToFill" style="position: absolute; left: -8px; top: 739px; width: 272px; height: 208px; transform-origin: 50% 100%;" />
+            <ui:Image name="Foliage1" picking-mode="Ignore" scale-mode="StretchToFill" style="position: absolute; left: 56px; top: 713px; width: 152px; height: 84px; transform-origin: 50% 100%;" />
+            <ui:Image name="Foliage2" picking-mode="Ignore" scale-mode="StretchToFill" style="position: absolute; left: 523px; top: 29px; width: 208px; height: 120px; transform-origin: 50% 0%;" />
+            <ui:VisualElement name="Vignette" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;" />
+            <ui:VisualElement name="Fireflies" picking-mode="Ignore" style="position: absolute; width: 750px; height: 941px;" />
             <ui:Image name="Fox" picking-mode="Ignore" />
             <ui:Button name="Quit" class="plaque interactable" />
             <ui:Label name="Title" class="plaque" />
             <ui:Label name="Remaining" class="plaque" />
             <ui:VisualElement name="Cord" />
-            <ui:VisualElement name="Lights" />
+            <ui:VisualElement name="Lights">
+                <ui:VisualElement name="Lantern0" class="lantern" />
+                <ui:VisualElement name="Lantern1" class="lantern" />
+                <ui:VisualElement name="Lantern2" class="lantern" />
+                <ui:VisualElement name="Lantern3" class="lantern" />
+                <ui:VisualElement name="Lantern4" class="lantern" />
+                <ui:VisualElement name="Lantern5" class="lantern" />
+            </ui:VisualElement>
             <ui:VisualElement name="Board">
                 <ui:VisualElement name="Word" />
-                <ui:VisualElement name="Keyboard" />
+                <ui:VisualElement name="Keyboard">
+                <ui:VisualElement class="row">
+                    <ui:Button name="KeyQ" text="Q" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyW" text="W" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyE" text="E" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyR" text="R" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyT" text="T" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyY" text="Y" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyU" text="U" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyI" text="I" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyO" text="O" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyP" text="P" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement class="row">
+                    <ui:Button name="KeyA" text="A" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyS" text="S" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyD" text="D" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyF" text="F" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyG" text="G" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyH" text="H" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyJ" text="J" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyK" text="K" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyL" text="L" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement class="row">
+                    <ui:Button name="KeyZ" text="Z" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyX" text="X" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyC" text="C" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyV" text="V" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyB" text="B" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyN" text="N" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="KeyM" text="M" class="key interactable"><ui:Label class="mark" picking-mode="Ignore" /></ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
                 <ui:Label name="Hint" />
             </ui:VisualElement>
             <ui:VisualElement name="Overlay">

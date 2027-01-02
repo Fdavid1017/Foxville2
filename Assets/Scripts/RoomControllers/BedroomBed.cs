@@ -8,15 +8,11 @@ namespace MainGame.RoomControllers
     [RequireComponent(typeof(BoxCollider2D), typeof(InteractableShineController))]
     public sealed class BedroomBed : MonoBehaviour, IPointerClickHandler
     {
-        [SerializeField] Transform headTemplate;
-        [SerializeField] Sprite leftClosed, rightClosed;
-        [SerializeField] Sprite blanket;
-
-        readonly TextMeshPro[] symbols = new TextMeshPro[3];
+        [SerializeField] TextMeshPro[] symbols = new TextMeshPro[3];
         PetController pet;
         SpriteRenderer bed;
-        Transform pose, head;
-        SpriteRenderer blanketFront;
+        [SerializeField] Transform pose, head;
+        [SerializeField] SpriteRenderer blanketFront;
         readonly List<Renderer> hiddenPetRenderers = new();
         float elapsed;
 
@@ -26,7 +22,6 @@ namespace MainGame.RoomControllers
             bed = GetComponent<SpriteRenderer>();
             GameState.Instance.onStateChanged.AddListener(RoomChanged);
             pet.PetStats.onStatChanged.AddListener(Refresh);
-            blanketFront = AddSprite(transform, blanket, bed.sortingOrder + 1);
             Refresh(pet.PetStats);
         }
 
@@ -52,10 +47,9 @@ namespace MainGame.RoomControllers
 
         void Refresh(PetStatsBase stats)
         {
-            if (stats.IsSleeping == (pose != null && pose.gameObject.activeSelf)) return;
+            if (stats.IsSleeping == pose.gameObject.activeSelf) return;
             if (stats.IsSleeping)
             {
-                if (pose == null) BuildPose();
                 HideAwakeFox();
                 elapsed = 0;
             }
@@ -83,62 +77,9 @@ namespace MainGame.RoomControllers
             hiddenPetRenderers.Clear();
         }
 
-        void BuildPose()
-        {
-            pose = new GameObject("Sleeping Fox").transform;
-            pose.SetParent(transform, false);
-            head = new GameObject("Head").transform;
-            head.SetParent(pose, false);
-            head.localRotation = Quaternion.Euler(0, 0, -9);
-            var center = headTemplate.Find("Head_1").localPosition;
-            foreach (var source in headTemplate.GetComponentsInChildren<SpriteRenderer>(true))
-            {
-                var sprite = source.name switch
-                {
-                    "Eye_L" => leftClosed,
-                    "Eye_R" => rightClosed,
-                    "Head_1" or "Ear_L" or "Ear_L copy" or "Eyebrow_L" or "Eyebrow_R" or "Mouth_Top" => source.sprite,
-                    _ => null
-                };
-                if (sprite == null) continue;
-                var part = AddSprite(head, sprite, source.sortingOrder + 2);
-                part.transform.localPosition = source.transform.localPosition - center;
-                part.transform.localRotation = source.transform.localRotation;
-                part.transform.localScale = source.transform.localScale;
-                part.flipX = source.flipX;
-                part.flipY = source.flipY;
-            }
-
-            for (int i = 0; i < symbols.Length; i++)
-            {
-                var symbol = new GameObject("Z").AddComponent<TextMeshPro>();
-                symbol.transform.SetParent(pose, false);
-                symbol.text = "Z";
-                symbol.fontStyle = FontStyles.Bold;
-                symbol.fontSize = 19;
-                symbol.alignment = TextAlignmentOptions.Center;
-                symbol.outlineColor = new Color32(38, 65, 103, 255);
-                symbol.outlineWidth = .23f;
-                symbol.sortingLayerID = bed.sortingLayerID;
-                symbol.sortingOrder = 45;
-                symbols[i] = symbol;
-            }
-        }
-
-        SpriteRenderer AddSprite(Transform parent, Sprite sprite, int order)
-        {
-            var part = new GameObject(sprite.name).AddComponent<SpriteRenderer>();
-            part.transform.SetParent(parent, false);
-            part.sprite = sprite;
-            part.sharedMaterial = bed.sharedMaterial;
-            part.sortingLayerID = bed.sortingLayerID;
-            part.sortingOrder = order;
-            return part;
-        }
-
         void Update()
         {
-            if (pose == null || !pose.gameObject.activeSelf) return;
+            if (!pose.gameObject.activeSelf) return;
             elapsed += Time.deltaTime;
             head.localScale = Vector3.one * .78f;
             head.localPosition = new Vector3(-.12f, 2.45f + .045f * Mathf.Sin(elapsed * 2), 0);

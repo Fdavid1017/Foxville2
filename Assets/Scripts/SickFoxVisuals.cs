@@ -16,8 +16,8 @@ namespace MainGame
         MouthController mouth;
         SpriteRenderer smile;
         Sprite normalMouthSprite;
-        Sprite thermometerMouthSprite;
-        SpriteRenderer thermometer;
+        [SerializeField] Sprite thermometerMouthSprite;
+        [SerializeField] SpriteRenderer thermometer;
         Material furMaterial;
         Material eyeMaterial;
         FoxIdleBlinkController blink;
@@ -69,28 +69,6 @@ namespace MainGame
                 }
             }
 
-            var sprite = Resources.Load<Sprite>("Medicine/Thermometer");
-            thermometerMouthSprite = Resources.Load<Sprite>("Medicine/ThermometerMouth");
-            if (sprite == null || normalMouthSprite == null) return;
-
-            thermometer = new GameObject("Sick Thermometer").AddComponent<SpriteRenderer>();
-            thermometer.enabled = false;
-            thermometer.sprite = sprite;
-            thermometer.sortingLayerID = smile.sortingLayerID;
-            thermometer.sortingOrder = smile.sortingOrder + 1;
-            thermometer.sharedMaterial = smile.sharedMaterial;
-            thermometer.gameObject.layer = smile.gameObject.layer;
-
-            var anchor = smile.transform;
-            var mouthSize = Vector3.Scale(normalMouthSprite.bounds.size, anchor.localScale);
-            var scale = mouthSize.x * 1.45f / sprite.bounds.size.x;
-            var angle = Quaternion.Euler(0f, 0f, -7f);
-            var grip = new Vector3(Mathf.Lerp(sprite.bounds.min.x, sprite.bounds.max.x, .1f), sprite.bounds.center.y);
-            thermometer.transform.SetParent(anchor.parent, false);
-            thermometer.transform.localScale = Vector3.one * scale;
-            thermometer.transform.localRotation = angle;
-            thermometer.transform.localPosition = anchor.localPosition +
-                new Vector3(mouthSize.x * .27f, mouthSize.y * .18f) - angle * (grip * scale);
         }
 
         bool IsFur(Transform part)

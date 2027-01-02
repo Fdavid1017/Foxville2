@@ -9,8 +9,8 @@ namespace UI
     {
         internal const float Duration = .12f;
         static readonly Color DefaultFocus = new Color32(255, 208, 112, 255);
-        Outline focusOutline;
-        Color focus;
+        [SerializeField] Outline focusOutline;
+        [SerializeField] Color focus;
         bool marked;
 
         internal void SetMarked(bool value)

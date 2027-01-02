@@ -1,20 +1,23 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="../../Styles/TicTacToeStyle.uss" />
     <ui:VisualElement name="Main">
-        <ui:VisualElement class="leaf" />
-        <ui:VisualElement class="leaf opposite" />
+        <ui:VisualElement class="forest-pattern" picking-mode="Ignore" />
+        <ui:VisualElement name="Beetle" class="forest-beetle" picking-mode="Ignore" style="visibility: hidden;" />
+        <ui:VisualElement name="Vignette" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;" />
+        <ui:VisualElement class="leaf" picking-mode="Ignore" />
+        <ui:VisualElement class="leaf opposite" picking-mode="Ignore" />
         <ui:VisualElement name="Stage">
             <ui:VisualElement name="Board">
                 <ui:VisualElement name="Grid">
-                    <ui:Button name="Cell0" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
-                    <ui:Button name="Cell1" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
-                    <ui:Button name="Cell2" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
-                    <ui:Button name="Cell3" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
-                    <ui:Button name="Cell4" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
-                    <ui:Button name="Cell5" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
-                    <ui:Button name="Cell6" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
-                    <ui:Button name="Cell7" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
-                    <ui:Button name="Cell8" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell0" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /><ui:VisualElement class="winner-frame" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell1" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /><ui:VisualElement class="winner-frame" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell2" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /><ui:VisualElement class="winner-frame" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell3" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /><ui:VisualElement class="winner-frame" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell4" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /><ui:VisualElement class="winner-frame" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell5" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /><ui:VisualElement class="winner-frame" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell6" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /><ui:VisualElement class="winner-frame" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell7" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /><ui:VisualElement class="winner-frame" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="Cell8" class="cell interactable"><ui:VisualElement class="piece" picking-mode="Ignore" /><ui:VisualElement class="winner-frame" picking-mode="Ignore" /></ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="Controls">

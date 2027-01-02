@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using System.Linq;
 using Newtonsoft.Json;
 using SFB;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,9 +12,30 @@ namespace PixelColoring
 {
     public class WorkshopMenus : MonoBehaviour
     {
-        GameManager manager;
-        RectTransform root;
-        GameObject page;
+        [SerializeField] GameManager manager;
+        [SerializeField] GameObject gallery;
+        [SerializeField] GameObject generator;
+        [SerializeField] GameObject completed;
+        [SerializeField] RectTransform artwork;
+        [SerializeField] TMP_Text emptyGallery;
+        [SerializeField] TMP_Text pageNumber;
+        [SerializeField] Button ownImage;
+        [SerializeField] Button previousPage;
+        [SerializeField] Button nextPage;
+        [SerializeField] RawImage sourcePreview;
+        [SerializeField] Button selectImage;
+        [SerializeField] TMP_Text[] settingLabels;
+        [SerializeField] TMP_Text[] settingValues;
+        [SerializeField] Button[] decrease;
+        [SerializeField] Button[] increase;
+        [SerializeField] Button[] variantButtons;
+        [SerializeField] RawImage[] variantPreviews;
+        [SerializeField] Button generatorBack;
+        [SerializeField] Button start;
+        [SerializeField] RawImage completedPreview;
+        [SerializeField] Button export;
+        [SerializeField] Button completedBack;
+        MapData completedMap;
         Texture2D source;
         string sourceName;
         int pageIndex;
@@ -26,21 +48,50 @@ namespace PixelColoring
         bool generatorVisible;
         float regenerateAt;
 
-        public static WorkshopMenus Install(GameManager manager, RectTransform root)
+        void Start()
         {
-            var menus = manager.gameObject.AddComponent<WorkshopMenus>();
-            menus.manager = manager;
-            menus.root = root;
-            return menus;
+            WorkshopUI.SetButtonText(ownImage, WorkshopUI.T("own_image"));
+            WorkshopUI.SetButtonText(selectImage, WorkshopUI.T("select_image"));
+            WorkshopUI.SetButtonText(generatorBack, WorkshopUI.T("gallery"));
+            WorkshopUI.SetButtonText(completedBack, WorkshopUI.T("gallery"));
+            WorkshopUI.SetButtonText(start, WorkshopUI.T("start"));
+            WorkshopUI.SetButtonText(export, WorkshopUI.T("export"));
+            emptyGallery.text = WorkshopUI.T("empty_gallery");
+            settingLabels[0].text = WorkshopUI.T("colors");
+            settingLabels[1].text = WorkshopUI.T("pixel_size");
+
+            ownImage.onClick.AddListener(ShowGenerator);
+            previousPage.onClick.AddListener(() => { pageIndex--; DrawGallery(); });
+            nextPage.onClick.AddListener(() => { pageIndex++; DrawGallery(); });
+            selectImage.onClick.AddListener(SelectImage);
+            generatorBack.onClick.AddListener(manager.ReturnToGallery);
+            completedBack.onClick.AddListener(manager.ReturnToGallery);
+            start.onClick.AddListener(StartSelected);
+            export.onClick.AddListener(ExportCompleted);
+            for (int i = 0; i < decrease.Length; i++)
+            {
+                int index = i;
+                decrease[i].onClick.AddListener(() => Change(index, -1));
+                increase[i].onClick.AddListener(() => Change(index, 1));
+            }
+            for (int i = 0; i < variantButtons.Length; i++)
+            {
+                int index = i;
+                variantButtons[i].onClick.AddListener(() =>
+                {
+                    if (index >= variants.Count) return;
+                    selected = index;
+                    ShowGenerator();
+                });
+            }
         }
 
-        void Clear(string title)
+        void ShowPage(GameObject page, string key)
         {
-            if (page != null) { page.SetActive(false); Destroy(page); }
-            page = new GameObject("Workshop menu", typeof(RectTransform));
-            page.transform.SetParent(root, false);
-            WorkshopUI.Place((RectTransform)page.transform, 0, 0, 1600, 900);
-            manager.SetTitle(title);
+            gallery.SetActive(page == gallery);
+            generator.SetActive(page == generator);
+            completed.SetActive(page == completed);
+            manager.SetTitle(key);
         }
 
         static List<MapData> ReadMaps(string directory, string baseDirectory, string[] defaults)
@@ -81,7 +132,12 @@ namespace PixelColoring
 
         void DrawGallery()
         {
-            Clear("gallery");
+            ShowPage(gallery, "gallery");
+            foreach (Transform child in artwork)
+            {
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
+            }
             int pages = Mathf.Max(1, Mathf.CeilToInt(maps.Count / 8f));
             pageIndex = Mathf.Clamp(pageIndex, 0, pages - 1);
             for (int i = 0; i < 8; i++)
@@ -99,7 +155,7 @@ namespace PixelColoring
                 }
                 int x = 232 + i % 4 * 288;
                 int y = 193 + i / 4 * 272;
-                var card = WorkshopUI.Panel(page.transform, "Artwork", x, y, 262, 245, map.Completed ? "gold" : "cream");
+                var card = WorkshopUI.Panel(artwork, "Artwork", x, y, 262, 245, map.Completed ? "gold" : "cream");
                 Picture(card.transform, map.PixelatedImage, 12, 12, 238, 172);
                 var button = UI.FeedbackButton.AddTo(card);
                 button.onClick.AddListener(() => {
@@ -124,14 +180,10 @@ namespace PixelColoring
                     bar.raycastTarget = false;
                 }
             }
-            if (maps.Count == 0) WorkshopUI.Label(page.transform, WorkshopUI.T("empty_gallery"), 350, 370, 900, 100, 30);
-            WorkshopUI.Button(page.transform, WorkshopUI.T("own_image"), 46, WorkshopUI.FooterY, 270, WorkshopUI.FooterHeight, ShowGenerator, "cream", "image");
-            var pager = WorkshopUI.Panel(page.transform, "Pager", 655, 775, 290, 62, "actionCream");
-            WorkshopUI.Button(pager.transform, "", -4, -5, 72, 72, () => { pageIndex--; DrawGallery(); }, "gold", "previous")
-                .interactable = pageIndex > 0;
-            WorkshopUI.Label(pager.transform, (pageIndex + 1) + " / " + pages, 68, 0, 154, 62, 42);
-            WorkshopUI.Button(pager.transform, "", 222, -5, 72, 72, () => { pageIndex++; DrawGallery(); }, "gold", "next")
-                .interactable = pageIndex + 1 < pages;
+            emptyGallery.gameObject.SetActive(maps.Count == 0);
+            previousPage.interactable = pageIndex > 0;
+            nextPage.interactable = pageIndex + 1 < pages;
+            pageNumber.text = (pageIndex + 1) + " / " + pages;
         }
 
         RawImage Picture(Transform parent, Texture texture, float x, float y, float w, float h)
@@ -150,37 +202,31 @@ namespace PixelColoring
             return image;
         }
 
+        static void SetPicture(RawImage image, Texture texture)
+        {
+            image.gameObject.SetActive(texture != null);
+            image.texture = texture;
+            if (texture != null)
+                image.GetComponent<AspectRatioFitter>().aspectRatio = texture.width / (float)texture.height;
+        }
+
         void ShowGenerator()
         {
             generatorVisible = true;
-            Clear("generator");
-            WorkshopUI.Panel(page.transform, "Settings", 178, 182, 475, 550);
-            if (source != null) Picture(page.transform, source, 199, 205, 432, 244);
-            WorkshopUI.Button(page.transform, WorkshopUI.T("select_image"), 202, 464, 427, 78, SelectImage, "cream", "image");
-            Setting(0, "colors", colors.ToString(), 574);
-            Setting(1, "pixel_size", blockSize + " px", 649);
-            for (int i = 0; i < 4; i++)
+            ShowPage(generator, "generator");
+            SetPicture(sourcePreview, source);
+            settingValues[0].text = colors.ToString();
+            settingValues[1].text = blockSize + " px";
+            for (int i = 0; i < variantButtons.Length; i++)
             {
-                int index = i;
-                int x = 666 + i % 2 * 379;
-                int y = 185 + i / 2 * 270;
-                var panel = WorkshopUI.Panel(page.transform, "Variant", x, y, 369, 258, i < variants.Count && selected == i ? "green" : "cream");
-                if (i < variants.Count)
-                    Picture(panel.transform, variants[i].PixelatedImage, 12, 12, 345, 234);
-                var button = UI.FeedbackButton.AddTo(panel);
-                button.onClick.AddListener(() => { if (index < variants.Count) { selected = index; ShowGenerator(); } });
+                bool available = i < variants.Count;
+                var panel = (Image)variantButtons[i].targetGraphic;
+                panel.sprite = Resources.Load<Sprite>(available && selected == i ? "Workshop/green" : "Workshop/cream");
+                SetPicture(variantPreviews[i], available ? variants[i].PixelatedImage : null);
+                variantButtons[i].interactable = available;
             }
-            WorkshopUI.GalleryButton(page.transform, 160, manager.ReturnToGallery);
-            WorkshopUI.Button(page.transform, WorkshopUI.T("start"), 595, WorkshopUI.FooterY, 410, WorkshopUI.FooterHeight, StartSelected, "green", "play").interactable = !dirty && selected < variants.Count;
-        }
 
-        void Setting(int index, string key, string value, float y)
-        {
-            WorkshopUI.Label(page.transform, WorkshopUI.T(key), 198, y, 195, 59, 36);
-            WorkshopUI.Panel(page.transform, key, 391, y, 234, 59, "actionCream");
-            WorkshopUI.Button(page.transform, "", 390, y, 55, 59, () => Change(index, -1), "gold", "previous", .67f);
-            WorkshopUI.Label(page.transform, value, 446, y, 124, 59, 35);
-            WorkshopUI.Button(page.transform, "", 570, y, 55, 59, () => Change(index, 1), "gold", "next", .67f);
+            start.interactable = !dirty && selected < variants.Count;
         }
 
         void SelectImage()
@@ -214,7 +260,7 @@ namespace PixelColoring
             if (!generatorVisible || !dirty || Time.unscaledTime < regenerateAt) return;
             dirty = false;
             Generate();
-            if (page != null && page.activeSelf && generatorVisible) ShowGenerator();
+            if (generator.activeSelf && generatorVisible) ShowGenerator();
         }
 
         void Generate()
@@ -253,18 +299,21 @@ namespace PixelColoring
         public void ShowCompleted(MapData map)
         {
             generatorVisible = false;
-            Clear("completed");
+            ShowPage(completed, "completed");
             if (map.PixelatedImage == null || map.PixelatedImage.width != map.Width * map.CellSize)
             {
                 if (map.PixelatedImage) Destroy(map.PixelatedImage);
                 map.PixelatedImage = map.ReconstructTexture();
             }
-            Picture(page.transform, map.PixelatedImage, 340, 185, 920, 550);
-            WorkshopUI.Button(page.transform, WorkshopUI.T("export"), 142, WorkshopUI.FooterY, 270, WorkshopUI.FooterHeight, () => {
-                string path = StandaloneFileBrowser.SaveFilePanel(WorkshopUI.T("export"), "", map.MapName + "_pixelart", "png");
-                if (!string.IsNullOrEmpty(path)) Texture2dHelper.ExportTextureAsPng(map.PixelatedImage, path);
-            }, "green", "export");
-            WorkshopUI.GalleryButton(page.transform, 442, manager.ReturnToGallery);
+            completedMap = map;
+            SetPicture(completedPreview, map.PixelatedImage);
+        }
+
+        void ExportCompleted()
+        {
+            string path = StandaloneFileBrowser.SaveFilePanel(WorkshopUI.T("export"), "", completedMap.MapName + "_pixelart", "png");
+            if (!string.IsNullOrEmpty(path))
+                Texture2dHelper.ExportTextureAsPng(completedMap.PixelatedImage, path);
         }
     }
 }

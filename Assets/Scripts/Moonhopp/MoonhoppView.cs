@@ -6,11 +6,10 @@ using Kind = MoonhoppGame.Kind;
 
 public sealed class MoonhoppView : MonoBehaviour
 {
-    [SerializeField] Texture2D sky, sheet;
+    [SerializeField] Texture2D sheet;
     [SerializeField] Shader orbitShader;
     [SerializeField] Texture2D surface, jetBody, exhaust, capBody, rotor;
-    [SerializeField] Texture2D[] cloudTextures;
-    readonly RawImage[] clouds = new RawImage[5];
+    [SerializeField] RawImage[] clouds;
 
     static readonly (Rect bounds, float travel, float phase)[] CloudMotion =
     {
@@ -31,11 +30,6 @@ public sealed class MoonhoppView : MonoBehaviour
         public Vector2 velocity;
         public float spin, age;
     }
-    [SerializeField] Font font;
-
-    static readonly Color Ink = new Color32(27, 16, 69, 245);
-    static readonly Color Lilac = new Color32(182, 149, 246, 255);
-    static readonly Color Cream = new Color32(255, 235, 198, 255);
     static readonly Rect[] Regions =
     {
         new(28, 24, 93, 103), new(139, 37, 107, 73), new(271, 33, 85, 88),
@@ -43,9 +37,13 @@ public sealed class MoonhoppView : MonoBehaviour
         new(17, 281, 104, 63), new(140, 265, 103, 81), new(271, 268, 83, 75)
     };
 
-    RectTransform field, objects, pony, pack, cap, dialog;
-    MoonhoppTrail trail;
-    Text points, best, heading, summary, proceed;
+    [SerializeField] RectTransform objects, pony, pack, cap, dialog;
+    [SerializeField] RawImage space;
+    [SerializeField] RectTransform packMotor, capMotor;
+    [SerializeField] Text title, scoreLabel, recordLabel, moveLabel, keyA, keyD, pauseLabel, quitLabel;
+    [SerializeField] Button resumeButton, quitButton;
+    [SerializeField] MoonhoppTrail trail;
+    [SerializeField] Text points, best, heading, summary, proceed;
     int shownScore;
 
     static string Local(string key, params object[] args) =>
@@ -58,125 +56,6 @@ public sealed class MoonhoppView : MonoBehaviour
         rect.sizeDelta = new Vector2(w, h);
         rect.anchoredPosition = new Vector2(x, y);
         return rect;
-    }
-
-    static RectTransform Panel(Transform parent, Color color, float x, float y, float w, float h)
-    {
-        var rect = Box(parent, "Panel", x, y, w, h);
-        rect.gameObject.AddComponent<Image>().color = color;
-        return rect;
-    }
-
-    Text Label(Transform parent, string value, float y, int size, float width = 400)
-    {
-        var label = Box(parent, "Label", 0, y, width, size * 1.6f).gameObject.AddComponent<Text>();
-        label.font = font;
-        label.fontSize = size;
-        label.alignment = TextAnchor.MiddleCenter;
-        label.color = Cream;
-        label.text = value;
-        label.raycastTarget = false;
-        label.resizeTextForBestFit = true;
-        label.resizeTextMinSize = 16;
-        label.resizeTextMaxSize = size;
-        return label;
-    }
-
-    Text Action(Transform parent, float x, float y, string title, UnityAction handler)
-    {
-        var rect = Panel(parent, Cream, x, y, 192, 62);
-        var button = UI.FeedbackButton.AddTo(rect.GetComponent<Image>(), Lilac);
-        button.onClick.AddListener(handler);
-        var label = Label(rect, title, 0, 37, 184);
-        label.color = Ink;
-        return label;
-    }
-
-    public void Build(UnityAction resume, UnityAction quit)
-    {
-        var root = Box(transform, "Moonhopp", 0, 0, 1600, 900);
-        var canvas = root.gameObject.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 20;
-        var scaler = root.gameObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1600, 900);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-        root.gameObject.AddComponent<GraphicRaycaster>();
-        var background = Box(root, "Orbit", 0, 0, 0, 0);
-        background.anchorMin = Vector2.zero;
-        background.anchorMax = Vector2.one;
-        var space = background.gameObject.AddComponent<RawImage>();
-        orbit = new Material(orbitShader);
-        orbit.SetTexture("_Surface", surface);
-        space.material = orbit;
-        space.texture = sky;
-        space.raycastTarget = false;
-        background.gameObject.AddComponent<RectMask2D>();
-        for (int i = 0; i < clouds.Length; i++)
-            clouds[i] = Layer(background, cloudTextures[i], Vector2.zero, Vector2.zero);
-        MoveClouds(0);
-        SceneVignette.Add(background, new Color(.04f, .02f, .14f, .48f));
-        field = Panel(root, new Color(.08f, .04f, .22f, .42f), 0, 0, 660, 900);
-        field.gameObject.AddComponent<RectMask2D>();
-        Panel(root, Lilac, -332, 0, 4, 900);
-        Panel(root, Lilac, 332, 0, 4, 900);
-        objects = Box(field, "Platforms", 0, 0, 660, 900);
-        trail = Box(field, "Rainbow", 0, 0, 660, 900).gameObject.AddComponent<MoonhoppTrail>();
-        trail.raycastTarget = false;
-        pony = Sprite(field, Kind.Pony, 78, 84);
-        pack = Sprite(field, Kind.Jet, 41, 47);
-        cap = Sprite(field, Kind.Cap, 52, 45);
-
-        var left = Box(root, "Score", -565, 0, 440, 900);
-        var title = Label(left, Local("Minigames.Moonhopp"), 244, 98, 436);
-        var shadow = title.gameObject.AddComponent<Shadow>();
-        shadow.effectColor = new Color(.42f, .22f, .73f, 1);
-        shadow.effectDistance = new Vector2(0, -6);
-        Panel(left, Lilac, 0, 170, 290, 3);
-        points = Counter(left, "Moonhopp.Score", 49);
-        best = Counter(left, "Moonhopp.Record", -111);
-
-        var right = Box(root, "Controls", 565, 0, 440, 900);
-        Label(right, Local("Moonhopp.Move"), 145, 39);
-        Key(right, -57, 57, "Moonhopp.A");
-        Key(right, 57, 57, "Moonhopp.D");
-        Key(right, -57, -43);
-        Key(right, 57, -43);
-        Panel(right, Lilac, 0, -123, 250, 3);
-        Label(right, Local("Moonhopp.Pause"), -176, 36);
-
-        dialog = Panel(root, Lilac, 0, 0, 570, 392);
-        Panel(dialog, Ink, 0, 0, 560, 382);
-        heading = Label(dialog, "", 114, 65, 530);
-        summary = Label(dialog, "", 4, 34, 520);
-        summary.rectTransform.sizeDelta = new Vector2(520, 132);
-        proceed = Action(dialog, -111, -123, "", resume);
-        Action(dialog, 111, -123, Local("MoonlightCave.Quit"), quit);
-        HideDialog();
-    }
-
-    Text Counter(Transform parent, string key, float y)
-    {
-        var frame = Panel(parent, Lilac, 0, y, 318, 124);
-        Panel(frame, Ink, 0, 0, 310, 116);
-        Label(frame, Local(key), 30, 30, 300).color = Lilac;
-        return Label(frame, "", -17, 64, 300);
-    }
-
-    void Key(Transform parent, float x, float y, string key = null)
-    {
-        Panel(parent, Lilac, x, y - 6, 90, 78);
-        var face = Panel(parent, Cream, x, y, 90, 78);
-        if (key != null)
-        {
-            Label(face, Local(key), 0, 53, 86).color = Ink;
-            return;
-        }
-        float side = Mathf.Sign(x);
-        Panel(face, Ink, -5 * side, 0, 40, 10);
-        for (int i = 0; i < 5; i++)
-            Panel(face, Ink, side * (2.5f + 5 * i), 0, 5, 45 - i * 10);
     }
 
     RectTransform Sprite(Transform parent, Kind kind, float width, float height)
@@ -218,6 +97,26 @@ public sealed class MoonhoppView : MonoBehaviour
         image.texture = texture;
         image.raycastTarget = false;
         return image;
+    }
+
+    public void Bind(UnityAction resume, UnityAction quit)
+    {
+        orbit = new Material(orbitShader);
+        orbit.SetTexture("_Surface", surface);
+        space.material = orbit;
+        motors.Add((packMotor, Kind.Jet));
+        motors.Add((capMotor, Kind.Cap));
+
+        title.text = Local("Minigames.Moonhopp");
+        scoreLabel.text = Local("Moonhopp.Score");
+        recordLabel.text = Local("Moonhopp.Record");
+        moveLabel.text = Local("Moonhopp.Move");
+        keyA.text = Local("Moonhopp.A");
+        keyD.text = Local("Moonhopp.D");
+        pauseLabel.text = Local("Moonhopp.Pause");
+        quitLabel.text = Local("MoonlightCave.Quit");
+        resumeButton.onClick.AddListener(resume);
+        quitButton.onClick.AddListener(quit);
     }
 
     void MoveClouds(float clock)

@@ -34,7 +34,7 @@ namespace Hangman
             var main = GetComponent<UIDocument>().rootVisualElement.Q("Main");
             stage = main.Q("Stage");
             forest = new ForestAnimation(stage, lights, foliage, foxSheet);
-            SceneVignette.Insert(stage, foliage.Length, new Color(.02f, .04f, .09f, .44f));
+            SceneVignette.Bind(stage.Q("Vignette"), new Color(.02f, .04f, .09f, .44f));
             main.RegisterCallback<GeometryChangedEvent>(evt =>
             {
                 var size = evt.newRect.size;
@@ -58,28 +58,13 @@ namespace Hangman
             exit.clicked += Leave;
 
             for (int i = 0; i < lights.Length; i++)
-            {
-                lights[i] = new VisualElement();
-                lights[i].AddToClassList("lantern");
-                stage.Q("Lights").Add(lights[i]);
-            }
+                lights[i] = stage.Q("Lantern" + i);
 
-            foreach (var letters in new[] { "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM" })
+            foreach (var key in stage.Q("Keyboard").Query<Button>().ToList())
             {
-                var row = new VisualElement();
-                row.AddToClassList("row");
-                stage.Q("Keyboard").Add(row);
-                foreach (char letter in letters)
-                {
-                    var key = new Button(() => Guess(letter)) { text = letter.ToString() };
-                    key.AddToClassList("key");
-                    key.AddToClassList(PawCursor.InteractableUssClassName);
-                    var mark = new Label { pickingMode = PickingMode.Ignore };
-                    mark.AddToClassList("mark");
-                    key.Add(mark);
-                    keys.Add(letter, key);
-                    row.Add(key);
-                }
+                char letter = key.text[0];
+                key.clicked += () => Guess(letter);
+                keys.Add(letter, key);
             }
             NewRound();
         }

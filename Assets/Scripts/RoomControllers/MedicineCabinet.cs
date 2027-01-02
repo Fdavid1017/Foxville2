@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 using UnityEngine.UIElements;
+using Button = UnityEngine.UI.Button;
 using Image = UnityEngine.UI.Image;
 
 namespace MainGame.RoomControllers
@@ -15,18 +15,18 @@ namespace MainGame.RoomControllers
         static readonly Color HoverTint = new Color32(255, 232, 179, 255);
         static readonly Color DropTint = new Color32(202, 255, 164, 255);
         readonly List<(VisualElement root, StyleEnum<DisplayStyle> display)> hiddenDocuments = new();
-        readonly Image[] packages = new Image[2];
-        readonly SpriteRenderer[] shelfPackages = new SpriteRenderer[2];
-        readonly Sprite[] doses = new Sprite[2];
-        Camera worldCamera;
-        SpriteRenderer cabinet, dim;
-        BoxCollider2D hitbox;
-        Sprite closed, open, dimSprite;
-        Vector2 cabinetCenter;
-        float cabinetScale;
-        GameObject overlay;
-        RectTransform panel;
-        Image cabinetArt, held, closeButton;
+        [SerializeField] Image[] packages = new Image[2];
+        [SerializeField] SpriteRenderer[] shelfPackages = new SpriteRenderer[2];
+        [SerializeField] Sprite[] doses = new Sprite[2];
+        [SerializeField] Camera worldCamera;
+        [SerializeField] SpriteRenderer cabinet, dim;
+        [SerializeField] BoxCollider2D hitbox;
+        [SerializeField] Sprite closed, open;
+        [SerializeField] Vector2 cabinetCenter;
+        [SerializeField] float cabinetScale;
+        [SerializeField] GameObject overlay;
+        [SerializeField] RectTransform panel;
+        [SerializeField] Image cabinetArt, held, closeButton;
         Transform fox;
         Vector3 foxLocalPosition, foxLocalScale, foxCenterOffset;
         Vector2 foxSize;
@@ -43,51 +43,11 @@ namespace MainGame.RoomControllers
         bool PetAwake => PetController.Instance != null &&
             PetController.Instance.PetStats != null && !PetController.Instance.PetStats.IsSleeping;
 
-        internal static MedicineCabinet Create(BathroomController bathroom, SpriteRenderer background, Camera camera)
+        void Awake()
         {
-            var closed = Resources.Load<Sprite>("Medicine/Closed");
-            var open = Resources.Load<Sprite>("Medicine/Open");
-            var syrup = Resources.Load<Sprite>("Medicine/Syrup");
-            var pills = Resources.Load<Sprite>("Medicine/Pills");
-            var spoon = Resources.Load<Sprite>("Medicine/Spoon");
-            var tablet = Resources.Load<Sprite>("Medicine/Tablet");
-            if (closed == null || open == null || syrup == null || pills == null || spoon == null || tablet == null)
-            {
-                Debug.LogWarning("Medicine cabinet requires Closed, Open, Syrup, Pills, Spoon and Tablet sprites.", bathroom);
-                return null;
-            }
-
-            var host = new GameObject("Medicine cabinet");
-            host.SetActive(false);
-            host.transform.SetParent(bathroom.transform, false);
-            var view = host.AddComponent<MedicineCabinet>();
-            view.worldCamera = camera;
-            view.closed = closed;
-            view.open = open;
-            view.doses[0] = spoon;
-            view.doses[1] = tablet;
-            var bounds = background.bounds;
-            view.cabinetCenter = new Vector2(bounds.min.x + .79f * bounds.size.x, bounds.min.y + .64f * bounds.size.y);
-            view.cabinetScale = Mathf.Min(.14f * bounds.size.x / closed.bounds.size.x,
-                .26f * bounds.size.y / Mathf.Max(closed.bounds.size.y, open.bounds.size.y));
-            view.cabinet = host.AddComponent<SpriteRenderer>();
-            view.cabinet.sharedMaterial = background.sharedMaterial;
-            view.cabinet.sortingLayerID = background.sortingLayerID;
-            view.cabinet.sortingOrder = 2;
-            view.hitbox = host.AddComponent<BoxCollider2D>();
-            view.hitbox.isTrigger = true;
-            view.shelfPackages[0] = view.BuildShelfPackage("Syrup", syrup, 0);
-            view.shelfPackages[1] = view.BuildShelfPackage("Tablets", pills, 1);
-            view.SetHovered(false);
-
-            var shineReference = FindFirstObjectByType<InteractableShineController>();
-            if (shineReference != null)
-                host.AddComponent<InteractableShineController>().ConfigureFrom(shineReference, 21);
-
-            view.BuildOverlay(syrup, pills);
-            host.SetActive(true);
-            view.SetAvailable(false);
-            return view;
+            for (int i = 0; i < packages.Length; i++)
+                BindPackage(packages[i], i);
+            closeButton.GetComponent<Button>().onClick.AddListener(Close);
         }
 
         internal void SetAvailable(bool available)
@@ -111,23 +71,6 @@ namespace MainGame.RoomControllers
             hitbox.size = bounds.size;
             hitbox.offset = bounds.center;
             foreach (var package in shelfPackages) package.enabled = value;
-        }
-
-        SpriteRenderer BuildShelfPackage(string name, Sprite sprite, int index)
-        {
-            var renderer = new GameObject(name).AddComponent<SpriteRenderer>();
-            renderer.transform.SetParent(transform, false);
-            var bounds = open.bounds;
-            var position = bounds.min + Vector3.Scale(bounds.size, ShelfCenters[index]);
-            var size = Vector2.one * bounds.size.y * PackageSizes[index];
-            var scale = Mathf.Min(size.x / sprite.bounds.size.x, size.y / sprite.bounds.size.y);
-            renderer.transform.localPosition = position - sprite.bounds.center * scale;
-            renderer.transform.localScale = Vector3.one * scale;
-            renderer.sprite = sprite;
-            renderer.sortingLayerID = cabinet.sortingLayerID;
-            renderer.sortingOrder = cabinet.sortingOrder + 1;
-            renderer.sharedMaterial = cabinet.sharedMaterial;
-            return renderer;
         }
 
         public void OnPointerEnter(PointerEventData eventData)
@@ -173,51 +116,14 @@ namespace MainGame.RoomControllers
             UpdateLayout();
         }
 
-        void BuildOverlay(Sprite syrup, Sprite pills)
+        void BindPackage(Image image, int index)
         {
-            var shade = new GameObject("Cabinet background shade");
-            shade.transform.SetParent(transform.parent, false);
-            dim = shade.AddComponent<SpriteRenderer>();
-            var texture = Texture2D.whiteTexture;
-            dimSprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), Vector2.one * .5f, texture.width);
-            dim.sprite = dimSprite;
-            dim.sharedMaterial = cabinet.sharedMaterial;
-            dim.color = new Color(.07f, .10f, .12f, .64f);
-            dim.sortingLayerName = "Default";
-            dim.sortingOrder = 100;
-            dim.enabled = false;
-
-            overlay = new GameObject("Medicine cabinet overlay", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
-            overlay.transform.SetParent(transform.parent, false);
-            var canvas = overlay.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 100;
-            panel = (RectTransform)overlay.transform;
-            var backdrop = ImageOn("Cabinet input backdrop", panel, null, Color.clear, true);
-            backdrop.rectTransform.anchorMin = Vector2.zero;
-            backdrop.rectTransform.anchorMax = Vector2.one;
-            backdrop.rectTransform.offsetMin = backdrop.rectTransform.offsetMax = Vector2.zero;
-            cabinetArt = ImageOn("Open cabinet", panel, open, Color.white);
-            packages[0] = BuildPackage("Syrup", syrup, 0);
-            packages[1] = BuildPackage("Tablets", pills, 1);
-            held = ImageOn("Held dose", panel, null, Color.white);
-            held.enabled = false;
-            closeButton = ImageOn("Close cabinet", panel, Resources.Load<Sprite>("ClothingShop/Close"), Color.white, true);
-            var button = UI.FeedbackButton.AddTo(closeButton);
-            button.onClick.AddListener(Close);
-            overlay.SetActive(false);
-        }
-
-        Image BuildPackage(string name, Sprite sprite, int index)
-        {
-            var image = ImageOn(name, panel, sprite, Color.white, true);
-            var trigger = image.gameObject.AddComponent<EventTrigger>();
+            var trigger = image.GetComponent<EventTrigger>();
             AddDragEvent(trigger, EventTriggerType.PointerEnter, _ => Tint(image, HoverTint));
             AddDragEvent(trigger, EventTriggerType.PointerExit, _ => Tint(image, Color.white));
             AddDragEvent(trigger, EventTriggerType.BeginDrag, data => BeginDrag(index, (PointerEventData)data));
             AddDragEvent(trigger, EventTriggerType.Drag, data => Drag((PointerEventData)data));
             AddDragEvent(trigger, EventTriggerType.EndDrag, data => EndDrag((PointerEventData)data));
-            return image;
         }
 
         static void AddDragEvent(EventTrigger trigger, EventTriggerType type, UnityEngine.Events.UnityAction<BaseEventData> callback)
@@ -229,13 +135,6 @@ namespace MainGame.RoomControllers
 
         static void Tint(Image image, Color color, float duration = UI.FeedbackButton.Duration) =>
             image.CrossFadeColor(color, duration, true, true);
-
-        static Image ImageOn(string name, RectTransform parent, Sprite sprite, Color color, bool input = false)
-        {
-            var image = KitchenConsumablesController.CreateImage(name, parent, Vector2.zero, Vector2.zero, sprite, color, input);
-            image.preserveAspect = sprite != null;
-            return image;
-        }
 
         void UpdateLayout()
         {
@@ -426,12 +325,5 @@ namespace MainGame.RoomControllers
         }
 
         void OnDisable() => Close();
-
-        void OnDestroy()
-        {
-            if (overlay != null) Destroy(overlay);
-            if (dim != null) Destroy(dim.gameObject);
-            if (dimSprite != null) Destroy(dimSprite);
-        }
     }
 }

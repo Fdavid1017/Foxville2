@@ -10,8 +10,7 @@ namespace MainGame.RoomControllers
         [System.Serializable]
         struct Magnet
         {
-            public Sprite sprite;
-            public Vector2 position;
+            public Transform layer;
             public Vector2 movement;
         }
 
@@ -21,7 +20,7 @@ namespace MainGame.RoomControllers
         [SerializeField] Magnet[] magnets;
         SpriteRenderer spriteRenderer;
         BoxCollider2D hitbox;
-        Transform[] magnetLayers;
+        Vector3[] magnetRestPositions;
         Coroutine shake;
         bool isOpen;
 
@@ -29,17 +28,9 @@ namespace MainGame.RoomControllers
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
             hitbox = GetComponent<BoxCollider2D>();
-            magnetLayers = new Transform[magnets?.Length ?? 0];
-            for (int i = 0; i < magnetLayers.Length; i++)
-            {
-                var layer = new GameObject(magnets[i].sprite.name).AddComponent<SpriteRenderer>();
-                layer.transform.SetParent(transform, false);
-                layer.sprite = magnets[i].sprite;
-                layer.sharedMaterial = spriteRenderer.sharedMaterial;
-                layer.sortingLayerID = spriteRenderer.sortingLayerID;
-                layer.sortingOrder = spriteRenderer.sortingOrder + 1;
-                magnetLayers[i] = layer.transform;
-            }
+            magnetRestPositions = new Vector3[magnets.Length];
+            for (int i = 0; i < magnets.Length; i++)
+                magnetRestPositions[i] = magnets[i].layer.localPosition;
             SetOpen(false);
         }
 
@@ -69,12 +60,12 @@ namespace MainGame.RoomControllers
             spriteRenderer.sprite = open ? openSprite : closedSprite;
             hitbox.size = open ? openSize : closedSize;
             hitbox.offset = open ? openOffset : closedOffset;
-            for (int i = 0; i < magnetLayers.Length; i++)
+            for (int i = 0; i < magnets.Length; i++)
             {
-                magnetLayers[i].localPosition = magnets[i].position;
-                magnetLayers[i].gameObject.SetActive(!open);
+                magnets[i].layer.localPosition = magnetRestPositions[i];
+                magnets[i].layer.gameObject.SetActive(!open);
             }
-            if (closing && isActiveAndEnabled && magnetLayers.Length > 0)
+            if (closing && isActiveAndEnabled && magnets.Length > 0)
                 shake = StartCoroutine(ShakeFridge());
         }
 
@@ -85,12 +76,13 @@ namespace MainGame.RoomControllers
             for (float elapsed = 0; elapsed < duration; elapsed += Time.deltaTime)
             {
                 float amount = Mathf.Sin(elapsed * 65f) * .007f * (1 - elapsed / duration);
-                for (int i = 0; i < magnetLayers.Length; i++)
-                    magnetLayers[i].localPosition = magnets[i].position + amount * Vector2.Scale(spriteSize, magnets[i].movement);
+                for (int i = 0; i < magnets.Length; i++)
+                    magnets[i].layer.localPosition = magnetRestPositions[i] +
+                        (Vector3)(amount * Vector2.Scale(spriteSize, magnets[i].movement));
                 yield return null;
             }
-            for (int i = 0; i < magnetLayers.Length; i++)
-                magnetLayers[i].localPosition = magnets[i].position;
+            for (int i = 0; i < magnets.Length; i++)
+                magnets[i].layer.localPosition = magnetRestPositions[i];
             shake = null;
         }
     }

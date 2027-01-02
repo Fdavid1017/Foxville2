@@ -40,7 +40,7 @@ namespace UI.RoomControllers
         GameState gameState;
         Transform pet;
         Camera roomCamera;
-        SpriteRenderer backgroundBlur;
+        ShopBackgroundBlur backgroundBlur;
         Vector3 petRestPosition;
         ConsumableItem selection;
         IVisualElementScheduledItem feedbackTimer;
@@ -89,7 +89,7 @@ namespace UI.RoomControllers
             pet = petController.transform;
             petRestPosition = pet.localPosition;
             roomCamera = Camera.main;
-            backgroundBlur = CreateBackgroundBlur(roomCamera);
+            backgroundBlur = ShopBackgroundBlur.Show(roomCamera);
             gameState = GameState.Instance;
             gameState.onStateChanged.AddListener(CloseWhenLeavingKitchen);
             foreach (var hudDocument in roomHud)
@@ -146,14 +146,8 @@ namespace UI.RoomControllers
             if (buyButton != null) buyButton.clicked -= BuySelection;
             feedbackTimer?.Pause();
 
-            if (backgroundBlur != null)
-            {
-                backgroundBlur.enabled = false;
-                Destroy(backgroundBlur.sprite);
-                Destroy(backgroundBlur.sharedMaterial);
-                Destroy(backgroundBlur.gameObject);
-                backgroundBlur = null;
-            }
+            if (backgroundBlur) backgroundBlur.Hide();
+            backgroundBlur = null;
             if (pet != null) pet.localPosition = petRestPosition;
             foreach (var (element, display) in hiddenHud) element.style.display = display;
             hiddenHud.Clear();
@@ -180,23 +174,6 @@ namespace UI.RoomControllers
 
         void Resize(GeometryChangedEvent evt) => SetFraming(evt.newRect.size);
 
-        public static SpriteRenderer CreateBackgroundBlur(Camera roomCamera)
-        {
-            if (roomCamera == null) return null;
-            var shader = Resources.Load<Shader>("ShopBackgroundBlur");
-            if (shader == null || !shader.isSupported) return null;
-
-            var texture = Texture2D.whiteTexture;
-            var backgroundBlur = new GameObject("Shop Background Blur").AddComponent<SpriteRenderer>();
-            backgroundBlur.sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
-                new Vector2(0.5f, 0.5f), texture.width, 0, SpriteMeshType.FullRect);
-            backgroundBlur.sharedMaterial = new Material(shader);
-            backgroundBlur.sortingOrder = short.MinValue;
-            backgroundBlur.transform.SetParent(roomCamera.transform, false);
-            backgroundBlur.transform.localPosition = Vector3.forward * (roomCamera.nearClipPlane + 0.1f);
-            return backgroundBlur;
-        }
-
         void SetFraming(Vector2 area)
         {
             var scale = Mathf.Min(area.x / StageWidth, area.y / StageHeight);
@@ -206,10 +183,6 @@ namespace UI.RoomControllers
                 CloseButtonLayout.Apply(closeButton, CloseButtonLayout.ReferenceScale(area), walletSlot);
             }
             if (roomCamera == null) return;
-
-            var height = 2f * roomCamera.orthographicSize;
-            if (backgroundBlur != null)
-                backgroundBlur.transform.localScale = new Vector3(height * roomCamera.aspect, height, 1);
 
             const float viewportOffset = 0.315f;
             var worldOffset = roomCamera.transform.right *

@@ -20,7 +20,7 @@ public sealed class MoonlightCaveGame : MonoBehaviour
     readonly List<Gate> gates = new();
     readonly List<Sprite> sprites = new();
     readonly List<SpriteRenderer> sky = new(), shore = new();
-    SpriteRenderer rider;
+    [SerializeField] SpriteRenderer rider;
     Sprite[] frames, columns;
     Vector2[][] riderSamples;
     bool[] solidStone;
@@ -28,8 +28,8 @@ public sealed class MoonlightCaveGame : MonoBehaviour
     int Frame => (int)(wingTime * 13) % frames.Length;
     float Tilt => velocity * 1.9f;
     readonly Dictionary<(int, int), Sprite[]> sections = new();
-    MoonlightHud hud;
-    Camera view;
+    [SerializeField] MoonlightHud hud;
+    [SerializeField] Camera view;
     float distance, height, velocity, animationTime, wingTime, previousCenter;
     int score, lastColumn = -1;
     bool running, dead;
@@ -38,12 +38,7 @@ public sealed class MoonlightCaveGame : MonoBehaviour
 
     void Start()
     {
-        view = Camera.main;
-        view.orthographicSize = 5;
-        view.transform.position = new Vector3(0, 0, -10);
         LoadArtwork();
-        rider = Draw("Moonlight rider", 5);
-        hud = gameObject.AddComponent<MoonlightHud>();
         hud.Retry = ResetRound;
         ResetRound();
     }

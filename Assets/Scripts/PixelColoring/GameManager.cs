@@ -21,24 +21,24 @@ namespace PixelColoring
             "9ceee083-1028-4c72-b5b2-b24ab465be85"
         };
         public string[] BaseMapNames => baseMapNames;
-        [SerializeField] Sprite ivy;
-        [SerializeField] Vector2 leftPlant = new(0, -8);
-        [SerializeField] Vector2 rightPlant = new(1390, -16);
 
-        WorkshopMenus menus;
-        RectTransform board;
-        RectTransform pages;
-        RectTransform left;
-        RectTransform right;
-        Image lamp;
-        Image mascot;
-        TMP_Text title;
-        CanvasGroup loading;
-        CanvasGroup controls;
-        RectTransform roomFurniture;
-        Image titleLeft;
-        Image titleRight;
-        TMP_Text loadingText;
+        [SerializeField] WorkshopMenus menus;
+        [SerializeField] Button galleryButton;
+        [SerializeField] Button boardExitButton;
+        [SerializeField] Button pagesExitButton;
+        [SerializeField] RectTransform board;
+        [SerializeField] RectTransform pages;
+        [SerializeField] RectTransform left;
+        [SerializeField] RectTransform right;
+        [SerializeField] Image lamp;
+        [SerializeField] Image mascot;
+        [SerializeField] TMP_Text title;
+        [SerializeField] CanvasGroup loading;
+        [SerializeField] CanvasGroup controls;
+        [SerializeField] RectTransform roomFurniture;
+        [SerializeField] Image titleLeft;
+        [SerializeField] Image titleRight;
+        [SerializeField] TMP_Text loadingText;
         bool busy;
 
         new void Awake()
@@ -50,93 +50,13 @@ namespace PixelColoring
         void Start()
         {
             WorkshopUI.Font = workshopFont;
-            var canvas = new GameObject("Workshop", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            var overlay = canvas.GetComponent<Canvas>();
-            overlay.renderMode = RenderMode.ScreenSpaceOverlay;
-            overlay.sortingOrder = 3;
-            var scaler = canvas.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1600, 900);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            controls = canvas.AddComponent<CanvasGroup>();
-            var root = Group(canvas.transform, "Workshop frame");
-            root.anchorMin = root.anchorMax = root.pivot = Vector2.one * .5f;
-            root.anchoredPosition = Vector2.zero;
-
-            Wall(root, 0, 0, 1600, 160);
-            Wall(root, 0, 160, 150, 605);
-            Wall(root, 1450, 160, 150, 605);
-            Wall(root, 0, 765, 1600, 135);
-            pages = Group(root, "Pages");
-            var gallery = Art(pages, "GalleryRoom", 0, 0, 1600, 900);
-            gallery.preserveAspect = false;
-            SceneVignette.Add(gallery.rectTransform, new Color(.18f, .08f, .04f, .30f));
-            Panel(pages, "Oak frame", 130, 131, 1340, 751, "brown");
-            Panel(pages, "Paper", 150, 151, 1300, 711);
-            var trim = Panel(pages, "Inner trim", 163, 165, 1274, 578, "cream");
-            trim.pixelsPerUnitMultiplier = 2.4f;
-            board = Group(root, "Painting tools");
-            var frame = Panel(board, "Canvas frame", 116, 121, 1368, 683, "brown");
-            frame.fillCenter = false;
-            frame.pixelsPerUnitMultiplier = .82f;
-            WorkshopBoard.Install(this, board);
-            GalleryButton(board, 1215, ReturnToGallery, WorkshopBoard.FooterY);
-            Button(board, T("quit"), 1408, WorkshopBoard.FooterY, 155, FooterHeight, () => Leave(true), "brown", "quit");
-            Button(pages, T("quit"), 1280, FooterY, 276, FooterHeight, () => Leave(true), "brown", "quit");
-
-            var decor = Group(root, "Foreground");
-            roomFurniture = Group(board, "Coloring furniture");
-            roomFurniture.SetSiblingIndex(1);
-            Art(roomFurniture, "ColorLeft", 0, 513, 190, 387);
-            Art(roomFurniture, "ColorRight", 1356, 396, 244, 504);
-            roomFurniture.gameObject.SetActive(false);
-            left = Plant(decor, leftPlant, 105, 271);
-            right = Plant(decor, rightPlant, 68, 173);
-            lamp = Art(decor, "Lamp", 1488, -8, 88, 198);
-            lamp.rectTransform.pivot = new Vector2(.5f, 1);
-            lamp.rectTransform.anchoredPosition += Vector2.right * 44;
-            mascot = Art(decor, "gallery", 185, -2, 265, 172);
-            Panel(decor, "Title plaque", 510, 15, 565, 123);
-            titleLeft = Icon(decor, "paw", 550, 52, 48);
-            titleRight = Icon(decor, "paw", 987, 52, 48);
-            title = Label(decor, "", 605, 18, 375, 110, 76);
-            title.textWrappingMode = TextWrappingModes.NoWrap;
-            title.overflowMode = TextOverflowModes.Ellipsis;
-            board.gameObject.SetActive(false);
-            CreateLoadingScreen(root);
-            menus = WorkshopMenus.Install(this, pages);
+            WorkshopUI.SetButtonText(galleryButton, T("gallery"));
+            WorkshopUI.SetButtonText(boardExitButton, T("quit"));
+            WorkshopUI.SetButtonText(pagesExitButton, T("quit"));
+            galleryButton.onClick.AddListener(ReturnToGallery);
+            boardExitButton.onClick.AddListener(() => Leave(true));
+            pagesExitButton.onClick.AddListener(() => Leave(true));
             ReturnToGallery();
-        }
-
-        static void Wall(Transform parent, float x, float y, float w, float h)
-        {
-            var rect = Group(parent, "Walnut");
-            Place(rect, x, y, w, h);
-            var image = rect.gameObject.AddComponent<RawImage>();
-            image.texture = Resources.Load<Texture2D>("Workshop/Wall");
-            image.uvRect = new Rect(x/1600, 1-(y+h)/900, w/1600, h/900);
-            image.raycastTarget = false;
-        }
-
-        static Image Art(Transform parent, string key, float x, float y, float w, float h)
-        {
-            var rect = Group(parent, key);
-            Place(rect, x, y, w, h);
-            var image = rect.gameObject.AddComponent<Image>();
-            image.sprite = Resources.Load<Sprite>("Workshop/" + key);
-            image.preserveAspect = true;
-            image.raycastTarget = false;
-            return image;
-        }
-
-        RectTransform Plant(Transform parent, Vector2 position, float w, float h)
-        {
-            var plant = Art(parent, "Ivy", position.x, position.y, w, h);
-            if (ivy) plant.sprite = ivy;
-            var rect = plant.rectTransform;
-            rect.pivot = new Vector2(.5f,1);
-            rect.anchoredPosition += Vector2.right * w * .5f;
-            return rect;
         }
 
         void Update()
@@ -176,18 +96,6 @@ namespace PixelColoring
             roomFurniture.gameObject.SetActive(coloring);
             right.gameObject.SetActive(!coloring);
             left.sizeDelta = coloring ? new Vector2(158, 418) : new Vector2(105, 271);
-        }
-
-        void CreateLoadingScreen(RectTransform root)
-        {
-            var cover = Group(root, "Workshop loading");
-            Wall(cover, 0, 0, 1600, 900);
-            Panel(cover, "Loading plaque", 485, 405, 630, 156);
-            Art(cover, "coloring", 650, 200, 300, 225);
-            loadingText = Label(cover, T("loading"), 510, 420, 580, 116, 52);
-            loading = cover.gameObject.AddComponent<CanvasGroup>();
-            loading.alpha = 0;
-            cover.gameObject.SetActive(false);
         }
 
         async Awaitable FadeLoading(float target)

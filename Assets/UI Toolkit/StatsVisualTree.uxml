@@ -8,6 +8,7 @@
                 <engine:Label name="Money" class="money-value" picking-mode="Ignore" />
                 <engine:Label name="MoneyGain" class="money-gain" picking-mode="Ignore" />
             </engine:VisualElement>
+            <engine:Button name="BathExit" class="bath-exit" style="display: none;" />
         </engine:VisualElement>
         <engine:Label name="SicknessHelp" class="sickness-help" picking-mode="Ignore" />
         <engine:VisualElement class="stat-row" picking-mode="Ignore">

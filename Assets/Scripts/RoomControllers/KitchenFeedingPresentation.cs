@@ -165,29 +165,5 @@ namespace MainGame
             foreach (var particle in particles) particle.enabled = false;
         }
 
-        internal static Sprite CreateDisc(float feather = 1f)
-        {
-            const int size = 64;
-            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
-            {
-                name = "Platter interface circle",
-                wrapMode = TextureWrapMode.Clamp,
-                filterMode = FilterMode.Bilinear
-            };
-            var pixels = new Color32[size * size];
-            for (var y = 0; y < size; y++)
-            {
-                for (var x = 0; x < size; x++)
-                {
-                    var offset = new Vector2(x + .5f - size * .5f, y + .5f - size * .5f);
-                    var alpha = (byte)(255f * Mathf.Clamp01((size * .5f - .5f - offset.magnitude) / feather));
-                    pixels[y * size + x] = new Color32(255, 255, 255, alpha);
-                }
-            }
-
-            texture.SetPixels32(pixels);
-            texture.Apply(false, true);
-            return Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(.5f, .5f));
-        }
     }
 }

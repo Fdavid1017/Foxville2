@@ -1,0 +1,30 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Wardrobe.uss" />
+    <ui:VisualElement name="overlay" class="wardrobe">
+        <ui:VisualElement name="cabinet" class="cabinet" picking-mode="Ignore">
+            <ui:Label name="title" class="title" picking-mode="Ignore" />
+            <ui:Button name="Close" class="close interactable" />
+            <ui:VisualElement name="tabs" class="tabs" picking-mode="Ignore">
+                <ui:Button name="Head" class="tab interactable">
+                    <ui:Image class="icon" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="Face" class="tab interactable">
+                    <ui:Image class="icon" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="Neck" class="tab interactable">
+                    <ui:Image class="icon" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="Body" class="tab interactable">
+                    <ui:Image class="icon" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="Feet" class="tab interactable">
+                    <ui:Image class="icon" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement name="shelves" class="shelves" picking-mode="Ignore" />
+            <ui:Image name="fox" class="fox" picking-mode="Ignore" />
+            <ui:VisualElement name="palette" class="palette" picking-mode="Ignore" />
+            <ui:Label name="blocker-tip" class="blocker-tip" picking-mode="Ignore" style="display: none; position: absolute; width: 270px; white-space: normal; background-color: rgba(84, 41, 13, 0.98); color: rgb(255, 242, 204); font-size: 25px; padding: 8px 12px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

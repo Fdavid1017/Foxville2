@@ -1,0 +1,68 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Shop.uss" />
+    <ui:VisualElement name="overlay" class="clothes">
+        <ui:VisualElement name="stage" class="stage">
+            <ui:VisualElement class="panel">
+                <ui:VisualElement class="header">
+                    <ui:VisualElement class="hanger" />
+                    <ui:Label name="Title" class="title" />
+                </ui:VisualElement>
+                <ui:VisualElement class="shop-controls">
+                    <ui:VisualElement class="wallet">
+                        <ui:VisualElement class="coin" />
+                        <ui:Label name="balance" class="number" />
+                    </ui:VisualElement>
+                    <ui:Button name="close" class="close interactable" />
+                </ui:VisualElement>
+                <ui:VisualElement name="tabs" class="tabs">
+                    <ui:Button name="Shop.All" class="tab interactable" />
+                    <ui:Button name="Clothing.Body" class="tab interactable" />
+                    <ui:Button name="Clothing.Feet" class="tab interactable" />
+                    <ui:Button name="Clothing.Head" class="tab interactable" />
+                    <ui:Button name="Clothing.Face" class="tab interactable" />
+                    <ui:Button name="Clothing.Neck" class="tab interactable" />
+                </ui:VisualElement>
+                <ui:VisualElement class="body">
+                    <ui:ScrollView name="grid" class="grid" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" />
+                    <ui:VisualElement class="right">
+                        <ui:VisualElement name="area" class="area">
+                            <ui:Image name="portrait" class="portrait">
+                                <ui:Button name="hit-Body" class="hit interactable">
+                                    <ui:VisualElement class="dot"><ui:VisualElement class="paw" /></ui:VisualElement>
+                                    <ui:VisualElement class="ring" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button name="hit-Feet" class="hit interactable">
+                                    <ui:VisualElement class="dot"><ui:VisualElement class="paw" /></ui:VisualElement>
+                                    <ui:VisualElement class="ring" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button name="hit-Head" class="hit interactable">
+                                    <ui:VisualElement class="dot"><ui:VisualElement class="paw" /></ui:VisualElement>
+                                    <ui:VisualElement class="ring" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button name="hit-Face" class="hit interactable">
+                                    <ui:VisualElement class="dot"><ui:VisualElement class="paw" /></ui:VisualElement>
+                                    <ui:VisualElement class="ring" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button name="hit-Neck" class="hit interactable">
+                                    <ui:VisualElement class="dot"><ui:VisualElement class="paw" /></ui:VisualElement>
+                                    <ui:VisualElement class="ring" picking-mode="Ignore" />
+                                </ui:Button>
+                            </ui:Image>
+                            <ui:VisualElement name="palette" class="palette" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="footer">
+                            <ui:VisualElement class="price">
+                                <ui:VisualElement class="coin" />
+                                <ui:Label name="amount" class="number" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="action-area" class="action-area" style="flex-grow: 1; height: 80px; justify-content: center;">
+                                <ui:Button name="action" class="action interactable" style="width: 100%;" />
+                                <ui:Label name="blocker-tip" class="blocker-tip" picking-mode="Ignore" style="display: none; position: absolute; bottom: 100%; left: 0; right: 0; white-space: normal; background-color: rgba(31, 56, 66, 0.98); color: white; font-size: 24px; padding: 8px 12px;" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

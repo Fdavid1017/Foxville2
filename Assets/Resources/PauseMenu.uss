@@ -68,3 +68,5 @@
 #actions .option Button { width: 41px; height: 43px; }
 
 .home #actions #title { -unity-font-definition: url("../Fonts/Baloo2-ExtraBold.ttf"); }
+
+.pause-page { width: 100%; align-items: center; }

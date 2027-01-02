@@ -92,8 +92,8 @@ namespace MainGame
                     if (GetBlocker(id) == null) AddEquipped(id);
 
                 gameObject.AddComponent<ClothingRenderer>();
-                gameObject.AddComponent<ClothingUI>();
-                gameObject.AddComponent<WardrobeUI>();
+                GetComponent<ClothingUI>().enabled = true;
+                GetComponent<WardrobeUI>().enabled = true;
                 Changed?.Invoke();
             }
             finally

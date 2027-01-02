@@ -14,14 +14,14 @@ namespace MainGame
         [SerializeField] GameObject shop;
         [SerializeField] UIDocument roomControls;
         [SerializeField] UIDocument statsUI;
+        [SerializeField] UIDocument workspace;
         readonly List<string> selection = new();
         readonly List<(VisualElement icon, Vector2 rest, float start)> drops = new();
         readonly List<(VisualElement element, StyleEnum<DisplayStyle> display)> hiddenNavigation = new();
         ConsumablesInventoryManager inventory;
         SpriteRenderer worldBlender;
-        SpriteRenderer backgroundBlur;
+        UI.ShopBackgroundBlur backgroundBlur;
         Coroutine entrance;
-        PanelSettings panel;
         VisualElement root, shade, stage, machine, outline, jar, ghost, stream, glass, glassFill, filledGlass;
         ScrollView ingredients;
         Label heading, count, status, mixLabel;
@@ -43,11 +43,11 @@ namespace MainGame
                 GameState.Instance.CurrentRoom != Room.Kitchen || (shop != null && shop.activeInHierarchy) ||
                 KitchenConsumablesController.Instance?.HasDraggedItem == true) return;
 
-            if (root == null) Build();
+            if (root == null) BindWorkspace();
             opened = true;
             shade.style.display = DisplayStyle.Flex;
             KitchenConsumablesController.Instance?.HideFoodDetails();
-            backgroundBlur = ConsumablesShopUIController.CreateBackgroundBlur(Camera.main);
+            backgroundBlur = UI.ShopBackgroundBlur.Show(Camera.main);
             FrameOverlay(shade.layout.size);
             if (roomControls != null) HideNavigation(roomControls.rootVisualElement);
             if (statsUI != null) HideNavigation(statsUI.rootVisualElement.Q(className: "money-row"));
@@ -94,63 +94,37 @@ namespace MainGame
             if (!focused) CancelDrag();
         }
 
-        void OnDestroy()
-        {
-            if (panel != null) Destroy(panel);
-        }
-
-        void Build()
+        void BindWorkspace()
         {
             inventory = ConsumablesInventoryManager.Instance;
             worldBlender = GetComponent<SpriteRenderer>();
-            var host = new GameObject("Smoothie workspace");
-            host.SetActive(false);
-            host.transform.SetParent(transform, false);
-            panel = Instantiate(Resources.Load<PanelSettings>("MoonlightHudPanel"));
-            panel.sortingOrder = 950;
-            var document = host.AddComponent<UIDocument>();
-            document.panelSettings = panel;
-            host.SetActive(true);
-            root = document.rootVisualElement;
+            root = workspace.rootVisualElement;
             root.pickingMode = PickingMode.Ignore;
-            root.styleSheets.Add(Resources.Load<StyleSheet>("Smoothie/Workspace"));
-            shade = Element(root, "smoothie-shade");
-            shade.style.display = DisplayStyle.None;
-            var card = Element(shade, "smoothie-card");
-            var pantry = Element(card, "smoothie-pantry");
-            pantry.style.backgroundImage = new StyleBackground(Resources.Load<Texture2D>("Smoothie/Notebook"));
-            heading = Label(pantry, "smoothie-heading");
-            ingredients = new ScrollView();
-            ingredients.AddToClassList("smoothie-ingredients");
-            pantry.Add(ingredients);
-            var worktop = Element(card, "smoothie-worktop");
-            close = new Button(Close);
-            close.AddToClassList("smoothie-close");
-            close.AddToClassList(PawCursor.InteractableUssClassName);
-            shade.Add(close);
-            stage = Element(worktop, "smoothie-stage");
-            Element(stage, "smoothie-counter", false);
-            machine = Element(stage, "smoothie-machine", false);
+            shade = root.Q("shade");
+            root.Q("pantry").style.backgroundImage = new StyleBackground(Resources.Load<Texture2D>("Smoothie/Notebook"));
+            heading = root.Q<Label>("heading");
+            ingredients = root.Q<ScrollView>("ingredients");
+            close = root.Q<Button>("close");
+            close.clicked += Close;
+            stage = root.Q("stage");
+            machine = root.Q("machine");
             machine.style.backgroundImage = new StyleBackground(worldBlender.sprite);
-            outline = Element(machine, "smoothie-outline", false);
+            outline = root.Q("outline");
             outline.style.backgroundImage = new StyleBackground(Resources.Load<Texture2D>("Smoothie/BlenderOutline"));
-            jar = Element(machine, "smoothie-jar");
+            jar = root.Q("jar");
             jar.generateVisualContent += DrawLiquid;
-            power = new Button(BeginBlend);
-            power.AddToClassList("smoothie-power");
-            power.AddToClassList(PawCursor.InteractableUssClassName);
-            machine.Add(power);
-            glass = Element(stage, "smoothie-glass", false);
+            power = root.Q<Button>("power");
+            power.clicked += BeginBlend;
+            glass = root.Q("glass");
             glass.style.backgroundImage = new StyleBackground(Resources.Load<Sprite>("Smoothie/Glass"));
-            glassFill = Element(glass, "smoothie-glass-fill", false);
-            filledGlass = Element(glassFill, "smoothie-filled-glass", false);
-            stream = Element(stage, "smoothie-stream", false);
+            glassFill = root.Q("glass-fill");
+            filledGlass = root.Q("filled-glass");
+            stream = root.Q("stream");
             stream.generateVisualContent += DrawStream;
-            count = Label(stage, "smoothie-count");
-            mixLabel = Label(stage, "smoothie-mix-label");
-            status = Label(worktop, "smoothie-status");
-            ghost = Element(shade, "smoothie-ghost", false);
-            ghost.style.display = DisplayStyle.None;
+            count = root.Q<Label>("count");
+            mixLabel = root.Q<Label>("mix-label");
+            status = root.Q<Label>("status");
+            ghost = root.Q("ghost");
             shade.RegisterCallback<GeometryChangedEvent>(evt => FrameOverlay(evt.newRect.size));
             root.RegisterCallback<PointerMoveEvent>(MoveDrag);
             root.RegisterCallback<PointerUpEvent>(EndDrag);
@@ -165,10 +139,6 @@ namespace MainGame
         {
             if (size.x > 0f && size.y > 0f)
                 CloseButtonLayout.Apply(close, CloseButtonLayout.ReferenceScale(size));
-            if (backgroundBlur == null) return;
-            var camera = backgroundBlur.GetComponentInParent<Camera>();
-            var height = 2f * camera.orthographicSize;
-            backgroundBlur.transform.localScale = new Vector3(height * camera.aspect, height, 1f);
         }
 
         static VisualElement Element(VisualElement parent, string css, bool pickable = true)
@@ -507,14 +477,8 @@ namespace MainGame
             inventory.onItemRemoved.RemoveListener(StockChanged);
             inventory.onItemModified.RemoveListener(StockChanged);
             shade.style.display = DisplayStyle.None;
-            if (backgroundBlur != null)
-            {
-                backgroundBlur.enabled = false;
-                Destroy(backgroundBlur.sprite);
-                Destroy(backgroundBlur.sharedMaterial);
-                Destroy(backgroundBlur.gameObject);
-                backgroundBlur = null;
-            }
+            if (backgroundBlur) backgroundBlur.Hide();
+            backgroundBlur = null;
             foreach (var (element, display) in hiddenNavigation) element.style.display = display;
             hiddenNavigation.Clear();
             machine.style.rotate = new Rotate(0);

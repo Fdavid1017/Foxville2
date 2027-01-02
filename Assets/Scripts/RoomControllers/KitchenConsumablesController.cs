@@ -15,10 +15,12 @@ namespace MainGame
         readonly List<ConsumableTableItemController> items = new();
         ConsumablesInventoryManager inventory;
         KitchenFeedingPresentation presentation;
-        RectTransform tray;
-        CanvasGroup navigation;
-        Sprite disc;
-        Sprite shadow;
+        [SerializeField] UnityEngine.UIElements.UIDocument foodDetailsDocument;
+        [SerializeField] RectTransform tray;
+        [SerializeField] CanvasGroup navigation;
+        [SerializeField] Sprite disc, shadow;
+        [SerializeField] AudioSource presentationAudio;
+        [SerializeField] Button leftButton, rightButton;
         Camera worldCamera;
         Camera eventCamera;
         ConsumableTableItemController liftedItem;
@@ -42,36 +44,11 @@ namespace MainGame
             inventory = ConsumablesInventoryManager.Instance;
             var canvas = GetComponent<Canvas>();
             worldCamera = canvas.worldCamera != null ? canvas.worldCamera : Camera.main;
-            var viewport = scrollController.viewport;
-            var center = (Vector2)transform.InverseTransformPoint(viewport.TransformPoint(viewport.rect.center)) +
-                         new Vector2(15f, -9f);
-            scrollController.gameObject.SetActive(false);
-
-            disc = KitchenFeedingPresentation.CreateDisc();
-            shadow = KitchenFeedingPresentation.CreateDisc(10f);
-            var art = Resources.Load<Sprite>("Feeding/ServingPlatter");
-            CreateImage("Platter shadow", transform, center + Vector2.down * 13f,
-                new Vector2(233f, 20f), shadow, new Color(.26f, .14f, .075f, .36f));
-            var platter = CreateImage("Serving platter", transform, center, new Vector2(243f, 37f),
-                art != null ? art : disc, art != null ? Color.white : new Color(.57f, .33f, .17f), true);
-            tray = platter.rectTransform;
-            if (art == null)
-            {
-                CreateImage("Glazed rim", tray, Vector2.up * 2f, new Vector2(239f, 34f),
-                    disc, new Color(.46f, .55f, .38f));
-                CreateImage("Glazed center", tray, Vector2.up * 3f, new Vector2(226f, 28f),
-                    disc, new Color(.99f, .91f, .76f));
-            }
-
-            var navigationHost = new GameObject("Platter navigation", typeof(RectTransform), typeof(CanvasGroup));
-            navigationHost.layer = gameObject.layer;
-            navigationHost.transform.SetParent(transform, false);
-            navigation = navigationHost.GetComponent<CanvasGroup>();
-            CreateTurnButton(-1);
-            CreateTurnButton(1);
-            foodDetails = new KitchenFoodDetails(transform, inventory);
+            leftButton.onClick.AddListener(TurnLeft);
+            rightButton.onClick.AddListener(TurnRight);
+            foodDetails = new KitchenFoodDetails(foodDetailsDocument, inventory);
             presentation = new KitchenFeedingPresentation((RectTransform)transform, disc,
-                gameObject.AddComponent<AudioSource>());
+                presentationAudio);
             inventory.onItemAdded.AddListener(StockChanged);
             inventory.onItemRemoved.AddListener(StockChanged);
             SpawnItems();
@@ -116,16 +93,6 @@ namespace MainGame
                 inventory.onItemRemoved.RemoveListener(StockChanged);
             }
 
-            if (disc != null)
-            {
-                Destroy(disc.texture);
-                Destroy(disc);
-            }
-            if (shadow != null)
-            {
-                Destroy(shadow.texture);
-                Destroy(shadow);
-            }
         }
 
         void StockChanged(string _) => stockChanged = true;
@@ -256,29 +223,8 @@ namespace MainGame
             navigation.alpha = available ? 1f : .45f;
         }
 
-        void CreateTurnButton(int direction)
-        {
-            var button = CreateImage(direction < 0 ? "Turn left" : "Turn right", navigation.transform,
-                tray.anchoredPosition + new Vector2(direction * 140f, 1f), new Vector2(30f, 30f),
-                disc, new Color(.36f, .44f, .27f));
-            var inset = CreateImage("Inset", button.transform, Vector2.up * 1.8f, new Vector2(27f, 26f),
-                disc, new Color(.81f, .87f, .63f));
-            CreateImage("Glaze highlight", inset.transform, Vector2.up * 8f, new Vector2(12f, 2.4f),
-                shadow, new Color(1f, .96f, .78f, .54f));
-            for (var arm = -1; arm <= 1; arm += 2)
-            {
-                var stroke = CreateImage("Chevron", inset.transform, new Vector2(0f, arm * 3.3f),
-                    new Vector2(10f, 2.7f), null, new Color(.22f, .30f, .17f));
-                stroke.rectTransform.localEulerAngles = Vector3.forward * (-direction * arm * 42f);
-            }
-
-            var control = UI.FeedbackButton.AddTo(inset);
-            var colors = control.colors;
-            colors.highlightedColor = new Color(1f, 1f, .8f);
-            colors.normalColor = new Color(.82f, .87f, .79f);
-            control.colors = colors;
-            control.onClick.AddListener(() => Turn(direction));
-        }
+        void TurnLeft() => Turn(-1);
+        void TurnRight() => Turn(1);
 
         void Turn(int direction)
         {

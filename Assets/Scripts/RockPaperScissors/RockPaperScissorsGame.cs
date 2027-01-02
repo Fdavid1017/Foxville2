@@ -5,8 +5,6 @@ using UnityEngine.UI;
 
 public sealed partial class RockPaperScissorsGame : MonoBehaviour
 {
-    [SerializeField] Font font;
-    [SerializeField] Sprite dojo;
     [SerializeField] Sprite[] fighters;
     [SerializeField] Sprite[] attacks;
 
@@ -24,7 +22,7 @@ public sealed partial class RockPaperScissorsGame : MonoBehaviour
         winCoins = rewards.RockPaperScissorsWin;
         for (int i = 0; i < names.Length; i++)
             names[i] = Local(((Fighter)i).ToString());
-        BuildUI();
+        BindUI();
         Select();
     }
 

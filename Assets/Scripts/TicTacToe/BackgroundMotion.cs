@@ -9,17 +9,8 @@ namespace TicTacToe
         {
             var topBranch = main.Q(className: "leaf");
             var bottomBranch = main.Q(className: "opposite");
-            topBranch.pickingMode = bottomBranch.pickingMode = PickingMode.Ignore;
-
-            var pattern = new VisualElement { pickingMode = PickingMode.Ignore };
-            pattern.AddToClassList("forest-pattern");
-            main.Insert(0, pattern);
-
-            var beetle = new VisualElement { pickingMode = PickingMode.Ignore };
-            beetle.AddToClassList("forest-beetle");
-            beetle.style.visibility = Visibility.Hidden;
-            main.Insert(1, beetle);
-            SceneVignette.Insert(main, 2, new Color(.07f, .10f, .03f, .42f));
+            var beetle = main.Q("Beetle");
+            SceneVignette.Bind(main.Q("Vignette"), new Color(.07f, .10f, .03f, .42f));
 
             float nextCrossing = Time.unscaledTime + 4f;
             float crossingStart = 0f;

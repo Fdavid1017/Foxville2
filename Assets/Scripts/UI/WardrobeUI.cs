@@ -19,7 +19,8 @@ namespace MainGame
         ClothingManager manager;
         ClothingPreview preview;
         Texture2D normalTabs, selectedTabs;
-        UIDocument document;
+        [SerializeField] UIDocument document;
+        bool visible;
         VisualElement overlay, cabinet, tabs, shelves, palette;
         Button closeButton;
         Label blockerTip;
@@ -53,7 +54,7 @@ namespace MainGame
 
         public void Open(Vector2 position)
         {
-            if (document || !isActiveAndEnabled) return;
+            if (visible || !isActiveAndEnabled) return;
             var hud = FindFirstObjectByType<RoomChangeUIController>().GetComponent<UIDocument>();
             foreach (var ui in FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
             {
@@ -62,44 +63,37 @@ namespace MainGame
                 hidden.Add((root, root.style.display));
                 root.style.display = DisplayStyle.None;
             }
-            document = new GameObject("Wardrobe").AddComponent<UIDocument>();
-            document.panelSettings = hud.panelSettings;
-            document.sortingOrder = 1000;
-            overlay = new VisualElement();
-            document.rootVisualElement.Add(overlay);
-            overlay.AddToClassList("wardrobe");
-            overlay.styleSheets.Add(Resources.Load<StyleSheet>("Wardrobe/Wardrobe"));
-            cabinet = Add(overlay, new VisualElement(), "cabinet");
+            document.enabled = true;
+            visible = true;
+            overlay = document.rootVisualElement.Q("overlay");
+            cabinet = overlay.Q("cabinet");
             cabinet.style.opacity = 0;
             origin = new Vector2(position.x / Screen.width, 1 - position.y / Screen.height);
             opened = Time.unscaledTime;
-            var title = Add(cabinet, new Label(Text("Wardrobe")), "title");
+            var title = cabinet.Q<Label>("title");
+            title.text = Text("Wardrobe");
             title.style.fontSize = Mathf.Min(68, 610f / Mathf.Max(1, title.text.Length));
-            closeButton = Control(cabinet, "close", "Close", Close);
-            tabs = Add(cabinet, new VisualElement(), "tabs");
+            closeButton = cabinet.Q<Button>("Close");
+            closeButton.tooltip = Text("Close");
+            closeButton.clicked += Close;
+            tabs = cabinet.Q("tabs");
             normalTabs = Resources.Load<Texture2D>("Wardrobe/Categories");
             selectedTabs = Resources.Load<Texture2D>("Wardrobe/Selected");
             for (int i = 0; i < Categories.Length; i++)
             {
                 var slot = Categories[i];
-                var tab = Control(tabs, "tab", slot.ToString(), () => Filter(slot));
-                var icon = Add(tab, new Image { image = normalTabs }, "icon");
+                var tab = tabs.Q<Button>(slot.ToString());
+                tab.tooltip = Text(slot.ToString());
+                tab.clicked += () => Filter(slot);
+                var icon = tab.Q<Image>();
+                icon.image = normalTabs;
                 icon.uv = new Rect(.022f + i * .193f, .325f, .184f, .35f);
             }
-            shelves = Add(cabinet, new VisualElement(), "shelves");
+            shelves = cabinet.Q("shelves");
             preview = gameObject.AddComponent<ClothingPreview>();
-            Add(cabinet, new Image { image = preview.Texture }, "fox");
-            palette = Add(cabinet, new VisualElement(), "palette");
-            blockerTip = Add(cabinet, new Label(), "blocker-tip");
-            blockerTip.style.position = Position.Absolute;
-            blockerTip.style.width = 270;
-            blockerTip.style.whiteSpace = WhiteSpace.Normal;
-            blockerTip.style.backgroundColor = new Color(.33f, .16f, .05f, .98f);
-            blockerTip.style.color = new Color(1, .95f, .8f);
-            blockerTip.style.fontSize = 25;
-            blockerTip.style.paddingLeft = blockerTip.style.paddingRight = 12;
-            blockerTip.style.paddingTop = blockerTip.style.paddingBottom = 8;
-            blockerTip.style.display = DisplayStyle.None;
+            cabinet.Q<Image>("fox").image = preview.Texture;
+            palette = cabinet.Q("palette");
+            blockerTip = cabinet.Q<Label>("blocker-tip");
             manager.Changed += Refresh;
             GameState.Instance.onStateChanged.AddListener(Close);
             var first = manager.Items.FirstOrDefault(item => manager.IsEquipped(item.ID))
@@ -207,7 +201,7 @@ namespace MainGame
         void Update()
         {
             if (PauseMenu.Blocked) return;
-            if (!document) return;
+            if (!visible) return;
             if (PauseMenu.TakeEscape()) { Close(); return; }
             var size = overlay.layout.size;
             if (!(size.x > 0 && size.y > 0)) return;
@@ -221,14 +215,14 @@ namespace MainGame
 
         public void Close()
         {
-            if (!document) return;
+            if (!visible) return;
             GameState.Instance.onStateChanged.RemoveListener(Close);
             manager.Changed -= Refresh;
             foreach (var (root, display) in hidden) root.style.display = display;
             hidden.Clear();
             Destroy(preview);
-            Destroy(document.gameObject);
-            document = null;
+            document.enabled = false;
+            visible = false;
             hideTip?.Pause();
             hideTip = null;
             blockerTip = null;

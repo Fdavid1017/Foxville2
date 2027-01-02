@@ -2,13 +2,14 @@ using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+[RequireComponent(typeof(UIDocument))]
+[DefaultExecutionOrder(-1)]
 public sealed class MoonlightHud : MonoBehaviour
 {
     const string RecordKey = "MoonlightCave.HighScore";
     MinigameRewardConfig.ScoreReward reward;
 
     UIDocument document;
-    PanelSettings panelSettings;
     VisualElement root;
     VisualElement ready;
     VisualElement results;
@@ -51,45 +52,34 @@ public sealed class MoonlightHud : MonoBehaviour
         }
     }
 
-    void Awake()
+    void Start()
     {
         var config = new MinigameRewardConfig();
         config.Load();
         reward = config.MoonlightCave;
         record = PlayerPrefs.GetInt(RecordKey);
-        panelSettings = Instantiate(Resources.Load<PanelSettings>("MoonlightHudPanel"));
-        panelSettings.sortingOrder = 20;
-        var ui = new GameObject("Moonlight Cave HUD");
-        ui.transform.SetParent(transform, false);
-        document = ui.AddComponent<UIDocument>();
-        document.panelSettings = panelSettings;
-
+        document = GetComponent<UIDocument>();
         root = document.rootVisualElement;
         root.pickingMode = PickingMode.Ignore;
-        root.AddToClassList("moonlight-hud");
-        root.styleSheets.Add(Resources.Load<StyleSheet>("MoonlightHud"));
+        root.Q("hud").parent.pickingMode = PickingMode.Ignore;
 
-        var title = Inset(root, "moonlight-top");
-        scoreLabel = Text(title, "0", "moonlight-score");
+        scoreLabel = root.Q<Label>("score");
+        ready = root.Q("ready");
+        root.Q<Label>("title").text = LocalizationHelper.GetLocalizedString("Main", "Minigames.MoonlightCave");
+        startRecord = ready.Q<Label>("start-record");
+        ready.Q<Label>("space").text = Caption("Space");
+        ready.Q<Label>("w").text = Caption("W");
+        ready.Q<Label>("click").text = Caption("LeftClick");
+        ready.Q<Label>("start-hint").text = Caption("StartHint");
+        BindAction(ready, "ready-quit", "Quit", Exit);
 
-        ready = Inset(root, "moonlight-ready");
-        Text(ready, LocalizationHelper.GetLocalizedString("Main", "Minigames.MoonlightCave"), "moonlight-heading");
-        startRecord = Text(ready, "", "moonlight-record");
-        var keys = Inset(ready, "moonlight-row");
-        Text(keys, Caption("Space"), "moonlight-key");
-        Text(keys, Caption("W"), "moonlight-key");
-        Text(keys, Caption("LeftClick"), "moonlight-key");
-        Text(ready, Caption("StartHint"), "moonlight-note");
-        ActionButton(ready, Caption("Quit"), Exit, "moonlight-secondary");
-
-        results = Inset(root, "moonlight-dialog");
-        Text(results, Caption("Result"), "moonlight-heading");
-        finalScore = Text(results, "", "moonlight-note");
-        finalRecord = Text(results, "", "moonlight-record");
-        rewardLabel = Text(results, "", "moonlight-reward");
-        var resultActions = Inset(results, "moonlight-row");
-        ActionButton(resultActions, Caption("Retry"), () => Retry?.Invoke());
-        ActionButton(resultActions, Caption("Quit"), Exit, "moonlight-secondary");
+        results = root.Q("results");
+        results.Q<Label>("result-title").text = Caption("Result");
+        finalScore = results.Q<Label>("final-score");
+        finalRecord = results.Q<Label>("final-record");
+        rewardLabel = results.Q<Label>("reward");
+        BindAction(results, "retry", "Retry", () => Retry?.Invoke());
+        BindAction(results, "results-quit", "Quit", Exit);
 
         Ready();
     }
@@ -143,12 +133,6 @@ public sealed class MoonlightHud : MonoBehaviour
         AsyncLoader.Instance.LoadLevel(SceneNames.MainScene);
     }
 
-    void OnDestroy()
-    {
-        if (panelSettings != null)
-            Destroy(panelSettings);
-    }
-
     void SetScore(int score)
     {
         if (shownScore == score)
@@ -166,30 +150,10 @@ public sealed class MoonlightHud : MonoBehaviour
         element.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
     }
 
-    static VisualElement Inset(VisualElement parent, string className)
+    static void BindAction(VisualElement parent, string name, string key, Action action)
     {
-        var element = new VisualElement { pickingMode = PickingMode.Ignore };
-        element.AddToClassList(className);
-        parent.Add(element);
-        return element;
-    }
-
-    static Label Text(VisualElement parent, string text, string className)
-    {
-        var label = new Label(text) { pickingMode = PickingMode.Ignore };
-        label.AddToClassList(className);
-        parent.Add(label);
-        return label;
-    }
-
-    static Button ActionButton(VisualElement parent, string text, Action action, string className = null)
-    {
-        var button = new Button(action) { text = text };
-        button.AddToClassList("moonlight-action");
-        if (className != null)
-            button.AddToClassList(className);
-
-        parent.Add(button);
-        return button;
+        var button = parent.Q<Button>(name);
+        button.text = Caption(key);
+        button.clicked += action;
     }
 }

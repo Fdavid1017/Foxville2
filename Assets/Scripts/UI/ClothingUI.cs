@@ -20,7 +20,7 @@ namespace MainGame
         ClothingManager manager;
         ClothingPreview preview;
         ClothingItem selection;
-        UIDocument document;
+        [SerializeField] UIDocument document;
         VisualElement overlay, stage, tabs, portrait, price, pulse, actionArea;
         Label blockerTip;
         IVisualElementScheduledItem hideTip;
@@ -29,10 +29,10 @@ namespace MainGame
         ShopMoneyDisplay wallet;
         ShopSaleTag priceTag;
         Button action;
-        SpriteRenderer blur;
+        UI.ShopBackgroundBlur blur;
         Vector2 origin;
         float opened;
-        bool hovering, opening;
+        bool hovering, opening, visible;
 
         void OnEnable()
         {
@@ -73,7 +73,7 @@ namespace MainGame
 
         public void Open(Vector2 screenPosition)
         {
-            if (document || !isActiveAndEnabled) return;
+            if (visible || !isActiveAndEnabled) return;
             manager.OpenShop();
             var hud = FindFirstObjectByType<RoomChangeUIController>().GetComponent<UIDocument>();
             foreach (var ui in FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
@@ -83,47 +83,40 @@ namespace MainGame
                 hidden.Add((root, root.style.display));
                 root.style.display = DisplayStyle.None;
             }
-            document = new GameObject("Clothing shop").AddComponent<UIDocument>();
-            document.panelSettings = hud.panelSettings;
-            document.sortingOrder = 1000;
-            overlay = Box(document.rootVisualElement, "clothes");
-            overlay.styleSheets.Add(Resources.Load<StyleSheet>("ClothingShop/Shop"));
+            document.enabled = true;
+            visible = true;
+            overlay = document.rootVisualElement.Q("overlay");
             origin = new Vector2(screenPosition.x / Screen.width, 1 - screenPosition.y / Screen.height);
             opened = Time.unscaledTime;
             opening = true;
-            stage = Box(overlay, "stage");
+            stage = overlay.Q("stage");
             overlay.RegisterCallback<GeometryChangedEvent>(evt => AnimateOpening(evt.newRect.size));
             stage.style.opacity = 0;
-            var panel = Box(stage, "panel");
-            var header = Box(panel, "header");
-            Box(header, "hanger");
-            Add(header, new Label(Text("Clothing.Shop")) { name = "Title" }, "title");
-            var controls = Box(panel, "shop-controls");
-            balance = Money(controls, "wallet");
-            CloseButtonLayout.Apply(Add(controls, new Button(Close) { tooltip = Text("Clothing.Close") }, "close"), 1f, balance.parent);
-            tabs = Box(panel, "tabs");
+            overlay.Q<Label>("Title").text = Text("Clothing.Shop");
+            balance = overlay.Q<Label>("balance");
+            var close = overlay.Q<Button>("close");
+            close.clicked += Close;
+            close.tooltip = Text("Clothing.Close");
+            CloseButtonLayout.Apply(close, 1f, balance.parent);
+            tabs = overlay.Q("tabs");
             Tab(null);
-            var body = Box(panel, "body");
-            grid = Add(body, new ScrollView(ScrollViewMode.Vertical), "grid");
-            grid.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
-            grid.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            grid = overlay.Q<ScrollView>("grid");
             grid.contentContainer.RegisterCallback<GeometryChangedEvent>(UpdateScrollbar);
             grid.contentViewport.RegisterCallback<GeometryChangedEvent>(UpdateScrollbar);
-            var right = Box(body, "right");
-            var area = Box(right, "area");
+            var area = overlay.Q("area");
             preview = gameObject.AddComponent<ClothingPreview>();
-            portrait = Add(area, new Image { image = preview.Texture }, "portrait");
+            var previewImage = area.Q<Image>("portrait");
+            previewImage.image = preview.Texture;
+            portrait = previewImage;
             area.RegisterCallback<PointerEnterEvent>(_ => Hover(true));
             area.RegisterCallback<PointerLeaveEvent>(_ => Hover(false));
             foreach (ClothingCategory category in Enum.GetValues(typeof(ClothingCategory)))
             {
                 Tab(category);
-                var paw = Add(portrait, new Button(() => Filter(category)), "hit");
+                var paw = portrait.Q<Button>("hit-" + category);
+                paw.clicked += () => Filter(category);
                 paw.tooltip = Text("Clothing." + category);
-                var dot = Box(paw, "dot");
-                Box(dot, "paw");
-                var ring = Box(paw, "ring");
-                ring.pickingMode = PickingMode.Ignore;
+                var ring = paw.Q(className: "ring");
                 paw.RegisterCallback<PointerEnterEvent>(_ => pulse = ring);
                 paw.RegisterCallback<PointerLeaveEvent>(_ =>
                 {
@@ -133,32 +126,16 @@ namespace MainGame
                 paws.Add(category, paw);
             }
             Hover(false);
-            palette = Box(area, "palette");
-            var footer = Box(right, "footer");
-            amount = Money(footer, "price");
+            palette = area.Q("palette");
+            amount = overlay.Q<Label>("amount");
             price = amount.parent;
             priceTag = new ShopSaleTag();
             price.Insert(0, priceTag);
-            actionArea = Box(footer, "action-area");
-            actionArea.style.flexGrow = 1;
-            actionArea.style.height = 80;
-            actionArea.style.justifyContent = Justify.Center;
-            action = Add(actionArea, new Button(Apply), "action");
-            action.style.width = Length.Percent(100);
+            actionArea = overlay.Q("action-area");
+            action = actionArea.Q<Button>("action");
+            action.clicked += Apply;
             actionArea.RegisterCallback<PointerDownEvent>(_ => ShowBlocker());
-            blockerTip = Add(actionArea, new Label(), "blocker-tip");
-            blockerTip.pickingMode = PickingMode.Ignore;
-            blockerTip.style.position = Position.Absolute;
-            blockerTip.style.bottom = Length.Percent(100);
-            blockerTip.style.left = 0;
-            blockerTip.style.right = 0;
-            blockerTip.style.whiteSpace = WhiteSpace.Normal;
-            blockerTip.style.backgroundColor = new Color(.12f, .22f, .26f, .98f);
-            blockerTip.style.color = Color.white;
-            blockerTip.style.fontSize = 24;
-            blockerTip.style.paddingLeft = blockerTip.style.paddingRight = 12;
-            blockerTip.style.paddingTop = blockerTip.style.paddingBottom = 8;
-            blockerTip.style.display = DisplayStyle.None;
+            blockerTip = actionArea.Q<Label>("blocker-tip");
             foreach (var (key, variants) in manager.Products)
             {
                 var card = Add(grid.contentContainer, new Button(() => SelectProduct(variants)), "card");
@@ -188,13 +165,15 @@ namespace MainGame
             manager.Changed += Refresh;
             GameState.Instance.onStateChanged.AddListener(Close);
             Filter(null);
-            blur = ConsumablesShopUIController.CreateBackgroundBlur(Camera.main);
+            blur = UI.ShopBackgroundBlur.Show(Camera.main);
         }
 
         void Tab(ClothingCategory? category)
         {
             var key = category.HasValue ? "Clothing." + category : "Shop.All";
-            Add(tabs, new Button(() => Filter(category)) { text = Text(key), name = key }, "tab");
+            var button = tabs.Q<Button>(key);
+            button.text = Text(key);
+            button.clicked += () => Filter(category);
         }
 
         void UpdateScrollbar(GeometryChangedEvent evt)
@@ -342,7 +321,7 @@ namespace MainGame
         void LateUpdate()
         {
             if (PauseMenu.Blocked) return;
-            if (!document) return;
+            if (!visible) return;
             if (PauseMenu.TakeEscape()) { Close(); return; }
             var size = overlay.layout.size;
             if (!(size.x > 0 && size.y > 0)) return;
@@ -374,12 +353,6 @@ namespace MainGame
             stage.style.scale = new Scale(Vector3.one * (scale * Mathf.Lerp(.08f, 1, t)));
             stage.style.translate = new Translate((origin.x - .5f) * size.x * (1-t), (origin.y - .5f) * size.y * (1-t));
             stage.style.opacity = t;
-            if (blur)
-            {
-                var cam = blur.GetComponentInParent<Camera>();
-                float height = cam.orthographicSize * 2;
-                blur.transform.localScale = new Vector3(height * cam.aspect, height, 1);
-            }
             int index = 0;
             foreach (var card in grid.contentContainer.Children().Take(6))
             {
@@ -394,22 +367,18 @@ namespace MainGame
 
         public void Close()
         {
-            if (!document) return;
+            if (!visible) return;
             GameState.Instance.onStateChanged.RemoveListener(Close);
             manager.Changed -= Refresh;
             wallet?.Dispose();
             wallet = null;
             foreach (var (element, display) in hidden) element.style.display = display;
             hidden.Clear();
-            if (blur)
-            {
-                Destroy(blur.sharedMaterial);
-                Destroy(blur.sprite);
-                Destroy(blur.gameObject);
-            }
+            if (blur) blur.Hide();
+            blur = null;
             Destroy(preview);
-            Destroy(document.gameObject);
-            document = null;
+            document.enabled = false;
+            visible = false;
             action = null;
             hideTip?.Pause();
             hideTip = null;

@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 public sealed class SceneVignette : RawImage
 {
     static Texture2D mask;
-    Color tint;
+    [SerializeField] Color tint;
 
     static Texture2D Mask
     {
@@ -34,27 +34,8 @@ public sealed class SceneVignette : RawImage
         }
     }
 
-    public static void Add(RectTransform background, Color tint)
+    public static void Bind(VisualElement overlay, Color tint)
     {
-        var overlay = new GameObject("Vignette", typeof(RectTransform), typeof(CanvasRenderer))
-            .AddComponent<SceneVignette>();
-        var rect = overlay.rectTransform;
-        rect.SetParent(background, false);
-        rect.anchorMin = Vector2.zero;
-        rect.anchorMax = Vector2.one;
-        rect.offsetMin = rect.offsetMax = Vector2.zero;
-        overlay.raycastTarget = false;
-        overlay.canvasRenderer.cullTransparentMesh = true;
-        overlay.texture = Mask;
-        overlay.tint = tint;
-        overlay.Refresh();
-    }
-
-    public static void Insert(VisualElement parent, int index, Color tint)
-    {
-        var overlay = new VisualElement { name = "scene-vignette", pickingMode = PickingMode.Ignore };
-        overlay.style.position = Position.Absolute;
-        overlay.style.left = overlay.style.right = overlay.style.top = overlay.style.bottom = 0;
         overlay.style.backgroundImage = Background.FromTexture2D(Mask);
         overlay.style.unityBackgroundImageTintColor = tint;
 
@@ -65,7 +46,11 @@ public sealed class SceneVignette : RawImage
             Refresh();
         });
         overlay.RegisterCallback<DetachFromPanelEvent>(evt => FoxGraphics.EffectsChanged -= Refresh);
-        parent.Insert(index, overlay);
+        if (overlay.panel != null)
+        {
+            FoxGraphics.EffectsChanged += Refresh;
+            Refresh();
+        }
     }
 
     public static void Draw(Color tint)
@@ -81,6 +66,7 @@ public sealed class SceneVignette : RawImage
     protected override void OnEnable()
     {
         base.OnEnable();
+        if (Application.isPlaying) texture = Mask;
         FoxGraphics.EffectsChanged += Refresh;
         Refresh();
     }

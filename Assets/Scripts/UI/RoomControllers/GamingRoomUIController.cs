@@ -14,6 +14,7 @@ public class GamingRoomUIController : MonoBehaviour
     public GamingRoomController roomController;
 
     MiniGame[] games;
+    VisualTreeAsset cartridgeTemplate;
     VisualElement desk;
     VisualElement shelf;
     Button previous;
@@ -29,6 +30,7 @@ public class GamingRoomUIController : MonoBehaviour
 
     void OnEnable()
     {
+        cartridgeTemplate = Resources.Load<VisualTreeAsset>("MinigameCartridge");
         var root = uiDocument.rootVisualElement;
         desk = root.Q("Desk");
         shelf = desk.Q("Shelf");
@@ -117,17 +119,13 @@ public class GamingRoomUIController : MonoBehaviour
         }
     }
 
-    static Button Cartridge(MiniGame game)
+    Button Cartridge(MiniGame game)
     {
-        var cartridge = new Button();
-        cartridge.AddToClassList("cartridge");
-        var icon = game.cartridgeIcon ? game.cartridgeIcon : game.cover;
-        var sticker = new Image { sprite = icon, scaleMode = ScaleMode.ScaleToFit };
-        sticker.AddToClassList("sticker");
-        cartridge.Add(sticker);
-        var grip = new VisualElement();
-        grip.AddToClassList("grip");
-        cartridge.Add(grip);
+        var cartridge = cartridgeTemplate.Instantiate().Q<Button>();
+        cartridge.RemoveFromHierarchy();
+        var sticker = cartridge.Q<Image>("Sticker");
+        sticker.sprite = game.cartridgeIcon ? game.cartridgeIcon : game.cover;
+        sticker.scaleMode = ScaleMode.ScaleToFit;
         return cartridge;
     }
 

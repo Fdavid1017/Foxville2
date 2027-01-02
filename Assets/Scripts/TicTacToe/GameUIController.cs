@@ -33,9 +33,6 @@ namespace TicTacToe
             {
                 int index = i;
                 cells[i] = root.Q<Button>("Cell" + i);
-                var frame = new VisualElement { pickingMode = PickingMode.Ignore };
-                frame.AddToClassList("winner-frame");
-                cells[i].Add(frame);
                 cells[i].clicked += () =>
                 {
                     if (gameManager.IsPlayersTurn)

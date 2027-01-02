@@ -21,13 +21,13 @@ namespace MainGame
         Vector3 feedingScale;
         bool feedingPoseInitialized;
         bool sadPose;
-        SpriteRenderer sadMouth;
+        [SerializeField] SpriteRenderer sadMouth;
+        [SerializeField] SickFoxVisuals sickFoxVisuals;
 
         new void Awake()
         {
             base.Awake();
-            if (smile != null && GetComponentInParent<PetController>() != null)
-                gameObject.AddComponent<SickFoxVisuals>().Initialize(this, smile);
+            if (sickFoxVisuals != null) sickFoxVisuals.Initialize(this, smile);
         }
 
         public Vector3 FeedingAnchor
@@ -85,25 +85,6 @@ namespace MainGame
         {
             if (sadPose == sad) return;
             sadPose = sad;
-            if (sad && sadMouth == null && smile != null && smile.sprite != null)
-            {
-                var sprite = Resources.Load<Sprite>("FoxExpressions/SadMouth");
-                if (sprite != null)
-                {
-                    sadMouth = new GameObject("Sad Mouth").AddComponent<SpriteRenderer>();
-                    var target = sadMouth.transform;
-                    target.SetParent(smile.transform.parent, false);
-                    target.localPosition = smile.transform.localPosition;
-                    target.localRotation = smile.transform.localRotation;
-                    var size = smile.sprite.bounds.size;
-                    var sourceScale = smile.transform.localScale;
-                    target.localScale = new Vector3(sourceScale.x * size.x * .82f / sprite.bounds.size.x,
-                        sourceScale.y * size.y * .66f / sprite.bounds.size.y, sourceScale.z);
-                    sadMouth.sprite = sprite;
-                    sadMouth.sortingLayerID = smile.sortingLayerID;
-                    sadMouth.sortingOrder = smile.sortingOrder;
-                }
-            }
             RefreshPose();
         }
 

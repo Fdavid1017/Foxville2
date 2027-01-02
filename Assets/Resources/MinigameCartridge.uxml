@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Button class="cartridge">
+        <ui:Image name="Sticker" class="sticker" />
+        <ui:VisualElement class="grip" />
+    </ui:Button>
+</ui:UXML>

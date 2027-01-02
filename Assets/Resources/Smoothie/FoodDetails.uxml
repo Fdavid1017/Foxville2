@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="FoodDetails.uss" />
+    <ui:VisualElement name="notebook" class="food-notebook" picking-mode="Ignore" style="display: none;">
+        <ui:VisualElement name="icon" class="food-image" picking-mode="Ignore" />
+        <ui:Label name="food-name" class="food-name" picking-mode="Ignore" />
+        <ui:VisualElement class="food-stats" picking-mode="Ignore">
+            <ui:VisualElement class="food-effect" picking-mode="Ignore">
+                <ui:VisualElement class="food-stat-icon food-stat-hunger" picking-mode="Ignore" />
+                <ui:Label name="Hunger" class="food-effect-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="food-effect" picking-mode="Ignore">
+                <ui:VisualElement class="food-stat-icon food-stat-mood" picking-mode="Ignore" />
+                <ui:Label name="Mood" class="food-effect-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="food-effect" picking-mode="Ignore">
+                <ui:VisualElement class="food-stat-icon food-stat-fatigue" picking-mode="Ignore" />
+                <ui:Label name="Fatigue" class="food-effect-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="recipe" class="food-recipe" picking-mode="Ignore">
+            <ui:Label name="recipe-title" class="food-recipe-title" picking-mode="Ignore" />
+            <ui:VisualElement name="ingredients" class="food-ingredients" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,14 +1,12 @@
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.UI;
 
 namespace PixelColoring
 {
     internal static class WorkshopUI
     {
-        static readonly Dictionary<string, Sprite> Frames = new();
+
         public static TMP_FontAsset Font;
         public static string T(string key, params object[] arguments) =>
             LocalizationHelper.GetLocalizedString("PixelColoring", key, arguments);
@@ -33,15 +31,7 @@ namespace PixelColoring
             var rect = Group(parent, name);
             Place(rect, x, y, w, h);
             var image = rect.gameObject.AddComponent<Image>();
-            if (!Frames.TryGetValue(style, out var sprite) || !sprite)
-            {
-                var tex = Resources.Load<Texture2D>("Workshop/" + style);
-                float border = style == "meter" ? 14 : style.StartsWith("action") ? 24 : 32;
-                sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), Vector2.one * .5f,
-                    100, 0, SpriteMeshType.FullRect, Vector4.one * border);
-                Frames[style] = sprite;
-            }
-            image.sprite = sprite;
+            image.sprite = Resources.Load<Sprite>("Workshop/" + style);
             image.type = Image.Type.Sliced;
             if (style == "meter") image.pixelsPerUnitMultiplier = 2.5f;
             image.raycastTarget = false;
@@ -80,44 +70,21 @@ namespace PixelColoring
             return image;
         }
 
-        public const float FooterHeight = 72;
-        public const float FooterY = 770;
-
-        public static Button GalleryButton(Transform parent, float x, UnityAction click, float y = FooterY) =>
-            Button(parent, T("gallery"), x, y, 190, FooterHeight, click, "cream", "gallery");
-
-        public static Button Button(Transform parent, string text, float x, float y, float w, float h, UnityAction click, string style = "brown", string icon = null, float iconScale = 1)
+        public static void SetButtonText(Button button, string text)
         {
-            string faceStyle = "action" + char.ToUpperInvariant(style[0]) + style.Substring(1);
-            var face = Panel(parent, text, x, y, w, h, faceStyle);
-            var button = UI.FeedbackButton.AddTo(face);
-            button.onClick.AddListener(click);
-            bool light = style == "brown" || style == "green";
-            float iconSize = Mathf.Min(48, h * .56f) * iconScale;
-            float gap = icon == null ? 0 : 18;
-            float iconWidth = icon == null ? 0 : iconSize;
-            float left = (w - iconWidth) * .5f;
-            if (!string.IsNullOrEmpty(text))
-            {
-                float fontSize = Mathf.Min(48, h * .54f);
-                var label = Label(face.transform, text, 0, 0, w, h, fontSize, light);
-                label.textWrappingMode = TextWrappingModes.NoWrap;
-                label.enableAutoSizing = false;
-                label.fontSize = fontSize;
-                label.alignment = TextAlignmentOptions.MidlineLeft;
-                float available = w - iconWidth - gap - 40;
-                float width = Mathf.Min(available, label.GetPreferredValues(text).x + 4);
-                left = (w - iconWidth - gap - width) * .5f;
-                Place(label.rectTransform, left + iconWidth + gap, 0, width, h);
-                label.fontSizeMin = fontSize * .55f;
-                label.enableAutoSizing = true;
-            }
-            if (icon != null)
-            {
-                float opticalOffset = icon == "previous" ? -iconSize * .07f : icon == "next" ? iconSize * .07f : 0;
-                Icon(face.transform, icon, left + opticalOffset, (h - iconSize) * .5f, iconSize);
-            }
-            return button;
+            var face = (RectTransform)button.transform;
+            var label = button.GetComponentInChildren<TMP_Text>(true);
+            var icon = face.Find("Icon") as RectTransform;
+            label.text = text;
+            float w = face.sizeDelta.x;
+            float h = face.sizeDelta.y;
+            float iconWidth = icon ? icon.sizeDelta.x : 0;
+            float gap = icon ? 18 : 0;
+            float width = Mathf.Min(w - iconWidth - gap - 40, label.GetPreferredValues(text).x + 4);
+            float left = (w - iconWidth - gap - width) * .5f;
+            Place(label.rectTransform, left + iconWidth + gap, 0, width, h);
+            if (icon)
+                icon.anchoredPosition = new Vector2(left + iconWidth * .5f, -h * .5f);
         }
     }
 }

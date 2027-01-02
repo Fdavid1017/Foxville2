@@ -5,14 +5,9 @@ namespace Hangman
 {
     sealed class ForestAnimation : System.IDisposable
     {
-        readonly VisualElement stage;
         readonly VisualElement[] lights;
-        readonly VisualElement fireflies = new() { pickingMode = PickingMode.Ignore };
+        readonly VisualElement fireflies;
         readonly Image[] foliage;
-        static readonly Rect[] FoliageBounds =
-        {
-            new(-8, 739, 272, 208), new(56, 713, 152, 84), new(523, 29, 208, 120)
-        };
         readonly Vector2[] centers =
         {
             new(100, 484), new(200, 530), new(182, 650), new(590, 434),
@@ -38,7 +33,6 @@ namespace Hangman
 
         public ForestAnimation(VisualElement stage, VisualElement[] lights, Sprite[] foliageSprites, Texture2D foxSheet)
         {
-            this.stage = stage;
             fox = stage.Q<Image>("Fox");
             fox.image = foxSheet;
             AdvancePose(0);
@@ -46,23 +40,13 @@ namespace Hangman
             foliage = new Image[foliageSprites.Length];
             for (int i = 0; i < foliage.Length; i++)
             {
-                var bounds = FoliageBounds[i];
-                var leaves = new Image { sprite = foliageSprites[i], scaleMode = ScaleMode.StretchToFill, pickingMode = PickingMode.Ignore };
-                leaves.style.position = Position.Absolute;
-                leaves.style.left = bounds.x;
-                leaves.style.top = bounds.y;
-                leaves.style.width = bounds.width;
-                leaves.style.height = bounds.height;
-                leaves.style.transformOrigin = new TransformOrigin(Length.Percent(50), Length.Percent(i == 2 ? 0 : 100));
-                stage.Insert(i, leaves);
+                var leaves = stage.Q<Image>("Foliage" + i);
+                leaves.sprite = foliageSprites[i];
                 foliage[i] = leaves;
             }
 
-            fireflies.style.position = Position.Absolute;
-            fireflies.style.width = 750;
-            fireflies.style.height = 941;
+            fireflies = stage.Q("Fireflies");
             fireflies.generateVisualContent += DrawFireflies;
-            stage.Insert(foliage.Length + 1, fireflies);
         }
 
         public void Tick(float seconds)
@@ -122,7 +106,7 @@ namespace Hangman
         public void Dispose()
         {
             fireflies.generateVisualContent -= DrawFireflies;
-            foreach (var leaves in foliage) leaves.RemoveFromHierarchy();
+
         }
     }
 }

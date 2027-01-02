@@ -33,7 +33,7 @@ public sealed class MoonhoppGame : MonoBehaviour
         config.Load();
         reward = config.Moonhopp;
         record = PlayerPrefs.GetInt(RecordKey);
-        view.Build(Continue, Exit);
+        view.Bind(Continue, Exit);
         Restart();
     }
 

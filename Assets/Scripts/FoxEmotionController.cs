@@ -18,7 +18,8 @@ namespace MainGame
         PetLoveDisplayController love;
         Transform leftBrow, rightBrow;
         Quaternion leftRest, rightRest;
-        SpriteRenderer leftEye, rightEye, rightTear;
+        [SerializeField] SpriteRenderer rightTear;
+        SpriteRenderer leftEye, rightEye;
         Sprite rightOpen;
         FoxEyeController[] gaze;
         FoxEmotion current, pending;
@@ -43,27 +44,6 @@ namespace MainGame
             rightBrow = head.Find("Eyebrow_R");
             if (leftBrow != null) leftRest = leftBrow.localRotation;
             if (rightBrow != null) rightRest = rightBrow.localRotation;
-            var tear = Resources.Load<Sprite>("FoxExpressions/Tear");
-            if (tear != null)
-            {
-                var side = leftEye.transform.position.x < rightEye.transform.position.x ? -1f : 1f;
-                rightTear = CreateTear(rightEye, tear, -side);
-            }
-        }
-
-        static SpriteRenderer CreateTear(SpriteRenderer eye, Sprite sprite, float side)
-        {
-            var tear = new GameObject("Tear").AddComponent<SpriteRenderer>();
-            tear.transform.SetParent(eye.transform, false);
-            tear.sprite = sprite;
-            var bounds = eye.sprite.bounds;
-            tear.transform.localPosition = bounds.center + new Vector3(side * bounds.size.x * .34f, -bounds.size.y * .32f, 0f);
-            var scale = bounds.size.y * .52f / sprite.bounds.size.y;
-            tear.transform.localScale = Vector3.one * scale;
-            tear.sortingLayerID = eye.sortingLayerID;
-            tear.sortingOrder = eye.sortingOrder + 3;
-            tear.enabled = false;
-            return tear;
         }
 
         void LateUpdate()

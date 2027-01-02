@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Workspace.uss" />
+    <ui:VisualElement name="shade" class="smoothie-shade" style="display: none;">
+        <ui:VisualElement class="smoothie-card">
+            <ui:VisualElement name="pantry" class="smoothie-pantry">
+                <ui:Label name="heading" class="smoothie-heading" picking-mode="Ignore" />
+                <ui:ScrollView name="ingredients" class="smoothie-ingredients" />
+            </ui:VisualElement>
+            <ui:VisualElement class="smoothie-worktop">
+                <ui:VisualElement name="stage" class="smoothie-stage">
+                    <ui:VisualElement class="smoothie-counter" picking-mode="Ignore" />
+                    <ui:VisualElement name="machine" class="smoothie-machine" picking-mode="Ignore">
+                        <ui:VisualElement name="outline" class="smoothie-outline" picking-mode="Ignore" />
+                        <ui:VisualElement name="jar" class="smoothie-jar" />
+                        <ui:Button name="power" class="smoothie-power interactable" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="glass" class="smoothie-glass" picking-mode="Ignore">
+                        <ui:VisualElement name="glass-fill" class="smoothie-glass-fill" picking-mode="Ignore">
+                            <ui:VisualElement name="filled-glass" class="smoothie-filled-glass" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="stream" class="smoothie-stream" picking-mode="Ignore" />
+                    <ui:Label name="count" class="smoothie-count" picking-mode="Ignore" />
+                    <ui:Label name="mix-label" class="smoothie-mix-label" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="status" class="smoothie-status" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button name="close" class="smoothie-close interactable" />
+        <ui:VisualElement name="ghost" class="smoothie-ghost" picking-mode="Ignore" style="display: none;" />
+    </ui:VisualElement>
+</ui:UXML>
