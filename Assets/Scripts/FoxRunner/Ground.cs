@@ -10,7 +10,7 @@ namespace FoxRunner
         void Awake()
         {
             AddLayer("sky", -1.65f, 8.6f, 0.035f, -40);
-            AddLayer("trees", 1.1f, 3.25f, 0.32f, -30);
+            AddLayer("trees", 0.5f, 3.25f, 0.32f, -30);
             AddLayer("fence", 0.08f, 1.36f, 0.65f, -20);
             AddLayer("ground", -1.6f, 2.6f, 1f, -10);
         }
