@@ -143,9 +143,10 @@ public sealed class PauseMenu : MonoBehaviour
                 screen.filterMode = pass.filterMode = FilterMode.Bilinear;
                 screen.wrapMode = pass.wrapMode = TextureWrapMode.Clamp;
                 ScreenCapture.CaptureScreenshotIntoRenderTexture(screen);
-                blur.SetVector(BlurDirection, new Vector4(.012f * height / width, 0, 0, 0));
-                Graphics.Blit(screen, pass, blur);
-                blur.SetVector(BlurDirection, new Vector4(0, .012f, 0, 0));
+                Graphics.Blit(screen, backdrop);
+                blur.SetVector(BlurDirection, new Vector4(1f / reducedWidth, 0, 0, 0));
+                Graphics.Blit(backdrop, pass, blur);
+                blur.SetVector(BlurDirection, new Vector4(0, 1f / reducedHeight, 0, 0));
                 Graphics.Blit(pass, backdrop, blur);
             }
             finally
@@ -168,6 +169,7 @@ public sealed class PauseMenu : MonoBehaviour
             {
                 image = backdrop,
                 scaleMode = ScaleMode.StretchToFill,
+                uv = new Rect(0, 1, 1, -1),
                 tintColor = new Color(.68f, .65f, .72f),
                 pickingMode = PickingMode.Ignore
             };
