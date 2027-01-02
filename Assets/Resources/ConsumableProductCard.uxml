@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Button name="Product" class="shop-product interactable">
+        <ui:VisualElement name="Icon" class="shop-product-icon" />
+        <ui:VisualElement class="shop-product-info">
+            <ui:Label name="Name" class="shop-product-name" />
+            <ui:VisualElement name="Effects" class="shop-product-effects">
+                <ui:VisualElement name="Hunger" class="shop-effect">
+                    <ui:VisualElement class="shop-icon-hunger" />
+                    <ui:Label class="shop-effect-value" />
+                </ui:VisualElement>
+                <ui:VisualElement name="Mood" class="shop-effect">
+                    <ui:VisualElement class="shop-icon-mood" />
+                    <ui:Label class="shop-effect-value" />
+                </ui:VisualElement>
+                <ui:VisualElement name="Fatigue" class="shop-effect">
+                    <ui:VisualElement class="shop-icon-fatigue" />
+                    <ui:Label class="shop-effect-value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="shop-product-price">
+            <ui:VisualElement class="shop-coin" />
+            <ui:Label name="Price" />
+        </ui:VisualElement>
+    </ui:Button>
+</ui:UXML>

@@ -30,6 +30,7 @@ namespace UI.RoomControllers
         readonly List<(VisualElement element, StyleEnum<DisplayStyle> display)> hiddenHud = new();
 
         UIDocument document;
+        VisualTreeAsset productCard;
         VisualElement overlay, stage, walletSlot, detail, detailIcon;
         ScrollView categories, productList;
         Button closeButton, buyButton, selectedCategory;
@@ -51,6 +52,7 @@ namespace UI.RoomControllers
         void OnEnable()
         {
             document = GetComponent<UIDocument>();
+            productCard ??= Resources.Load<VisualTreeAsset>("ConsumableProductCard");
             var root = document.rootVisualElement;
             overlay = root.Q("ShopOverlay");
             stage = root.Q("ShopStage");
@@ -217,29 +219,20 @@ namespace UI.RoomControllers
 
         void CreateProduct(ConsumableItem item)
         {
-            var button = Styled(Interactive(new Button(() => Select(item))), "shop-product");
+            var button = productCard.Instantiate().Q<Button>("Product");
+            button.RemoveFromHierarchy();
             button.name = item.ID;
-            var icon = Styled(new VisualElement(), "shop-product-icon");
-            icon.style.backgroundImage = new StyleBackground(item.Icon);
-            var info = Styled(new VisualElement(), "shop-product-info");
-            var name = Styled(new Label(), "shop-product-name");
-            var effects = Styled(new VisualElement(), "shop-product-effects");
+            button.clicked += () => Select(item);
+            button.Q("Icon").style.backgroundImage = new StyleBackground(item.Icon);
+            var name = button.Q<Label>("Name");
+            var value = button.Q<Label>("Price");
+            var effects = button.Q("Effects");
             var values = new[]
             {
-                CreateEffect(effects, "Hunger", item.HungerModifier),
-                CreateEffect(effects, "Mood", item.MoodModifier),
-                CreateEffect(effects, "Fatigue", item.FatigueModifier)
+                BindEffect(effects, "Hunger", item.HungerModifier),
+                BindEffect(effects, "Mood", item.MoodModifier),
+                BindEffect(effects, "Fatigue", item.FatigueModifier)
             };
-            info.Add(name);
-            info.Add(effects);
-
-            var price = Styled(new VisualElement(), "shop-product-price");
-            price.Add(Styled(new VisualElement(), "shop-coin"));
-            var value = new Label();
-            price.Add(value);
-            button.Add(icon);
-            button.Add(info);
-            button.Add(price);
             productList.Add(button);
             var tag = new ShopSaleTag(true);
             if (effects.childCount == 3 && sales.Find(item.ID) != null)
@@ -253,17 +246,17 @@ namespace UI.RoomControllers
             });
         }
 
-        Label CreateEffect(VisualElement parent, string stat, int change)
+        Label BindEffect(VisualElement parent, string stat, int change)
         {
-            if (change == 0) return null;
+            var effect = parent.Q(stat);
+            if (change == 0)
+            {
+                effect.RemoveFromHierarchy();
+                return null;
+            }
 
-            var effect = Styled(new VisualElement(), "shop-effect");
-            var icon = Styled(new VisualElement(), $"shop-icon-{stat.ToLowerInvariant()}");
-            var value = Styled(new Label(), "shop-effect-value");
+            var value = effect.Q<Label>();
             value.EnableInClassList("is-negative", change < 0);
-            effect.Add(icon);
-            effect.Add(value);
-            parent.Add(effect);
             Bind(ShopTable, $"Shop.{stat}", text => effect.tooltip = text);
             return value;
         }

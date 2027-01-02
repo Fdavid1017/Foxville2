@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="CardHolder" class="card-holder" style="position: absolute; width: 246px; height: 193px;">
+        <ui:Button name="Card" class="card interactable" style="position: relative;">
+            <ui:Image name="Art" class="art" picking-mode="Ignore" />
+            <ui:VisualElement name="Pipette" class="pipette" picking-mode="Ignore" />
+            <ui:Label name="Check" text="✓" class="check" picking-mode="Ignore" />
+        </ui:Button>
+    </ui:VisualElement>
+</ui:UXML>

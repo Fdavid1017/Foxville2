@@ -18,6 +18,7 @@ namespace MainGame
         readonly List<(VisualElement root, StyleEnum<DisplayStyle> display)> hidden = new();
         ClothingManager manager;
         ClothingPreview preview;
+        VisualTreeAsset cardTemplate;
         Texture2D normalTabs, selectedTabs;
         [SerializeField] UIDocument document;
         bool visible;
@@ -90,6 +91,7 @@ namespace MainGame
                 icon.uv = new Rect(.022f + i * .193f, .325f, .184f, .35f);
             }
             shelves = cabinet.Q("shelves");
+            cardTemplate ??= Resources.Load<VisualTreeAsset>("Wardrobe/Card");
             preview = gameObject.AddComponent<ClothingPreview>();
             cabinet.Q<Image>("fox").image = preview.Texture;
             palette = cabinet.Q("palette");
@@ -133,18 +135,21 @@ namespace MainGame
                 var variants = products[start + i];
                 var worn = variants.FirstOrDefault(item => manager.IsEquipped(item.ID));
                 var item = worn ?? variants[0];
-                var holder = Add(shelves, new VisualElement(), "card-holder");
-                holder.pickingMode = PickingMode.Position;
+                var holder = cardTemplate.Instantiate().Q("CardHolder");
+                holder.RemoveFromHierarchy();
+                shelves.Add(holder);
                 int left = 222 + (i % 2) * 269;
                 int top = 304 + (i / 2) * 227;
-                holder.style.position = Position.Absolute;
                 holder.style.left = left;
                 holder.style.top = top;
-                holder.style.width = 246;
-                holder.style.height = 193;
                 var blocker = worn == null ? manager.GetBlocker(item.ID) : null;
-                var card = Control(holder, "card", item.ID, () => manager.Toggle(item.ID));
-                card.style.position = Position.Relative;
+                var card = holder.Q<Button>("Card");
+                card.name = item.ID;
+                card.tooltip = Text(item.ID);
+                card.clicked += () => manager.Toggle(item.ID);
+                card.Q<Image>("Art").sprite = item.Icon;
+                if (variants.Length < 2) card.Q("Pipette").RemoveFromHierarchy();
+                if (worn == null) card.Q("Check").RemoveFromHierarchy();
                 if (blocker != null)
                 {
                     card.tooltip = BlockerText(blocker);
@@ -153,12 +158,9 @@ namespace MainGame
                     card.pickingMode = PickingMode.Ignore;
                     holder.RegisterCallback<PointerDownEvent>(_ => ShowBlocker(blocker, left, top));
                 }
-                Add(card, new Image { sprite = item.Icon }, "art");
-                if (variants.Length > 1) Add(card, new VisualElement(), "pipette");
                 if (worn == null) continue;
                 card.AddToClassList("worn");
                 card.tooltip = Text("Remove") + " · " + Text(item.ID);
-                Add(card, new Label("✓"), "check");
                 if (variants.Length < 2) continue;
                 foreach (var color in variants)
                 {

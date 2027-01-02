@@ -36,6 +36,7 @@ namespace PixelColoring
         [SerializeField] Button export;
         [SerializeField] Button completedBack;
         MapData completedMap;
+        WorkshopGalleryCard galleryCard;
         Texture2D source;
         string sourceName;
         int pageIndex;
@@ -50,6 +51,7 @@ namespace PixelColoring
 
         void Start()
         {
+            galleryCard = Resources.Load<GameObject>("Workshop/GalleryCard").GetComponent<WorkshopGalleryCard>();
             WorkshopUI.SetButtonText(ownImage, WorkshopUI.T("own_image"));
             WorkshopUI.SetButtonText(selectImage, WorkshopUI.T("select_image"));
             WorkshopUI.SetButtonText(generatorBack, WorkshopUI.T("gallery"));
@@ -153,53 +155,21 @@ namespace PixelColoring
                     preview.Apply();
                     map.PixelatedImage = preview;
                 }
-                int x = 232 + i % 4 * 288;
-                int y = 193 + i / 4 * 272;
-                var card = WorkshopUI.Panel(artwork, "Artwork", x, y, 262, 245, map.Completed ? "gold" : "cream");
-                Picture(card.transform, map.PixelatedImage, 12, 12, 238, 172);
-                var button = UI.FeedbackButton.AddTo(card);
-                button.onClick.AddListener(() => {
+                var card = Instantiate(galleryCard, artwork);
+                ((RectTransform)card.transform).anchoredPosition =
+                    new Vector2(232 + i % 4 * 288, -(193 + i / 4 * 272));
+                int total = map.Pixels.Values.Sum(group => group.Count);
+                float progress = map.GetAllColoredPixel().Count / (float)Mathf.Max(1, total);
+                card.Bind(map.PixelatedImage, map.Completed, progress, () =>
+                {
                     if (map.Completed) ShowCompleted(map);
                     else StartMap(map);
                 });
-                int total = map.Pixels.Values.Sum(group => group.Count);
-                float progress = map.GetAllColoredPixel().Count / (float)Mathf.Max(1, total);
-                if (map.Completed)
-                {
-                    WorkshopUI.Icon(card.transform, "star", 40, 184, 42);
-                    WorkshopUI.Label(card.transform, "100%", 85, 180, 130, 50, 42);
-                }
-                else
-                {
-                    WorkshopUI.Label(card.transform, Mathf.RoundToInt(progress * 100) + "%", 20, 181, 222, 36, 34);
-                    var track = WorkshopUI.Panel(card.transform, "Progress", 28, 221, 206, 12, "meter");
-                    var fill = WorkshopUI.Group(track.transform, "Fill");
-                    WorkshopUI.Place(fill, 4, 3, 198 * progress, 6);
-                    var bar = fill.gameObject.AddComponent<Image>();
-                    bar.color = new Color32(92, 146, 57, 255);
-                    bar.raycastTarget = false;
-                }
             }
             emptyGallery.gameObject.SetActive(maps.Count == 0);
             previousPage.interactable = pageIndex > 0;
             nextPage.interactable = pageIndex + 1 < pages;
             pageNumber.text = (pageIndex + 1) + " / " + pages;
-        }
-
-        RawImage Picture(Transform parent, Texture texture, float x, float y, float w, float h)
-        {
-            var frame = new GameObject("Image frame", typeof(RectTransform));
-            frame.transform.SetParent(parent, false);
-            WorkshopUI.Place((RectTransform)frame.transform, x, y, w, h);
-            var go = new GameObject("Image", typeof(RectTransform), typeof(RawImage));
-            go.transform.SetParent(frame.transform, false);
-            var image = go.GetComponent<RawImage>();
-            image.texture = texture;
-            image.raycastTarget = false;
-            var fit = go.AddComponent<AspectRatioFitter>();
-            fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
-            fit.aspectRatio = texture != null ? texture.width / (float)texture.height : 1;
-            return image;
         }
 
         static void SetPicture(RawImage image, Texture texture)
